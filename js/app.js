@@ -326,8 +326,8 @@
       return;
     }
 
-    const canUseWideTile =
-      filtered.length === 1 || (filtered.length % 2 === 1 && state.activeCategory === "all" && !query);
+    const nonWideCount = filtered.filter((g) => !g.wideTile).length;
+    const canUseWideTile = filtered.length === 1 || nonWideCount % 2 === 0;
 
     els.gamesGrid.innerHTML = filtered
       .map((game, idx) => {
@@ -337,6 +337,7 @@
 
         const defaultMod = game.modules[0];
         const isWide = Boolean(game.wideTile && canUseWideTile);
+        const spanHubFull = isWide && game.modules.length % 2 === 1;
         const fetchPriorityAttr = idx < 2 ? ' fetchpriority="high"' : "";
 
         const collegeLogoHtml = game.collegeLogo
@@ -344,9 +345,10 @@
           : "";
 
         const gameRowsHtml = (game.modules || [])
-          .map((mod) => {
+          .map((mod, mIdx) => {
             const isMatch = moduleMatchesQuery(mod, query);
             const hubClass = mod.isHub ? "is-hub" : "";
+            const hubWideClass = spanHubFull && mIdx === 0 ? "is-hub-wide" : "";
             const matchClass = isMatch ? "is-match" : "";
             const badgeClass = mod.isNew
               ? "new-badge"
@@ -358,7 +360,7 @@
               : "";
 
             return `
-              <li class="tile-game-row ${hubClass} ${matchClass}">
+              <li class="tile-game-row ${hubClass} ${hubWideClass} ${matchClass}">
                 <button
                   type="button"
                   class="tile-game-play"

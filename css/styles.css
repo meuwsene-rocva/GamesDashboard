@@ -873,6 +873,10 @@ button, select, input {
   gap: 7px 14px;
 }
 
+.tile-games-list-2col .is-hub-wide {
+  grid-column: 1 / -1;
+}
+
 .tile-game-row {
   display: flex;
   align-items: center;

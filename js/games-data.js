@@ -1,7 +1,7 @@
 /**
  * ROC van Amsterdam — Onderwijsgames Catalogus
  * ---------------------------------------------------------------------------
- * Centraal overzicht van alle ROC van Amsterdam onderwijsgames.
+ * Centraal overzicht van alle ROC van Amsterdam onderwijsgames (bijgewerkt: dec 2026).
  * Nieuwe game toevoegen? Voeg eenvoudig een object toe aan `window.GAMES_CATALOG`.
  */
 
@@ -15,6 +15,78 @@ window.GAME_CATEGORIES = [
 ];
 
 window.GAMES_CATALOG = [
+  {
+    id: "meterkast-veiligheid",
+    title: "Meterkast Veiligheidstraining (NEN 3140)",
+    category: "techniek-elektro",
+    categoryLabel: "Elektro · Veiligheid",
+    college: "MBO College Westpoort · Elektrotechniek",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 2–4",
+    wideTile: true,
+    isNewTile: true,
+    image: "assets/images/meterkast-nen3140.webp",
+    imageAlt: "Illustratie van een geopende Nederlandse meterkast met DIN-rail automaten, aardlekschakelaar, rood LOTO-slot, veiligheidshandschoenen en Duspol-spanningstester",
+    description:
+      "Complete 4-in-1 praktijktraining veilig werken in de meterkast met echte openstaande groepenkast, keukenmuur met stopcontacten, DIN-rail ALS/B16, 2-polige Duspol en certificaat.",
+    features: [
+      "🦺 Nieuw · 4-in-1 NEN 3140",
+      "🔒 LOTO, Duspol & 30mA ALS",
+      "🎓 Praktijkexamen & Certificaat"
+    ],
+    teacherTip:
+      "Plaats de volledige training als leerpad óf kies één losse module (bijv. alleen de 5 Gouden Regels of het Praktijkexamen). In Canvas worden de footer en navigatie naar andere modules automatisch verborgen.",
+    keywords: "meterkast nen 3140 nen 1010 veiligheid spanningsloos werken loto duspol aardlekschakelaar 30ma overbelasting b16 gevaren opsporen praktijkexamen noodsituaties groepenkast din-rail",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · 4-in-1",
+        label: "Volledige Meterkast Veiligheidstraining (Alle 4 modules)",
+        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/meterkast-veiligheidstraining.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/meterkast-veiligheidstraining.html?embed=true" width="100%" height="780" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Meterkast Veiligheidstraining (Alle 4 Modules)"></iframe>'
+      },
+      {
+        id: "module-1",
+        isNew: true,
+        badge: "Module 1",
+        label: "De 5 Gouden Regels (Spanningsloos, LOTO & Duspol)",
+        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-1-nen3140-stappenplan.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/veiligheid-1-nen3140-stappenplan.html?embed=true" width="100%" height="760" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Module 1: NEN 3140 Veilig Spanningsloos Werken"></iframe>'
+      },
+      {
+        id: "module-2",
+        isNew: true,
+        badge: "Module 2",
+        label: "Gevaren in de Meterkast Opsporen (6 NEN-gebreken)",
+        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-2-gevaren-opsporen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/veiligheid-2-gevaren-opsporen.html?embed=true" width="100%" height="760" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Module 2: Gevaren in de Meterkast Opsporen"></iframe>'
+      },
+      {
+        id: "module-3",
+        isNew: true,
+        badge: "Module 3",
+        label: "Aardlekschakelaar (30mA) & Overbelasting (B16)",
+        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-3-aardlek-overbelasting.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/veiligheid-3-aardlek-overbelasting.html?embed=true" width="100%" height="760" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Module 3: Aardlekschakelaar en Overbelasting"></iframe>'
+      },
+      {
+        id: "module-4",
+        isNew: true,
+        badge: "Module 4",
+        label: "Praktijkexamen Noodsituaties & Storingen (NEN 3140)",
+        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-4-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/veiligheid-4-praktijkexamen.html?embed=true" width="100%" height="760" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Module 4: Praktijkexamen Meterkast"></iframe>'
+      }
+    ]
+  },
+
   {
     id: "elektrogame",
     title: "ElektroSchakel Simulator",
@@ -114,7 +186,7 @@ window.GAMES_CATALOG = [
 
   {
     id: "installatiegame",
-    title: "MonteurPro — Installatietechniek",
+    title: "MonteurPro — 3D Installatietechniek",
     category: "installatie",
     categoryLabel: "Installatietechniek",
     college: "MBO College Westpoort · Installatietechniek",
@@ -123,21 +195,21 @@ window.GAMES_CATALOG = [
     image: "assets/images/installatie-pro.webp",
     imageAlt: "Illustratie van een technische installatiewand met HR-combiketel, expansievat, vloerverwarming en warmtepomp",
     description:
-      "Begeleide praktijkklussen voor aanleg, inregelen en storingsdiagnose aan CV-ketels, drinkwater, riolering en warmtepompen — plus de 3D-eindgame.",
+      "Alle 7 klussen nu in een rijk interactief 3D-huis in ROCvA-huisstijl: CV-ketels, drinkwater, riolering, hybride warmtepompen én de complete 3D-woning eindgame.",
     features: [
-      "🔧 6 werkbonnen + 3D-Eindgame",
+      "🏠 Vernieuwd · Alle 7 klussen in 3D",
       "🏅 Canvas verificatiecode",
       "📋 Leermeester-hints"
     ],
     teacherTip:
-      "Studenten klikken rechtsboven op 'Certificaat / Canvas' om een verificatiecode te kopiëren voor Canvas. Nieuw: WB-07 laat studenten een complete woning in 3D installeren!",
-    keywords: "installatietechniek monteurpro cv ketel expansievat warmtepomp vloerverwarming drinkwater riolering legionella nen 1006 nen 3215 werkbon eindgame 3d woning",
+      "Alle 7 praktijkklussen (WB-01 t/m WB-07) zijn geüpgraded naar een interactief 3D-huis. Studenten klikken rechtsboven op 'Certificaat / Canvas' om hun verificatiecode in te leveren.",
+    keywords: "installatietechniek monteurpro 3d huis cv ketel expansievat warmtepomp vloerverwarming drinkwater riolering legionella nen 1006 nen 3215 werkbon eindgame woning",
     modules: [
       {
         id: "all",
         isHub: true,
-        badge: "Keuzemenu",
-        label: "Werkbonnenbord — Alle klussen + 3D-Eindgame",
+        badge: "3D · Keuzemenu",
+        label: "Werkbonnenbord — Alle 7 3D-klussen & Eindgame",
         playUrl: "https://meuwsene-rocva.github.io/Installatiegame/",
         embedCode:
           '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/" title="MonteurPro — MBO College Westpoort Installatietechniek" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
@@ -153,7 +225,7 @@ window.GAMES_CATALOG = [
       },
       {
         id: "wb01",
-        badge: "MBO 2",
+        badge: "MBO 2 · 3D",
         label: "WB-01 — HR-combiketel aansluiten & opleveren",
         playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb01",
         embedCode:
@@ -161,7 +233,7 @@ window.GAMES_CATALOG = [
       },
       {
         id: "wb02",
-        badge: "MBO 3",
+        badge: "MBO 3 · 3D",
         label: "WB-02 — CV-druk valt weg & overstort lekt",
         playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb02",
         embedCode:
@@ -169,7 +241,7 @@ window.GAMES_CATALOG = [
       },
       {
         id: "wb03",
-        badge: "MBO 2–3",
+        badge: "MBO 2–3 · 3D",
         label: "WB-03 — Drinkwater & binnenriolering badkamer",
         playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb03",
         embedCode:
@@ -177,7 +249,7 @@ window.GAMES_CATALOG = [
       },
       {
         id: "wb04",
-        badge: "MBO 3",
+        badge: "MBO 3 · 3D",
         label: "WB-04 — Rioollucht & lauw koudwater in badkamer",
         playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb04",
         embedCode:
@@ -185,7 +257,7 @@ window.GAMES_CATALOG = [
       },
       {
         id: "wb05",
-        badge: "MBO 3–4",
+        badge: "MBO 3–4 · 3D",
         label: "WB-05 — Hybride warmtepomp & vloerverwarming",
         playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb05",
         embedCode:
@@ -193,7 +265,7 @@ window.GAMES_CATALOG = [
       },
       {
         id: "wb06",
-        badge: "MBO 4",
+        badge: "MBO 4 · 3D",
         label: "WB-06 — Eindproef Meester-Monteur: Sportkantine",
         playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb06",
         embedCode:
@@ -220,7 +292,7 @@ window.GAMES_CATALOG = [
       "🎓 PDF Voortgangsbewijs"
     ],
     teacherTip:
-      "Op het leerpad kunnen studenten een PDF-voortgangsbewijs op naam downloaden. Nieuw: in Game 06 ontwerpen studenten een eigen appartement, woonhuis, villa of mansion met 26+ apparaten.",
+      "Op het leerpad kunnen studenten een PDF-voortgangsbewijs op naam downloaden. In Game 06 ontwerpen studenten een eigen appartement, woonhuis, villa of mansion met 26+ apparaten.",
     keywords: "smarthome domotica sensoren actuatoren zigbee wifi thread poe logica booleaans mqtt load balancing energie thuisbatterij 3x25a hems ontwerpstudio villa appartement",
     modules: [
       {
@@ -295,24 +367,25 @@ window.GAMES_CATALOG = [
     image: "assets/images/kassa-trainer.webp",
     imageAlt: "Illustratie van een moderne winkelkassa met open kassalade, scanner, boodschappenmandje en UV-biljetcontrole",
     description:
-      "Zes zelfstandige winkel- en kassagames in ROCvA-huisstijl: van wisselgeld, kortingen, NIX18/UV-check en kasopmaak tot de Winkelpraktijk Simulator en Winkel Rush.",
+      "Vernieuwde suite met Live ROCvA Kassapaspoort & Docentenhub: 6 zelfstandige winkel- en kassagames incl. PIN/contactloos, afroming, NIX18/UV-check en Winkel Rush.",
     features: [
-      "🛒 6 zelfstandige games",
-      "📱 Touch, Mobiel & Laptop",
-      "💶 Wisselgeld, NIX18 & Z-rapport"
+      "🪪 Nieuw · Live Kassapaspoort",
+      "🛒 6 games + Docentenhub",
+      "📱 Touch, WASD & Mobiel"
     ],
     teacherTip:
-      "Elke Canvas-embed bevat automatisch een handige link onder het speelscherm zodat studenten op een telefoon of iPad de game ook beeldvullend kunnen openen.",
-    keywords: "kassa kassatrainer retail winkel wisselgeld doortellen aanslaan kortingen nix18 id controle vals geld uv kasopmaak winkelrush supermarkt",
+      "Het vernieuwde keuzeportaal bevat nu een Live ROCvA Kassapaspoort én een Docentenhub. Elke Canvas-embed bevat onderaan een link zodat studenten op mobiel/iPad beeldvullend kunnen spelen.",
+    keywords: "kassa kassatrainer kassapaspoort retail winkel wisselgeld doortellen aanslaan kortingen nix18 id controle vals geld uv kasopmaak z-rapport afroming winkelrush supermarkt pin contactloos",
     modules: [
       {
         id: "all",
         isHub: true,
-        badge: "Keuzeportaal",
-        label: "Keuzeportaal — Alle 6 Kassa & Winkelgames",
+        isNew: true,
+        badge: "Vernieuwd",
+        label: "Keuzeportaal & Live Kassapaspoort (Alle games)",
         playUrl: "https://meuwsene-rocva.github.io/Kassatrainer/",
         embedCode:
-          '<p><iframe style="border: 1px solid #d5dce4; border-radius: 16px; width: 100%; height: 780px;" title="Retail &amp; Kassa Games PRO – ROC van Amsterdam" src="https://meuwsene-rocva.github.io/Kassatrainer/" width="100%" height="780" loading="lazy" allow="autoplay; fullscreen" allowfullscreen="allowfullscreen"></iframe></p><p style="text-align: right; font-size: 13px; margin-top: 4px;"><a href="https://meuwsene-rocva.github.io/Kassatrainer/" target="_blank" rel="noopener">↗ Open het Keuzeportaal in een nieuw tabblad</a></p>'
+          '<p><iframe style="border: 1px solid #d5dce4; border-radius: 16px; width: 100%; height: 800px;" title="Retail &amp; Kassa Games PRO – Keuzeportaal &amp; Kassapaspoort (ROC van Amsterdam)" src="https://meuwsene-rocva.github.io/Kassatrainer/" width="100%" height="800" loading="lazy" allow="autoplay; fullscreen" allowfullscreen="allowfullscreen"></iframe></p><p style="text-align: right; font-size: 13px; margin-top: 4px;"><a href="https://meuwsene-rocva.github.io/Kassatrainer/" target="_blank" rel="noopener">↗ Open het Keuzeportaal &amp; Kassapaspoort in een nieuw tabblad</a></p>'
       },
       {
         id: "wisselgeld",
@@ -341,23 +414,23 @@ window.GAMES_CATALOG = [
       {
         id: "kasopmaak",
         badge: "Game 4",
-        label: "Kasopmaak PRO (Einde Dienst & Z-rapport)",
+        label: "Kasopmaak & Z-Rapport PRO (incl. afroming)",
         playUrl: "https://meuwsene-rocva.github.io/Kassatrainer/kasopmaak.html",
         embedCode:
-          '<p><iframe style="border: 1px solid #d5dce4; border-radius: 16px; width: 100%; height: 760px;" title="Kasopmaak PRO – ROC van Amsterdam" src="https://meuwsene-rocva.github.io/Kassatrainer/kasopmaak.html" width="100%" height="760" loading="lazy" allow="autoplay; fullscreen" allowfullscreen="allowfullscreen"></iframe></p><p style="text-align: right; font-size: 13px; margin-top: 4px;"><a href="https://meuwsene-rocva.github.io/Kassatrainer/kasopmaak.html" target="_blank" rel="noopener">↗ Open Kasopmaak in een nieuw tabblad</a></p>'
+          '<p><iframe style="border: 1px solid #d5dce4; border-radius: 16px; width: 100%; height: 760px;" title="Kasopmaak &amp; Z-Rapport PRO – ROC van Amsterdam" src="https://meuwsene-rocva.github.io/Kassatrainer/kasopmaak.html" width="100%" height="760" loading="lazy" allow="autoplay; fullscreen" allowfullscreen="allowfullscreen"></iframe></p><p style="text-align: right; font-size: 13px; margin-top: 4px;"><a href="https://meuwsene-rocva.github.io/Kassatrainer/kasopmaak.html" target="_blank" rel="noopener">↗ Open Kasopmaak &amp; Z-Rapport in een nieuw tabblad</a></p>'
       },
       {
         id: "winkelpraktijk",
         badge: "Game 5",
-        label: "Winkelpraktijk Simulator PRO (3 Winkels)",
+        label: "Winkelpraktijk Kassasimulatie (3 Winkels)",
         playUrl: "https://meuwsene-rocva.github.io/Kassatrainer/winkelpraktijk.html",
         embedCode:
-          '<p><iframe style="border: 1px solid #d5dce4; border-radius: 16px; width: 100%; height: 780px;" title="Winkelpraktijk Simulator PRO – ROC van Amsterdam" src="https://meuwsene-rocva.github.io/Kassatrainer/winkelpraktijk.html" width="100%" height="780" loading="lazy" allow="autoplay; fullscreen" allowfullscreen="allowfullscreen"></iframe></p><p style="text-align: right; font-size: 13px; margin-top: 4px;"><a href="https://meuwsene-rocva.github.io/Kassatrainer/winkelpraktijk.html" target="_blank" rel="noopener">↗ Open Winkelpraktijk Simulator PRO in een nieuw tabblad</a></p>'
+          '<p><iframe style="border: 1px solid #d5dce4; border-radius: 16px; width: 100%; height: 780px;" title="Winkelpraktijk Kassasimulatie – ROC van Amsterdam" src="https://meuwsene-rocva.github.io/Kassatrainer/winkelpraktijk.html" width="100%" height="780" loading="lazy" allow="autoplay; fullscreen" allowfullscreen="allowfullscreen"></iframe></p><p style="text-align: right; font-size: 13px; margin-top: 4px;"><a href="https://meuwsene-rocva.github.io/Kassatrainer/winkelpraktijk.html" target="_blank" rel="noopener">↗ Open Winkelpraktijk Kassasimulatie in een nieuw tabblad</a></p>'
       },
       {
         id: "winkelrush",
         badge: "Game 6",
-        label: "Winkel Rush PRO — Run de Winkel!",
+        label: "Winkel Rush PRO — Touch & WASD Actiegame",
         playUrl: "https://meuwsene-rocva.github.io/Kassatrainer/winkelrush.html",
         embedCode:
           '<p><iframe style="border: 1px solid #d5dce4; border-radius: 16px; width: 100%; height: 780px;" title="Winkel Rush PRO – ROC van Amsterdam" src="https://meuwsene-rocva.github.io/Kassatrainer/winkelrush.html" width="100%" height="780" loading="lazy" allow="autoplay; fullscreen" allowfullscreen="allowfullscreen"></iframe></p><p style="text-align: right; font-size: 13px; margin-top: 4px;"><a href="https://meuwsene-rocva.github.io/Kassatrainer/winkelrush.html" target="_blank" rel="noopener">↗ Open Winkel Rush PRO in een nieuw tabblad</a></p>'
@@ -376,20 +449,21 @@ window.GAMES_CATALOG = [
     image: "assets/images/boekhoud-sorteerder.webp",
     imageAlt: "Illustratie van vallende facturen, kassabonnen en bankafschriften die in gekleurde boekhoudmappen worden gesorteerd",
     description:
-      "Interactief touch- en smartboardspel waarin studenten vallende facturen, bonnen en afschriften in het juiste dagboek sorteren (Klassiek, Tijdrace & Duo-battle).",
+      "Vernieuwd in Administratiekantoor Westpoort-stijl met 8 realistische documentvormen, 3D-ordners, multi-touch slepen én Klassiek, Tijdrace en Duo-battle op het digibord.",
     features: [
-      "🖥️ Ideaal voor Digibord",
+      "✨ Vernieuwd · 3D-ordners & Drag-and-Drop",
       "⚔️ Klassiek, Tijdrace & Duo",
       "⚙️ Docentmenu"
     ],
     teacherTip:
-      "Open op het digibord de directe speellink en druk op F11 voor volledig scherm. Via het tandwiel (⚙️) in het startmenu kies je zelf welke dagboeken meedoen.",
-    keywords: "retail boekhouden administratie documentsoorteerder factuur inkoop verkoop kas bank memoriaal dagboek smartboard digibord duo battle",
+      "Open op het digibord de directe speellink en druk op F11 voor volledig scherm. Studenten kunnen op touchscreens documenten nu ook direct met hun vingers in de 3D-ordners slepen.",
+    keywords: "retail boekhouden administratie documentsoorteerder factuur inkoop verkoop kas bank memoriaal dagboek smartboard digibord duo battle 3d ordners drag drop",
     modules: [
       {
         id: "canvas-default",
         isHub: true,
-        badge: "Aanbevolen",
+        isNew: true,
+        badge: "Vernieuwd · 16:9",
         label: "Boekhoud Sorteerder PRO — Meeschalend 16:9",
         playUrl: "https://meuwsene-rocva.github.io/Retailgame/",
         embedCode:
@@ -397,8 +471,8 @@ window.GAMES_CATALOG = [
       },
       {
         id: "canvas-fixed",
-        badge: "Vaste hoogte",
-        label: "Boekhoud Sorteerder PRO — Canvas 760px + link",
+        badge: "Canvas 760px",
+        label: "Boekhoud Sorteerder PRO — Vaste hoogte + link",
         playUrl: "https://meuwsene-rocva.github.io/Retailgame/",
         embedCode:
           '<p><iframe style="border: 1px solid #d5dce4; border-radius: 16px; width: 100%; height: 760px;" title="Boekhoud Sorteerder PRO – ROC van Amsterdam" src="https://meuwsene-rocva.github.io/Retailgame/" width="100%" height="760" loading="lazy" allow="autoplay; fullscreen" allowfullscreen="allowfullscreen"></iframe></p><p style="text-align: right; font-size: 13px; margin-top: 4px;"><a href="https://meuwsene-rocva.github.io/Retailgame/" target="_blank" rel="noopener">↗ Open Boekhoud Sorteerder PRO in een nieuw tabblad</a></p>'
@@ -417,25 +491,33 @@ window.GAMES_CATALOG = [
     image: "assets/images/robotica-go2.webp",
     imageAlt: "Illustratie van een viervoetige robothond op een veilige oefenmat met afstandsbediening, accu en groen veiligheidslicht",
     description:
-      "2D-veiligheidsoefeningen voor Module 1 Behendigheidstraining: studenten oefenen de volledige procedure voor veilig voorbereiden, opstarten en afsluiten van de Unitree Go2.",
+      "2D-veiligheidsoefeningen voor Module 1 Behendigheidstraining: nieuw in v0.4 met realistische Unitree Go2-renders, vernieuwde accu en interactieve afstandsbediening.",
     features: [
-      "🤖 Unitree Go2 EDU",
+      "🤖 Nieuw · Go2 v0.4 Realistische Renders",
       "🛡️ Veiligheidsprocedure",
       "🔒 100% AVG-proof"
     ],
     teacherTip:
-      "Ideaal als voorbereidingsstap in Canvas vóórdat studenten in het lab met de echte Unitree Go2 aan de slag gaan. Versie v0.3 is de vernieuwde hal-game met uitgebreide graphics.",
-    keywords: "robotica westpoort unitree go2 robothond veilig opstarten afsluiten behendigheidstraining og-01 hal-game",
+      "Gebruik v0.4 voor de nieuwste visuele hal-game met realistische Unitree Go2-renders. Ideaal als voorbereiding in Canvas vóórdat studenten met de echte robot werken.",
+    keywords: "robotica westpoort unitree go2 robothond veilig opstarten afsluiten behendigheidstraining og-01 hal-game v0.4 v0.3",
     modules: [
       {
-        id: "og01-v03",
+        id: "og01-v04",
         isHub: true,
         isNew: true,
-        badge: "Nieuw · v0.3",
-        label: "OG-01 Go2 Hal-Game (Interactief · Betere graphics)",
+        badge: "Nieuw · v0.4",
+        label: "OG-01 Go2 Hal-Game v0.4 (Realistische renders)",
+        playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.4/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.4/" title="Robotica Westpoort — Go2 veilig opstarten en afsluiten (v0.4)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
+      },
+      {
+        id: "og01-v03",
+        badge: "v0.3 Hal-game",
+        label: "OG-01 Go2 Hal-Game v0.3 (Geïllustreerd)",
         playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.3/",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.3/" title="Robotica Westpoort — Go2 veilig opstarten en afsluiten (Hal-Game v0.3)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.3/" title="Robotica Westpoort — Go2 veilig opstarten en afsluiten (v0.3)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
       },
       {
         id: "og01-v01",
@@ -450,7 +532,7 @@ window.GAMES_CATALOG = [
 
   {
     id: "travelgame",
-    title: "Reisbureau van de Toekomst",
+    title: "Reisbureau van de Toekomst (v4)",
     category: "travel",
     categoryLabel: "Travel & Duurzaamheid",
     college: "MBO College Airport · Travel & Hospitality",
@@ -460,21 +542,22 @@ window.GAMES_CATALOG = [
     image: "assets/images/travel-game.webp",
     imageAlt: "Illustratie van een wereldbol met trein-, fiets- en vliegroutes, rode reiskoffer, duurzaamheidsmeter en reispaspoort",
     description:
-      "Duurzaamheids- en budgetgame met 24 wereldwijde bestemmingen, echte wereldkaarten, klimaatquiz, Gamechanger-kaarten en reispaspoort met eindrang — in te zetten als klassikale 2-Teams Battle of als gerichte missie-opdracht.",
+      "Grote v4-upgrade: 24 bestemmingen met Stempelboek, live meter-preview, Klimaatcoach, 26 quizvragen, Docent Code-checker én 3 nieuwe Balie-opdrachten voor klantadvies.",
     features: [
-      "🌍 24 bestemmingen",
-      "👥 Solo & 2-Teams Digibord",
-      "🎯 6 lesmissies & 3 regio-kaarten"
+      "✨ v4 · Klimaatcoach & Code-checker",
+      "🛎️ 3 nieuwe Balie-opdrachten",
+      "🌍 24 bestemmingen · Solo & 2-Teams"
     ],
     teacherTip:
-      "Kies de volledige game, de 2-Teams digibordmodus óf zet direct een vaste missiekaart of werelddeel klaar voor een gerichte lesopdracht in Canvas.",
-    keywords: "travel toerisme luchthaven airport duurzaamheid co2 budget reisbureau bestemmingen klimaatquiz gamechangers paspoort influencer klimaat kampioen",
+      "Nieuw in v4: kies een van de 3 Balie-opdrachten (klantadvies aan het reisbureau) of controleer ingeleverde studentcodes via de ingebouwde Code-checker onder 'Canvas / Info'.",
+    keywords: "travel toerisme luchthaven airport duurzaamheid co2 budget reisbureau bestemmingen klimaatquiz klimaatcoach balie opdrachten jong gezin zakenreiziger backpacker gamechangers paspoort stempelboek code-checker",
     modules: [
       {
         id: "all",
         isHub: true,
-        badge: "Standaard",
-        label: "Volledige game — Solo & 2-Teams (24 bestemmingen)",
+        isNew: true,
+        badge: "v4 · Standaard",
+        label: "Volledige game v4 — Solo & 2-Teams (24 bestemmingen)",
         playUrl: "https://meuwsene-rocva.github.io/Travelgame/",
         embedCode:
           '<iframe src="https://meuwsene-rocva.github.io/Travelgame/" title="Reisbureau van de Toekomst — MBO College Airport" width="100%" height="820" style="border: 1px solid #e2e5ea; border-radius: 14px; background: #f4f5f7;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>'
@@ -486,6 +569,33 @@ window.GAMES_CATALOG = [
         playUrl: "https://meuwsene-rocva.github.io/Travelgame/?mode=teams",
         embedCode:
           '<iframe src="https://meuwsene-rocva.github.io/Travelgame/?mode=teams" title="Reisbureau van de Toekomst — 2 Teams Battle" width="100%" height="940" style="border: 1px solid #e2e5ea; border-radius: 14px; background: #f4f5f7;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "balie-family",
+        isNew: true,
+        badge: "Nieuw · Balie",
+        label: "Balie-opdracht — Klantadvies: Jong Gezin",
+        playUrl: "https://meuwsene-rocva.github.io/Travelgame/?mode=solo&mission=client_family",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Travelgame/?mode=solo&mission=client_family" title="Reisbureau van de Toekomst — Balie-opdracht: Jong Gezin" width="100%" height="820" style="border: 1px solid #e2e5ea; border-radius: 14px; background: #f4f5f7;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "balie-business",
+        isNew: true,
+        badge: "Nieuw · Balie",
+        label: "Balie-opdracht — Klantadvies: Groene Zakenreiziger",
+        playUrl: "https://meuwsene-rocva.github.io/Travelgame/?mode=solo&mission=client_business",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Travelgame/?mode=solo&mission=client_business" title="Reisbureau van de Toekomst — Balie-opdracht: Groene Zakenreiziger" width="100%" height="820" style="border: 1px solid #e2e5ea; border-radius: 14px; background: #f4f5f7;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "balie-backpacker",
+        isNew: true,
+        badge: "Nieuw · Balie",
+        label: "Balie-opdracht — Klantadvies: Budget-Backpacker",
+        playUrl: "https://meuwsene-rocva.github.io/Travelgame/?mode=solo&mission=client_backpacker",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Travelgame/?mode=solo&mission=client_backpacker" title="Reisbureau van de Toekomst — Balie-opdracht: Budget-Backpacker" width="100%" height="820" style="border: 1px solid #e2e5ea; border-radius: 14px; background: #f4f5f7;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>'
       },
       {
         id: "opdracht",
@@ -542,6 +652,14 @@ window.GAMES_CATALOG = [
         playUrl: "https://meuwsene-rocva.github.io/Travelgame/?mode=solo&mission=freeplay",
         embedCode:
           '<iframe src="https://meuwsene-rocva.github.io/Travelgame/?mode=solo&mission=freeplay" title="Reisbureau van de Toekomst — Vrije Reis" width="100%" height="820" style="border: 1px solid #e2e5ea; border-radius: 14px; background: #f4f5f7;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "classic-6",
+        badge: "6 originele",
+        label: "Originele spelset — Alleen de 6 basisbestemmingen",
+        playUrl: "https://meuwsene-rocva.github.io/Travelgame/?set=classic",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Travelgame/?set=classic" title="Reisbureau van de Toekomst — Klassieke 6 bestemmingen" width="100%" height="820" style="border: 1px solid #e2e5ea; border-radius: 14px; background: #f4f5f7;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>'
       },
       {
         id: "zone-near",

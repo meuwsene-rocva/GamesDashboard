@@ -6,23 +6,24 @@ Live URL: **https://meuwsene-rocva.github.io/GamesDashboard/**
 
 ## Functies voor Docenten
 
-- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle 47 onderwijsgames en oefeningen direct zichtbaar en aanklikbaar** zijn.
+- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle 57 onderwijsgames en oefeningen direct zichtbaar en aanklikbaar** zijn.
 - **Direct voorbeeld spelen per game** in de ingebouwde speler — met klikbare tab-balk om direct tussen alle games binnen een tegel te wisselen, een **Herlaad**-knop én **Volledig scherm** voor op het digibord.
 - **1-klik `Link` & `Canvas` achter élke onderwijsgame** voor directe speellinks en kant-en-klare Canvas `<iframe>` embed-codes.
 - **Visuele Canvas-hulp** die docenten in 3 stappen (inclusief visuele weergave van het `</>` icoon in de Canvas-editor) laat zien hoe ze een game in hun lesmodule plakken.
 - **Filteren, zoeken & teamlinks delen**: zoek direct (sneltoets `/`) of deel een voorgefilterde link met collega's, zoals `?vak=retail`, `?vak=installatie` of `?vak=techniek-elektro`.
 
-## Opgenomen Onderwijsgames (7 Tegels · 47 Direct Aanklikbare Onderdelen)
+## Opgenomen Onderwijsgames (8 Tegels · 57 Direct Aanklikbare Onderdelen)
 
 | Game-tegel | Vakgebied / College | Aanklikbare Onderdelen | Live URL |
 | :--- | :--- | :--- | :--- |
+| **Meterkast Veiligheidstraining (NEN 3140)** | MBO College Westpoort · Elektrotechniek | 4-in-1 training + 4 losse modules (5 Gouden Regels, Gevaren, 30mA ALS/B16, Praktijkexamen) | <https://meuwsene-rocva.github.io/Elektrogame/meterkast-veiligheidstraining.html> |
 | **ElektroSchakel Simulator** | MBO College Westpoort · Elektrotechniek | Volledige simulator + 8 losse NEN 1010 levels | <https://meuwsene-rocva.github.io/Elektrogame/> |
-| **MonteurPro — Installatietechniek** | MBO College Westpoort · Installatietechniek | Werkbonnenbord + `WB-07` 3D-Eindgame + 6 praktijkklussen (`WB-01` t/m `WB-06`) | <https://meuwsene-rocva.github.io/Installatiegame/> |
+| **MonteurPro — 3D Installatietechniek** | MBO College Westpoort · Installatietechniek | Werkbonnenbord + alle 7 klussen in interactief 3D-huis incl. `WB-07` 3D-Eindgame | <https://meuwsene-rocva.github.io/Installatiegame/> |
 | **Smarthome Builder** | MBO College Westpoort · Domotica & Smarthome Lab | Volledig leerpad + 5 opbouwende games + Game 06 Ontwerpstudio | <https://meuwsene-rocva.github.io/Smarthome-Builder/> |
-| **Retail & Kassa Games PRO** | ROC van Amsterdam · Retail & Ondernemerschap | Keuzeportaal + 6 zelfstandige winkel- & kassatrainers | <https://meuwsene-rocva.github.io/Kassatrainer/> |
-| **Boekhoud Sorteerder PRO** | MBO College Westpoort · Retail & Administratie | Meeschalend 16:9 breedbeeld + Canvas 760px variant | <https://meuwsene-rocva.github.io/Retailgame/> |
-| **Robotica Westpoort — Oefengames** | MBO College Westpoort · Robotica | `OG-01` Go2 Hal-Game (`v0.3`) + klassieke volgorde-oefening (`v0.1`) | <https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.3/> |
-| **Reisbureau van de Toekomst** | MBO College Airport · Travel & Hospitality | Volledige game, 2-Teams Digibord, Opdrachtpagina, 6 missies & 3 regio-kaarten | <https://meuwsene-rocva.github.io/Travelgame/> |
+| **Retail & Kassa Games PRO** | ROC van Amsterdam · Retail & Ondernemerschap | Keuzeportaal & Live Kassapaspoort + 6 winkel- & kassagames | <https://meuwsene-rocva.github.io/Kassatrainer/> |
+| **Boekhoud Sorteerder PRO** | MBO College Westpoort · Retail & Administratie | Administratiekantoor Westpoort 3D-stijl (16:9 & Canvas 760px) | <https://meuwsene-rocva.github.io/Retailgame/> |
+| **Robotica Westpoort — Oefengames** | MBO College Westpoort · Robotica | `OG-01` Go2 Hal-Game `v0.4` (realistische renders), `v0.3` & `v0.1` | <https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.4/> |
+| **Reisbureau van de Toekomst (v4)** | MBO College Airport · Travel & Hospitality | Volledige v4-game, 2-Teams, 3 Balie-opdrachten, 6 missies, klassieke 6-set & 3 regio-kaarten | <https://meuwsene-rocva.github.io/Travelgame/> |
 
 ---
 
