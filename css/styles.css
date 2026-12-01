@@ -29,10 +29,8 @@
   --roc-success: #0D8A52;
   --roc-success-bg: #ECFDF3;
   --roc-success-border: #ABEFC6;
-  --roc-info-bg: #F0F5FF;
-  --roc-info-ink: #1D4ED8;
 
-  /* Schaduwen (subtiele gelaagde diepte) */
+  /* Schaduwen */
   --shadow-xs: 0 1px 2px rgba(30, 37, 45, 0.05);
   --shadow-sm: 0 4px 12px -2px rgba(30, 37, 45, 0.07), 0 2px 4px -2px rgba(30, 37, 45, 0.04);
   --shadow-md: 0 14px 28px -8px rgba(30, 37, 45, 0.11), 0 4px 10px -3px rgba(30, 37, 45, 0.05);
@@ -43,7 +41,7 @@
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-xl: 24px;
-  --container-max: 1280px;
+  --container-max: 1320px;
 
   /* Typografie */
   --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -223,14 +221,14 @@ button, select, input {
    ========================================================================== */
 
 .hero-section {
-  padding: 32px 0 20px;
+  padding: 30px 0 18px;
 }
 
 .hero-card {
   background: var(--roc-surface);
   border: 1px solid var(--roc-border);
   border-radius: var(--radius-xl);
-  padding: 28px 32px;
+  padding: 26px 30px;
   box-shadow: var(--shadow-sm);
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -252,7 +250,7 @@ button, select, input {
 
 .hero-copy h1 {
   margin: 0 0 10px;
-  font-size: clamp(26px, 3.2vw, 36px);
+  font-size: clamp(26px, 3.2vw, 35px);
   font-weight: 900;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -260,8 +258,8 @@ button, select, input {
 }
 
 .hero-copy p {
-  margin: 0 0 18px;
-  font-size: 16px;
+  margin: 0 0 16px;
+  font-size: 15.5px;
   line-height: 1.55;
   color: var(--roc-slate);
   max-width: 60ch;
@@ -292,12 +290,11 @@ button, select, input {
   font-weight: 900;
 }
 
-/* Visuele 3-Stappen Kaart rechts in Hero */
 .steps-visual {
   background: var(--roc-surface-subtle);
   border: 1px solid var(--roc-border);
   border-radius: var(--radius-lg);
-  padding: 18px 20px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -311,7 +308,7 @@ button, select, input {
 }
 
 .steps-visual-title {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -371,12 +368,6 @@ button, select, input {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-}
-
-.step-icon {
-  width: 20px;
-  height: 20px;
-  color: var(--roc-charcoal);
 }
 
 .step-label {
@@ -466,7 +457,7 @@ button, select, input {
 .search-box {
   position: relative;
   flex: 1 1 240px;
-  max-width: 300px;
+  max-width: 310px;
 }
 
 .search-box svg {
@@ -532,7 +523,7 @@ button, select, input {
 }
 
 /* ==========================================================================
-   Games Tegel-Grid
+   Games Tegel-Grid (Ruime 2-koloms tegels zodat alle games direct aanklikbaar zijn)
    ========================================================================== */
 
 .games-section {
@@ -542,8 +533,9 @@ button, select, input {
 
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(510px, 1fr));
+  gap: 26px;
+  align-items: start;
 }
 
 .game-tile {
@@ -554,19 +546,18 @@ button, select, input {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .game-tile:hover {
-  transform: translateY(-4px);
   box-shadow: var(--shadow-md);
   border-color: var(--roc-border-strong);
 }
 
-/* Tegel Afbeelding met Play-overlay */
+/* Tegel Afbeelding */
 .tile-media {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 8.2;
   background: var(--roc-bg-alt);
   overflow: hidden;
   cursor: pointer;
@@ -581,7 +572,7 @@ button, select, input {
 }
 
 .game-tile:hover .tile-media img {
-  transform: scale(1.035);
+  transform: scale(1.03);
 }
 
 .tile-badges-top {
@@ -602,7 +593,7 @@ button, select, input {
   color: #ffffff;
   font-size: 12px;
   font-weight: 800;
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: 999px;
   letter-spacing: 0.01em;
 }
@@ -625,7 +616,7 @@ button, select, input {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.96);
   color: var(--roc-charcoal);
@@ -663,7 +654,6 @@ button, select, input {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  flex: 1;
 }
 
 .tile-header {
@@ -682,9 +672,9 @@ button, select, input {
 
 .tile-title {
   margin: 0;
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 900;
-  line-height: 1.22;
+  line-height: 1.2;
   letter-spacing: -0.015em;
   color: var(--roc-charcoal);
 }
@@ -696,7 +686,6 @@ button, select, input {
   color: var(--roc-slate);
 }
 
-/* Visuele Kenmerken-chips */
 .tile-features {
   display: flex;
   flex-wrap: wrap;
@@ -707,7 +696,7 @@ button, select, input {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 8px;
   background: var(--roc-surface-subtle);
   border: 1px solid var(--roc-border);
@@ -716,40 +705,246 @@ button, select, input {
   color: var(--roc-ink);
 }
 
-/* Onderdeel- / Levelkiezer op de tegel */
-.module-picker {
-  background: var(--roc-surface-subtle);
-  border: 1px solid var(--roc-border);
-  border-radius: var(--radius-md);
-  padding: 10px 12px;
+/* ==========================================================================
+   Direct Aanklikbare Lijst van Alle Onderwijsgames op Elke Tegel
+   ========================================================================== */
+
+.tile-games-panel {
+  border-top: 1px solid var(--roc-border);
+  padding-top: 14px;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+}
+
+.tile-games-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tile-games-heading {
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--roc-charcoal);
+}
+
+.tile-help-link {
+  display: inline-flex;
+  align-items: center;
   gap: 5px;
-  margin-top: auto;
-}
-
-.module-picker-single {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 12px;
-}
-
-.module-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--roc-border);
+  background: var(--roc-surface-subtle);
+  color: var(--roc-slate);
   font-size: 12px;
   font-weight: 800;
-  color: var(--roc-slate);
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
-.module-count-pill {
+.tile-help-link svg {
+  width: 14px;
+  height: 14px;
   color: var(--roc-red);
-  font-weight: 800;
 }
 
+.tile-help-link:hover {
+  border-color: var(--roc-red);
+  background: var(--roc-red-soft);
+  color: var(--roc-red-hover);
+}
+
+.tile-games-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tile-game-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 11px;
+  background: var(--roc-surface-subtle);
+  border: 1.5px solid var(--roc-border);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tile-game-row.is-hub {
+  background: #FFF8F9;
+  border-color: var(--roc-red-border);
+}
+
+.tile-game-row.is-match {
+  background: #FFF3F5;
+  border-color: var(--roc-red);
+  box-shadow: 0 0 0 2px rgba(237, 26, 59, 0.12);
+}
+
+.tile-game-row:hover {
+  background: var(--roc-surface);
+  border-color: var(--roc-border-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+.tile-game-row.is-hub:hover {
+  border-color: var(--roc-red);
+}
+
+/* Klikbare speelknop voor het onderdeel zelf */
+.tile-game-play {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px;
+  border: none;
+  background: transparent;
+  color: var(--roc-charcoal);
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.row-play-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--roc-surface);
+  border: 1.5px solid var(--roc-border-strong);
+  color: var(--roc-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.tile-game-row.is-hub .row-play-icon {
+  background: var(--roc-red);
+  border-color: var(--roc-red);
+  color: #ffffff;
+}
+
+.tile-game-play:hover .row-play-icon {
+  background: var(--roc-red);
+  border-color: var(--roc-red);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.row-game-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.row-game-title {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: var(--roc-charcoal);
+  line-height: 1.3;
+}
+
+.tile-game-play:hover .row-game-title {
+  color: var(--roc-red-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.game-row-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--roc-bg-alt);
+  color: var(--roc-slate);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.game-row-badge.hub-badge {
+  background: var(--roc-red);
+  color: #ffffff;
+}
+
+/* Directe kopieerknoppen achter elke onderwijsgame */
+.tile-game-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.btn-row-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--roc-border-strong);
+  background: var(--roc-surface);
+  color: var(--roc-ink);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.btn-row-action svg {
+  width: 13.5px;
+  height: 13.5px;
+  color: var(--roc-slate);
+  flex-shrink: 0;
+}
+
+.btn-row-action:hover {
+  border-color: var(--roc-charcoal);
+  background: var(--roc-charcoal);
+  color: #ffffff;
+}
+
+.btn-row-action:hover svg {
+  color: #ffffff;
+}
+
+.btn-row-canvas:hover {
+  border-color: var(--roc-red);
+  background: var(--roc-red);
+  color: #ffffff;
+}
+
+.btn-row-action:active {
+  transform: scale(0.96);
+}
+
+.btn-row-action.copied {
+  background: var(--roc-success);
+  border-color: var(--roc-success);
+  color: #ffffff;
+}
+
+.btn-row-action.copied svg {
+  color: #ffffff;
+}
+
+/* Generieke knoppen in modals */
 .module-select-wrap {
   position: relative;
 }
@@ -757,15 +952,14 @@ button, select, input {
 .module-select {
   width: 100%;
   appearance: none;
-  padding: 8px 32px 8px 10px;
-  border-radius: 8px;
+  padding: 9px 34px 9px 12px;
+  border-radius: 9px;
   border: 1.5px solid var(--roc-border-strong);
   background-color: var(--roc-surface);
   color: var(--roc-charcoal);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: border-color 0.15s ease;
 }
 
 .module-select:hover,
@@ -785,80 +979,53 @@ button, select, input {
   pointer-events: none;
 }
 
-/* Actieknoppen onderaan elke tegel — Super simpel voor docenten */
-.tile-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.tile-actions-mt {
-  margin-top: auto;
-}
-
 .btn-play-main {
   width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 12px 16px;
+  gap: 8px;
+  padding: 11px 16px;
   border-radius: var(--radius-sm);
   border: none;
   background: var(--roc-red);
   color: #ffffff;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(237, 26, 59, 0.24);
-  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 .btn-play-main:hover {
   background: var(--roc-red-hover);
-  box-shadow: 0 6px 16px rgba(237, 26, 59, 0.32);
 }
 
-.btn-play-main:active {
-  background: var(--roc-red-active);
-  transform: scale(0.985);
-}
-
-.btn-copy-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 8px;
+.btn-play-main.copied {
+  background: var(--roc-success);
+  box-shadow: none;
 }
 
 .btn-copy {
+  width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 10px 10px;
+  padding: 10px 12px;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--roc-border-strong);
   background: var(--roc-surface);
   color: var(--roc-charcoal);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 800;
   cursor: pointer;
   transition: all 0.15s ease;
-  min-width: 0;
-}
-
-.btn-copy span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .btn-copy svg {
   width: 16px;
   height: 16px;
-  flex-shrink: 0;
-  color: var(--roc-slate);
-  transition: color 0.15s ease;
 }
 
 .btn-copy:hover {
@@ -866,46 +1033,10 @@ button, select, input {
   background: var(--roc-surface-subtle);
 }
 
-.btn-copy:hover svg {
-  color: var(--roc-charcoal);
-}
-
-.btn-copy:active {
-  transform: scale(0.98);
-}
-
 .btn-copy.copied {
   background: var(--roc-success-bg);
   border-color: var(--roc-success);
   color: var(--roc-success);
-}
-
-.btn-copy.copied svg {
-  color: var(--roc-success);
-}
-
-.btn-embed-info {
-  width: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--roc-border);
-  background: var(--roc-surface-subtle);
-  color: var(--roc-slate);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.btn-embed-info:hover {
-  border-color: var(--roc-red);
-  background: var(--roc-red-soft);
-  color: var(--roc-red);
-}
-
-.btn-embed-info svg {
-  width: 18px;
-  height: 18px;
 }
 
 /* Geen resultaten */
@@ -942,7 +1073,7 @@ button, select, input {
 }
 
 /* ==========================================================================
-   Modals (Live Voorbeeld Spelen & Visuele Canvas Embed-Hulp)
+   Modals (Live Voorbeeld Spelen + Klikbare Game-Tabs & Canvas-Hulp)
    ========================================================================== */
 
 .modal-backdrop {
@@ -954,7 +1085,7 @@ button, select, input {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 18px;
+  padding: 16px;
 }
 
 .modal-backdrop.open {
@@ -975,8 +1106,8 @@ button, select, input {
 /* 1. Live Game Speler Modal */
 .player-dialog {
   width: 100%;
-  max-width: 1340px;
-  height: min(92vh, 920px);
+  max-width: 1360px;
+  height: min(93vh, 940px);
   background: var(--roc-surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
@@ -990,7 +1121,7 @@ button, select, input {
 .player-topbar {
   background: var(--roc-charcoal);
   color: #ffffff;
-  padding: 12px 18px;
+  padding: 11px 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1021,7 +1152,7 @@ button, select, input {
 
 .player-title {
   margin: 0;
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 800;
   white-space: nowrap;
   overflow: hidden;
@@ -1033,23 +1164,6 @@ button, select, input {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-}
-
-.player-module-select {
-  padding: 7px 28px 7px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  max-width: 290px;
-  cursor: pointer;
-}
-
-.player-module-select option {
-  color: var(--roc-charcoal);
-  background: #ffffff;
 }
 
 .btn-player-tool {
@@ -1099,6 +1213,43 @@ button, select, input {
 
 .btn-player-close:hover {
   background: var(--roc-red-hover);
+}
+
+/* Klikbare tab-balk met alle onderwijsgames in de speler */
+.player-tabs-bar {
+  background: var(--roc-surface-subtle);
+  border-bottom: 1px solid var(--roc-border);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.player-tab {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--roc-border);
+  background: var(--roc-surface);
+  color: var(--roc-slate);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.player-tab:hover {
+  border-color: var(--roc-charcoal);
+  color: var(--roc-charcoal);
+}
+
+.player-tab.active {
+  background: var(--roc-red);
+  border-color: var(--roc-red);
+  color: #ffffff;
 }
 
 .player-stage {
@@ -1217,7 +1368,6 @@ button, select, input {
   gap: 22px;
 }
 
-/* Gekozen game kopieerblok in modal */
 .embed-share-box {
   background: var(--roc-surface-subtle);
   border: 1.5px solid var(--roc-border);
@@ -1313,7 +1463,6 @@ button, select, input {
   color: var(--roc-red-hover);
 }
 
-/* Visuele Canvas Editor Mockup — Zodat elke docent direct het </> knopje vindt! */
 .canvas-visual-section h3 {
   margin: 0 0 12px;
   font-size: 16.5px;
@@ -1471,7 +1620,6 @@ button, select, input {
   color: var(--roc-charcoal);
 }
 
-/* Toast Notification */
 .toast {
   position: fixed;
   bottom: 24px;
@@ -1534,10 +1682,14 @@ button, select, input {
    Responsief gedrag (Mobiel, Tablet, Laptop & Digibord)
    ========================================================================== */
 
-@media (max-width: 1024px) {
+@media (max-width: 1080px) {
   .hero-card {
     grid-template-columns: 1fr;
     padding: 24px;
+  }
+
+  .games-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1581,14 +1733,21 @@ button, select, input {
     display: none;
   }
 
-  .games-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
   .search-box {
     max-width: none;
     flex-basis: 100%;
+  }
+
+  .tile-game-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    padding: 9px 10px;
+  }
+
+  .tile-game-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
   .modal-backdrop {

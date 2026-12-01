@@ -1,6 +1,9 @@
 /**
  * ROC van Amsterdam — Onderwijsgames Dashboard
- * Interactieve logica voor filteren, live voorbeeld spelen en 1-klik kopiëren.
+ * Via elke tegel zijn alle onderwijsgames direct aanklikbaar om:
+ * 1) Direct als voorbeeld te spelen
+ * 2) De directe speellink te kopiëren
+ * 3) De kant-en-klare Canvas embed-code te kopiëren
  */
 
 (function () {
@@ -12,13 +15,12 @@
   const state = {
     activeCategory: "all",
     searchQuery: "",
-    selectedModules: {}, // gameId -> moduleId
+    selectedModules: {}, // gameId -> laatst gekozen moduleId
     playerGameId: null,
     guideGameId: null,
     toastTimer: null
   };
 
-  // Standaard geselecteerde module per game initialiseren
   games.forEach((game) => {
     if (game.modules && game.modules.length > 0) {
       state.selectedModules[game.id] = game.modules[0].id;
@@ -39,6 +41,7 @@
     playerDialog: document.getElementById("player-dialog"),
     playerTitle: document.getElementById("player-modal-title"),
     playerModuleSelect: document.getElementById("player-module-select"),
+    playerTabsBar: document.getElementById("player-tabs-bar"),
     playerCopyLinkBtn: document.getElementById("player-copy-link-btn"),
     playerCopyEmbedBtn: document.getElementById("player-copy-embed-btn"),
     playerFullscreenBtn: document.getElementById("player-fullscreen-btn"),
@@ -67,14 +70,12 @@
     toastHelpBtn: document.getElementById("copy-toast-help-btn")
   };
 
-  // SVG Iconen
   const ICONS = {
-    play: '<svg viewBox="0 0 20 20" fill="currentColor" width="17" height="17" aria-hidden="true"><path d="M6.3 3.84A1.5 1.5 0 0 0 4 5.11v9.78a1.5 1.5 0 0 0 2.3 1.27l7.74-4.89a1.5 1.5 0 0 0 0-2.54L6.3 3.84Z"/></svg>',
+    play: '<svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M6.3 3.84A1.5 1.5 0 0 0 4 5.11v9.78a1.5 1.5 0 0 0 2.3 1.27l7.74-4.89a1.5 1.5 0 0 0 0-2.54L6.3 3.84Z"/></svg>',
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
     code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
-    help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-    chevron: '<svg class="module-select-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/></svg>'
+    help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
   };
 
   function escapeHtml(str) {
@@ -90,24 +91,22 @@
     return games.find((g) => g.id === gameId) || null;
   }
 
-  function getSelectedModule(game) {
+  function getModule(game, moduleId) {
     if (!game || !game.modules || game.modules.length === 0) return null;
-    const wantedId = state.selectedModules[game.id];
-    return game.modules.find((m) => m.id === wantedId) || game.modules[0];
+    const id = moduleId || state.selectedModules[game.id];
+    return game.modules.find((m) => m.id === id) || game.modules[0];
   }
 
-  // Statistieken in hero bijwerken
   function updateHeroStats() {
     if (els.statGamesCount) {
       els.statGamesCount.textContent = String(games.length);
     }
     if (els.statModulesCount) {
-      const totalPlayable = games.reduce((sum, g) => {
-        // Tel unieke speellinks per game
-        const uniqueUrls = new Set((g.modules || []).map((m) => m.playUrl));
-        return sum + uniqueUrls.size;
-      }, 0);
-      els.statModulesCount.textContent = String(totalPlayable);
+      const totalItems = games.reduce(
+        (sum, g) => sum + ((g.modules && g.modules.length) || 0),
+        0
+      );
+      els.statModulesCount.textContent = String(totalItems);
     }
   }
 
@@ -118,7 +117,7 @@
         await navigator.clipboard.writeText(text);
         return true;
       } catch (_) {
-        // Gebruik fallback hieronder
+        // Fallback hieronder
       }
     }
     const ta = document.createElement("textarea");
@@ -152,7 +151,7 @@
       if (buttonEl.dataset.origHtml) {
         buttonEl.innerHTML = buttonEl.dataset.origHtml;
       }
-    }, 2300);
+    }, 2200);
     buttonEl.dataset.copyTimer = String(timer);
   }
 
@@ -177,10 +176,9 @@
     }, 4200);
   }
 
-  // Categorie-tabs renderen
   function renderCategoryTabs() {
     if (!els.categoryTabs) return;
-    const html = categories
+    els.categoryTabs.innerHTML = categories
       .map((cat) => {
         const count =
           cat.id === "all"
@@ -200,10 +198,8 @@
         `;
       })
       .join("");
-    els.categoryTabs.innerHTML = html;
   }
 
-  // Filterlogica op zoekterm + categorie
   function matchesGame(game, query) {
     if (state.activeCategory !== "all" && game.category !== state.activeCategory) {
       return false;
@@ -219,7 +215,7 @@
       game.description,
       game.keywords || "",
       ...(game.features || []),
-      ...(game.modules || []).map((m) => m.label)
+      ...(game.modules || []).map((m) => `${m.label} ${m.badge || ""}`)
     ]
       .join(" ")
       .toLowerCase();
@@ -227,7 +223,14 @@
     return terms.every((t) => haystack.includes(t));
   }
 
-  // Tegel-grid renderen
+  function moduleMatchesQuery(mod, query) {
+    if (!query || query.length < 2) return false;
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const text = `${mod.label} ${mod.badge || ""}`.toLowerCase();
+    return terms.every((t) => text.includes(t));
+  }
+
+  // Tegel-grid renderen met direct aanklikbare lijst van ALLE onderwijsgames per tegel
   function renderGamesGrid() {
     if (!els.gamesGrid) return;
     const query = state.searchQuery.trim();
@@ -239,7 +242,7 @@
           <h3>Geen games gevonden voor deze zoekopdracht</h3>
           <p>Probeer een andere zoekterm of toon direct weer alle onderwijsgames.</p>
           <button type="button" class="btn-reset-filter" id="reset-filters-btn">
-            Toon alle ${games.length} games
+            Toon alle ${games.length} tegels
           </button>
         </div>
       `;
@@ -259,43 +262,67 @@
 
     els.gamesGrid.innerHTML = filtered
       .map((game) => {
-        const selectedMod = getSelectedModule(game);
-        const hasMultipleModules = game.modules && game.modules.length > 1;
-
         const featuresHtml = (game.features || [])
           .map((f) => `<span class="feature-tag">${escapeHtml(f)}</span>`)
           .join("");
 
-        let modulePickerHtml = "";
-        if (hasMultipleModules) {
-          const optionsHtml = game.modules
-            .map(
-              (m) =>
-                `<option value="${escapeHtml(m.id)}" ${
-                  m.id === selectedMod.id ? "selected" : ""
-                }>${escapeHtml(m.label)}</option>`
-            )
-            .join("");
+        const defaultMod = game.modules[0];
 
-          modulePickerHtml = `
-            <div class="module-picker">
-              <label class="module-label" for="module-select-${escapeHtml(game.id)}">
-                <span>Kies onderdeel / oefening:</span>
-                <span class="module-count-pill">${game.modules.length} opties</span>
-              </label>
-              <div class="module-select-wrap">
-                <select
-                  id="module-select-${escapeHtml(game.id)}"
-                  class="module-select"
-                  data-action="select-module"
-                  data-game-id="${escapeHtml(game.id)}">
-                  ${optionsHtml}
-                </select>
-                ${ICONS.chevron}
-              </div>
-            </div>
-          `;
-        }
+        const gameRowsHtml = (game.modules || [])
+          .map((mod) => {
+            const isMatch = moduleMatchesQuery(mod, query);
+            const hubClass = mod.isHub ? "is-hub" : "";
+            const matchClass = isMatch ? "is-match" : "";
+            const badgeHtml = mod.badge
+              ? `<span class="game-row-badge ${mod.isHub ? "hub-badge" : ""}">${escapeHtml(mod.badge)}</span>`
+              : "";
+
+            return `
+              <li class="tile-game-row ${hubClass} ${matchClass}">
+                <button
+                  type="button"
+                  class="tile-game-play"
+                  id="play-${escapeHtml(game.id)}-${escapeHtml(mod.id)}"
+                  data-action="play"
+                  data-game-id="${escapeHtml(game.id)}"
+                  data-module-id="${escapeHtml(mod.id)}"
+                  title="Klik om '${escapeHtml(mod.label)}' direct te spelen">
+                  <span class="row-play-icon" aria-hidden="true">${ICONS.play}</span>
+                  <span class="row-game-info">
+                    <span class="row-game-title">${escapeHtml(mod.label)}</span>
+                    ${badgeHtml}
+                  </span>
+                </button>
+
+                <div class="tile-game-tools">
+                  <button
+                    type="button"
+                    class="btn-row-action"
+                    id="link-${escapeHtml(game.id)}-${escapeHtml(mod.id)}"
+                    data-action="copy-link"
+                    data-game-id="${escapeHtml(game.id)}"
+                    data-module-id="${escapeHtml(mod.id)}"
+                    title="Kopieer speellink van '${escapeHtml(mod.label)}'">
+                    ${ICONS.link}
+                    <span>Link</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn-row-action btn-row-canvas"
+                    id="embed-${escapeHtml(game.id)}-${escapeHtml(mod.id)}"
+                    data-action="copy-embed"
+                    data-game-id="${escapeHtml(game.id)}"
+                    data-module-id="${escapeHtml(mod.id)}"
+                    title="Kopieer Canvas embed-code van '${escapeHtml(mod.label)}'">
+                    ${ICONS.code}
+                    <span>Canvas</span>
+                  </button>
+                </div>
+              </li>
+            `;
+          })
+          .join("");
 
         return `
           <article class="game-tile" id="tile-${escapeHtml(game.id)}" data-game-id="${escapeHtml(game.id)}">
@@ -303,13 +330,13 @@
               class="tile-media"
               role="button"
               tabindex="0"
-              aria-label="Speel voorbeeld van ${escapeHtml(game.title)}"
+              aria-label="Open en speel ${escapeHtml(game.title)}"
               data-action="play"
-              data-game-id="${escapeHtml(game.id)}">
+              data-game-id="${escapeHtml(game.id)}"
+              data-module-id="${escapeHtml(defaultMod.id)}">
               <img
                 src="${escapeHtml(game.image)}"
                 alt="${escapeHtml(game.imageAlt)}"
-                loading="lazy"
                 width="1120"
                 height="630">
               <div class="tile-badges-top">
@@ -318,7 +345,7 @@
               </div>
               <span class="tile-play-pill">
                 <span class="play-dot">${ICONS.play}</span>
-                <span>Speel voorbeeld</span>
+                <span>Open speler (${game.modules.length} ${game.modules.length === 1 ? "game" : "games"})</span>
               </span>
             </div>
 
@@ -334,53 +361,26 @@
                 ${featuresHtml}
               </div>
 
-              ${modulePickerHtml}
-
-              <div class="tile-actions ${hasMultipleModules ? "" : "tile-actions-mt"}">
-                <button
-                  type="button"
-                  class="btn-play-main"
-                  id="play-btn-${escapeHtml(game.id)}"
-                  data-action="play"
-                  data-game-id="${escapeHtml(game.id)}">
-                  ${ICONS.play}
-                  <span>Speel voorbeeld</span>
-                </button>
-
-                <div class="btn-copy-row">
+              <div class="tile-games-panel">
+                <div class="tile-games-header">
+                  <span class="tile-games-heading">
+                    Klik een onderwijsgame aan om te spelen:
+                  </span>
                   <button
                     type="button"
-                    class="btn-copy"
-                    id="copy-link-btn-${escapeHtml(game.id)}"
-                    data-action="copy-link"
-                    data-game-id="${escapeHtml(game.id)}"
-                    title="Kopieer directe speellink voor studenten, Teams of het digibord">
-                    ${ICONS.link}
-                    <span>Kopieer link</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    class="btn-copy"
-                    id="copy-embed-btn-${escapeHtml(game.id)}"
-                    data-action="copy-embed"
-                    data-game-id="${escapeHtml(game.id)}"
-                    title="Kopieer kant-en-klare embed-code voor Canvas">
-                    ${ICONS.code}
-                    <span>Canvas-code</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    class="btn-embed-info"
+                    class="tile-help-link"
                     id="embed-help-btn-${escapeHtml(game.id)}"
                     data-action="open-guide"
                     data-game-id="${escapeHtml(game.id)}"
-                    aria-label="Uitleg en opties voor plaatsen in Canvas bij ${escapeHtml(game.title)}"
-                    title="Uitleg & voorbeeld voor plaatsen in Canvas">
+                    title="Uitleg en opties voor plaatsen in Canvas">
                     ${ICONS.help}
+                    <span>Canvas-uitleg</span>
                   </button>
                 </div>
+
+                <ul class="tile-games-list" aria-label="Onderwijsgames binnen ${escapeHtml(game.title)}">
+                  ${gameRowsHtml}
+                </ul>
               </div>
             </div>
           </article>
@@ -389,53 +389,73 @@
       .join("");
   }
 
-  // Synchroniseer geselecteerde module op tegel indien gewijzigd in modal
-  function syncTileSelect(gameId) {
-    const selectEl = document.getElementById(`module-select-${gameId}`);
-    if (selectEl && state.selectedModules[gameId]) {
-      selectEl.value = state.selectedModules[gameId];
-    }
-  }
+  // ==========================================================================
+  // Live Game Speler Modal (met klikbare tabs voor alle games van de tegel)
+  // ==========================================================================
 
-  // ==========================================================================
-  // Live Game Speler Modal
-  // ==========================================================================
+  function renderPlayerTabs(game, activeMod) {
+    if (!els.playerTabsBar) return;
+    if (!game.modules || game.modules.length <= 1) {
+      els.playerTabsBar.style.display = "none";
+      els.playerTabsBar.innerHTML = "";
+      return;
+    }
+
+    els.playerTabsBar.style.display = "flex";
+    els.playerTabsBar.innerHTML = game.modules
+      .map((m) => {
+        const isActive = m.id === activeMod.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive ? "true" : "false"}"
+            class="player-tab ${isActive ? "active" : ""}"
+            data-module-id="${escapeHtml(m.id)}">
+            ${escapeHtml(m.label)}
+          </button>
+        `;
+      })
+      .join("");
+
+    window.requestAnimationFrame(() => {
+      const activeTabEl = els.playerTabsBar.querySelector(".player-tab.active");
+      if (activeTabEl && activeTabEl.scrollIntoView) {
+        activeTabEl.scrollIntoView({ block: "nearest", inline: "center" });
+      }
+    });
+  }
 
   function updatePlayerView() {
     const game = getGameById(state.playerGameId);
     if (!game) return;
-    const mod = getSelectedModule(game);
+    const mod = getModule(game, state.selectedModules[game.id]);
     if (!mod) return;
 
-    els.playerTitle.textContent = game.title;
+    els.playerTitle.textContent = `${game.title} · ${mod.label}`;
     els.playerNewTabLink.href = mod.playUrl;
 
-    if (game.modules.length > 1) {
-      els.playerModuleSelect.style.display = "inline-block";
-      els.playerModuleSelect.innerHTML = game.modules
-        .map(
-          (m) =>
-            `<option value="${escapeHtml(m.id)}" ${
-              m.id === mod.id ? "selected" : ""
-            }>${escapeHtml(m.label)}</option>`
-        )
-        .join("");
-    } else {
+    // Verberg oude native select als onze klikbare tab-balk actief is
+    if (els.playerModuleSelect) {
       els.playerModuleSelect.style.display = "none";
-      els.playerModuleSelect.innerHTML = "";
     }
+
+    renderPlayerTabs(game, mod);
 
     els.playerLoader.classList.remove("hidden");
     els.playerIframe.src = mod.playUrl;
   }
 
-  function openPlayerModal(gameId) {
+  function openPlayerModal(gameId, moduleId) {
     const game = getGameById(gameId);
     if (!game) return;
     state.playerGameId = gameId;
-    updatePlayerView();
+    if (moduleId) {
+      state.selectedModules[gameId] = moduleId;
+    }
     els.playerBackdrop.classList.add("open");
     document.body.classList.add("modal-open");
+    updatePlayerView();
     els.playerCloseBtn.focus();
   }
 
@@ -446,14 +466,8 @@
     }
     els.playerBackdrop.classList.remove("open");
     document.body.classList.remove("modal-open");
-    // Stop eventuele game-audio direct
     els.playerIframe.src = "about:blank";
-    const prevGameId = state.playerGameId;
     state.playerGameId = null;
-    if (prevGameId) {
-      const btn = document.getElementById(`play-btn-${prevGameId}`);
-      if (btn) btn.focus();
-    }
   }
 
   // ==========================================================================
@@ -467,7 +481,7 @@
       return;
     }
 
-    const mod = getSelectedModule(game);
+    const mod = getModule(game, state.selectedModules[game.id]);
     els.guideGameBox.style.display = "flex";
     els.guideGameTitle.textContent = game.title;
 
@@ -496,8 +510,11 @@
     els.guideCodePreview.textContent = mod.embedCode;
   }
 
-  function openGuideModal(gameId) {
+  function openGuideModal(gameId, moduleId) {
     state.guideGameId = gameId || null;
+    if (gameId && moduleId) {
+      state.selectedModules[gameId] = moduleId;
+    }
     updateGuideModalGameSection();
     els.guideBackdrop.classList.add("open");
     document.body.classList.add("modal-open");
@@ -517,29 +534,31 @@
   // Kopieer-acties
   // ==========================================================================
 
-  async function handleCopyLink(gameId, buttonEl) {
+  async function handleCopyLink(gameId, moduleId, buttonEl, shortLabel) {
     const game = getGameById(gameId);
     if (!game) return;
-    const mod = getSelectedModule(game);
+    const mod = getModule(game, moduleId);
     if (!mod) return;
+    state.selectedModules[gameId] = mod.id;
 
     const ok = await copyToClipboard(mod.playUrl);
     if (ok) {
-      flashButtonCopied(buttonEl, "Gekopieerd!");
-      showToast(`Speellink voor '${game.title}' gekopieerd!`, null);
+      flashButtonCopied(buttonEl, shortLabel ? "Gekopieerd" : "Gekopieerd!");
+      showToast(`Speellink gekopieerd: ${mod.label}`, null);
     }
   }
 
-  async function handleCopyEmbed(gameId, buttonEl) {
+  async function handleCopyEmbed(gameId, moduleId, buttonEl, shortLabel) {
     const game = getGameById(gameId);
     if (!game) return;
-    const mod = getSelectedModule(game);
+    const mod = getModule(game, moduleId);
     if (!mod) return;
+    state.selectedModules[gameId] = mod.id;
 
     const ok = await copyToClipboard(mod.embedCode);
     if (ok) {
-      flashButtonCopied(buttonEl, "Gekopieerd!");
-      showToast(`Canvas-code voor '${game.title}' gekopieerd!`, game.id);
+      flashButtonCopied(buttonEl, shortLabel ? "Gekopieerd" : "Gekopieerd!");
+      showToast(`Canvas-code gekopieerd: ${mod.label}`, game.id);
     }
   }
 
@@ -548,7 +567,6 @@
   // ==========================================================================
 
   function bindEvents() {
-    // Categorie-tabs
     els.categoryTabs.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-category]");
       if (!btn) return;
@@ -557,26 +575,9 @@
       renderGamesGrid();
     });
 
-    // Zoekveld
     els.searchInput.addEventListener("input", () => {
       state.searchQuery = els.searchInput.value;
       els.searchClear.classList.toggle("visible", state.searchQuery.length > 0);
-
-      // Als zoekterm specifiek één sub-oefening raakt, selecteer die alvast handig
-      const q = state.searchQuery.trim().toLowerCase();
-      if (q.length >= 3) {
-        games.forEach((game) => {
-          if (game.modules && game.modules.length > 1) {
-            const matchedSub = game.modules
-              .slice(1)
-              .find((m) => m.label.toLowerCase().includes(q));
-            if (matchedSub) {
-              state.selectedModules[game.id] = matchedSub.id;
-            }
-          }
-        });
-      }
-
       renderGamesGrid();
     });
 
@@ -588,22 +589,23 @@
       renderGamesGrid();
     });
 
-    // Kliks en wijzigingen op game-tegels
+    // Kliks op elke tegel en op elke individuele onderwijsgame binnen de tegel
     els.gamesGrid.addEventListener("click", (e) => {
       const actionEl = e.target.closest("[data-action]");
       if (!actionEl) return;
       const action = actionEl.dataset.action;
       const gameId = actionEl.dataset.gameId;
+      const moduleId = actionEl.dataset.moduleId || null;
       if (!gameId) return;
 
       if (action === "play") {
-        openPlayerModal(gameId);
+        openPlayerModal(gameId, moduleId);
       } else if (action === "copy-link") {
-        handleCopyLink(gameId, actionEl);
+        handleCopyLink(gameId, moduleId, actionEl, true);
       } else if (action === "copy-embed") {
-        handleCopyEmbed(gameId, actionEl);
+        handleCopyEmbed(gameId, moduleId, actionEl, true);
       } else if (action === "open-guide") {
-        openGuideModal(gameId);
+        openGuideModal(gameId, moduleId);
       }
     });
 
@@ -612,14 +614,7 @@
       const mediaEl = e.target.closest(".tile-media[data-action='play']");
       if (!mediaEl) return;
       e.preventDefault();
-      openPlayerModal(mediaEl.dataset.gameId);
-    });
-
-    els.gamesGrid.addEventListener("change", (e) => {
-      const selectEl = e.target.closest("[data-action='select-module']");
-      if (!selectEl) return;
-      const gameId = selectEl.dataset.gameId;
-      state.selectedModules[gameId] = selectEl.value;
+      openPlayerModal(mediaEl.dataset.gameId, mediaEl.dataset.moduleId);
     });
 
     // Live Speler Modal events
@@ -629,22 +624,34 @@
       }
     });
 
-    els.playerModuleSelect.addEventListener("change", () => {
-      if (!state.playerGameId) return;
-      state.selectedModules[state.playerGameId] = els.playerModuleSelect.value;
-      syncTileSelect(state.playerGameId);
-      updatePlayerView();
-    });
+    if (els.playerTabsBar) {
+      els.playerTabsBar.addEventListener("click", (e) => {
+        const tabBtn = e.target.closest(".player-tab[data-module-id]");
+        if (!tabBtn || !state.playerGameId) return;
+        state.selectedModules[state.playerGameId] = tabBtn.dataset.moduleId;
+        updatePlayerView();
+      });
+    }
 
     els.playerCopyLinkBtn.addEventListener("click", () => {
       if (state.playerGameId) {
-        handleCopyLink(state.playerGameId, els.playerCopyLinkBtn);
+        handleCopyLink(
+          state.playerGameId,
+          state.selectedModules[state.playerGameId],
+          els.playerCopyLinkBtn,
+          false
+        );
       }
     });
 
     els.playerCopyEmbedBtn.addEventListener("click", () => {
       if (state.playerGameId) {
-        handleCopyEmbed(state.playerGameId, els.playerCopyEmbedBtn);
+        handleCopyEmbed(
+          state.playerGameId,
+          state.selectedModules[state.playerGameId],
+          els.playerCopyEmbedBtn,
+          false
+        );
       }
     });
 
@@ -672,19 +679,28 @@
     els.guideModuleSelect.addEventListener("change", () => {
       if (!state.guideGameId) return;
       state.selectedModules[state.guideGameId] = els.guideModuleSelect.value;
-      syncTileSelect(state.guideGameId);
       updateGuideModalGameSection();
     });
 
     els.guideCopyLinkBtn.addEventListener("click", () => {
       if (state.guideGameId) {
-        handleCopyLink(state.guideGameId, els.guideCopyLinkBtn);
+        handleCopyLink(
+          state.guideGameId,
+          state.selectedModules[state.guideGameId],
+          els.guideCopyLinkBtn,
+          false
+        );
       }
     });
 
     els.guideCopyEmbedBtn.addEventListener("click", () => {
       if (state.guideGameId) {
-        handleCopyEmbed(state.guideGameId, els.guideCopyEmbedBtn);
+        handleCopyEmbed(
+          state.guideGameId,
+          state.selectedModules[state.guideGameId],
+          els.guideCopyEmbedBtn,
+          false
+        );
       }
     });
 
@@ -693,7 +709,6 @@
       if (e.target === els.guideBackdrop) closeGuideModal();
     });
 
-    // Toast 'Hoe plak ik in Canvas?' knop
     if (els.toastHelpBtn) {
       els.toastHelpBtn.addEventListener("click", () => {
         const gid = els.toastHelpBtn.dataset.gameId || null;
@@ -702,7 +717,6 @@
       });
     }
 
-    // Escape sluit bovenste modal
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (els.guideBackdrop.classList.contains("open")) {
@@ -714,7 +728,6 @@
     });
   }
 
-  // Start
   updateHeroStats();
   renderCategoryTabs();
   renderGamesGrid();

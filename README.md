@@ -4,24 +4,23 @@ Centraal en gebruiksvriendelijk overzichtsportaal voor docenten van **ROC van Am
 
 ## Functies voor Docenten
 
-- **Overzichtelijke tegels met maatwerk-illustraties** per vakgebied en opleiding.
-- **Direct voorbeeld spelen** in een ingebouwde speler (inclusief **Volledig scherm** voor het digibord én wisselen tussen losse levels/werkbonnen).
-- **1-klik Kopieer speellink** voor studenten, Microsoft Teams of het digibord in het lokaal.
-- **1-klik Kopieer Canvas-code** (`<iframe>`) voor elke volledige game én voor losse oefeningen/levels.
+- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle bijbehorende onderwijsgames direct zichtbaar en aanklikbaar** zijn.
+- **Direct voorbeeld spelen per game** in de ingebouwde speler (inclusief klikbare tab-balk om tussen alle games binnen een tegel te schakelen én **Volledig scherm** voor op het digibord).
+- **1-klik `Link` & `Canvas` achter élke onderwijsgame** voor directe speellinks en kant-en-klare Canvas `<iframe>` embed-codes.
 - **Visuele Canvas-hulp** die docenten in 3 stappen (inclusief visuele weergave van het `</>` icoon in de Canvas-editor) laat zien hoe ze een game in hun lesmodule plakken.
-- **Filteren & zoeken** op vakgebied, trefwoord of MBO-niveau.
+- **Filteren & zoeken** op vakgebied, trefwoord of MBO-niveau (met directe markering van matchende sub-games).
 
-## Opgenomen Onderwijsgames (7 Collecties · 32 Speelbare Onderdelen)
+## Opgenomen Onderwijsgames (7 Tegels · 45 Direct Aanklikbare Onderdelen)
 
-| Game-collectie | Vakgebied / College | Onderdelen | Live URL |
+| Game-tegel | Vakgebied / College | Aanklikbare Onderdelen | Live URL |
 | :--- | :--- | :--- | :--- |
 | **ElektroSchakel Simulator** | MBO College Westpoort · Elektrotechniek | Volledige simulator + 8 losse NEN 1010 levels | <https://meuwsene-rocva.github.io/Elektrogame/> |
+| **Reisbureau van de Toekomst** | MBO College Airport · Travel & Hospitality | Volledige game, 2-Teams Digibord, Opdrachtpagina, 6 missies & 3 regio-kaarten | <https://meuwsene-rocva.github.io/Travelgame/> |
 | **MonteurPro — Installatietechniek** | MBO College Westpoort · Installatietechniek | Werkbonnenbord + 6 losse praktijkklussen (`WB-01` t/m `WB-06`) | <https://meuwsene-rocva.github.io/Installatiegame/> |
-| **Smarthome Builder** | MBO College Westpoort · Smart Technology | Startportaal + 5 opbouwende games (20 missies) | <https://meuwsene-rocva.github.io/Smarthome-Builder/> |
-| **Boekhoud Sorteerder PRO** | MBO College Westpoort · Retail & Administratie | Meeschalende 16:9 Canvas-embed + vaste hoogte | <https://meuwsene-rocva.github.io/Retailgame/> |
-| **Retail & Kassa Games PRO** | ROC van Amsterdam · Retail & Ondernemerschap | Keuzeportaal + 6 losse kassatrainers & actiegame | <https://meuwsene-rocva.github.io/Kassatrainer/> |
-| **Reisbureau van de Toekomst** | MBO College Airport · Travel & Hospitality | Volledige game (Solo, 2-Teams & Gamechanger Workshop) | <https://meuwsene-rocva.github.io/Travelgame/> |
-| **Go2 Veilig Opstarten & Afsluiten** | MBO College Westpoort · Robotica | Oefening `OG-01` Unitree Go2 EDU | <https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.1/> |
+| **Retail & Kassa Games PRO** | ROC van Amsterdam · Retail & Ondernemerschap | Keuzeportaal + 6 zelfstandige winkel- & kassatrainers | <https://meuwsene-rocva.github.io/Kassatrainer/> |
+| **Smarthome Builder** | MBO College Westpoort · Domotica & Smarthome Lab | Volledig leerpad + 5 opbouwende games (20 missies) | <https://meuwsene-rocva.github.io/Smarthome-Builder/> |
+| **Boekhoud Sorteerder PRO** | MBO College Westpoort · Retail & Administratie | Standaard Canvas-weergave + meeschalend 16:9 breedbeeld | <https://meuwsene-rocva.github.io/Retailgame/> |
+| **Robotica Westpoort — Oefengames** | MBO College Westpoort · Robotica | Oefening `OG-01` Unitree Go2 EDU + Overzichtspagina | <https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.1/> |
 
 ---
 
