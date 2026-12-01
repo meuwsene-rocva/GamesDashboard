@@ -1,9 +1,7 @@
 /**
  * ROC van Amsterdam — Onderwijsgames Dashboard
- * Via elke tegel zijn alle onderwijsgames direct aanklikbaar om:
- * 1) Direct als voorbeeld te spelen
- * 2) De directe speellink te kopiëren
- * 3) De kant-en-klare Canvas embed-code te kopiëren
+ * Geoptimaliseerde logica voor filteren, zoeken, URL deep-linking,
+ * direct aanklikbare game-tegels, ingebouwde speler en 1-klik kopiëren.
  */
 
 (function () {
@@ -15,9 +13,10 @@
   const state = {
     activeCategory: "all",
     searchQuery: "",
-    selectedModules: {}, // gameId -> laatst gekozen moduleId
+    selectedModules: {},
     playerGameId: null,
     guideGameId: null,
+    lastTriggerEl: null,
     toastTimer: null
   };
 
@@ -34,17 +33,21 @@
     categoryTabs: document.getElementById("category-tabs"),
     searchInput: document.getElementById("game-search-input"),
     searchClear: document.getElementById("game-search-clear"),
+    filterStatus: document.getElementById("filter-status"),
+    filterStatusText: document.getElementById("filter-status-text"),
+    filterStatusReset: document.getElementById("filter-status-reset"),
     gamesGrid: document.getElementById("games-grid"),
 
     // Live Speler Modal
     playerBackdrop: document.getElementById("player-modal-backdrop"),
     playerDialog: document.getElementById("player-dialog"),
     playerTitle: document.getElementById("player-modal-title"),
-    playerModuleSelect: document.getElementById("player-module-select"),
     playerTabsBar: document.getElementById("player-tabs-bar"),
+    playerReloadBtn: document.getElementById("player-reload-btn"),
     playerCopyLinkBtn: document.getElementById("player-copy-link-btn"),
     playerCopyEmbedBtn: document.getElementById("player-copy-embed-btn"),
     playerFullscreenBtn: document.getElementById("player-fullscreen-btn"),
+    playerFullscreenLabel: document.getElementById("player-fullscreen-label"),
     playerNewTabLink: document.getElementById("player-newtab-link"),
     playerCloseBtn: document.getElementById("player-close-btn"),
     playerIframe: document.getElementById("player-iframe"),
@@ -71,7 +74,7 @@
   };
 
   const ICONS = {
-    play: '<svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M6.3 3.84A1.5 1.5 0 0 0 4 5.11v9.78a1.5 1.5 0 0 0 2.3 1.27l7.74-4.89a1.5 1.5 0 0 0 0-2.54L6.3 3.84Z"/></svg>',
+    play: '<svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M6.3 3.84A1.5 1.5 0 0 0 4 5.11v9.78a1.5 1.5 0 0 0 2.3 1.27l7.74-4.89a1.5 1.5 0 0 0 0-2.54L6.3 3.84Z"/></svg>',
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
     code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -97,6 +100,43 @@
     return game.modules.find((m) => m.id === id) || game.modules[0];
   }
 
+  // URL-synchronisatie (zodat docenten/teams bijv. ?vak=retail kunnen delen)
+  function syncUrlParams() {
+    if (!window.history || !window.history.replaceState) return;
+    const url = new URL(window.location.href);
+    if (state.activeCategory && state.activeCategory !== "all") {
+      url.searchParams.set("vak", state.activeCategory);
+    } else {
+      url.searchParams.delete("vak");
+    }
+    const q = state.searchQuery.trim();
+    if (q) {
+      url.searchParams.set("zoek", q);
+    } else {
+      url.searchParams.delete("zoek");
+    }
+    window.history.replaceState(null, "", url.toString());
+  }
+
+  function applyInitialUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const vak = params.get("vak");
+    if (vak && categories.some((c) => c.id === vak)) {
+      state.activeCategory = vak;
+    }
+    const zoek = params.get("zoek");
+    if (zoek) {
+      state.searchQuery = zoek;
+      if (els.searchInput) els.searchInput.value = zoek;
+      if (els.searchClear) els.searchClear.classList.add("visible");
+    }
+    const openGame = params.get("game");
+    const openMod = params.get("module");
+    if (openGame && getGameById(openGame)) {
+      window.setTimeout(() => openPlayerModal(openGame, openMod), 100);
+    }
+  }
+
   function updateHeroStats() {
     if (els.statGamesCount) {
       els.statGamesCount.textContent = String(games.length);
@@ -110,7 +150,6 @@
     }
   }
 
-  // Klembord-kopieerfunctie met fallback
   async function copyToClipboard(text) {
     if (navigator.clipboard && window.isSecureContext) {
       try {
@@ -230,11 +269,47 @@
     return terms.every((t) => text.includes(t));
   }
 
-  // Tegel-grid renderen met direct aanklikbare lijst van ALLE onderwijsgames per tegel
+  function resetAllFilters() {
+    state.activeCategory = "all";
+    state.searchQuery = "";
+    if (els.searchInput) els.searchInput.value = "";
+    if (els.searchClear) els.searchClear.classList.remove("visible");
+    syncUrlParams();
+    renderCategoryTabs();
+    renderGamesGrid();
+  }
+
+  function updateFilterStatus(filtered) {
+    if (!els.filterStatus || !els.filterStatusText) return;
+    const isFiltered = state.activeCategory !== "all" || state.searchQuery.trim().length > 0;
+    if (!isFiltered) {
+      els.filterStatus.hidden = true;
+      return;
+    }
+
+    const totalVisibleModules = filtered.reduce(
+      (sum, g) => sum + ((g.modules && g.modules.length) || 0),
+      0
+    );
+    const catObj = categories.find((c) => c.id === state.activeCategory);
+    const parts = [];
+    if (state.activeCategory !== "all" && catObj) {
+      parts.push(`Vakgebied: ${catObj.label}`);
+    }
+    if (state.searchQuery.trim()) {
+      parts.push(`Zoekterm: "${state.searchQuery.trim()}"`);
+    }
+    els.filterStatusText.textContent = `${filtered.length} ${
+      filtered.length === 1 ? "tegel" : "tegels"
+    } · ${totalVisibleModules} aanklikbare games (${parts.join(" · ")})`;
+    els.filterStatus.hidden = false;
+  }
+
   function renderGamesGrid() {
     if (!els.gamesGrid) return;
     const query = state.searchQuery.trim();
     const filtered = games.filter((g) => matchesGame(g, query));
+    updateFilterStatus(filtered);
 
     if (filtered.length === 0) {
       els.gamesGrid.innerHTML = `
@@ -247,34 +322,39 @@
         </div>
       `;
       const resetBtn = document.getElementById("reset-filters-btn");
-      if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
-          state.activeCategory = "all";
-          state.searchQuery = "";
-          if (els.searchInput) els.searchInput.value = "";
-          if (els.searchClear) els.searchClear.classList.remove("visible");
-          renderCategoryTabs();
-          renderGamesGrid();
-        });
-      }
+      if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
       return;
     }
 
+    const canUseWideTile =
+      filtered.length === 1 || (filtered.length % 2 === 1 && state.activeCategory === "all" && !query);
+
     els.gamesGrid.innerHTML = filtered
-      .map((game) => {
+      .map((game, idx) => {
         const featuresHtml = (game.features || [])
           .map((f) => `<span class="feature-tag">${escapeHtml(f)}</span>`)
           .join("");
 
         const defaultMod = game.modules[0];
+        const isWide = Boolean(game.wideTile && canUseWideTile);
+        const fetchPriorityAttr = idx < 2 ? ' fetchpriority="high"' : "";
+
+        const collegeLogoHtml = game.collegeLogo
+          ? `<img src="${escapeHtml(game.collegeLogo)}" alt="" class="college-mini-logo" width="18" height="18" aria-hidden="true">`
+          : "";
 
         const gameRowsHtml = (game.modules || [])
           .map((mod) => {
             const isMatch = moduleMatchesQuery(mod, query);
             const hubClass = mod.isHub ? "is-hub" : "";
             const matchClass = isMatch ? "is-match" : "";
+            const badgeClass = mod.isNew
+              ? "new-badge"
+              : mod.isHub
+              ? "hub-badge"
+              : "";
             const badgeHtml = mod.badge
-              ? `<span class="game-row-badge ${mod.isHub ? "hub-badge" : ""}">${escapeHtml(mod.badge)}</span>`
+              ? `<span class="game-row-badge ${badgeClass}">${escapeHtml(mod.badge)}</span>`
               : "";
 
             return `
@@ -325,63 +405,65 @@
           .join("");
 
         return `
-          <article class="game-tile" id="tile-${escapeHtml(game.id)}" data-game-id="${escapeHtml(game.id)}">
-            <div
-              class="tile-media"
-              role="button"
-              tabindex="0"
-              aria-label="Open en speel ${escapeHtml(game.title)}"
-              data-action="play"
-              data-game-id="${escapeHtml(game.id)}"
-              data-module-id="${escapeHtml(defaultMod.id)}">
-              <img
-                src="${escapeHtml(game.image)}"
-                alt="${escapeHtml(game.imageAlt)}"
-                width="1120"
-                height="630">
-              <div class="tile-badges-top">
-                <span class="tile-domain-badge">${escapeHtml(game.categoryLabel)}</span>
-                <span class="tile-level-badge">${escapeHtml(game.level)}</span>
-              </div>
-              <span class="tile-play-pill">
-                <span class="play-dot">${ICONS.play}</span>
-                <span>Open speler (${game.modules.length} ${game.modules.length === 1 ? "game" : "games"})</span>
-              </span>
-            </div>
-
-            <div class="tile-body">
-              <div class="tile-header">
-                <span class="tile-college">${escapeHtml(game.college)}</span>
-                <h2 class="tile-title">${escapeHtml(game.title)}</h2>
+          <article class="game-tile ${isWide ? "game-tile-wide" : ""}" id="tile-${escapeHtml(game.id)}" data-game-id="${escapeHtml(game.id)}">
+            <div class="tile-top-split">
+              <div
+                class="tile-media"
+                role="button"
+                tabindex="0"
+                aria-label="Open en speel ${escapeHtml(game.title)}"
+                data-action="play"
+                data-game-id="${escapeHtml(game.id)}"
+                data-module-id="${escapeHtml(defaultMod.id)}">
+                <img
+                  src="${escapeHtml(game.image)}"
+                  alt="${escapeHtml(game.imageAlt)}"${fetchPriorityAttr}
+                  width="960"
+                  height="540">
+                <div class="tile-badges-top">
+                  <span class="tile-domain-badge">${escapeHtml(game.categoryLabel)}</span>
+                  <span class="tile-level-badge">${escapeHtml(game.level)}</span>
+                </div>
+                <span class="tile-play-pill">
+                  <span class="play-dot">${ICONS.play}</span>
+                  <span>Open speler (${game.modules.length})</span>
+                </span>
               </div>
 
-              <p class="tile-desc">${escapeHtml(game.description)}</p>
-
-              <div class="tile-features" aria-label="Kenmerken">
-                ${featuresHtml}
-              </div>
-
-              <div class="tile-games-panel">
-                <div class="tile-games-header">
-                  <span class="tile-games-heading">
-                    Klik een onderwijsgame aan om te spelen:
-                  </span>
-                  <button
-                    type="button"
-                    class="tile-help-link"
-                    id="embed-help-btn-${escapeHtml(game.id)}"
-                    data-action="open-guide"
-                    data-game-id="${escapeHtml(game.id)}"
-                    title="Uitleg en opties voor plaatsen in Canvas">
-                    ${ICONS.help}
-                    <span>Canvas-uitleg</span>
-                  </button>
+              <div class="tile-intro">
+                <div class="tile-header">
+                  <span class="tile-college">${collegeLogoHtml}<span>${escapeHtml(game.college)}</span></span>
+                  <h2 class="tile-title">${escapeHtml(game.title)}</h2>
                 </div>
 
-                <ul class="tile-games-list" aria-label="Onderwijsgames binnen ${escapeHtml(game.title)}">
-                  ${gameRowsHtml}
-                </ul>
+                <p class="tile-desc">${escapeHtml(game.description)}</p>
+
+                <div class="tile-features" aria-label="Kenmerken">
+                  ${featuresHtml}
+                </div>
               </div>
+            </div>
+
+            <div class="tile-games-panel">
+              <div class="tile-games-header">
+                <span class="tile-games-heading">
+                  Klik een onderwijsgame aan om te spelen:
+                </span>
+                <button
+                  type="button"
+                  class="tile-help-link"
+                  id="embed-help-btn-${escapeHtml(game.id)}"
+                  data-action="open-guide"
+                  data-game-id="${escapeHtml(game.id)}"
+                  title="Uitleg en opties voor plaatsen in Canvas">
+                  ${ICONS.help}
+                  <span>Canvas-uitleg</span>
+                </button>
+              </div>
+
+              <ul class="tile-games-list ${isWide ? "tile-games-list-2col" : ""}" aria-label="Onderwijsgames binnen ${escapeHtml(game.title)}">
+                ${gameRowsHtml}
+              </ul>
             </div>
           </article>
         `;
@@ -390,7 +472,7 @@
   }
 
   // ==========================================================================
-  // Live Game Speler Modal (met klikbare tabs voor alle games van de tegel)
+  // Live Game Speler Modal
   // ==========================================================================
 
   function renderPlayerTabs(game, activeMod) {
@@ -435,20 +517,16 @@
     els.playerTitle.textContent = `${game.title} · ${mod.label}`;
     els.playerNewTabLink.href = mod.playUrl;
 
-    // Verberg oude native select als onze klikbare tab-balk actief is
-    if (els.playerModuleSelect) {
-      els.playerModuleSelect.style.display = "none";
-    }
-
     renderPlayerTabs(game, mod);
 
     els.playerLoader.classList.remove("hidden");
     els.playerIframe.src = mod.playUrl;
   }
 
-  function openPlayerModal(gameId, moduleId) {
+  function openPlayerModal(gameId, moduleId, triggerEl) {
     const game = getGameById(gameId);
     if (!game) return;
+    state.lastTriggerEl = triggerEl || document.activeElement;
     state.playerGameId = gameId;
     if (moduleId) {
       state.selectedModules[gameId] = moduleId;
@@ -468,6 +546,9 @@
     document.body.classList.remove("modal-open");
     els.playerIframe.src = "about:blank";
     state.playerGameId = null;
+    if (state.lastTriggerEl && typeof state.lastTriggerEl.focus === "function") {
+      state.lastTriggerEl.focus();
+    }
   }
 
   // ==========================================================================
@@ -510,7 +591,8 @@
     els.guideCodePreview.textContent = mod.embedCode;
   }
 
-  function openGuideModal(gameId, moduleId) {
+  function openGuideModal(gameId, moduleId, triggerEl) {
+    state.lastTriggerEl = triggerEl || document.activeElement;
     state.guideGameId = gameId || null;
     if (gameId && moduleId) {
       state.selectedModules[gameId] = moduleId;
@@ -528,6 +610,9 @@
       document.body.classList.remove("modal-open");
     }
     state.guideGameId = null;
+    if (state.lastTriggerEl && typeof state.lastTriggerEl.focus === "function") {
+      state.lastTriggerEl.focus();
+    }
   }
 
   // ==========================================================================
@@ -571,6 +656,7 @@
       const btn = e.target.closest("[data-category]");
       if (!btn) return;
       state.activeCategory = btn.dataset.category || "all";
+      syncUrlParams();
       renderCategoryTabs();
       renderGamesGrid();
     });
@@ -578,6 +664,7 @@
     els.searchInput.addEventListener("input", () => {
       state.searchQuery = els.searchInput.value;
       els.searchClear.classList.toggle("visible", state.searchQuery.length > 0);
+      syncUrlParams();
       renderGamesGrid();
     });
 
@@ -586,10 +673,15 @@
       els.searchInput.value = "";
       els.searchClear.classList.remove("visible");
       els.searchInput.focus();
+      syncUrlParams();
       renderGamesGrid();
     });
 
-    // Kliks op elke tegel en op elke individuele onderwijsgame binnen de tegel
+    if (els.filterStatusReset) {
+      els.filterStatusReset.addEventListener("click", resetAllFilters);
+    }
+
+    // Tegels & individuele onderwijsgame-rijen
     els.gamesGrid.addEventListener("click", (e) => {
       const actionEl = e.target.closest("[data-action]");
       if (!actionEl) return;
@@ -599,13 +691,13 @@
       if (!gameId) return;
 
       if (action === "play") {
-        openPlayerModal(gameId, moduleId);
+        openPlayerModal(gameId, moduleId, actionEl);
       } else if (action === "copy-link") {
         handleCopyLink(gameId, moduleId, actionEl, true);
       } else if (action === "copy-embed") {
         handleCopyEmbed(gameId, moduleId, actionEl, true);
       } else if (action === "open-guide") {
-        openGuideModal(gameId, moduleId);
+        openGuideModal(gameId, moduleId, actionEl);
       }
     });
 
@@ -614,15 +706,18 @@
       const mediaEl = e.target.closest(".tile-media[data-action='play']");
       if (!mediaEl) return;
       e.preventDefault();
-      openPlayerModal(mediaEl.dataset.gameId, mediaEl.dataset.moduleId);
+      openPlayerModal(mediaEl.dataset.gameId, mediaEl.dataset.moduleId, mediaEl);
     });
 
-    // Live Speler Modal events
-    els.playerIframe.addEventListener("load", () => {
-      if (state.playerGameId) {
-        els.playerLoader.classList.add("hidden");
-      }
-    });
+    function bindIframeLoad(iframeEl) {
+      iframeEl.addEventListener("load", () => {
+        if (state.playerGameId) {
+          els.playerLoader.classList.add("hidden");
+        }
+      });
+    }
+
+    bindIframeLoad(els.playerIframe);
 
     if (els.playerTabsBar) {
       els.playerTabsBar.addEventListener("click", (e) => {
@@ -630,6 +725,26 @@
         if (!tabBtn || !state.playerGameId) return;
         state.selectedModules[state.playerGameId] = tabBtn.dataset.moduleId;
         updatePlayerView();
+      });
+    }
+
+    if (els.playerReloadBtn) {
+      els.playerReloadBtn.addEventListener("click", () => {
+        const game = getGameById(state.playerGameId);
+        if (!game) return;
+        const mod = getModule(game, state.selectedModules[game.id]);
+        if (!mod) return;
+        els.playerLoader.classList.remove("hidden");
+        const freshIframe = document.createElement("iframe");
+        freshIframe.id = "player-iframe";
+        freshIframe.className = "player-iframe";
+        freshIframe.title = els.playerIframe.title;
+        freshIframe.allow = "autoplay; fullscreen; clipboard-write";
+        freshIframe.allowFullscreen = true;
+        bindIframeLoad(freshIframe);
+        freshIframe.src = mod.playUrl;
+        els.playerIframe.replaceWith(freshIframe);
+        els.playerIframe = freshIframe;
       });
     }
 
@@ -663,6 +778,13 @@
       }
     });
 
+    document.addEventListener("fullscreenchange", () => {
+      if (!els.playerFullscreenLabel) return;
+      els.playerFullscreenLabel.textContent = document.fullscreenElement
+        ? "Sluit volledig scherm"
+        : "Volledig scherm";
+    });
+
     els.playerCloseBtn.addEventListener("click", closePlayerModal);
     els.playerBackdrop.addEventListener("click", (e) => {
       if (e.target === els.playerBackdrop) closePlayerModal();
@@ -670,10 +792,10 @@
 
     // Canvas-Uitleg Modal events
     if (els.guideHeaderOpenBtn) {
-      els.guideHeaderOpenBtn.addEventListener("click", () => openGuideModal(null));
+      els.guideHeaderOpenBtn.addEventListener("click", (e) => openGuideModal(null, null, e.currentTarget));
     }
     if (els.guideStepsOpenBtn) {
-      els.guideStepsOpenBtn.addEventListener("click", () => openGuideModal(null));
+      els.guideStepsOpenBtn.addEventListener("click", (e) => openGuideModal(null, null, e.currentTarget));
     }
 
     els.guideModuleSelect.addEventListener("change", () => {
@@ -713,10 +835,11 @@
       els.toastHelpBtn.addEventListener("click", () => {
         const gid = els.toastHelpBtn.dataset.gameId || null;
         els.toast.classList.remove("visible");
-        openGuideModal(gid);
+        openGuideModal(gid, null, null);
       });
     }
 
+    // Sneltoetsen (Escape sluit modal, '/' focust zoekveld)
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (els.guideBackdrop.classList.contains("open")) {
@@ -724,11 +847,28 @@
         } else if (els.playerBackdrop.classList.contains("open")) {
           closePlayerModal();
         }
+        return;
+      }
+
+      const modalOpen =
+        els.guideBackdrop.classList.contains("open") ||
+        els.playerBackdrop.classList.contains("open");
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (
+        !modalOpen &&
+        e.key === "/" &&
+        tag !== "INPUT" &&
+        tag !== "TEXTAREA" &&
+        tag !== "SELECT"
+      ) {
+        e.preventDefault();
+        if (els.searchInput) els.searchInput.focus();
       }
     });
   }
 
   updateHeroStats();
+  applyInitialUrlParams();
   renderCategoryTabs();
   renderGamesGrid();
   bindEvents();
