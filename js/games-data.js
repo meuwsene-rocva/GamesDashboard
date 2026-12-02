@@ -7,14 +7,191 @@
 
 window.GAME_CATEGORIES = [
   { id: "all", label: "Alle games" },
-  { id: "techniek-elektro", label: "Elektro & Smart Tech" },
+  { id: "mobiliteit", label: "Mobiliteit & Schade" },
+  { id: "techniek-elektro", label: "Elektro & Smart" },
   { id: "engineering", label: "Engineering & Robotica" },
-  { id: "installatie", label: "Installatietechniek" },
-  { id: "retail", label: "Retail & Administratie" },
-  { id: "travel", label: "Travel & Hospitality" }
+  { id: "installatie", label: "Installatie" },
+  { id: "retail", label: "Retail" },
+  { id: "travel", label: "Travel" }
 ];
 
 window.GAMES_CATALOG = [
+  {
+    id: "autospuiten",
+    title: "Autospuiten — Micro-Oefeningen",
+    category: "mobiliteit",
+    categoryLabel: "Autospuiten",
+    college: "MBO College Westpoort · Mobiliteit & Schade",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 2–3",
+    image: "assets/images/autospuiten-2022.webp",
+    imageAlt: "Illustratie van een professionele autospuitcabine met rood gespoten portier, HVLP-spuitpistool, verfmengtafel en PBM-bescherming",
+    description:
+      "6 praktijkgerichte micro-oefeningen (KD 23293): werkplek & PBM's, schuurvolgorde, verfmengruimte & TDS/potlife, spuitcabine afstellen, lakfouten & KCA én praktijkexamen met A4-certificaat.",
+    features: [
+      "🎨 Nieuw · 6 micro-oefeningen",
+      "💨 Spuitpistool, TDS & Lakfouten",
+      "🎓 A4-Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 6 losse oefeningen zijn vergrendeld zonder menu zodat studenten per lesweek gefocust oefenen. Bij Oefening 6 (≥ 80%) downloaden studenten direct een 1-pagina A4 PDF-certificaat voor Canvas.",
+    keywords: "autospuiten mobiliteit schade spuitcabine hvlp spuitpistool pbm voorbewerken schuren verfmengruimte tds mengverhouding potlife lakfouten kca afval praktijkexamen certificaat 23293",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        label: "Keuzemenu — Alle 6 Autospuiten oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/Autospuiten/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autospuiten/index.html?embed=true" width="100%" height="860" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen="allowfullscreen" title="MBO College Westpoort - Autospuiten Micro-oefeningen (Totaaloverzicht)"></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "Basis",
+        label: "Oefening 1 — Werkplek-inspectie, PBM's & Intake",
+        playUrl: "https://meuwsene-rocva.github.io/Autospuiten/oefening-1-werkplek-pbm-intake.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autospuiten/oefening-1-werkplek-pbm-intake.html?embed=true" width="100%" height="840" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen="allowfullscreen" title="MBO College Westpoort - Oefening 1: Werkplek-inspectie, PBM\'s en Voertuig-intake"></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "Basis+",
+        label: "Oefening 2 — Ondergrond Voorbewerken & Schuren",
+        playUrl: "https://meuwsene-rocva.github.io/Autospuiten/oefening-2-voorbewerken-schuren.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autospuiten/oefening-2-voorbewerken-schuren.html?embed=true" width="100%" height="820" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen="allowfullscreen" title="MBO College Westpoort - Oefening 2: Ondergrond Voorbewerken en Schuurvolgorde"></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "Midden",
+        label: "Oefening 3 — Verfmengruimte: Recept, TDS & Potlife",
+        playUrl: "https://meuwsene-rocva.github.io/Autospuiten/oefening-3-verfmengruimte-tds.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autospuiten/oefening-3-verfmengruimte-tds.html?embed=true" width="100%" height="840" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen="allowfullscreen" title="MBO College Westpoort - Oefening 3: Verfmengruimte - Recept, Verhouding en Potlife"></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "Midden+",
+        label: "Oefening 4 — Spuitpistool Afstellen & Cabine",
+        playUrl: "https://meuwsene-rocva.github.io/Autospuiten/oefening-4-spuitpistool-cabine.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autospuiten/oefening-4-spuitpistool-cabine.html?embed=true" width="100%" height="840" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen="allowfullscreen" title="MBO College Westpoort - Oefening 4: Spuitpistool Afstellen en Spuitcabine Programmeren"></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Gevorderd",
+        label: "Oefening 5 — Lakfouten Herstellen & KCA-afval",
+        playUrl: "https://meuwsene-rocva.github.io/Autospuiten/oefening-5-lakfouten-kca-afval.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autospuiten/oefening-5-lakfouten-kca-afval.html?embed=true" width="100%" height="840" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen="allowfullscreen" title="MBO College Westpoort - Oefening 5: Lakfouten Inspecteren, Herstellen en KCA-afvalscheiding"></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen",
+        label: "Oefening 6 — Praktijkexamen & A4-Certificaat",
+        playUrl: "https://meuwsene-rocva.github.io/Autospuiten/oefening-6-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autospuiten/oefening-6-praktijkexamen.html?embed=true" width="100%" height="880" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen="allowfullscreen" title="MBO College Westpoort - Oefening 6: Praktijkexamen Autospuiten"></iframe>'
+      }
+    ]
+  },
+
+  {
+    id: "autoschadeherstel",
+    title: "Autoschadehersteltechniek",
+    category: "mobiliteit",
+    categoryLabel: "Schadeherstel",
+    college: "MBO College Westpoort · Mobiliteit & Schade",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 2–3",
+    image: "assets/images/autoschadeherstel-2023.webp",
+    imageAlt: "Illustratie van een schadeherstelwerkplaats met auto op laserrichtbank, rode gereedschapskar, spotter en diagnose-werkstation",
+    description:
+      "6 interactieve micro-oefeningen (KD 23358, Niveau 2 & 3): veiligheid, plaatwerk voorbewerken, multimeter storingzoeken, structureel herstel, richten & ADAS-kalibratie en praktijkexamen.",
+    features: [
+      "🚗 Nieuw · 6 micro-oefeningen",
+      "📐 Richten, Multimeter & ADAS",
+      "🎓 A4-Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 6 losse bestanden zijn vergrendeld op één opdracht. Bij Oefening 6 ontgrendelt vanaf 80% het printbare A4 PDF-certificaat voor inleveren in Canvas.",
+    keywords: "autoschadeherstel schadeherstel mobiliteit plaatwerk uitdeuken multimeter storingzoeken structureel herstel staalsoorten richten richtbank carrosseriemeting adas kalibratie praktijkexamen 23358",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        label: "Keuzemenu — Alle 6 Schadeherstel oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/Autoschadehersteltechniek/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autoschadehersteltechniek/index.html?embed=true" title="Autoschadehersteltechniek Keuzemenu — MBO College Westpoort" width="100%" height="900" style="border: 1px solid #E5E7EB; border-radius: 12px; width: 100%; min-height: 820px; background: #F4F5F7;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "Niv 2 · Basis",
+        label: "Oefening 1 — Werkplek veilig & voertuig beschermen",
+        playUrl: "https://meuwsene-rocva.github.io/Autoschadehersteltechniek/oefening-1-werkplek-veiligheid.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autoschadehersteltechniek/oefening-1-werkplek-veiligheid.html?embed=true" title="Oefening 1: Werkplek veilig maken & voertuig beschermen — MBO College Westpoort" width="100%" height="900" style="border: 1px solid #E5E7EB; border-radius: 12px; width: 100%; min-height: 820px; background: #F4F5F7;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "Niv 2 · Basis",
+        label: "Oefening 2 — Plaatwerk herstellen & voorbewerken",
+        playUrl: "https://meuwsene-rocva.github.io/Autoschadehersteltechniek/oefening-2-plaatwerk-voorbewerken.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autoschadehersteltechniek/oefening-2-plaatwerk-voorbewerken.html?embed=true" title="Oefening 2: Plaatwerk herstellen & voorbewerken — MBO College Westpoort" width="100%" height="900" style="border: 1px solid #E5E7EB; border-radius: 12px; width: 100%; min-height: 820px; background: #F4F5F7;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "Niv 2 · Basis+",
+        label: "Oefening 3 — Storing meten met de multimeter",
+        playUrl: "https://meuwsene-rocva.github.io/Autoschadehersteltechniek/oefening-3-multimeter-storingzoeken.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autoschadehersteltechniek/oefening-3-multimeter-storingzoeken.html?embed=true" title="Oefening 3: Storing meten met de multimeter — MBO College Westpoort" width="100%" height="900" style="border: 1px solid #E5E7EB; border-radius: 12px; width: 100%; min-height: 820px; background: #F4F5F7;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "Niv 3 · Gev.",
+        label: "Oefening 4 — Structureel herstel & staalsoorten",
+        playUrl: "https://meuwsene-rocva.github.io/Autoschadehersteltechniek/oefening-4-structureel-herstel.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autoschadehersteltechniek/oefening-4-structureel-herstel.html?embed=true" title="Oefening 4: Structureel herstel, staalsoorten & verbindingstechnieken — MBO College Westpoort" width="100%" height="900" style="border: 1px solid #E5E7EB; border-radius: 12px; width: 100%; min-height: 820px; background: #F4F5F7;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Niv 3 · Gev.",
+        label: "Oefening 5 — Carrosseriemeting, richten & ADAS",
+        playUrl: "https://meuwsene-rocva.github.io/Autoschadehersteltechniek/oefening-5-meten-richten-adas.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autoschadehersteltechniek/oefening-5-meten-richten-adas.html?embed=true" title="Oefening 5: Carrosseriemeting, richten & ADAS-kalibratie — MBO College Westpoort" width="100%" height="900" style="border: 1px solid #E5E7EB; border-radius: 12px; width: 100%; min-height: 820px; background: #F4F5F7;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen",
+        label: "Oefening 6 — Praktijkexamen & A4-Certificaat",
+        playUrl: "https://meuwsene-rocva.github.io/Autoschadehersteltechniek/oefening-6-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Autoschadehersteltechniek/oefening-6-praktijkexamen.html?embed=true" title="Oefening 6: Praktijkexamen Autoschadehersteltechniek — MBO College Westpoort" width="100%" height="960" style="border: 1px solid #E5E7EB; border-radius: 12px; width: 100%; min-height: 880px; background: #F4F5F7;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      }
+    ]
+  },
+
   {
     id: "engineering-2023",
     title: "Technicus Engineering — Pick & Place",
@@ -26,9 +203,9 @@ window.GAMES_CATALOG = [
     image: "assets/images/engineering-2023.webp",
     imageAlt: "Illustratie van een industriële Smart Pick-and-Place sorteer- en transportcel met PLC-schakelkast, robotarm, CAD-werktekening en IIoT-scherm",
     description:
-      "6 praktijkgerichte micro-oefeningen rond de Smart Pick-and-Place Module (KD Engineering 2023, 14/14 werkprocessen): werktekening, duurzame BOM, schakelkast, calculatie, IIoT en SAT-praktijkexamen.",
+      "Vernieuwd met fotorealistische visuals & studio-SVG's: 6 micro-oefeningen (KD 23371, 14/14 werkprocessen) rond werktekening, duurzame BOM, schakelkast, calculatie, IIoT en SAT-examen.",
     features: [
-      "⚙️ Nieuw · 6 micro-oefeningen",
+      "✨ Vernieuwd · Fotorealistische visuals",
       "📋 14/14 KD-werkprocessen",
       "🎓 A4-Praktijkcertificaat (SAT)"
     ],
@@ -40,65 +217,59 @@ window.GAMES_CATALOG = [
         id: "all",
         isHub: true,
         isNew: true,
-        badge: "Nieuw · Suite",
+        badge: "Vernieuwd · Suite",
         label: "Volledige Engineering-suite — Alle 6 oefeningen",
         playUrl: "https://meuwsene-rocva.github.io/Engineering2022/",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/index.html?embed=true" title="MBO College Westpoort — Technicus Engineering (Alle 6 Oefeningen)" width="100%" height="940" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/index.html?embed=true" title="MBO Engineering Micro-Oefengames — Totaaloverzicht (MBO College Westpoort)" width="100%" height="940" style="border: 0; border-radius: 12px; width: 100%; max-width: 100%;" loading="lazy" allowfullscreen></iframe>'
       },
       {
         id: "oef-1",
-        isNew: true,
         badge: "Basis",
         label: "Oefening 1 — Werktekening & Ontwerpeisen (ISO)",
         playUrl: "https://meuwsene-rocva.github.io/Engineering2022/oefening-1-werktekening.html",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-1-werktekening.html?embed=true" title="Technicus Engineering — Oefening 1: Werktekening & Ontwerpeisen" width="100%" height="860" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-1-werktekening.html?embed=true" title="Oefening 1: Werktekening & Ontwerpeisen Inspecteren — MBO College Westpoort" width="100%" height="860" style="border: 0; border-radius: 12px; width: 100%; max-width: 100%;" loading="lazy" allowfullscreen></iframe>'
       },
       {
         id: "oef-2",
-        isNew: true,
         badge: "Basis+",
         label: "Oefening 2 — Duurzame Materiaalkeuze & BOM",
         playUrl: "https://meuwsene-rocva.github.io/Engineering2022/oefening-2-materiaalkeuze.html",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-2-materiaalkeuze.html?embed=true" title="Technicus Engineering — Oefening 2: Duurzame Materiaalkeuze & Componenten" width="100%" height="880" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-2-materiaalkeuze.html?embed=true" title="Oefening 2: Duurzame Materiaalkeuze & Componenten (BOM) — MBO College Westpoort" width="100%" height="880" style="border: 0; border-radius: 12px; width: 100%; max-width: 100%;" loading="lazy" allowfullscreen></iframe>'
       },
       {
         id: "oef-3",
-        isNew: true,
         badge: "Gemiddeld",
         label: "Oefening 3 — Schakelkast Bedraden & Testen",
         playUrl: "https://meuwsene-rocva.github.io/Engineering2022/oefening-3-schakelkast.html",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-3-schakelkast.html?embed=true" title="Technicus Engineering — Oefening 3: Schakelkast Bedraden & Veiligheid" width="100%" height="900" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-3-schakelkast.html?embed=true" title="Oefening 3: Schakelkast Bedraden & Veiligheid Testen — MBO College Westpoort" width="100%" height="900" style="border: 0; border-radius: 12px; width: 100%; max-width: 100%;" loading="lazy" allowfullscreen></iframe>'
       },
       {
         id: "oef-4",
-        isNew: true,
         badge: "Gemiddeld+",
         label: "Oefening 4 — Werkplanning, Calculatie & Begroting",
         playUrl: "https://meuwsene-rocva.github.io/Engineering2022/oefening-4-planning-calculatie.html",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-4-planning-calculatie.html?embed=true" title="Technicus Engineering — Oefening 4: Werkplanning & Voorcalculatie" width="100%" height="900" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-4-planning-calculatie.html?embed=true" title="Oefening 4: Werkplanning, Voorcalculatie & Begroting — MBO College Westpoort" width="100%" height="900" style="border: 0; border-radius: 12px; width: 100%; max-width: 100%;" loading="lazy" allowfullscreen></iframe>'
       },
       {
         id: "oef-5",
-        isNew: true,
         badge: "Gevorderd",
         label: "Oefening 5 — Werkvloerinspectie, Kwaliteit & IIoT",
         playUrl: "https://meuwsene-rocva.github.io/Engineering2022/oefening-5-kwaliteit-iiot.html",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-5-kwaliteit-iiot.html?embed=true" title="Technicus Engineering — Oefening 5: Werkvloerinspectie, Kwaliteit & IIoT" width="100%" height="900" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-5-kwaliteit-iiot.html?embed=true" title="Oefening 5: Werkvloerinspectie, Kwaliteit & IIoT-Beheer — MBO College Westpoort" width="100%" height="900" style="border: 0; border-radius: 12px; width: 100%; max-width: 100%;" loading="lazy" allowfullscreen></iframe>'
       },
       {
         id: "oef-6",
-        isNew: true,
         badge: "Examen · SAT",
         label: "Oefening 6 — Praktijkexamen SAT & Certificaat",
         playUrl: "https://meuwsene-rocva.github.io/Engineering2022/oefening-6-praktijkexamen-sat.html",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-6-praktijkexamen-sat.html?embed=true" title="Technicus Engineering — Oefening 6: Praktijkexamen SAT" width="100%" height="940" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-6-praktijkexamen-sat.html?embed=true" title="Oefening 6: Praktijkexamen SAT — MBO College Westpoort" width="100%" height="940" style="border: 0; border-radius: 12px; width: 100%; max-width: 100%;" loading="lazy" allowfullscreen></iframe>'
       }
     ]
   },
@@ -116,19 +287,18 @@ window.GAMES_CATALOG = [
     description:
       "Alle 7 klussen in een interactief 3D-huis met IR-warmtebeeld, röntgenweergave (X-ray), Scenario A & B tegen afkijken, interactieve kloptest en Leerling/Vakman-modus.",
     features: [
-      "🔥 Vernieuwd · IR-warmtebeeld & X-ray",
+      "🔥 IR-warmtebeeld & X-ray",
       "🏠 Alle 7 klussen in 3D + Vakman-modus",
       "🏅 Canvas verificatiecode"
     ],
     teacherTip:
-      "Nieuw: willekeurige Scenario A & B storingsvarianten voorkomen afkijken in de klas, met IR-warmtebeeld, X-ray kijkmodus en Leerling/Vakman-schakelaar. Studenten leveren hun verificatiecode in via Canvas.",
+      "Willekeurige Scenario A & B storingsvarianten voorkomen afkijken in de klas, met IR-warmtebeeld, X-ray kijkmodus en Leerling/Vakman-schakelaar. Studenten leveren hun verificatiecode in via Canvas.",
     keywords: "installatietechniek monteurpro 3d huis ir warmtebeeld xray rontgen kloptest vakman scenario cv ketel expansievat warmtepomp vloerverwarming drinkwater riolering legionella nen 1006 nen 3215 werkbon eindgame woning",
     modules: [
       {
         id: "all",
         isHub: true,
-        isNew: true,
-        badge: "Vernieuwd · 3D",
+        badge: "3D · Keuzemenu",
         label: "Werkbonnenbord — Alle 7 3D-klussen (IR & X-ray)",
         playUrl: "https://meuwsene-rocva.github.io/Installatiegame/",
         embedCode:
@@ -447,14 +617,14 @@ window.GAMES_CATALOG = [
     image: "assets/images/kassa-trainer.webp",
     imageAlt: "Illustratie van een moderne winkelkassa met open kassalade, scanner, boodschappenmandje en UV-biljetcontrole",
     description:
-      "Vernieuwde suite met Live ROCvA Kassapaspoort & Docentenhub: 6 zelfstandige winkel- en kassagames incl. PIN/contactloos, afroming, NIX18/UV-check en Winkel Rush.",
+      "Suite met Live ROCvA Kassapaspoort & Docentenhub: 6 zelfstandige winkel- en kassagames incl. PIN/contactloos, afroming, NIX18/UV-check en Winkel Rush.",
     features: [
       "🪪 Live Kassapaspoort",
       "🛒 6 games + Docentenhub",
       "📱 Touch, WASD & Mobiel"
     ],
     teacherTip:
-      "Het vernieuwde keuzeportaal bevat een Live ROCvA Kassapaspoort én een Docentenhub. Elke Canvas-embed bevat onderaan een link zodat studenten op mobiel/iPad beeldvullend kunnen spelen.",
+      "Het keuzeportaal bevat een Live ROCvA Kassapaspoort én een Docentenhub. Elke Canvas-embed bevat onderaan een link zodat studenten op mobiel/iPad beeldvullend kunnen spelen.",
     keywords: "kassa kassatrainer kassapaspoort retail winkel wisselgeld doortellen aanslaan kortingen nix18 id controle vals geld uv kasopmaak z-rapport afroming winkelrush supermarkt pin contactloos",
     modules: [
       {

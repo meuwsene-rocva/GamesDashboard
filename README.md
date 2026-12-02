@@ -6,17 +6,19 @@ Live URL: **https://meuwsene-rocva.github.io/GamesDashboard/**
 
 ## Functies voor Docenten
 
-- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle 64 onderwijsgames en oefeningen direct zichtbaar en aanklikbaar** zijn.
+- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle 78 onderwijsgames en oefeningen direct zichtbaar en aanklikbaar** zijn.
 - **Direct voorbeeld spelen per game** in de ingebouwde speler — met klikbare tab-balk om direct tussen alle games binnen een tegel te wisselen, een **Herlaad**-knop én **Volledig scherm** voor op het digibord.
 - **1-klik `Link` & `Canvas` achter élke onderwijsgame** voor directe speellinks en kant-en-klare Canvas `<iframe>` embed-codes.
 - **Visuele Canvas-hulp** die docenten in 3 stappen (inclusief visuele weergave van het `</>` icoon in de Canvas-editor) laat zien hoe ze een game in hun lesmodule plakken.
-- **Filteren, zoeken & teamlinks delen**: zoek direct (sneltoets `/`) of deel een voorgefilterde link met collega's, zoals `?vak=engineering`, `?vak=retail` of `?vak=installatie`.
+- **Filteren, zoeken & teamlinks delen**: zoek direct (sneltoets `/`) of deel een voorgefilterde link met collega's, zoals `?vak=mobiliteit`, `?vak=engineering`, `?vak=retail` of `?vak=installatie`.
 
-## Opgenomen Onderwijsgames (9 Tegels · 64 Direct Aanklikbare Onderdelen)
+## Opgenomen Onderwijsgames (11 Tegels · 78 Direct Aanklikbare Onderdelen)
 
 | Game-tegel | Vakgebied / College | Aanklikbare Onderdelen | Live URL |
 | :--- | :--- | :--- | :--- |
-| **Technicus Engineering — Pick & Place** | MBO College Westpoort · Engineering | Volledige suite + 6 vergrendelde micro-oefeningen (KD Engineering 2023, 14/14 werkprocessen + A4 SAT-certificaat) | <https://meuwsene-rocva.github.io/Engineering2022/> |
+| **Autospuiten — Micro-Oefeningen** | MBO College Westpoort · Mobiliteit & Schade | Keuzemenu + 6 vergrendelde micro-oefeningen (KD 23293 + A4-certificaat) | <https://meuwsene-rocva.github.io/Autospuiten/> |
+| **Autoschadehersteltechniek** | MBO College Westpoort · Mobiliteit & Schade | Keuzemenu + 6 vergrendelde micro-oefeningen (KD 23358, Niv 2 & 3 + ADAS & A4-certificaat) | <https://meuwsene-rocva.github.io/Autoschadehersteltechniek/> |
+| **Technicus Engineering — Pick & Place** | MBO College Westpoort · Engineering | Volledige suite + 6 micro-oefeningen (KD 23371, fotorealistische visuals + SAT-certificaat) | <https://meuwsene-rocva.github.io/Engineering2022/> |
 | **MonteurPro — 3D Installatietechniek** | MBO College Westpoort · Installatietechniek | Werkbonnenbord + alle 7 klussen in 3D-huis met IR-warmtebeeld, X-ray, Scenario A/B & Vakman-modus | <https://meuwsene-rocva.github.io/Installatiegame/> |
 | **ElektroSchakel Simulator** | MBO College Westpoort · Elektrotechniek | Volledige simulator + 8 losse NEN 1010 levels | <https://meuwsene-rocva.github.io/Elektrogame/> |
 | **Smarthome Builder** | MBO College Westpoort · Domotica & Smarthome Lab | Volledig leerpad + 5 opbouwende games + Game 06 Ontwerpstudio | <https://meuwsene-rocva.github.io/Smarthome-Builder/> |
