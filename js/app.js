@@ -336,7 +336,7 @@
           .join("");
 
         const defaultMod = game.modules[0];
-        const isWide = Boolean(game.wideTile && canUseWideTile);
+        const isWide = filtered.length === 1 || Boolean(game.wideTile && canUseWideTile);
         const spanHubFull = isWide && game.modules.length % 2 === 1;
         const fetchPriorityAttr = idx < 2 ? ' fetchpriority="high"' : "";
 

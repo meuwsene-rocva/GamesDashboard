@@ -1,88 +1,194 @@
 /**
  * ROC van Amsterdam — Onderwijsgames Catalogus
  * ---------------------------------------------------------------------------
- * Centraal overzicht van alle ROC van Amsterdam onderwijsgames (bijgewerkt: dec 2026).
+ * Centraal overzicht van alle ROC van Amsterdam onderwijsgames.
  * Nieuwe game toevoegen? Voeg eenvoudig een object toe aan `window.GAMES_CATALOG`.
  */
 
 window.GAME_CATEGORIES = [
   { id: "all", label: "Alle games" },
   { id: "techniek-elektro", label: "Elektro & Smart Tech" },
+  { id: "engineering", label: "Engineering & Robotica" },
   { id: "installatie", label: "Installatietechniek" },
   { id: "retail", label: "Retail & Administratie" },
-  { id: "travel", label: "Travel & Hospitality" },
-  { id: "robotica", label: "Robotica" }
+  { id: "travel", label: "Travel & Hospitality" }
 ];
 
 window.GAMES_CATALOG = [
   {
-    id: "meterkast-veiligheid",
-    title: "Meterkast Veiligheidstraining (NEN 3140)",
-    category: "techniek-elektro",
-    categoryLabel: "Elektro · Veiligheid",
-    college: "MBO College Westpoort · Elektrotechniek",
+    id: "engineering-2023",
+    title: "Technicus Engineering — Pick & Place",
+    category: "engineering",
+    categoryLabel: "Engineering",
+    college: "MBO College Westpoort · Engineering",
     collegeLogo: "assets/badge-westpoort.webp",
-    level: "MBO 2–4",
-    wideTile: true,
-    isNewTile: true,
-    image: "assets/images/meterkast-nen3140.webp",
-    imageAlt: "Illustratie van een geopende Nederlandse meterkast met DIN-rail automaten, aardlekschakelaar, rood LOTO-slot, veiligheidshandschoenen en Duspol-spanningstester",
+    level: "MBO 4",
+    image: "assets/images/engineering-2023.webp",
+    imageAlt: "Illustratie van een industriële Smart Pick-and-Place sorteer- en transportcel met PLC-schakelkast, robotarm, CAD-werktekening en IIoT-scherm",
     description:
-      "Complete 4-in-1 praktijktraining veilig werken in de meterkast met echte openstaande groepenkast, keukenmuur met stopcontacten, DIN-rail ALS/B16, 2-polige Duspol en certificaat.",
+      "6 praktijkgerichte micro-oefeningen rond de Smart Pick-and-Place Module (KD Engineering 2023, 14/14 werkprocessen): werktekening, duurzame BOM, schakelkast, calculatie, IIoT en SAT-praktijkexamen.",
     features: [
-      "🦺 Nieuw · 4-in-1 NEN 3140",
-      "🔒 LOTO, Duspol & 30mA ALS",
-      "🎓 Praktijkexamen & Certificaat"
+      "⚙️ Nieuw · 6 micro-oefeningen",
+      "📋 14/14 KD-werkprocessen",
+      "🎓 A4-Praktijkcertificaat (SAT)"
     ],
     teacherTip:
-      "Plaats de volledige training als leerpad óf kies één losse module (bijv. alleen de 5 Gouden Regels of het Praktijkexamen). In Canvas worden de footer en navigatie naar andere modules automatisch verborgen.",
-    keywords: "meterkast nen 3140 nen 1010 veiligheid spanningsloos werken loto duspol aardlekschakelaar 30ma overbelasting b16 gevaren opsporen praktijkexamen noodsituaties groepenkast din-rail",
+      "Elke losse oefening (1 t/m 6) is vergrendeld zonder menu zodat studenten per lesweek gefocust oefenen. Bij Oefening 6 (SAT-examen, ≥ 80%) downloaden studenten een officieel A4-praktijkcertificaat als PDF voor Canvas.",
+    keywords: "engineering technicus 25919 pick and place werktekening iso bom materiaalkeuze ie4 schakelkast noodstop plc gantt voorcalculatie begroting kwaliteit iiot loto sat praktijkexamen certificaat",
     modules: [
       {
         id: "all",
         isHub: true,
         isNew: true,
-        badge: "Nieuw · 4-in-1",
-        label: "Volledige Meterkast Veiligheidstraining (Alle 4 modules)",
-        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/meterkast-veiligheidstraining.html",
+        badge: "Nieuw · Suite",
+        label: "Volledige Engineering-suite — Alle 6 oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/Engineering2022/",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/meterkast-veiligheidstraining.html?embed=true" width="100%" height="780" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Meterkast Veiligheidstraining (Alle 4 Modules)"></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/index.html?embed=true" title="MBO College Westpoort — Technicus Engineering (Alle 6 Oefeningen)" width="100%" height="940" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
       },
       {
-        id: "module-1",
+        id: "oef-1",
         isNew: true,
-        badge: "Module 1",
-        label: "De 5 Gouden Regels (Spanningsloos, LOTO & Duspol)",
-        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-1-nen3140-stappenplan.html",
+        badge: "Basis",
+        label: "Oefening 1 — Werktekening & Ontwerpeisen (ISO)",
+        playUrl: "https://meuwsene-rocva.github.io/Engineering2022/oefening-1-werktekening.html",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/veiligheid-1-nen3140-stappenplan.html?embed=true" width="100%" height="760" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Module 1: NEN 3140 Veilig Spanningsloos Werken"></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-1-werktekening.html?embed=true" title="Technicus Engineering — Oefening 1: Werktekening & Ontwerpeisen" width="100%" height="860" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
       },
       {
-        id: "module-2",
+        id: "oef-2",
         isNew: true,
-        badge: "Module 2",
-        label: "Gevaren in de Meterkast Opsporen (6 NEN-gebreken)",
-        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-2-gevaren-opsporen.html",
+        badge: "Basis+",
+        label: "Oefening 2 — Duurzame Materiaalkeuze & BOM",
+        playUrl: "https://meuwsene-rocva.github.io/Engineering2022/oefening-2-materiaalkeuze.html",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/veiligheid-2-gevaren-opsporen.html?embed=true" width="100%" height="760" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Module 2: Gevaren in de Meterkast Opsporen"></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-2-materiaalkeuze.html?embed=true" title="Technicus Engineering — Oefening 2: Duurzame Materiaalkeuze & Componenten" width="100%" height="880" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
       },
       {
-        id: "module-3",
+        id: "oef-3",
         isNew: true,
-        badge: "Module 3",
-        label: "Aardlekschakelaar (30mA) & Overbelasting (B16)",
-        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-3-aardlek-overbelasting.html",
+        badge: "Gemiddeld",
+        label: "Oefening 3 — Schakelkast Bedraden & Testen",
+        playUrl: "https://meuwsene-rocva.github.io/Engineering2022/oefening-3-schakelkast.html",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/veiligheid-3-aardlek-overbelasting.html?embed=true" width="100%" height="760" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Module 3: Aardlekschakelaar en Overbelasting"></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-3-schakelkast.html?embed=true" title="Technicus Engineering — Oefening 3: Schakelkast Bedraden & Veiligheid" width="100%" height="900" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
       },
       {
-        id: "module-4",
+        id: "oef-4",
         isNew: true,
-        badge: "Module 4",
-        label: "Praktijkexamen Noodsituaties & Storingen (NEN 3140)",
-        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-4-praktijkexamen.html",
+        badge: "Gemiddeld+",
+        label: "Oefening 4 — Werkplanning, Calculatie & Begroting",
+        playUrl: "https://meuwsene-rocva.github.io/Engineering2022/oefening-4-planning-calculatie.html",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/veiligheid-4-praktijkexamen.html?embed=true" width="100%" height="760" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Module 4: Praktijkexamen Meterkast"></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-4-planning-calculatie.html?embed=true" title="Technicus Engineering — Oefening 4: Werkplanning & Voorcalculatie" width="100%" height="900" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Gevorderd",
+        label: "Oefening 5 — Werkvloerinspectie, Kwaliteit & IIoT",
+        playUrl: "https://meuwsene-rocva.github.io/Engineering2022/oefening-5-kwaliteit-iiot.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-5-kwaliteit-iiot.html?embed=true" title="Technicus Engineering — Oefening 5: Werkvloerinspectie, Kwaliteit & IIoT" width="100%" height="900" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen · SAT",
+        label: "Oefening 6 — Praktijkexamen SAT & Certificaat",
+        playUrl: "https://meuwsene-rocva.github.io/Engineering2022/oefening-6-praktijkexamen-sat.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Engineering2022/oefening-6-praktijkexamen-sat.html?embed=true" title="Technicus Engineering — Oefening 6: Praktijkexamen SAT" width="100%" height="940" style="border: 1px solid #dce2ea; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" allowfullscreen></iframe>'
+      }
+    ]
+  },
+
+  {
+    id: "installatiegame",
+    title: "MonteurPro — 3D Installatietechniek",
+    category: "installatie",
+    categoryLabel: "Installatietechniek",
+    college: "MBO College Westpoort · Installatietechniek",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 2–4",
+    image: "assets/images/installatie-pro.webp",
+    imageAlt: "Illustratie van een technische installatiewand met HR-combiketel, expansievat, vloerverwarming en warmtepomp",
+    description:
+      "Alle 7 klussen in een interactief 3D-huis met IR-warmtebeeld, röntgenweergave (X-ray), Scenario A & B tegen afkijken, interactieve kloptest en Leerling/Vakman-modus.",
+    features: [
+      "🔥 Vernieuwd · IR-warmtebeeld & X-ray",
+      "🏠 Alle 7 klussen in 3D + Vakman-modus",
+      "🏅 Canvas verificatiecode"
+    ],
+    teacherTip:
+      "Nieuw: willekeurige Scenario A & B storingsvarianten voorkomen afkijken in de klas, met IR-warmtebeeld, X-ray kijkmodus en Leerling/Vakman-schakelaar. Studenten leveren hun verificatiecode in via Canvas.",
+    keywords: "installatietechniek monteurpro 3d huis ir warmtebeeld xray rontgen kloptest vakman scenario cv ketel expansievat warmtepomp vloerverwarming drinkwater riolering legionella nen 1006 nen 3215 werkbon eindgame woning",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Vernieuwd · 3D",
+        label: "Werkbonnenbord — Alle 7 3D-klussen (IR & X-ray)",
+        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/" title="MonteurPro — MBO College Westpoort Installatietechniek" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
+      },
+      {
+        id: "wb07",
+        badge: "Eindgame · 3D",
+        label: "WB-07 — Eindgame: Woning compleet installeren (3D)",
+        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/eindgame.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/eindgame.html" title="MonteurPro Eindgame WB-07 — Woning compleet installeren (3D)" width="100%" height="900" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allowfullscreen allow="clipboard-write; fullscreen"></iframe>'
+      },
+      {
+        id: "wb01",
+        badge: "MBO 2 · 3D",
+        label: "WB-01 — HR-combiketel aansluiten & opleveren",
+        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb01",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/?klus=wb01" title="MonteurPro — WB-01 HR-combiketel aansluiten & veilig opleveren" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
+      },
+      {
+        id: "wb02",
+        badge: "MBO 3 · 3D",
+        label: "WB-02 — CV-druk valt weg & overstort lekt",
+        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb02",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/?klus=wb02" title="MonteurPro — WB-02 CV-druk valt steeds weg & overstort lekt" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
+      },
+      {
+        id: "wb03",
+        badge: "MBO 2–3 · 3D",
+        label: "WB-03 — Drinkwater & binnenriolering badkamer",
+        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb03",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/?klus=wb03" title="MonteurPro — WB-03 Drinkwater & binnenriolering badkamer" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
+      },
+      {
+        id: "wb04",
+        badge: "MBO 3 · 3D",
+        label: "WB-04 — Rioollucht & lauw koudwater in badkamer",
+        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb04",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/?klus=wb04" title="MonteurPro — WB-04 Rioollucht in badkamer & koud water wordt lauw" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
+      },
+      {
+        id: "wb05",
+        badge: "MBO 3–4 · 3D",
+        label: "WB-05 — Hybride warmtepomp & vloerverwarming",
+        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb05",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/?klus=wb05" title="MonteurPro — WB-05 Hybride warmtepomp & vloerverwarming" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
+      },
+      {
+        id: "wb06",
+        badge: "MBO 4 · 3D",
+        label: "WB-06 — Eindproef Meester-Monteur: Vrijstaande woning",
+        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb06",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/?klus=wb06" title="MonteurPro — WB-06 Eindproef Meester-Monteur" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
       }
     ]
   },
@@ -185,96 +291,6 @@ window.GAMES_CATALOG = [
   },
 
   {
-    id: "installatiegame",
-    title: "MonteurPro — 3D Installatietechniek",
-    category: "installatie",
-    categoryLabel: "Installatietechniek",
-    college: "MBO College Westpoort · Installatietechniek",
-    collegeLogo: "assets/badge-westpoort.webp",
-    level: "MBO 2–4",
-    image: "assets/images/installatie-pro.webp",
-    imageAlt: "Illustratie van een technische installatiewand met HR-combiketel, expansievat, vloerverwarming en warmtepomp",
-    description:
-      "Alle 7 klussen nu in een rijk interactief 3D-huis in ROCvA-huisstijl: CV-ketels, drinkwater, riolering, hybride warmtepompen én de complete 3D-woning eindgame.",
-    features: [
-      "🏠 Vernieuwd · Alle 7 klussen in 3D",
-      "🏅 Canvas verificatiecode",
-      "📋 Leermeester-hints"
-    ],
-    teacherTip:
-      "Alle 7 praktijkklussen (WB-01 t/m WB-07) zijn geüpgraded naar een interactief 3D-huis. Studenten klikken rechtsboven op 'Certificaat / Canvas' om hun verificatiecode in te leveren.",
-    keywords: "installatietechniek monteurpro 3d huis cv ketel expansievat warmtepomp vloerverwarming drinkwater riolering legionella nen 1006 nen 3215 werkbon eindgame woning",
-    modules: [
-      {
-        id: "all",
-        isHub: true,
-        badge: "3D · Keuzemenu",
-        label: "Werkbonnenbord — Alle 7 3D-klussen & Eindgame",
-        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/" title="MonteurPro — MBO College Westpoort Installatietechniek" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
-      },
-      {
-        id: "wb07",
-        isNew: true,
-        badge: "Nieuw · 3D",
-        label: "WB-07 — Eindgame: Woning compleet installeren (3D)",
-        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/eindgame.html",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/eindgame.html" title="MonteurPro Eindgame WB-07 — Woning compleet installeren (3D)" width="100%" height="900" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allowfullscreen allow="clipboard-write; fullscreen"></iframe>'
-      },
-      {
-        id: "wb01",
-        badge: "MBO 2 · 3D",
-        label: "WB-01 — HR-combiketel aansluiten & opleveren",
-        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb01",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/?klus=wb01" title="MonteurPro — WB-01 HR-combiketel aansluiten & veilig opleveren" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
-      },
-      {
-        id: "wb02",
-        badge: "MBO 3 · 3D",
-        label: "WB-02 — CV-druk valt weg & overstort lekt",
-        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb02",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/?klus=wb02" title="MonteurPro — WB-02 CV-druk valt steeds weg & overstort lekt" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
-      },
-      {
-        id: "wb03",
-        badge: "MBO 2–3 · 3D",
-        label: "WB-03 — Drinkwater & binnenriolering badkamer",
-        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb03",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/?klus=wb03" title="MonteurPro — WB-03 Drinkwater & binnenriolering badkamer" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
-      },
-      {
-        id: "wb04",
-        badge: "MBO 3 · 3D",
-        label: "WB-04 — Rioollucht & lauw koudwater in badkamer",
-        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb04",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/?klus=wb04" title="MonteurPro — WB-04 Rioollucht in badkamer & koud water wordt lauw" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
-      },
-      {
-        id: "wb05",
-        badge: "MBO 3–4 · 3D",
-        label: "WB-05 — Hybride warmtepomp & vloerverwarming",
-        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb05",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/?klus=wb05" title="MonteurPro — WB-05 Hybride warmtepomp & vloerverwarming" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
-      },
-      {
-        id: "wb06",
-        badge: "MBO 4 · 3D",
-        label: "WB-06 — Eindproef Meester-Monteur: Sportkantine",
-        playUrl: "https://meuwsene-rocva.github.io/Installatiegame/?klus=wb06",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/Installatiegame/?klus=wb06" title="MonteurPro — WB-06 Eindproef Meester-Monteur: Sportkantine" width="100%" height="820" style="border: 1px solid #d5dde8; border-radius: 10px; max-width: 100%;" loading="lazy" allow="clipboard-write"></iframe>'
-      }
-    ]
-  },
-
-  {
     id: "smarthome-builder",
     title: "Smarthome Builder",
     category: "techniek-elektro",
@@ -346,12 +362,76 @@ window.GAMES_CATALOG = [
       },
       {
         id: "game-06",
-        isNew: true,
-        badge: "Nieuw · Studio",
+        badge: "Studio",
         label: "Game 06 — Eigen Smarthome Ontwerpstudio",
         playUrl: "https://meuwsene-rocva.github.io/Smarthome-Builder/games/ontwerpstudio.html",
         embedCode:
           '<iframe src="https://meuwsene-rocva.github.io/Smarthome-Builder/games/ontwerpstudio.html?embed=1" title="MBO College Westpoort — Game 06 — Ontwerpstudio: Kies Je Woning & Maak Alles Smart" width="100%" height="940" style="border: 1px solid #C8C1B2; border-radius: 10px; max-width: 100%;" loading="lazy" allow="fullscreen; clipboard-write"></iframe>'
+      }
+    ]
+  },
+
+  {
+    id: "meterkast-veiligheid",
+    title: "Meterkast Veiligheidstraining (NEN 3140)",
+    category: "techniek-elektro",
+    categoryLabel: "Elektro · Veiligheid",
+    college: "MBO College Westpoort · Elektrotechniek",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 2–4",
+    image: "assets/images/meterkast-nen3140.webp",
+    imageAlt: "Illustratie van een geopende Nederlandse meterkast met DIN-rail automaten, aardlekschakelaar, rood LOTO-slot, veiligheidshandschoenen en Duspol-spanningstester",
+    description:
+      "Complete 4-in-1 praktijktraining veilig werken in de meterkast met echte openstaande groepenkast, keukenmuur met stopcontacten, DIN-rail ALS/B16, 2-polige Duspol en certificaat.",
+    features: [
+      "🦺 4-in-1 NEN 3140 Training",
+      "🔒 LOTO, Duspol & 30mA ALS",
+      "🎓 Praktijkexamen & Certificaat"
+    ],
+    teacherTip:
+      "Plaats de volledige training als leerpad óf kies één losse module (bijv. alleen de 5 Gouden Regels of het Praktijkexamen). In Canvas worden de footer en navigatie naar andere modules automatisch verborgen.",
+    keywords: "meterkast nen 3140 nen 1010 veiligheid spanningsloos werken loto duspol aardlekschakelaar 30ma overbelasting b16 gevaren opsporen praktijkexamen noodsituaties groepenkast din-rail",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        badge: "4-in-1",
+        label: "Volledige Meterkast Veiligheidstraining (4 modules)",
+        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/meterkast-veiligheidstraining.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/meterkast-veiligheidstraining.html?embed=true" width="100%" height="780" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Meterkast Veiligheidstraining (Alle 4 Modules)"></iframe>'
+      },
+      {
+        id: "module-1",
+        badge: "Module 1",
+        label: "De 5 Gouden Regels (Spanningsloos, LOTO & Duspol)",
+        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-1-nen3140-stappenplan.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/veiligheid-1-nen3140-stappenplan.html?embed=true" width="100%" height="760" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Module 1: NEN 3140 Veilig Spanningsloos Werken"></iframe>'
+      },
+      {
+        id: "module-2",
+        badge: "Module 2",
+        label: "Gevaren in de Meterkast Opsporen (6 NEN-gebreken)",
+        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-2-gevaren-opsporen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/veiligheid-2-gevaren-opsporen.html?embed=true" width="100%" height="760" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Module 2: Gevaren in de Meterkast Opsporen"></iframe>'
+      },
+      {
+        id: "module-3",
+        badge: "Module 3",
+        label: "Aardlekschakelaar (30mA) & Overbelasting (B16)",
+        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-3-aardlek-overbelasting.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/veiligheid-3-aardlek-overbelasting.html?embed=true" width="100%" height="760" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Module 3: Aardlekschakelaar en Overbelasting"></iframe>'
+      },
+      {
+        id: "module-4",
+        badge: "Module 4",
+        label: "Praktijkexamen Noodsituaties & Storingen (NEN 3140)",
+        playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-4-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Elektrogame/veiligheid-4-praktijkexamen.html?embed=true" width="100%" height="760" style="border: 1px solid #e2e8f0; border-radius: 12px; background: #F4F5F7;" loading="lazy" allow="fullscreen" title="MBO College Westpoort - Module 4: Praktijkexamen Meterkast"></iframe>'
       }
     ]
   },
@@ -369,19 +449,18 @@ window.GAMES_CATALOG = [
     description:
       "Vernieuwde suite met Live ROCvA Kassapaspoort & Docentenhub: 6 zelfstandige winkel- en kassagames incl. PIN/contactloos, afroming, NIX18/UV-check en Winkel Rush.",
     features: [
-      "🪪 Nieuw · Live Kassapaspoort",
+      "🪪 Live Kassapaspoort",
       "🛒 6 games + Docentenhub",
       "📱 Touch, WASD & Mobiel"
     ],
     teacherTip:
-      "Het vernieuwde keuzeportaal bevat nu een Live ROCvA Kassapaspoort én een Docentenhub. Elke Canvas-embed bevat onderaan een link zodat studenten op mobiel/iPad beeldvullend kunnen spelen.",
+      "Het vernieuwde keuzeportaal bevat een Live ROCvA Kassapaspoort én een Docentenhub. Elke Canvas-embed bevat onderaan een link zodat studenten op mobiel/iPad beeldvullend kunnen spelen.",
     keywords: "kassa kassatrainer kassapaspoort retail winkel wisselgeld doortellen aanslaan kortingen nix18 id controle vals geld uv kasopmaak z-rapport afroming winkelrush supermarkt pin contactloos",
     modules: [
       {
         id: "all",
         isHub: true,
-        isNew: true,
-        badge: "Vernieuwd",
+        badge: "Keuzeportaal",
         label: "Keuzeportaal & Live Kassapaspoort (Alle games)",
         playUrl: "https://meuwsene-rocva.github.io/Kassatrainer/",
         embedCode:
@@ -449,21 +528,20 @@ window.GAMES_CATALOG = [
     image: "assets/images/boekhoud-sorteerder.webp",
     imageAlt: "Illustratie van vallende facturen, kassabonnen en bankafschriften die in gekleurde boekhoudmappen worden gesorteerd",
     description:
-      "Vernieuwd in Administratiekantoor Westpoort-stijl met 8 realistische documentvormen, 3D-ordners, multi-touch slepen én Klassiek, Tijdrace en Duo-battle op het digibord.",
+      "In Administratiekantoor Westpoort-stijl met 8 realistische documentvormen, 3D-ordners, multi-touch slepen én Klassiek, Tijdrace en Duo-battle op het digibord.",
     features: [
-      "✨ Vernieuwd · 3D-ordners & Drag-and-Drop",
+      "✨ 3D-ordners & Drag-and-Drop",
       "⚔️ Klassiek, Tijdrace & Duo",
       "⚙️ Docentmenu"
     ],
     teacherTip:
-      "Open op het digibord de directe speellink en druk op F11 voor volledig scherm. Studenten kunnen op touchscreens documenten nu ook direct met hun vingers in de 3D-ordners slepen.",
+      "Open op het digibord de directe speellink en druk op F11 voor volledig scherm. Studenten kunnen op touchscreens documenten direct met hun vingers in de 3D-ordners slepen.",
     keywords: "retail boekhouden administratie documentsoorteerder factuur inkoop verkoop kas bank memoriaal dagboek smartboard digibord duo battle 3d ordners drag drop",
     modules: [
       {
         id: "canvas-default",
         isHub: true,
-        isNew: true,
-        badge: "Vernieuwd · 16:9",
+        badge: "Aanbevolen · 16:9",
         label: "Boekhoud Sorteerder PRO — Meeschalend 16:9",
         playUrl: "https://meuwsene-rocva.github.io/Retailgame/",
         embedCode:
@@ -483,7 +561,7 @@ window.GAMES_CATALOG = [
   {
     id: "robotica-go2",
     title: "Robotica Westpoort — Oefengames",
-    category: "robotica",
+    category: "engineering",
     categoryLabel: "Robotica",
     college: "MBO College Westpoort · Robotica",
     collegeLogo: "assets/badge-westpoort.webp",
@@ -491,9 +569,9 @@ window.GAMES_CATALOG = [
     image: "assets/images/robotica-go2.webp",
     imageAlt: "Illustratie van een viervoetige robothond op een veilige oefenmat met afstandsbediening, accu en groen veiligheidslicht",
     description:
-      "2D-veiligheidsoefeningen voor Module 1 Behendigheidstraining: nieuw in v0.4 met realistische Unitree Go2-renders, vernieuwde accu en interactieve afstandsbediening.",
+      "2D-veiligheidsoefeningen voor Module 1 Behendigheidstraining: in v0.4 met realistische Unitree Go2-renders, vernieuwde accu en interactieve afstandsbediening.",
     features: [
-      "🤖 Nieuw · Go2 v0.4 Realistische Renders",
+      "🤖 Go2 v0.4 Realistische Renders",
       "🛡️ Veiligheidsprocedure",
       "🔒 100% AVG-proof"
     ],
@@ -504,8 +582,7 @@ window.GAMES_CATALOG = [
       {
         id: "og01-v04",
         isHub: true,
-        isNew: true,
-        badge: "Nieuw · v0.4",
+        badge: "v0.4 · Nieuwste",
         label: "OG-01 Go2 Hal-Game v0.4 (Realistische renders)",
         playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.4/",
         embedCode:
@@ -542,20 +619,19 @@ window.GAMES_CATALOG = [
     image: "assets/images/travel-game.webp",
     imageAlt: "Illustratie van een wereldbol met trein-, fiets- en vliegroutes, rode reiskoffer, duurzaamheidsmeter en reispaspoort",
     description:
-      "Grote v4-upgrade: 24 bestemmingen met Stempelboek, live meter-preview, Klimaatcoach, 26 quizvragen, Docent Code-checker én 3 nieuwe Balie-opdrachten voor klantadvies.",
+      "Versie 4 met 24 bestemmingen, Stempelboek, live meter-preview, Klimaatcoach, 26 quizvragen, Docent Code-checker én 3 Balie-opdrachten voor realistisch klantadvies.",
     features: [
       "✨ v4 · Klimaatcoach & Code-checker",
-      "🛎️ 3 nieuwe Balie-opdrachten",
+      "🛎️ 3 Balie-opdrachten",
       "🌍 24 bestemmingen · Solo & 2-Teams"
     ],
     teacherTip:
-      "Nieuw in v4: kies een van de 3 Balie-opdrachten (klantadvies aan het reisbureau) of controleer ingeleverde studentcodes via de ingebouwde Code-checker onder 'Canvas / Info'.",
+      "Kies een van de 3 Balie-opdrachten (klantadvies aan het reisbureau) of controleer ingeleverde studentcodes via de ingebouwde Code-checker onder 'Canvas / Info'.",
     keywords: "travel toerisme luchthaven airport duurzaamheid co2 budget reisbureau bestemmingen klimaatquiz klimaatcoach balie opdrachten jong gezin zakenreiziger backpacker gamechangers paspoort stempelboek code-checker",
     modules: [
       {
         id: "all",
         isHub: true,
-        isNew: true,
         badge: "v4 · Standaard",
         label: "Volledige game v4 — Solo & 2-Teams (24 bestemmingen)",
         playUrl: "https://meuwsene-rocva.github.io/Travelgame/",
@@ -572,8 +648,7 @@ window.GAMES_CATALOG = [
       },
       {
         id: "balie-family",
-        isNew: true,
-        badge: "Nieuw · Balie",
+        badge: "Balie",
         label: "Balie-opdracht — Klantadvies: Jong Gezin",
         playUrl: "https://meuwsene-rocva.github.io/Travelgame/?mode=solo&mission=client_family",
         embedCode:
@@ -581,8 +656,7 @@ window.GAMES_CATALOG = [
       },
       {
         id: "balie-business",
-        isNew: true,
-        badge: "Nieuw · Balie",
+        badge: "Balie",
         label: "Balie-opdracht — Klantadvies: Groene Zakenreiziger",
         playUrl: "https://meuwsene-rocva.github.io/Travelgame/?mode=solo&mission=client_business",
         embedCode:
@@ -590,8 +664,7 @@ window.GAMES_CATALOG = [
       },
       {
         id: "balie-backpacker",
-        isNew: true,
-        badge: "Nieuw · Balie",
+        badge: "Balie",
         label: "Balie-opdracht — Klantadvies: Budget-Backpacker",
         playUrl: "https://meuwsene-rocva.github.io/Travelgame/?mode=solo&mission=client_backpacker",
         embedCode:
