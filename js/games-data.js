@@ -747,32 +747,16 @@ window.GAMES_CATALOG = [
     ],
     teacherTip:
       "Gebruik v0.4 voor de nieuwste visuele hal-game met realistische Unitree Go2-renders. Ideaal als voorbereiding in Canvas vóórdat studenten met de echte robot werken.",
-    keywords: "robotica westpoort unitree go2 robothond veilig opstarten afsluiten behendigheidstraining og-01 hal-game v0.4 v0.3",
+    keywords: "robotica westpoort unitree go2 robothond veilig opstarten afsluiten behendigheidstraining og-01 hal-game v0.4",
     modules: [
       {
         id: "og01-v04",
         isHub: true,
-        badge: "v0.4 · Nieuwste",
+        badge: "Nieuwste versie · v0.4",
         label: "OG-01 Go2 Hal-Game v0.4 (Realistische renders)",
         playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.4/",
         embedCode:
           '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.4/" title="Robotica Westpoort — Go2 veilig opstarten en afsluiten (v0.4)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
-      },
-      {
-        id: "og01-v03",
-        badge: "v0.3 Hal-game",
-        label: "OG-01 Go2 Hal-Game v0.3 (Geïllustreerd)",
-        playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.3/",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.3/" title="Robotica Westpoort — Go2 veilig opstarten en afsluiten (v0.3)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
-      },
-      {
-        id: "og01-v01",
-        badge: "v0.1 Basis",
-        label: "OG-01 Go2 Volgorde-oefening (Klassiek)",
-        playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.1/",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.1/" title="Robotica Westpoort — Go2 veilig opstarten en afsluiten (v0.1)" width="100%" height="760" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
       }
     ]
   },

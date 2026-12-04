@@ -6,13 +6,13 @@ Live URL: **https://meuwsene-rocva.github.io/GamesDashboard/**
 
 ## Functies voor Docenten
 
-- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle 78 onderwijsgames en oefeningen direct zichtbaar en aanklikbaar** zijn.
+- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle 76 onderwijsgames en oefeningen direct zichtbaar en aanklikbaar** zijn.
 - **Direct voorbeeld spelen per game** in de ingebouwde speler — met klikbare tab-balk om direct tussen alle games binnen een tegel te wisselen, een **Herlaad**-knop én **Volledig scherm** voor op het digibord.
 - **1-klik `Link` & `Canvas` achter élke onderwijsgame** voor directe speellinks en kant-en-klare Canvas `<iframe>` embed-codes.
 - **Visuele Canvas-hulp** die docenten in 3 stappen (inclusief visuele weergave van het `</>` icoon in de Canvas-editor) laat zien hoe ze een game in hun lesmodule plakken.
 - **Filteren, zoeken & teamlinks delen**: zoek direct (sneltoets `/`) of deel een voorgefilterde link met collega's, zoals `?vak=mobiliteit`, `?vak=engineering`, `?vak=retail` of `?vak=installatie`.
 
-## Opgenomen Onderwijsgames (11 Tegels · 78 Direct Aanklikbare Onderdelen)
+## Opgenomen Onderwijsgames (11 Tegels · 76 Direct Aanklikbare Onderdelen)
 
 | Game-tegel | Vakgebied / College | Aanklikbare Onderdelen | Live URL |
 | :--- | :--- | :--- | :--- |
@@ -25,7 +25,7 @@ Live URL: **https://meuwsene-rocva.github.io/GamesDashboard/**
 | **Meterkast Veiligheidstraining (NEN 3140)** | MBO College Westpoort · Elektrotechniek | 4-in-1 training + 4 losse modules (5 Gouden Regels, Gevaren, 30mA ALS/B16, Praktijkexamen) | <https://meuwsene-rocva.github.io/Elektrogame/meterkast-veiligheidstraining.html> |
 | **Retail & Kassa Games PRO** | ROC van Amsterdam · Retail & Ondernemerschap | Keuzeportaal & Live Kassapaspoort + 6 winkel- & kassagames | <https://meuwsene-rocva.github.io/Kassatrainer/> |
 | **Boekhoud Sorteerder PRO** | MBO College Westpoort · Retail & Administratie | Administratiekantoor Westpoort 3D-stijl (16:9 & Canvas 760px) | <https://meuwsene-rocva.github.io/Retailgame/> |
-| **Robotica Westpoort — Oefengames** | MBO College Westpoort · Robotica | `OG-01` Go2 Hal-Game `v0.4` (realistische renders), `v0.3` & `v0.1` | <https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.4/> |
+| **Robotica Westpoort — Oefengames** | MBO College Westpoort · Robotica | `OG-01` Go2 Hal-Game `v0.4` (realistische renders, nieuwste versie) | <https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.4/> |
 | **Reisbureau van de Toekomst (v4)** | MBO College Airport · Travel & Hospitality | Volledige v4-game, 2-Teams, 3 Balie-opdrachten, 6 missies, klassieke 6-set & 3 regio-kaarten | <https://meuwsene-rocva.github.io/Travelgame/> |
 
 ---
