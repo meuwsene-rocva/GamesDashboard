@@ -6,16 +6,229 @@
  */
 
 window.GAME_CATEGORIES = [
-  { id: "all", label: "Alle games" },
-  { id: "mobiliteit", label: "Mobiliteit & Schade" },
+  { id: "all", label: "Alle" },
+  { id: "mobiliteit", label: "Mobiliteit" },
+  { id: "installatie", label: "Bouw & Installatie" },
   { id: "techniek-elektro", label: "Elektro & Smart" },
   { id: "engineering", label: "Engineering & Robotica" },
-  { id: "installatie", label: "Installatie" },
+  { id: "cyber-ict", label: "Cyber & ICT" },
   { id: "retail", label: "Retail" },
   { id: "travel", label: "Travel" }
 ];
 
 window.GAMES_CATALOG = [
+  {
+    id: "schilderen-2019",
+    title: "Schilderen — 9 Werkprocessen (KD 23236)",
+    category: "installatie",
+    categoryLabel: "Schilderen",
+    college: "MBO College Westpoort · Bouw & Afbouw",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 2–3",
+    image: "assets/images/schilderen-2019.webp",
+    imageAlt: "Illustratie van een schilderwerkplaats met houten kozijn, schilderstape, verfkwast, verfroller, verfblik, schuurblok en kleurenwaaier",
+    description:
+      "Alle 9 werkprocessen uit KD Schilderen 2019 (4 Basisdeel MBO 2–3 + 5 Profieldeel Gezel MBO 3): voorbereiden, ondergronden, uitvoeren, opleveren, projectleiding en begeleiden met PDF-certificaat.",
+    features: [
+      "🖌️ Nieuw · 9 werkprocessen",
+      "🏗️ Basis (Niv 2–3) & Gezel (Niv 3)",
+      "🎓 PDF-certificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Elk van de 9 werkprocessen is als losse, vergrendelde Canvas-oefening in te sluiten (?embed=true). Bij ≥ 80% vullen studenten hun naam in en slaan ze direct een PDF-certificaat op voor Canvas.",
+    keywords: "schilderen schilder gezel kd 23236 voorbereiden ondergronden uitvoeren opleveren project aansturen leerlingen begeleiden kwaliteit voortgang bouw afbouw verf kwast roller",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        label: "Keuzemenu — Alle 9 werkprocessen Schilderen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Schilderen_2019/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Schilderen_2019/index.html?embed=true" width="100%" height="900" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen title="Totaalbestand — Keuzemenu alle 9 werkprocessen"></iframe>'
+      },
+      {
+        id: "b1-k1-w1",
+        isNew: true,
+        badge: "Basis · W1",
+        label: "B1-K1-W1 — Bereidt werkzaamheden voor",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Schilderen_2019/b1-k1-w1-voorbereiden.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Schilderen_2019/b1-k1-w1-voorbereiden.html?embed=true" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen title="B1-K1-W1 — Bereidt werkzaamheden voor"></iframe>'
+      },
+      {
+        id: "b1-k1-w2",
+        isNew: true,
+        badge: "Basis · W2",
+        label: "B1-K1-W2 — Bereidt ondergronden voor",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Schilderen_2019/b1-k1-w2-ondergronden.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Schilderen_2019/b1-k1-w2-ondergronden.html?embed=true" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen title="B1-K1-W2 — Bereidt ondergronden voor"></iframe>'
+      },
+      {
+        id: "b1-k1-w3",
+        isNew: true,
+        badge: "Basis · W3",
+        label: "B1-K1-W3 — Voert werkzaamheden uit",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Schilderen_2019/b1-k1-w3-uitvoeren.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Schilderen_2019/b1-k1-w3-uitvoeren.html?embed=true" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen title="B1-K1-W3 — Voert werkzaamheden uit"></iframe>'
+      },
+      {
+        id: "b1-k1-w4",
+        isNew: true,
+        badge: "Basis · W4",
+        label: "B1-K1-W4 — Levert werkzaamheden op",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Schilderen_2019/b1-k1-w4-opleveren.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Schilderen_2019/b1-k1-w4-opleveren.html?embed=true" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen title="B1-K1-W4 — Levert werkzaamheden op"></iframe>'
+      },
+      {
+        id: "p2-k1-w1",
+        isNew: true,
+        badge: "Gezel · W1",
+        label: "P2-K1-W1 — Bereidt project voor (MBO 3)",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Schilderen_2019/p2-k1-w1-project-voorbereiden.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Schilderen_2019/p2-k1-w1-project-voorbereiden.html?embed=true" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen title="P2-K1-W1 — Bereidt project voor"></iframe>'
+      },
+      {
+        id: "p2-k1-w2",
+        isNew: true,
+        badge: "Gezel · W2",
+        label: "P2-K1-W2 — Stuurt medewerker(s) aan (MBO 3)",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Schilderen_2019/p2-k1-w2-medewerkers-aansturen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Schilderen_2019/p2-k1-w2-medewerkers-aansturen.html?embed=true" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen title="P2-K1-W2 — Stuurt medewerker(s) aan"></iframe>'
+      },
+      {
+        id: "p2-k1-w3",
+        isNew: true,
+        badge: "Gezel · W3",
+        label: "P2-K1-W3 — Begeleidt leerlingen/nieuwe medewerkers",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Schilderen_2019/p2-k1-w3-leerlingen-begeleiden.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Schilderen_2019/p2-k1-w3-leerlingen-begeleiden.html?embed=true" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen title="P2-K1-W3 — Begeleidt leerlingen/nieuwe medewerkers"></iframe>'
+      },
+      {
+        id: "p2-k1-w4",
+        isNew: true,
+        badge: "Gezel · W4",
+        label: "P2-K1-W4 — Bewaakt kwaliteit en voortgang project",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Schilderen_2019/p2-k1-w4-kwaliteit-voortgang.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Schilderen_2019/p2-k1-w4-kwaliteit-voortgang.html?embed=true" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen title="P2-K1-W4 — Bewaakt kwaliteit en voortgang project"></iframe>'
+      },
+      {
+        id: "p2-k1-w5",
+        isNew: true,
+        badge: "Gezel · W5",
+        label: "P2-K1-W5 — Levert project op (MBO 3)",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Schilderen_2019/p2-k1-w5-project-opleveren.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Schilderen_2019/p2-k1-w5-project-opleveren.html?embed=true" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen title="P2-K1-W5 — Levert project op"></iframe>'
+      }
+    ]
+  },
+
+  {
+    id: "voertuigen-onderhoud",
+    title: "Oefenwerkplaats Onderhoud — Voertuigen",
+    category: "mobiliteit",
+    categoryLabel: "Voertuigentechniek",
+    college: "MBO College Westpoort · Mobiliteit",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 2",
+    image: "assets/images/voertuigen-onderhoud.webp",
+    imageAlt: "Illustratie van een autowerkplaats met auto op tweekoloms hefbrug, los wiel met profieldieptemeter en momentsleutel, remschijf, open motorkap met multimeter en rode gereedschapskar",
+    description:
+      "7 praktijkgerichte micro-oefeningen voor Basistechnicus Voertuigen & Mobiele Werktuigen (KD 23441 · C0229): wielwissel, banden, vloeistoffen, laadsysteem, remmen en praktijkexamen.",
+    features: [
+      "🔧 Nieuw · 7 werkplaatsoefeningen",
+      "🛞 Banden, Remmen & Multimeter",
+      "🎓 Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 7 losse oefeningen zijn vergrendeld met ?embed=true voor gerichte inzet per lesweek. In Oefening 7 (praktijkexamen) ontvangen studenten vanaf 80% een printbaar A4 PDF-certificaat voor Canvas.",
+    keywords: "basistechnicus voertuigen mobiele werktuigen onderhoud kd 23441 c0229 mobiliteit wiel wisselen bandencheck band proppen vloeistoffen olie laadsysteem multimeter accu dynamo remblokken remschijf praktijkexamen werkorder",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        label: "Keuzemenu — Oefenwerkplaats Onderhoud (7 oefeningen)",
+        playUrl: "https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/index.html?embed=true" title="Totaalbestand – Oefenwerkplaats Onderhoud (keuzemenu)" width="100%" height="900" style="border:0; max-width:100%; border-radius:12px;" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "Oefening 1",
+        label: "Oefening 1 — Veilig een wiel wisselen",
+        playUrl: "https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-1-wielwissel.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-1-wielwissel.html?embed=true" title="Oefening 1 – Veilig een wiel wisselen" width="100%" height="900" style="border:0; max-width:100%; border-radius:12px;" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "Oefening 2",
+        label: "Oefening 2 — Bandencheck: meten & beslissen",
+        playUrl: "https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-2-bandencheck.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-2-bandencheck.html?embed=true" title="Oefening 2 – Bandencheck: meten & beslissen" width="100%" height="900" style="border:0; max-width:100%; border-radius:12px;" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "Oefening 3",
+        label: "Oefening 3 — Band repareren: noodprop & combi-reparatie",
+        playUrl: "https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-3-band-proppen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-3-band-proppen.html?embed=true" title="Oefening 3 – Band repareren: noodprop & combi-reparatie" width="100%" height="900" style="border:0; max-width:100%; border-radius:12px;" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "Oefening 4",
+        label: "Oefening 4 — Vloeistoffencheck onder de motorkap",
+        playUrl: "https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-4-vloeistoffen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-4-vloeistoffen.html?embed=true" title="Oefening 4 – Vloeistoffencheck onder de motorkap" width="100%" height="900" style="border:0; max-width:100%; border-radius:12px;" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Oefening 5",
+        label: "Oefening 5 — Laadsysteem meten met de multimeter",
+        playUrl: "https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-5-laadsysteem.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-5-laadsysteem.html?embed=true" title="Oefening 5 – Laadsysteem meten met de multimeter" width="100%" height="900" style="border:0; max-width:100%; border-radius:12px;" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Oefening 6",
+        label: "Oefening 6 — Remblokken vervangen & remschijf meten",
+        playUrl: "https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-6-remmen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-6-remmen.html?embed=true" title="Oefening 6 – Remblokken vervangen & remschijf meten" width="100%" height="900" style="border:0; max-width:100%; border-radius:12px;" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-7",
+        isNew: true,
+        badge: "Examen",
+        label: "Oefening 7 — Praktijkexamen: inspectieronde + werkorder",
+        playUrl: "https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-7-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/oefening-7-praktijkexamen.html?embed=true" title="Oefening 7 – Praktijkexamen: inspectieronde + werkorder" width="100%" height="1000" style="border:0; max-width:100%; border-radius:12px;" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>'
+      }
+    ]
+  },
+
   {
     id: "autospuiten",
     title: "Autospuiten — Micro-Oefeningen",
@@ -739,24 +952,258 @@ window.GAMES_CATALOG = [
     image: "assets/images/robotica-go2.webp",
     imageAlt: "Illustratie van een viervoetige robothond op een veilige oefenmat met afstandsbediening, accu en groen veiligheidslicht",
     description:
-      "2D-veiligheidsoefeningen voor Module 1 Behendigheidstraining: in v0.4 met realistische Unitree Go2-renders, vernieuwde accu en interactieve afstandsbediening.",
+      "Interactieve 3D-veiligheidsoefeningen voor Unitree Go2 (v0.7: alle objecten in 3D met vernieuwde accuschacht) én nieuw: OG-02 Unitree G1 veilig opstarten en afsluiten in de gantry (v0.7).",
     features: [
-      "🤖 Go2 v0.4 Realistische Renders",
-      "🛡️ Veiligheidsprocedure",
+      "🤖 Go2 v0.7 (3D) · Nieuwste",
+      "🦾 Nieuw · G1 Gantry v0.7",
       "🔒 100% AVG-proof"
     ],
     teacherTip:
-      "Gebruik v0.4 voor de nieuwste visuele hal-game met realistische Unitree Go2-renders. Ideaal als voorbereiding in Canvas vóórdat studenten met de echte robot werken.",
-    keywords: "robotica westpoort unitree go2 robothond veilig opstarten afsluiten behendigheidstraining og-01 hal-game v0.4",
+      "Alleen de nieuwste studentversies (v0.7) van Go2 en G1 staan hier klaar — ideaal als voorbereiding in Canvas vóórdat studenten in de hal met de echte robots werken.",
+    keywords: "robotica westpoort unitree go2 g1 humanoid gantry robothond veilig opstarten afsluiten behendigheidstraining og-01 og-02 hal-game v0.7 3d",
     modules: [
       {
-        id: "og01-v04",
+        id: "og01-v07",
         isHub: true,
-        badge: "Nieuwste versie · v0.4",
-        label: "OG-01 Go2 Hal-Game v0.4 (Realistische renders)",
-        playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.4/",
+        isNew: true,
+        badge: "Nieuwste · v0.7",
+        label: "OG-01 Go2 Hal-Game v0.7 (Volledig 3D)",
+        playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.7/",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.4/" title="Robotica Westpoort — Go2 veilig opstarten en afsluiten (v0.4)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.7/" title="Robotica Westpoort — Go2 veilig opstarten en afsluiten (v0.7)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
+      },
+      {
+        id: "og02-g1-v07",
+        isNew: true,
+        badge: "Nieuw · v0.7",
+        label: "OG-02 G1 Gantry-Game v0.7 (Veilig opstarten & afsluiten)",
+        playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/g1-opstarten/v0.7/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/g1-opstarten/v0.7/" title="Robotica Westpoort — OG-02 G1 veilig opstarten en afsluiten in de gantry (v0.7)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
+      }
+    ]
+  },
+
+  {
+    id: "cyber-awareness",
+    title: "Cyber Awareness MBO (20 Praktijkgames)",
+    category: "cyber-ict",
+    categoryLabel: "Cybersecurity",
+    college: "MBO College Westpoort · Burgerschap & ICT",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 1–4",
+    wideTile: true,
+    image: "assets/images/cyber-awareness.webp",
+    imageAlt: "Illustratie van een MBO-werkplek met laptop, smartphone, rood beveiligingsschild met hangslot, geblokkeerde phishing-envelop en 2FA-sleutel",
+    description:
+      "5-weekse praktijkmodule op 4 MBO-niveaus (Entree t/m Middenkader): phishing & AI, 2FA/KopieID, fraude & deepfakes, ransomware/BYOD en praktijkexamen met ROCvA-certificaat & docenten-codechecker.",
+    features: [
+      "🛡️ Nieuw · 20 games (Niv 1–4)",
+      "🔍 Docentenportaal & Code-Checker",
+      "🎓 ROCvA Certificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Elke losse game (Week 1 t/m 5 × Niveau 1 t/m 4) ondersteunt ?embed=true voor Canvas. Studenten ontvangen vanaf 80% een certificaat met verificatiecode die je in 2 seconden controleert via het Docentenportaal.",
+    keywords: "cyber awareness cybersecurity phishing smishing quishing deepfake ai 2fa kopieid wachtwoord geldezel crypto ransomware byod soc avg 72u praktijkexamen burgerschap k0022 k0023 niveau 1 2 3 4 docent code-checker",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Portaal",
+        label: "Studentenportaal & Voortgangspaspoort (Alle 20 games)",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/index.html?embed=true" title="Cyber Awareness MBO — Studentenportaal (MBO College Westpoort)" width="100%" height="900" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "docent",
+        isNew: true,
+        badge: "Docent",
+        label: "Docentenportaal & Verificatiecode-Checker",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/docent.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/docent.html?embed=true" title="Cyber Awareness MBO — Docentenportaal & Code-Checker" width="100%" height="900" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n1-w1",
+        isNew: true,
+        badge: "Niv 1 · W1",
+        label: "Niv 1 W1 — Berichten-Check: Nep of Echt?",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n1-w1-phishing.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n1-w1-phishing.html?embed=true" title="Cyber Awareness Niv 1 W1 — Berichten-Check: Nep of Echt?" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n1-w2",
+        isNew: true,
+        badge: "Niv 1 · W2",
+        label: "Niv 1 W2 — Wachtwoord-Kluis & School-PC Veilig",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n1-w2-accounts.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n1-w2-accounts.html?embed=true" title="Cyber Awareness Niv 1 W2 — Wachtwoord-Kluis & School-PC Veilig" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n1-w3",
+        isNew: true,
+        badge: "Niv 1 · W3",
+        label: "Niv 1 W3 — Niet Gebeld = Geen Geld & Veilige Deal",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n1-w3-fraude-ai.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n1-w3-fraude-ai.html?embed=true" title="Cyber Awareness Niv 1 W3 — Niet Gebeld = Geen Geld & Veilige Deal" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n1-w4",
+        isNew: true,
+        badge: "Niv 1 · W4",
+        label: "Niv 1 W4 — Veilige Werkplek, Wifi & Updates",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n1-w4-ransomware-netwerk.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n1-w4-ransomware-netwerk.html?embed=true" title="Cyber Awareness Niv 1 W4 — Veilige Werkplek, Wifi & Updates" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n1-w5",
+        isNew: true,
+        badge: "Niv 1 · Examen",
+        label: "Niv 1 W5 — Hulp-Balie & Praktijkexamen",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n1-w5-crisis-examen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n1-w5-crisis-examen.html?embed=true" title="Cyber Awareness Niv 1 W5 — Hulp-Balie & Praktijkexamen" width="100%" height="880" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n2-w1",
+        isNew: true,
+        badge: "Niv 2 · W1",
+        label: "Niv 2 W1 — Phishing, Smishing & QR-Inspector",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n2-w1-phishing.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n2-w1-phishing.html?embed=true" title="Cyber Awareness Niv 2 W1 — Phishing, Smishing & QR-Inspector" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n2-w2",
+        isNew: true,
+        badge: "Niv 2 · W2",
+        label: "Niv 2 W2 — Kraak-Lab, 2FA & KopieID-Werkbank",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n2-w2-accounts.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n2-w2-accounts.html?embed=true" title="Cyber Awareness Niv 2 W2 — Kraak-Lab, 2FA & KopieID-Werkbank" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n2-w3",
+        isNew: true,
+        badge: "Niv 2 · W3",
+        label: "Niv 2 W3 — Smartphone-, Webshop- & Geldezel-Check",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n2-w3-fraude-ai.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n2-w3-fraude-ai.html?embed=true" title="Cyber Awareness Niv 2 W3 — Smartphone-, Webshop- & Geldezel-Check" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n2-w4",
+        isNew: true,
+        badge: "Niv 2 · W4",
+        label: "Niv 2 W4 — Winkel- & Stage-Crisis: Stekker Eruit & Back-up",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n2-w4-ransomware-netwerk.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n2-w4-ransomware-netwerk.html?embed=true" title="Cyber Awareness Niv 2 W4 — Winkel- & Stage-Crisis: Stekker Eruit & Back-up" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n2-w5",
+        isNew: true,
+        badge: "Niv 2 · Examen",
+        label: "Niv 2 W5 — Cyber Response Desk & Praktijkexamen",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n2-w5-crisis-examen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n2-w5-crisis-examen.html?embed=true" title="Cyber Awareness Niv 2 W5 — Cyber Response Desk & Praktijkexamen" width="100%" height="880" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n3-w1",
+        isNew: true,
+        badge: "Niv 3 · W1",
+        label: "Niv 3 W1 — AI-Phishing & Stage-Balie Detective",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n3-w1-phishing.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n3-w1-phishing.html?embed=true" title="Cyber Awareness Niv 3 W1 — AI-Phishing & Stage-Balie Detective" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n3-w2",
+        isNew: true,
+        badge: "Niv 3 · W2",
+        label: "Niv 3 W2 — Account-Herstel, 2FA & KopieID BPV",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n3-w2-accounts.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n3-w2-accounts.html?embed=true" title="Cyber Awareness Niv 3 W2 — Account-Herstel, 2FA & KopieID BPV" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n3-w3",
+        isNew: true,
+        badge: "Niv 3 · W3",
+        label: "Niv 3 W3 — Voice-Cloning, Nepbaan & Crypto-Scanner",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n3-w3-fraude-ai.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n3-w3-fraude-ai.html?embed=true" title="Cyber Awareness Niv 3 W3 — Voice-Cloning, Nepbaan & Crypto-Scanner" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n3-w4",
+        isNew: true,
+        badge: "Niv 3 · W4",
+        label: "Niv 3 W4 — BYOD-Werkplek, Patch-Lab & Isolatie",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n3-w4-ransomware-netwerk.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n3-w4-ransomware-netwerk.html?embed=true" title="Cyber Awareness Niv 3 W4 — BYOD-Werkplek, Patch-Lab & Ransomware-Isolatie" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n3-w5",
+        isNew: true,
+        badge: "Niv 3 · Examen",
+        label: "Niv 3 W5 — Cyber Response Desk, Welzijn & Examen",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n3-w5-crisis-examen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n3-w5-crisis-examen.html?embed=true" title="Cyber Awareness Niv 3 W5 — Cyber Response Desk, Welzijn & Praktijkexamen" width="100%" height="880" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n4-w1",
+        isNew: true,
+        badge: "Niv 4 · W1",
+        label: "Niv 4 W1 — E-mailheaders (SPF/DKIM/DMARC) & CEO-Fraude",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n4-w1-phishing.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n4-w1-phishing.html?embed=true" title="Cyber Awareness Niv 4 W1 — E-mailheaders (SPF/DKIM/DMARC) & CEO-Fraude Lab" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n4-w2",
+        isNew: true,
+        badge: "Niv 4 · W2",
+        label: "Niv 4 W2 — IAM-Audit, M365/RDP-Hardening & Least Privilege",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n4-w2-accounts.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n4-w2-accounts.html?embed=true" title="Cyber Awareness Niv 4 W2 — IAM-Audit, M365/RDP-Hardening & Least Privilege" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n4-w3",
+        isNew: true,
+        badge: "Niv 4 · W3",
+        label: "Niv 4 W3 — Deepfake CFO-Call, Address Poisoning & 4-Ogen",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n4-w3-fraude-ai.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n4-w3-fraude-ai.html?embed=true" title="Cyber Awareness Niv 4 W3 — Deepfake CFO-Call, Address Poisoning & 4-Ogen-Protocol" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n4-w4",
+        isNew: true,
+        badge: "Niv 4 · W4",
+        label: "Niv 4 W4 — SOC Netwerk-Segmentatie, Containment & AVG 72u",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n4-w4-ransomware-netwerk.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n4-w4-ransomware-netwerk.html?embed=true" title="Cyber Awareness Niv 4 W4 — SOC Netwerk-Segmentatie, Containment & AVG 72u" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "n4-w5",
+        isNew: true,
+        badge: "Niv 4 · Examen",
+        label: "Niv 4 W5 — SOC Crisis Command, AVG 72u & Praktijkexamen",
+        playUrl: "https://meuwsene-rocva.github.io/Cyber-awareness/games/n4-w5-crisis-examen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Cyber-awareness/games/n4-w5-crisis-examen.html?embed=true" title="Cyber Awareness Niv 4 W5 — SOC Crisis Command, AVG 72u & Praktijkexamen" width="100%" height="880" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
       }
     ]
   },
