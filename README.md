@@ -6,16 +6,18 @@ Live URL: **https://meuwsene-rocva.github.io/GamesDashboard/**
 
 ## Functies voor Docenten
 
-- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle 117 onderwijsgames en oefeningen direct zichtbaar en aanklikbaar** zijn.
+- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle 131 onderwijsgames en oefeningen direct zichtbaar en aanklikbaar** zijn.
 - **Direct voorbeeld spelen per game** in de ingebouwde speler — met klikbare tab-balk om direct tussen alle games binnen een tegel te wisselen, een **Herlaad**-knop én **Volledig scherm** voor op het digibord.
 - **1-klik `Link` & `Canvas` achter élke onderwijsgame** voor directe speellinks en kant-en-klare Canvas `<iframe>` embed-codes.
 - **Visuele Canvas-hulp** die docenten in 3 stappen (inclusief visuele weergave van het `</>` icoon in de Canvas-editor) laat zien hoe ze een game in hun lesmodule plakken.
-- **Filteren, zoeken & teamlinks delen**: zoek direct (sneltoets `/`) of deel een voorgefilterde link met collega's, zoals `?vak=mobiliteit`, `?vak=installatie`, `?vak=cyber-ict` of `?vak=engineering`.
+- **Filteren op vakgebied, kwalificatiedossier (KD) & zoeken**: zoek direct (sneltoets `/`) of deel een voorgefilterde link met collega's, zoals `?kd=23458`, `?vak=mobiliteit`, `?vak=installatie` of `?vak=cyber-ict`.
 
-## Opgenomen Onderwijsgames (14 Tegels · 117 Direct Aanklikbare Onderdelen)
+## Opgenomen Onderwijsgames (16 Tegels · 131 Direct Aanklikbare Onderdelen)
 
 | Game-tegel | Vakgebied / College | Aanklikbare Onderdelen | Live URL |
 | :--- | :--- | :--- | :--- |
+| **Railvervoer — Machinist (KD 23419)** | MBO College Westpoort · Mobiliteit & Rail | Keuzemenu + 6 micro-oefeningen (emplacement, rondgang, koppelen/handwissel, remproef, seinen/ATB/ERTMS & VVRV-examen) | <https://meuwsene-rocva.github.io/Railvervoer/> |
+| **Technisch Tekenen — CAD & BIM (KD 23123)** | MBO College Westpoort · Engineering & Tekenen | Keuzemenu + 6 NEN/ISO-oefeningen (Europese projectie, ISO-passingen, eendraadsschema, BIM W-installatie, BOM & vrijgave) | <https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/> |
 | **Schilderen — 9 Werkprocessen (KD 23236)** | MBO College Westpoort · Bouw & Afbouw | Keuzemenu + 4 Basisdeel (`B1-K1-W1..W4`) + 5 Profieldeel Gezel (`P2-K1-W1..W5`) met PDF-certificaat | <https://meuwsene-rocva.github.io/KD_Schilderen_2019/> |
 | **Oefenwerkplaats Onderhoud — Voertuigen** | MBO College Westpoort · Mobiliteit | Keuzemenu + 7 werkplaatsoefeningen (KD 23441 · C0229: wielwissel, banden, vloeistoffen, multimeter, remmen & praktijkexamen) | <https://meuwsene-rocva.github.io/BasisTechnicus-Voertuigen-en-Mobiele-Werktuigen-/> |
 | **Autospuiten — Micro-Oefeningen** | MBO College Westpoort · Mobiliteit & Schade | Keuzemenu + 6 vergrendelde micro-oefeningen (KD 23293 + A4-certificaat) | <https://meuwsene-rocva.github.io/Autospuiten/> |

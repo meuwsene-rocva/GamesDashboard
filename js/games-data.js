@@ -18,6 +18,249 @@ window.GAME_CATEGORIES = [
 
 window.GAMES_CATALOG = [
   {
+    id: "railvervoer-2025",
+    title: "Railvervoer — Machinist (KD 23419)",
+    category: "mobiliteit",
+    categoryLabel: "Railvervoer",
+    college: "MBO College Westpoort · Mobiliteit & Rail",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 3",
+    kdCode: "23419",
+    kdLabel: "KD 23419 — Railvervoer (2025)",
+    kdMeta: "Geldig vanaf 01-08-2025 · Profiel P1 Machinist railvervoer (Crebonr. 27044, MBO niveau 3) · B1-K1 t/m B1-K3 & VVRV",
+    kdKerntaken: [
+      {
+        code: "B1-K1",
+        title: "Bereidt het rijden met railvoertuigen voor",
+        werkprocessen: [
+          { code: "B1-K1-W1/W2", title: "PBM, veiligheid & veilige looproute op het emplacement", levels: "Oefening 1" },
+          { code: "B1-K1-W3", title: "Dagelijkse controle van het krachtvoertuig (rondgang & logboek)", levels: "Oefening 2" }
+        ]
+      },
+      {
+        code: "B1-K2",
+        title: "Rangeert en stelt treinen samen",
+        werkprocessen: [
+          { code: "B1-K2-W1/W3", title: "Koppelen, luchtleidingen aansluiten & handwissel bedienen", levels: "Oefening 3" },
+          { code: "B1-K2-W2/W3", title: "Veilig rijden en communiceren bij seinen & borden", levels: "Oefening 5" }
+        ]
+      },
+      {
+        code: "B1-K3",
+        title: "Rijdt railvoertuigen op de vrije baan & handelt bij onregelmatigheden",
+        werkprocessen: [
+          { code: "B1-K3-W1", title: "Ritvoorbereiding: remvermogen berekenen & remproef uitvoeren", levels: "Oefening 4" },
+          { code: "B1-K3-W2", title: "Rijden op de vrije baan: seinen, snelheidsborden & ATB/ERTMS", levels: "Oefening 5" },
+          { code: "B1-K3-W3/W4/W5", title: "Storingen, onregelmatigheden & VVRV-veiligheidscommunicatie", levels: "Oefening 6 (Praktijkexamen)" }
+        ]
+      }
+    ],
+    image: "assets/images/railvervoer-2025.webp",
+    imageAlt: "Illustratie van een spoorwegemplacement met rode elektrische locomotief, Nederlands sein, handwissel, veiligheidsvest en ATB/ERTMS-cabinedisplay",
+    description:
+      "6 praktijkgerichte micro-oefeningen voor Machinist Railvervoer (KD 23419): emplacement & PBM, rondgang & logboek, koppelen & handwissel, remproef, seinen/ATB/ERTMS en VVRV-praktijkexamen.",
+    features: [
+      "🚆 Nieuw · 6 micro-oefeningen",
+      "🚦 Seinen, Remproef & ATB/ERTMS",
+      "🎓 A4-Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 6 losse oefeningen zijn vergrendeld met ?embed=true voor Canvas. Bij Oefening 6 (Praktijkexamen, ≥ 80%) downloaden studenten een printbaar A4 PDF-certificaat als bewijslast.",
+    keywords: "railvervoer machinist trein locomotief kd 23419 27044 emplacement pbm rondgang logboek koppelen luchtleidingen handwissel remvermogen remproef seinen atb ertms vvrv praktijkexamen",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        wp: "B1-K1 t/m B1-K3 & VVRV",
+        label: "Keuzemenu — Alle 6 Railvervoer oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/Railvervoer/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Railvervoer/index.html?embed=true" title="Railvervoer — Alle 6 micro-oefeningen (MBO College Westpoort)" width="100%" height="900" style="border: 1px solid #E5E7EB; border-radius: 12px;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "Basis",
+        wp: "B1-K1-W1 · B1-K1-W2",
+        label: "Oefening 1 — Veilig naar de loc: PBM & Emplacement-looproute",
+        playUrl: "https://meuwsene-rocva.github.io/Railvervoer/oefening-1.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Railvervoer/oefening-1.html?embed=true" title="Oefening 1: Veilig naar de loc — PBM & Emplacement-looproute" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "Basis+",
+        wp: "B1-K1-W3",
+        label: "Oefening 2 — Dagelijkse controle krachtvoertuig (Rondgang & Logboek)",
+        playUrl: "https://meuwsene-rocva.github.io/Railvervoer/oefening-2.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Railvervoer/oefening-2.html?embed=true" title="Oefening 2: Dagelijkse controle van het krachtvoertuig & Logboek" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K2-W1 · B1-K2-W3",
+        label: "Oefening 3 — Koppelen, Luchtleidingen & Handwissel bedienen",
+        playUrl: "https://meuwsene-rocva.github.io/Railvervoer/oefening-3.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Railvervoer/oefening-3.html?embed=true" title="Oefening 3: Koppelen, Luchtleidingen & Handwissel bedienen" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K3-W1",
+        label: "Oefening 4 — Ritvoorbereiding: Remvermogen & Remproef",
+        playUrl: "https://meuwsene-rocva.github.io/Railvervoer/oefening-4.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Railvervoer/oefening-4.html?embed=true" title="Oefening 4: Ritvoorbereiding — Remvermogen & Remproef" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Gevorderd+",
+        wp: "B1-K3-W2 · B1-K2-W2/W3",
+        label: "Oefening 5 — Vrije Baan: Seinen, Snelheidsborden & ATB/ERTMS",
+        playUrl: "https://meuwsene-rocva.github.io/Railvervoer/oefening-5.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Railvervoer/oefening-5.html?embed=true" title="Oefening 5: Rijden op de Vrije Baan — Seinen, Borden & ATB/ERTMS" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen",
+        wp: "B1-K3-W3/W4/W5 · VVRV",
+        label: "Oefening 6 — Praktijkexamen: Storingen, VVRV & A4-Certificaat",
+        playUrl: "https://meuwsene-rocva.github.io/Railvervoer/oefening-6.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Railvervoer/oefening-6.html?embed=true" title="Oefening 6: Praktijkexamen Railvervoer & Certificaat" width="100%" height="940" style="border: 1px solid #E5E7EB; border-radius: 12px;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      }
+    ]
+  },
+
+  {
+    id: "technisch-tekenen-2015",
+    title: "Technisch Tekenen — CAD & BIM (KD 23123)",
+    category: "engineering",
+    categoryLabel: "Technisch Tekenen",
+    college: "MBO College Westpoort · Engineering & Tekenen",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 3–4",
+    kdCode: "23123",
+    kdLabel: "KD 23123 — Technisch tekenen (2015)",
+    kdMeta: "Profielen: P1 Tekenaar werktuigbouw (25315), P2 W-installaties (25316), P3 Constructeur (25312), P4 Ontwerper E (25313) & P5 Ontwerper W (25314)",
+    kdKerntaken: [
+      {
+        code: "B1-K1",
+        title: "Tekent een product of installatie (Basisdeel)",
+        werkprocessen: [
+          { code: "B1-K1-W1/W2", title: "Europese projectie, lijnsoorten, onderhoek, maatvoering & ISO-passingen", levels: "Oefening 1 & 2" },
+          { code: "B1-K1-W3", title: "Samenstellingstekening, positienummers & stuklijst (BOM)", levels: "Oefening 5" },
+          { code: "B1-K1-W4", title: "Eindcontrole, revisiebeheer & vrijgave", levels: "Oefening 6 (Praktijkexamen)" }
+        ]
+      },
+      {
+        code: "P1–P5",
+        title: "Profielspecifieke teken- & ontwerpwerkprocessen (Niv 3 & 4)",
+        werkprocessen: [
+          { code: "P1/P3-K1", title: "Werktuigbouwkundige maatvoering, passingen & stuklijsten", levels: "Oefening 2 & 5" },
+          { code: "P4-K1-W1..W3", title: "Elektrotechnische installatietekening & eendraadsschema (NEN 1010)", levels: "Oefening 3" },
+          { code: "P2/P5-K1", title: "BIM-coördinatie W-installatie, afschot & sparingstekening", levels: "Oefening 4" }
+        ]
+      }
+    ],
+    image: "assets/images/technisch-tekenen-2015.webp",
+    imageAlt: "Illustratie van een moderne tekenkamer met CAD/BIM-beeldscherm, orthografische werktekening op bureau, schuifmaat en tekendriehoek",
+    description:
+      "6 NEN/ISO-normgerichte micro-oefeningen (KD 23123): Europese projectie & onderhoek, ISO-passingen, eendraadsschema, BIM W-installatie, samenstelling & BOM en praktijkexamen vrijgave.",
+    features: [
+      "📐 Nieuw · 6 CAD/BIM-oefeningen",
+      "📏 NEN-ISO, Eendraads & Stuklijst",
+      "🎓 A4-Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 6 losse oefeningen zijn vergrendeld met ?embed=true en 100% iPad-proof (tik-om-te-plaatsen). Bij Oefening 6 (≥ 80%) downloaden studenten het officiële certificaat als PDF voor Canvas.",
+    keywords: "technisch tekenen cad bim kd 23123 25312 25313 25314 25315 25316 europese projectie lijnsoorten onderhoek iso passingen oppervlakteruwheid eendraadsschema sparingstekening afschot samenstelling stuklijst bom revisiebeheer vrijgave",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        wp: "B1-K1 + P1–P5",
+        label: "Keuzemenu — Alle 6 Technisch Tekenen oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/index.html?embed=true" title="Technisch Tekenen — Keuzemenu alle 6 oefeningen (MBO College Westpoort)" width="100%" height="960" style="border: 0; border-radius: 8px;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "Basis",
+        wp: "B1-K1-W1 · B1-K1-W2",
+        label: "Oefening 1 — Europese Projectie, Lijnsoorten & Onderhoek",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/oefening-1-europese-projectie.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/oefening-1-europese-projectie.html?embed=true" title="Oefening 1: Europese Projectie, Lijnsoorten & Onderhoek — MBO College Westpoort" width="100%" height="920" style="border: 0; border-radius: 8px;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "Basis+",
+        wp: "B1-K1-W2 · P1/P3-K1",
+        label: "Oefening 2 — Maatvoering, Oppervlakteruwheid & ISO-Passingen",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/oefening-2-maatvoering-passingen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/oefening-2-maatvoering-passingen.html?embed=true" title="Oefening 2: Maatvoering, Oppervlakteruwheid & ISO-Passingen — MBO College Westpoort" width="100%" height="920" style="border: 0; border-radius: 8px;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K1-W2 · P4-K1-W1..W3",
+        label: "Oefening 3 — Elektrotechnische Installatietekening & Eendraadsschema",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/oefening-3-elektrotechniek-eendraadsschema.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/oefening-3-elektrotechniek-eendraadsschema.html?embed=true" title="Oefening 3: Elektrotechnische Installatietekening & Eendraadsschema — MBO College Westpoort" width="100%" height="920" style="border: 0; border-radius: 8px;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K1-W1 · P2/P5-K1",
+        label: "Oefening 4 — BIM-Coördinatie: W-Installatie, Afschot & Sparing",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/oefening-4-bim-coordinatie-w-installatie.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/oefening-4-bim-coordinatie-w-installatie.html?embed=true" title="Oefening 4: BIM-Coördinatie W-Installatie, Afschot & Sparingstekening — MBO College Westpoort" width="100%" height="920" style="border: 0; border-radius: 8px;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Gevorderd+",
+        wp: "B1-K1-W3 · P1/P3-K1",
+        label: "Oefening 5 — Samenstellingstekening, Positienummers & Stuklijst (BOM)",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/oefening-5-samenstelling-stuklijst.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/oefening-5-samenstelling-stuklijst.html?embed=true" title="Oefening 5: Samenstellingstekening, Positienummers & Stuklijst (BOM) — MBO College Westpoort" width="100%" height="920" style="border: 0; border-radius: 8px;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen",
+        wp: "B1-K1-W4 (Integratie W1–W3)",
+        label: "Oefening 6 — Praktijkexamen: Eindcontrole, Revisie & Vrijgave",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/oefening-6-praktijkexamen-vrijgave.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Technisch-Tekenen-2015/oefening-6-praktijkexamen-vrijgave.html?embed=true" title="Oefening 6: Praktijkexamen Eindcontrole, Revisiebeheer & Vrijgave — MBO College Westpoort" width="100%" height="960" style="border: 0; border-radius: 8px;" loading="lazy" allowfullscreen></iframe>'
+      }
+    ]
+  },
+
+  {
     id: "schilderen-2019",
     title: "Schilderen — 9 Werkprocessen (KD 23236)",
     category: "installatie",
