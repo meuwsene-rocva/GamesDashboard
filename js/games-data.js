@@ -25,6 +25,9 @@ window.GAMES_CATALOG = [
     college: "MBO College Westpoort · Bouw & Afbouw",
     collegeLogo: "assets/badge-westpoort.webp",
     level: "MBO 2–3",
+    kdCode: "23236",
+    kdLabel: "KD 23236 — Schilderen (2019)",
+    kdMeta: "Profielen: Schilder (Niv 2) & Gezel schilder (Niv 3) · Kerntaken B1-K1 (W1–W4) & P2-K1 (W1–W5)",
     image: "assets/images/schilderen-2019.webp",
     imageAlt: "Illustratie van een schilderwerkplaats met houten kozijn, schilderstape, verfkwast, verfroller, verfblik, schuurblok en kleurenwaaier",
     description:
@@ -140,6 +143,9 @@ window.GAMES_CATALOG = [
     college: "MBO College Westpoort · Mobiliteit",
     collegeLogo: "assets/badge-westpoort.webp",
     level: "MBO 2",
+    kdCode: "23441",
+    kdLabel: "KD 23441 — Voertuigen & Mobiele Werktuigen (C0229)",
+    kdMeta: "Basistechnicus voertuigen en mobiele werktuigen (Niv 2) · Kerntaak B1-K1 Onderhoud",
     image: "assets/images/voertuigen-onderhoud.webp",
     imageAlt: "Illustratie van een autowerkplaats met auto op tweekoloms hefbrug, los wiel met profieldieptemeter en momentsleutel, remschijf, open motorkap met multimeter en rode gereedschapskar",
     description:
@@ -237,6 +243,9 @@ window.GAMES_CATALOG = [
     college: "MBO College Westpoort · Mobiliteit & Schade",
     collegeLogo: "assets/badge-westpoort.webp",
     level: "MBO 2–3",
+    kdCode: "23293",
+    kdLabel: "KD 23293 — Autospuiten (2022)",
+    kdMeta: "Profielen: P1 Autospuiter (25714, Niv 2) & P2 Eerste autospuiter (25715, Niv 3) · B1-K1 (W1–W6) & B1-K2 (W1–W4)",
     image: "assets/images/autospuiten-2022.webp",
     imageAlt: "Illustratie van een professionele autospuitcabine met rood gespoten portier, HVLP-spuitpistool, verfmengtafel en PBM-bescherming",
     description:
@@ -325,6 +334,9 @@ window.GAMES_CATALOG = [
     college: "MBO College Westpoort · Mobiliteit & Schade",
     collegeLogo: "assets/badge-westpoort.webp",
     level: "MBO 2–3",
+    kdCode: "23358",
+    kdLabel: "KD 23358 — Autoschadehersteltechniek (2023)",
+    kdMeta: "Autoschadehersteller (Niv 2) & Eerste autoschadehersteller (Niv 3) · Veiligheid, plaatwerk, multimeter, richten & ADAS",
     image: "assets/images/autoschadeherstel-2023.webp",
     imageAlt: "Illustratie van een schadeherstelwerkplaats met auto op laserrichtbank, rode gereedschapskar, spotter en diagnose-werkstation",
     description:
@@ -413,6 +425,9 @@ window.GAMES_CATALOG = [
     college: "MBO College Westpoort · Engineering",
     collegeLogo: "assets/badge-westpoort.webp",
     level: "MBO 4",
+    kdCode: "23371",
+    kdLabel: "KD 23371 — Engineering (2023)",
+    kdMeta: "Technicus engineering (25919, Niv 4) · Alle 14 werkprocessen (werktekening, BOM, schakelkast, calculatie, IIoT & SAT)",
     image: "assets/images/engineering-2023.webp",
     imageAlt: "Illustratie van een industriële Smart Pick-and-Place sorteer- en transportcel met PLC-schakelkast, robotarm, CAD-werktekening en IIoT-scherm",
     description:
@@ -495,6 +510,9 @@ window.GAMES_CATALOG = [
     college: "MBO College Westpoort · Installatietechniek",
     collegeLogo: "assets/badge-westpoort.webp",
     level: "MBO 2–4",
+    kdCode: "23460",
+    kdLabel: "KD 23460 — Installatietechniek (2027)",
+    kdMeta: "Geldig vanaf 01-08-2027 · Profielen 27162 t/m 27165 (Niv 2–3) · B1-K1, P1-K1, P2-K1, P3-K1 & P4-K1",
     image: "assets/images/installatie-pro.webp",
     imageAlt: "Illustratie van een technische installatiewand met HR-combiketel, expansievat, vloerverwarming en warmtepomp",
     description:
@@ -583,7 +601,46 @@ window.GAMES_CATALOG = [
     categoryLabel: "Elektrotechniek",
     college: "MBO College Westpoort · Elektrotechniek",
     collegeLogo: "assets/badge-westpoort.webp",
-    level: "MBO 2–4",
+    level: "MBO 2–3",
+    kdCode: "23458",
+    kdLabel: "KD 23458 — Elektrotechniek (2027)",
+    kdMeta: "Geldig vanaf 01-08-2027 · Profielen: Monteur elektrotechniek (27156, Niv 2), Monteur onderhoud (27157, Niv 2), Eerste monteur elektrotechniek (27158, Niv 3) & Service en onderhoud (27159, Niv 3)",
+    kdOpen: true,
+    kdKerntaken: [
+      {
+        code: "B1-K1",
+        title: "Voert werkzaamheden uit aan elektrotechnische installaties (Basisdeel)",
+        werkprocessen: [
+          { code: "B1-K1-W3", title: "(De)monteert elektrotechnische componenten en/of installatiedelen", levels: "Oefening 1 t/m 7" },
+          { code: "B1-K1-W4", title: "Controleert de eigen werkzaamheden (NEN 1010-keuring & kortsluitingstest)", levels: "Oefening 1 t/m 8" }
+        ]
+      },
+      {
+        code: "P1-K1",
+        title: "Voert eenvoudige installatiewerkzaamheden uit (Monteur elektrotechniek · Niv 2)",
+        werkprocessen: [
+          { code: "P1-K1-W2", title: "Legt en sluit bekabeling, bedrading en/of leidingen aan", levels: "Oefening 1 t/m 4 (enkelvoudig, wissel, serie, WCD+PE)" },
+          { code: "P1-K1-W3", title: "Voert eenvoudige inregel-, afstel- en/of testwerkzaamheden uit", levels: "Oefening 1 t/m 4" }
+        ]
+      },
+      {
+        code: "P3-K1",
+        title: "Voert installatiewerkzaamheden uit (Eerste monteur elektrotechniek · Niv 3)",
+        werkprocessen: [
+          { code: "P3-K1-W2", title: "Legt en sluit bekabeling, bedrading en/of leidingen aan", levels: "Oefening 5 t/m 7 (kruis, Wago-centraaldoos, impulsrelais)" },
+          { code: "P3-K1-W3", title: "Regelt elektrotechnische installaties in, stelt af, test en/of stelt in bedrijf", levels: "Oefening 5 t/m 7" }
+        ]
+      },
+      {
+        code: "P4-K1",
+        title: "Voert service- en onderhoudswerkzaamheden uit (Eerste monteur service & onderhoud · Niv 3)",
+        werkprocessen: [
+          { code: "P4-K1-W2", title: "Lokaliseert en analyseert storingen in het elektrotechnisch deel van installaties", levels: "Oefening 8 (5 NEN 1010-fouten)" },
+          { code: "P4-K1-W3", title: "Verhelpt storingen en/of optimaliseert het elektrotechnisch deel van installaties", levels: "Oefening 8" },
+          { code: "P4-K1-W4", title: "Controleert de werking van het elektrotechnisch deel van installaties", levels: "Oefening 8" }
+        ]
+      }
+    ],
     image: "assets/images/elektro-sim.webp",
     imageAlt: "Illustratie van een NEN 1010 schakelbord met schakelaars, bedrading, lampen en multimeter",
     description:
@@ -595,12 +652,13 @@ window.GAMES_CATALOG = [
     ],
     teacherTip:
       "Klik op een losse oefening om die direct in Canvas te plaatsen. Bij een losse oefening zijn andere levels automatisch vergrendeld zodat studenten gefocust blijven.",
-    keywords: "elektro nen 1010 schakeling wisselschakeling kruisschakeling serieschakeling wago centraaldoos impulsrelais storingzoeken aarde pe",
+    keywords: "elektro nen 1010 kd 23458 27156 27157 27158 27159 b1-k1 p1-k1 p3-k1 p4-k1 schakeling wisselschakeling kruisschakeling serieschakeling wago centraaldoos impulsrelais storingzoeken aarde pe",
     modules: [
       {
         id: "all",
         isHub: true,
         badge: "Keuzemenu",
+        wp: "B1-K1 · P1-K1 · P3-K1 · P4-K1",
         label: "Volledige Simulator — Alle 8 oefeningen",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/",
         embedCode:
@@ -609,6 +667,7 @@ window.GAMES_CATALOG = [
       {
         id: "level-1",
         badge: "Basis",
+        wp: "B1-K1-W3/W4 · P1-K1-W2/W3",
         label: "Oefening 1 — Enkelvoudige schakeling",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/level-1-enkelvoudige-schakeling.html",
         embedCode:
@@ -617,6 +676,7 @@ window.GAMES_CATALOG = [
       {
         id: "level-2",
         badge: "Basis+",
+        wp: "B1-K1-W3/W4 · P1-K1-W2/W3",
         label: "Oefening 2 — Wisselschakeling (hotelschakeling)",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/level-2-wisselschakeling.html",
         embedCode:
@@ -625,6 +685,7 @@ window.GAMES_CATALOG = [
       {
         id: "level-3",
         badge: "Gemiddeld",
+        wp: "B1-K1-W3/W4 · P1-K1-W2/W3",
         label: "Oefening 3 — Serieschakeling (dubbele schakelaar)",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/level-3-serieschakeling.html",
         embedCode:
@@ -633,6 +694,7 @@ window.GAMES_CATALOG = [
       {
         id: "level-4",
         badge: "Gemiddeld",
+        wp: "B1-K1-W3/W4 · P1-K1-W2/W3",
         label: "Oefening 4 — Schakelaar + WCD met randaarde",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/level-4-schakelaar-wcd-aarde.html",
         embedCode:
@@ -641,6 +703,7 @@ window.GAMES_CATALOG = [
       {
         id: "level-5",
         badge: "Gevorderd",
+        wp: "B1-K1-W3/W4 · P3-K1-W2/W3",
         label: "Oefening 5 — Kruisschakeling (3 punten)",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/level-5-kruisschakeling.html",
         embedCode:
@@ -649,6 +712,7 @@ window.GAMES_CATALOG = [
       {
         id: "level-6",
         badge: "Gevorderd",
+        wp: "B1-K1-W3/W4 · P3-K1-W2/W3",
         label: "Oefening 6 — Centraaldoos met Wago-klemmen",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/level-6-centraaldoos-wago.html",
         embedCode:
@@ -656,7 +720,8 @@ window.GAMES_CATALOG = [
       },
       {
         id: "level-7",
-        badge: "MBO 3/4",
+        badge: "MBO 3",
+        wp: "B1-K1-W3/W4 · P3-K1-W2/W3",
         label: "Oefening 7 — Pulsdrukkers met impulsrelais",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/level-7-impulsrelais.html",
         embedCode:
@@ -665,6 +730,7 @@ window.GAMES_CATALOG = [
       {
         id: "level-8",
         badge: "Expert",
+        wp: "B1-K1-W4 · P4-K1-W2/W3/W4",
         label: "Oefening 8 — Storingzoeken (5 NEN 1010-fouten)",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/level-8-storingzoeken.html",
         embedCode:
@@ -681,6 +747,35 @@ window.GAMES_CATALOG = [
     college: "MBO College Westpoort · Domotica & Smarthome Lab",
     collegeLogo: "assets/badge-westpoort.webp",
     level: "MBO 3–4",
+    kdCode: "23458",
+    kdLabel: "KD 23458 — Elektrotechniek (2027)",
+    kdMeta: "Geldig vanaf 01-08-2027 · Aansluitend bij Eerste monteur elektrotechniek (27158) & Service en onderhoud (27159)",
+    kdKerntaken: [
+      {
+        code: "B1-K1",
+        title: "Voert werkzaamheden uit aan elektrotechnische installaties",
+        werkprocessen: [
+          { code: "B1-K1-W3", title: "(De)monteert elektrotechnische componenten en/of installatiedelen", levels: "Game 01, 02 & 06" },
+          { code: "B1-K1-W4", title: "Controleert de eigen werkzaamheden", levels: "Alle 6 games" }
+        ]
+      },
+      {
+        code: "P3-K1",
+        title: "Voert installatiewerkzaamheden uit (Niv 3)",
+        werkprocessen: [
+          { code: "P3-K1-W1", title: "Bepaalt positie en routing voor elektrotechnische installaties", levels: "Game 02 & 06 (Ontwerpstudio)" },
+          { code: "P3-K1-W3", title: "Regelt elektrotechnische installaties in, stelt af, test en/of stelt in bedrijf", levels: "Game 03 & 05 (3×25A HEMS)" }
+        ]
+      },
+      {
+        code: "P4-K1",
+        title: "Voert service- en onderhoudswerkzaamheden uit (Niv 3)",
+        werkprocessen: [
+          { code: "P4-K1-W2", title: "Lokaliseert en analyseert storingen in het elektrotechnisch deel", levels: "Game 04 (Bug Jager / MQTT)" },
+          { code: "P4-K1-W3", title: "Verhelpt storingen en/of optimaliseert het elektrotechnisch deel", levels: "Game 04 & 05" }
+        ]
+      }
+    ],
     image: "assets/images/smarthome-builder.webp",
     imageAlt: "Isometrische doorsnede van een slim huis met sensoren, draadloze Zigbee en Wi-Fi signalen, zonnepanelen en thuisbatterij",
     description:
@@ -692,7 +787,7 @@ window.GAMES_CATALOG = [
     ],
     teacherTip:
       "Op het leerpad kunnen studenten een PDF-voortgangsbewijs op naam downloaden. In Game 06 ontwerpen studenten een eigen appartement, woonhuis, villa of mansion met 26+ apparaten.",
-    keywords: "smarthome domotica sensoren actuatoren zigbee wifi thread poe logica booleaans mqtt load balancing energie thuisbatterij 3x25a hems ontwerpstudio villa appartement",
+    keywords: "smarthome domotica kd 23458 sensoren actuatoren zigbee wifi thread poe logica booleaans mqtt load balancing energie thuisbatterij 3x25a hems ontwerpstudio villa appartement",
     modules: [
       {
         id: "all",
@@ -761,7 +856,37 @@ window.GAMES_CATALOG = [
     categoryLabel: "Elektro · Veiligheid",
     college: "MBO College Westpoort · Elektrotechniek",
     collegeLogo: "assets/badge-westpoort.webp",
-    level: "MBO 2–4",
+    level: "MBO 2–3",
+    kdCode: "23458",
+    kdLabel: "KD 23458 — Elektrotechniek (2027)",
+    kdMeta: "Geldig vanaf 01-08-2027 · Profielen: Monteur elektrotechniek (27156), Monteur onderhoud (27157), Eerste monteur (27158) & Service en onderhoud (27159)",
+    kdOpen: true,
+    kdKerntaken: [
+      {
+        code: "B1-K1",
+        title: "Voert werkzaamheden uit aan elektrotechnische installaties (Basisdeel)",
+        werkprocessen: [
+          { code: "B1-K1-W2", title: "Treft maatregelen op de werkplek (5 Gouden Regels, LOTO & 2-polige Duspol)", levels: "Module 1 & 4" },
+          { code: "B1-K1-W4", title: "Controleert de eigen werkzaamheden", levels: "Module 1 t/m 4" }
+        ]
+      },
+      {
+        code: "P2-K1",
+        title: "Voert eenvoudige onderhoudswerkzaamheden uit (Monteur onderhoud · Niv 2)",
+        werkprocessen: [
+          { code: "P2-K1-W1", title: "Voert eenvoudige inspectiewerkzaamheden uit aan elektrotechnische installaties", levels: "Module 2 (6 NEN-gebreken opsporen)" },
+          { code: "P2-K1-W3", title: "Controleert de werking van elektrotechnische installaties", levels: "Module 3 (30mA ALS & B16-belasting)" }
+        ]
+      },
+      {
+        code: "P4-K1",
+        title: "Voert service- en onderhoudswerkzaamheden uit (Eerste monteur service & onderhoud · Niv 3)",
+        werkprocessen: [
+          { code: "P4-K1-W1", title: "Voert onderhoudsinspectie uit in het elektrotechnisch deel van installaties", levels: "Module 2 & 4" },
+          { code: "P4-K1-W2", title: "Lokaliseert en analyseert storingen in het elektrotechnisch deel van installaties", levels: "Module 3 & 4 (Praktijkexamen)" }
+        ]
+      }
+    ],
     image: "assets/images/meterkast-nen3140.webp",
     imageAlt: "Illustratie van een geopende Nederlandse meterkast met DIN-rail automaten, aardlekschakelaar, rood LOTO-slot, veiligheidshandschoenen en Duspol-spanningstester",
     description:
@@ -773,12 +898,13 @@ window.GAMES_CATALOG = [
     ],
     teacherTip:
       "Plaats de volledige training als leerpad óf kies één losse module (bijv. alleen de 5 Gouden Regels of het Praktijkexamen). In Canvas worden de footer en navigatie naar andere modules automatisch verborgen.",
-    keywords: "meterkast nen 3140 nen 1010 veiligheid spanningsloos werken loto duspol aardlekschakelaar 30ma overbelasting b16 gevaren opsporen praktijkexamen noodsituaties groepenkast din-rail",
+    keywords: "meterkast nen 3140 nen 1010 kd 23458 b1-k1 p2-k1 p4-k1 veiligheid spanningsloos werken loto duspol aardlekschakelaar 30ma overbelasting b16 gevaren opsporen praktijkexamen noodsituaties groepenkast din-rail",
     modules: [
       {
         id: "all",
         isHub: true,
         badge: "4-in-1",
+        wp: "B1-K1 · P2-K1 · P4-K1",
         label: "Volledige Meterkast Veiligheidstraining (4 modules)",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/meterkast-veiligheidstraining.html",
         embedCode:
@@ -787,6 +913,7 @@ window.GAMES_CATALOG = [
       {
         id: "module-1",
         badge: "Module 1",
+        wp: "B1-K1-W2 · B1-K1-W4",
         label: "De 5 Gouden Regels (Spanningsloos, LOTO & Duspol)",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-1-nen3140-stappenplan.html",
         embedCode:
@@ -795,6 +922,7 @@ window.GAMES_CATALOG = [
       {
         id: "module-2",
         badge: "Module 2",
+        wp: "P2-K1-W1 · P4-K1-W1",
         label: "Gevaren in de Meterkast Opsporen (6 NEN-gebreken)",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-2-gevaren-opsporen.html",
         embedCode:
@@ -803,6 +931,7 @@ window.GAMES_CATALOG = [
       {
         id: "module-3",
         badge: "Module 3",
+        wp: "P2-K1-W3 · P4-K1-W2",
         label: "Aardlekschakelaar (30mA) & Overbelasting (B16)",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-3-aardlek-overbelasting.html",
         embedCode:
@@ -811,6 +940,7 @@ window.GAMES_CATALOG = [
       {
         id: "module-4",
         badge: "Module 4",
+        wp: "B1-K1-W2/W4 · P4-K1-W1/W2",
         label: "Praktijkexamen Noodsituaties & Storingen (NEN 3140)",
         playUrl: "https://meuwsene-rocva.github.io/Elektrogame/veiligheid-4-praktijkexamen.html",
         embedCode:
@@ -827,6 +957,9 @@ window.GAMES_CATALOG = [
     college: "ROC van Amsterdam · Retail & Ondernemerschap",
     collegeLogo: "assets/logo-rocva.svg",
     level: "MBO 2–4",
+    kdCode: "23324",
+    kdLabel: "KD 23324 — Retail operationeel (2022)",
+    kdMeta: "Retailmedewerker (25808, Niv 2) · B1-K1 (W1–W3: klantreis, verkoop & kassa) & B1-K2-W1",
     image: "assets/images/kassa-trainer.webp",
     imageAlt: "Illustratie van een moderne winkelkassa met open kassalade, scanner, boodschappenmandje en UV-biljetcontrole",
     description:
@@ -908,6 +1041,9 @@ window.GAMES_CATALOG = [
     college: "MBO College Westpoort · Retail & Administratie",
     collegeLogo: "assets/badge-westpoort.webp",
     level: "MBO 2–4",
+    kdCode: "23324",
+    kdLabel: "KD 23324 — Retail operationeel (2022)",
+    kdMeta: "Retailmedewerker (25808, Niv 2) · B1-K2 (W1–W2: ondersteunende retail- en administratieprocessen)",
     image: "assets/images/boekhoud-sorteerder.webp",
     imageAlt: "Illustratie van vallende facturen, kassabonnen en bankafschriften die in gekleurde boekhoudmappen worden gesorteerd",
     description:
@@ -949,6 +1085,9 @@ window.GAMES_CATALOG = [
     college: "MBO College Westpoort · Robotica",
     collegeLogo: "assets/badge-westpoort.webp",
     level: "MBO 3–4",
+    kdCode: "keuzedeel-robotica",
+    kdLabel: "Keuzedeel Robotica — Behendigheidstraining",
+    kdMeta: "Module 1 Behendigheidstraining · Veilig opstarten & afsluiten Unitree Go2 en G1",
     image: "assets/images/robotica-go2.webp",
     imageAlt: "Illustratie van een viervoetige robothond op een veilige oefenmat met afstandsbediening, accu en groen veiligheidslicht",
     description:
@@ -992,6 +1131,9 @@ window.GAMES_CATALOG = [
     college: "MBO College Westpoort · Burgerschap & ICT",
     collegeLogo: "assets/badge-westpoort.webp",
     level: "MBO 1–4",
+    kdCode: "K0022-K0023",
+    kdLabel: "K0022 / K0023 — Digitale vaardigheden & Burgerschap",
+    kdMeta: "MBO Raad 3.1 Gebied 4 (4.1 & 4.2), SBB Keuzedelen K0022 (basis) & K0023 (gevorderd) en WEB Burgerschap",
     wideTile: true,
     image: "assets/images/cyber-awareness.webp",
     imageAlt: "Illustratie van een MBO-werkplek met laptop, smartphone, rood beveiligingsschild met hangslot, geblokkeerde phishing-envelop en 2FA-sleutel",
@@ -1216,6 +1358,9 @@ window.GAMES_CATALOG = [
     college: "MBO College Airport · Travel & Hospitality",
     collegeLogo: "assets/badge-airport.webp",
     level: "MBO 2–4",
+    kdCode: "travel-hospitality",
+    kdLabel: "Travel & Hospitality — Duurzaam Reizen",
+    kdMeta: "MBO College Airport · Klantadvies, duurzaamheidsbalans (CO₂/budget) & reisplanning",
     wideTile: true,
     image: "assets/images/travel-game.webp",
     imageAlt: "Illustratie van een wereldbol met trein-, fiets- en vliegroutes, rode reiskoffer, duurzaamheidsmeter en reispaspoort",

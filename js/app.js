@@ -12,6 +12,7 @@
 
   const state = {
     activeCategory: "all",
+    activeKd: "all",
     searchQuery: "",
     selectedModules: {},
     playerGameId: null,
@@ -31,6 +32,7 @@
     statGamesCount: document.getElementById("stat-games-count"),
     statModulesCount: document.getElementById("stat-modules-count"),
     categoryTabs: document.getElementById("category-tabs"),
+    kdFilterSelect: document.getElementById("kd-filter-select"),
     searchInput: document.getElementById("game-search-input"),
     searchClear: document.getElementById("game-search-clear"),
     filterStatus: document.getElementById("filter-status"),
@@ -100,7 +102,7 @@
     return game.modules.find((m) => m.id === id) || game.modules[0];
   }
 
-  // URL-synchronisatie (zodat docenten/teams bijv. ?vak=retail kunnen delen)
+  // URL-synchronisatie (zodat docenten/teams bijv. ?vak=retail of ?kd=23458 kunnen delen)
   function syncUrlParams() {
     if (!window.history || !window.history.replaceState) return;
     const url = new URL(window.location.href);
@@ -108,6 +110,11 @@
       url.searchParams.set("vak", state.activeCategory);
     } else {
       url.searchParams.delete("vak");
+    }
+    if (state.activeKd && state.activeKd !== "all") {
+      url.searchParams.set("kd", state.activeKd);
+    } else {
+      url.searchParams.delete("kd");
     }
     const q = state.searchQuery.trim();
     if (q) {
@@ -123,6 +130,10 @@
     const vak = params.get("vak");
     if (vak && categories.some((c) => c.id === vak)) {
       state.activeCategory = vak;
+    }
+    const kd = params.get("kd");
+    if (kd && games.some((g) => g.kdCode === kd)) {
+      state.activeKd = kd;
     }
     const zoek = params.get("zoek");
     if (zoek) {
@@ -239,22 +250,70 @@
       .join("");
   }
 
+  function getUniqueKds() {
+    const map = new Map();
+    games.forEach((g) => {
+      if (!g.kdCode || !g.kdLabel) return;
+      if (!map.has(g.kdCode)) {
+        map.set(g.kdCode, { code: g.kdCode, label: g.kdLabel, count: 0 });
+      }
+      map.get(g.kdCode).count += 1;
+    });
+    return Array.from(map.values()).sort((a, b) => {
+      const aNum = /^\d+$/.test(a.code);
+      const bNum = /^\d+$/.test(b.code);
+      if (aNum && bNum) return a.code.localeCompare(b.code, "nl");
+      if (aNum) return -1;
+      if (bNum) return 1;
+      return a.label.localeCompare(b.label, "nl");
+    });
+  }
+
+  function renderKdSelect() {
+    if (!els.kdFilterSelect) return;
+    const kds = getUniqueKds();
+    const options = [
+      `<option value="all">Alle kwalificatiedossiers (${games.length} tegels)</option>`,
+      ...kds.map(
+        (kd) =>
+          `<option value="${escapeHtml(kd.code)}">${escapeHtml(kd.label)} (${kd.count} ${
+            kd.count === 1 ? "tegel" : "tegels"
+          })</option>`
+      )
+    ];
+    els.kdFilterSelect.innerHTML = options.join("");
+    els.kdFilterSelect.value = state.activeKd;
+    els.kdFilterSelect.classList.toggle("is-filtered", state.activeKd !== "all");
+  }
+
   function matchesGame(game, query) {
     if (state.activeCategory !== "all" && game.category !== state.activeCategory) {
+      return false;
+    }
+    if (state.activeKd !== "all" && game.kdCode !== state.activeKd) {
       return false;
     }
     if (!query) return true;
 
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const kdTerms = (game.kdKerntaken || []).flatMap((kt) => [
+      kt.code,
+      kt.title,
+      ...(kt.werkprocessen || []).map((wp) => `${wp.code} ${wp.title} ${wp.levels || ""}`)
+    ]);
     const haystack = [
       game.title,
       game.categoryLabel,
       game.college,
       game.level,
+      game.kdCode || "",
+      game.kdLabel || "",
+      game.kdMeta || "",
       game.description,
       game.keywords || "",
       ...(game.features || []),
-      ...(game.modules || []).map((m) => `${m.label} ${m.badge || ""}`)
+      ...kdTerms,
+      ...(game.modules || []).map((m) => `${m.label} ${m.badge || ""} ${m.wp || ""}`)
     ]
       .join(" ")
       .toLowerCase();
@@ -265,15 +324,20 @@
   function moduleMatchesQuery(mod, query) {
     if (!query || query.length < 2) return false;
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const text = `${mod.label} ${mod.badge || ""}`.toLowerCase();
+    const text = `${mod.label} ${mod.badge || ""} ${mod.wp || ""}`.toLowerCase();
     return terms.every((t) => text.includes(t));
   }
 
   function resetAllFilters() {
     state.activeCategory = "all";
+    state.activeKd = "all";
     state.searchQuery = "";
     if (els.searchInput) els.searchInput.value = "";
     if (els.searchClear) els.searchClear.classList.remove("visible");
+    if (els.kdFilterSelect) {
+      els.kdFilterSelect.value = "all";
+      els.kdFilterSelect.classList.remove("is-filtered");
+    }
     syncUrlParams();
     renderCategoryTabs();
     renderGamesGrid();
@@ -281,7 +345,10 @@
 
   function updateFilterStatus(filtered) {
     if (!els.filterStatus || !els.filterStatusText) return;
-    const isFiltered = state.activeCategory !== "all" || state.searchQuery.trim().length > 0;
+    const isFiltered =
+      state.activeCategory !== "all" ||
+      state.activeKd !== "all" ||
+      state.searchQuery.trim().length > 0;
     if (!isFiltered) {
       els.filterStatus.hidden = true;
       return;
@@ -292,9 +359,13 @@
       0
     );
     const catObj = categories.find((c) => c.id === state.activeCategory);
+    const kdObj = getUniqueKds().find((k) => k.code === state.activeKd);
     const parts = [];
     if (state.activeCategory !== "all" && catObj) {
       parts.push(`Vakgebied: ${catObj.label}`);
+    }
+    if (state.activeKd !== "all" && kdObj) {
+      parts.push(kdObj.label);
     }
     if (state.searchQuery.trim()) {
       parts.push(`Zoekterm: "${state.searchQuery.trim()}"`);
@@ -303,6 +374,59 @@
       filtered.length === 1 ? "tegel" : "tegels"
     } · ${totalVisibleModules} aanklikbare games (${parts.join(" · ")})`;
     els.filterStatus.hidden = false;
+  }
+
+  function renderKdDetailsBox(game) {
+    if (!game.kdKerntaken || game.kdKerntaken.length === 0) return "";
+    const totalWp = game.kdKerntaken.reduce(
+      (sum, kt) => sum + ((kt.werkprocessen && kt.werkprocessen.length) || 0),
+      0
+    );
+    const kerntakenHtml = game.kdKerntaken
+      .map((kt) => {
+        const wpsHtml = (kt.werkprocessen || [])
+          .map(
+            (wp) => `
+              <li class="kd-wp-item">
+                <span class="kd-wp-code">${escapeHtml(wp.code)}</span>
+                <span class="kd-wp-text">
+                  ${escapeHtml(wp.title)}${
+              wp.levels
+                ? ` <span class="kd-wp-levels">— ${escapeHtml(wp.levels)}</span>`
+                : ""
+            }
+                </span>
+              </li>`
+          )
+          .join("");
+        return `
+          <div class="kd-kt-group">
+            <div class="kd-kt-heading">
+              <span class="kd-kt-code">${escapeHtml(kt.code)}</span>
+              <span class="kd-kt-title">${escapeHtml(kt.title)}</span>
+            </div>
+            <ul class="kd-wp-list">${wpsHtml}</ul>
+          </div>`;
+      })
+      .join("");
+
+    return `
+      <details class="tile-kd-box"${game.kdOpen ? " open" : ""}>
+        <summary class="tile-kd-summary">
+          <span class="tile-kd-summary-title">
+            Kwalificatiedossier, kerntaken &amp; werkprocessen
+          </span>
+          <span class="tile-kd-summary-count">${game.kdKerntaken.length} kerntaken · ${totalWp} werkprocessen</span>
+        </summary>
+        <div class="tile-kd-body">
+          <div class="tile-kd-dossier-header">
+            <strong>${escapeHtml(game.kdLabel || "")}</strong>
+            ${game.kdMeta ? `<span class="tile-kd-meta">${escapeHtml(game.kdMeta)}</span>` : ""}
+          </div>
+          ${kerntakenHtml}
+        </div>
+      </details>
+    `;
   }
 
   function renderGamesGrid() {
@@ -314,8 +438,8 @@
     if (filtered.length === 0) {
       els.gamesGrid.innerHTML = `
         <div class="empty-state">
-          <h3>Geen games gevonden voor deze zoekopdracht</h3>
-          <p>Probeer een andere zoekterm of toon direct weer alle onderwijsgames.</p>
+          <h3>Geen games gevonden voor deze filtercombinatie</h3>
+          <p>Probeer een ander kwalificatiedossier, vakgebied of zoekterm, of toon direct weer alle onderwijsgames.</p>
           <button type="button" class="btn-reset-filter" id="reset-filters-btn">
             Toon alle ${games.length} tegels
           </button>
@@ -334,6 +458,16 @@
         const featuresHtml = (game.features || [])
           .map((f) => `<span class="feature-tag">${escapeHtml(f)}</span>`)
           .join("");
+
+        const kdPillHtml = game.kdCode
+          ? `<button type="button" class="tile-kd-pill" data-action="filter-kd" data-kd-code="${escapeHtml(
+              game.kdCode
+            )}" title="Filter op ${escapeHtml(game.kdLabel || game.kdCode)}">${escapeHtml(
+              game.kdLabel || `KD ${game.kdCode}`
+            )}</button>`
+          : "";
+
+        const kdDetailsHtml = renderKdDetailsBox(game);
 
         const defaultMod = game.modules[0];
         const isWide = filtered.length === 1 || Boolean(game.wideTile && canUseWideTile);
@@ -358,6 +492,9 @@
             const badgeHtml = mod.badge
               ? `<span class="game-row-badge ${badgeClass}">${escapeHtml(mod.badge)}</span>`
               : "";
+            const wpHtml = mod.wp
+              ? `<span class="game-row-wp">${escapeHtml(mod.wp)}</span>`
+              : "";
 
             return `
               <li class="tile-game-row ${hubClass} ${hubWideClass} ${matchClass}">
@@ -373,6 +510,7 @@
                   <span class="row-game-info">
                     <span class="row-game-title">${escapeHtml(mod.label)}</span>
                     ${badgeHtml}
+                    ${wpHtml}
                   </span>
                 </button>
 
@@ -436,6 +574,7 @@
                 <div class="tile-header">
                   <span class="tile-college">${collegeLogoHtml}<span>${escapeHtml(game.college)}</span></span>
                   <h2 class="tile-title">${escapeHtml(game.title)}</h2>
+                  ${kdPillHtml}
                 </div>
 
                 <p class="tile-desc">${escapeHtml(game.description)}</p>
@@ -445,6 +584,8 @@
                 </div>
               </div>
             </div>
+
+            ${kdDetailsHtml}
 
             <div class="tile-games-panel">
               <div class="tile-games-header">
@@ -663,6 +804,15 @@
       renderGamesGrid();
     });
 
+    if (els.kdFilterSelect) {
+      els.kdFilterSelect.addEventListener("change", () => {
+        state.activeKd = els.kdFilterSelect.value || "all";
+        els.kdFilterSelect.classList.toggle("is-filtered", state.activeKd !== "all");
+        syncUrlParams();
+        renderGamesGrid();
+      });
+    }
+
     els.searchInput.addEventListener("input", () => {
       state.searchQuery = els.searchInput.value;
       els.searchClear.classList.toggle("visible", state.searchQuery.length > 0);
@@ -688,6 +838,19 @@
       const actionEl = e.target.closest("[data-action]");
       if (!actionEl) return;
       const action = actionEl.dataset.action;
+
+      if (action === "filter-kd") {
+        const kdCode = actionEl.dataset.kdCode || "all";
+        state.activeCategory = "all";
+        state.activeKd = state.activeKd === kdCode ? "all" : kdCode;
+        syncUrlParams();
+        renderCategoryTabs();
+        renderKdSelect();
+        renderGamesGrid();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
       const gameId = actionEl.dataset.gameId;
       const moduleId = actionEl.dataset.moduleId || null;
       if (!gameId) return;
@@ -872,6 +1035,7 @@
   updateHeroStats();
   applyInitialUrlParams();
   renderCategoryTabs();
+  renderKdSelect();
   renderGamesGrid();
   bindEvents();
 })();

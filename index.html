@@ -125,10 +125,23 @@
               type="search"
               id="game-search-input"
               class="search-input"
-              placeholder="Zoek op vak of game..."
+              placeholder="Zoek op vak, game, KD of werkproces..."
               autocomplete="off">
             <button type="button" id="game-search-clear" class="search-clear" aria-label="Zoekopdracht wissen">×</button>
           </div>
+        </div>
+
+        <div class="kd-filter-bar" role="region" aria-label="Filter op kwalificatiedossier">
+          <label for="kd-filter-select" class="kd-filter-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>Filter op kwalificatiedossier (KD):</span>
+          </label>
+          <select id="kd-filter-select" class="kd-filter-select">
+            <option value="all">Alle kwalificatiedossiers</option>
+          </select>
         </div>
 
         <div class="filter-status" id="filter-status" aria-live="polite" hidden>
