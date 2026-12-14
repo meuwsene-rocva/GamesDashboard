@@ -6,18 +6,21 @@ Live URL: **https://meuwsene-rocva.github.io/GamesDashboard/**
 
 ## Functies voor Docenten
 
-- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle 166 onderwijsgames en oefeningen direct zichtbaar en aanklikbaar** zijn.
+- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle 188 onderwijsgames en oefeningen direct zichtbaar en aanklikbaar** zijn.
 - **Direct voorbeeld spelen per game** in de ingebouwde speler — met klikbare tab-balk om direct tussen alle games binnen een tegel te wisselen, een **Herlaad**-knop én **Volledig scherm** voor op het digibord.
 - **1-klik `Link` & `Canvas` achter élke onderwijsgame** voor directe speellinks en kant-en-klare Canvas `<iframe>` embed-codes.
 - **Visuele Canvas-hulp** die docenten in 3 stappen (inclusief visuele weergave van het `</>` icoon in de Canvas-editor) laat zien hoe ze een game in hun lesmodule plakken.
 - **Filteren op vakgebied, kwalificatiedossier (KD) & zoeken**: zoek direct (sneltoets `/`) of deel een voorgefilterde link met collega's, zoals `?kd=23458`, `?vak=mobiliteit`, `?vak=installatie` of `?vak=cyber-ict`.
 
-## Opgenomen Onderwijsgames (20 Tegels · 166 Direct Aanklikbare Onderdelen)
+## Opgenomen Onderwijsgames (23 Tegels · 188 Direct Aanklikbare Onderdelen)
 
 | Game-tegel | Vakgebied / College | Aanklikbare Onderdelen | Live URL |
 | :--- | :--- | :--- | :--- |
-| **Timmeren — 13 Werkprocessen (KD 23331)** | MBO College Westpoort · Bouw & Hout | Keuzemenu + 8 Basisdeel (`B1-K1-W1..W8`) + 5 Allround (`P2-K1-W1..W5`) | <https://meuwsene-rocva.github.io/KD-Timmeren-2022/> |
+| **Industriële Lakverwerking (KD 23005)** | MBO College Westpoort · Mobiliteit & Coating | Keuzemenu + 6 oefeningen (PBM/maskeren, dauwpunt, 2K-lak & WFT, reinigen/KCA, werkplan/lakfouten & examen) | <https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/> |
+| **Kaderfunctie Afbouw & Onderhoud (KD 23378)** | MBO College Westpoort · Bouw & Afbouw | Keuzemenu + 6 MBO-4 casussen (NEN 2767, calculatie, planning/inkoop, VGM/TRA/KAM, MJOP/RGS & examen De Haven) | <https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/> |
+| **Infratechniek — Kabels & Leidingen (KD 23404)** | MBO College Westpoort · Bouw & Infra | Keuzemenu + 6 infra-oefeningen (LMRA, KLIC/proefsleuf, veiligstellen/sleuf, HAK, beproeven & examen) | <https://meuwsene-rocva.github.io/KD_Infratechniek_2024/> |
 | **Fietstechniek — Micro-Oefeningen (KD 23415)** | MBO College Westpoort · Mobiliteit & Fiets | Keuzemenu + 6 werkplaatsoefeningen (afleveringsklaar, slijtage, derailleur/schijfrem, e-bike diagnose, inruil & examen) | <https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/> |
+| **Timmeren — 13 Werkprocessen (KD 23331)** | MBO College Westpoort · Bouw & Hout | Keuzemenu + 8 Basisdeel (`B1-K1-W1..W8`) + 5 Allround (`P2-K1-W1..W5`) | <https://meuwsene-rocva.github.io/KD-Timmeren-2022/> |
 | **Mechatronica — Micro-Oefeningen (KD 23462)** | MBO College Westpoort · Mechatronica | Keuzemenu + 6 oefeningen (LMRA/LOTO, elektropneumatiek, controlemeting, VFD, ATS storingzoeken & praktijkexamen) | <https://meuwsene-rocva.github.io/KD-Mechatronica-2027/> |
 | **Grond-, Water- & Wegenbouw (KD 23303)** | MBO College Westpoort · Bouw & Infra | Keuzemenu + 6 GWW-oefeningen (CROW 96b, KLIC/proefsleuf, waterpassen/NAP, sleuf/riool, bestrating & praktijkexamen) | <https://meuwsene-rocva.github.io/KD-Grond-water-en-wegenbouw-2022/> |
 | **Railvervoer — Machinist (KD 23419)** | MBO College Westpoort · Mobiliteit & Rail | Keuzemenu + 6 micro-oefeningen (emplacement, rondgang, koppelen/handwissel, remproef, seinen/ATB/ERTMS & VVRV-examen) | <https://meuwsene-rocva.github.io/Railvervoer/> |
@@ -28,14 +31,14 @@ Live URL: **https://meuwsene-rocva.github.io/GamesDashboard/**
 | **Autoschadehersteltechniek** | MBO College Westpoort · Mobiliteit & Schade | Keuzemenu + 6 vergrendelde micro-oefeningen (KD 23358, Niv 2 & 3 + ADAS & A4-certificaat) | <https://meuwsene-rocva.github.io/Autoschadehersteltechniek/> |
 | **Technicus Engineering — Pick & Place** | MBO College Westpoort · Engineering | Volledige suite + 6 micro-oefeningen (KD 23371, fotorealistische visuals + SAT-certificaat) | <https://meuwsene-rocva.github.io/Engineering2022/> |
 | **MonteurPro — 3D Installatietechniek** | MBO College Westpoort · Installatietechniek | Werkbonnenbord + alle 7 klussen in 3D-huis met IR-warmtebeeld, X-ray, Scenario A/B & Vakman-modus | <https://meuwsene-rocva.github.io/Installatiegame/> |
-| **ElektroSchakel Simulator** | MBO College Westpoort · Elektrotechniek | Volledige simulator + 8 losse NEN 1010 levels | <https://meuwsene-rocva.github.io/Elektrogame/> |
-| **Smarthome Builder** | MBO College Westpoort · Domotica & Smarthome Lab | Volledig leerpad + 5 opbouwende games + Game 06 Ontwerpstudio | <https://meuwsene-rocva.github.io/Smarthome-Builder/> |
-| **Meterkast Veiligheidstraining (NEN 3140)** | MBO College Westpoort · Elektrotechniek | 4-in-1 training + 4 losse modules (5 Gouden Regels, Gevaren, 30mA ALS/B16, Praktijkexamen) | <https://meuwsene-rocva.github.io/Elektrogame/meterkast-veiligheidstraining.html> |
+| **ElektroSchakel Simulator** | MBO College Westpoort · Elektrotechniek | Volledige simulator + 8 losse NEN 1010 levels (KD 23458) | <https://meuwsene-rocva.github.io/Elektrogame/> |
+| **Smarthome Builder** | MBO College Westpoort · Domotica & Smarthome Lab | Volledig leerpad + 5 opbouwende games + Game 06 Ontwerpstudio (KD 23458) | <https://meuwsene-rocva.github.io/Smarthome-Builder/> |
+| **Meterkast Veiligheidstraining (NEN 3140)** | MBO College Westpoort · Elektrotechniek | 4-in-1 training + 4 losse modules (5 Gouden Regels, Gevaren, 30mA ALS/B16, Praktijkexamen · KD 23458) | <https://meuwsene-rocva.github.io/Elektrogame/meterkast-veiligheidstraining.html> |
 | **Retail & Kassa Games PRO** | ROC van Amsterdam · Retail & Ondernemerschap | Keuzeportaal & Live Kassapaspoort + 6 winkel- & kassagames | <https://meuwsene-rocva.github.io/Kassatrainer/> |
 | **Boekhoud Sorteerder PRO** | MBO College Westpoort · Retail & Administratie | Administratiekantoor Westpoort 3D-stijl (16:9 & Canvas 760px) | <https://meuwsene-rocva.github.io/Retailgame/> |
 | **Robotica Westpoort — Oefengames** | MBO College Westpoort · Robotica | `OG-01` Go2 Hal-Game `v0.7` (3D) & `OG-02` G1 Gantry-Game `v0.7` (nieuwste versies) | <https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.7/> |
-| **Cyber Awareness MBO (20 Praktijkgames)** | MBO College Westpoort · Burgerschap & ICT | Studentenportaal, Docentenportaal (Code-Checker) + 20 losse games (5 weken × MBO 1–4) | <https://meuwsene-rocva.github.io/Cyber-awareness/> |
-| **Reisbureau van de Toekomst (v4)** | MBO College Airport · Travel & Hospitality | Volledige v4-game, 2-Teams, 3 Balie-opdrachten, 6 missies, klassieke 6-set & 3 regio-kaarten | <https://meuwsene-rocva.github.io/Travelgame/> |
+| **Cyber Awareness MBO (20 Praktijkgames)** | ROC van Amsterdam · Alle mbo-colleges | Studentenportaal, Docentenportaal (Code-Checker) + 20 losse games + 5 3D-modellen (5 weken × MBO 1–4) | <https://meuwsene-rocva.github.io/Cyber-awareness/> |
+| **Reisbureau van de Toekomst (v5)** | MBO College Airport · Travel & Hospitality | Volledige v5-game (snelgids, rondleiding, rustige quiz `?timer=off`), 2-Teams, 3 Balie-opdrachten, 6 missies & 3 regio-kaarten | <https://meuwsene-rocva.github.io/Travelgame/> |
 
 ---
 

@@ -18,6 +18,469 @@ window.GAME_CATEGORIES = [
 
 window.GAMES_CATALOG = [
   {
+    id: "industriele-lakverwerking-2015",
+    title: "Industriële Lakverwerking (KD 23005)",
+    category: "mobiliteit",
+    categoryLabel: "Lakverwerking",
+    college: "MBO College Westpoort · Mobiliteit & Coating",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 2–3",
+    kdCode: "23005",
+    kdLabel: "KD 23005 — Industriële lakverwerking (2015)",
+    kdMeta: "Profielen: P1 Industrieel lakverwerker / Coating Specialist (25010, MBO 2) & P2 Vakkracht / Allround Coating Specialist (25011, MBO 3) · B1-K1 & P2-K1/K2",
+    kdKerntaken: [
+      {
+        code: "B1-K1",
+        title: "Bereidt voor, spuit en rondt industrieel lakwerk af (Basisdeel · Niv 2 & 3)",
+        werkprocessen: [
+          { code: "B1-K1-W1/W2", title: "Werkplek, PBM & maskeren · Klimaatmeting (dauwpunt) & voorbehandeling", levels: "Oefening 1 & 2" },
+          { code: "B1-K1-W3/W4", title: "2K-lak mengen, spuitcabine & WFT meten · Pistool reinigen, opslag & KCA", levels: "Oefening 3 & 4" }
+        ]
+      },
+      {
+        code: "P2-K1 / K2",
+        title: "Werkplan, laagdikte-inspectie & lakfouten (Allround · Niv 3)",
+        werkprocessen: [
+          { code: "P2-K1-W1/W2 · B1-K1-W5", title: "Technisch werkplan, droge laagdikte (DFT) & lakfouten oplossen", levels: "Oefening 5 & 6" }
+        ]
+      }
+    ],
+    image: "assets/images/lakverwerking-2015.webp",
+    imageAlt: "Illustratie van een industriële spuitcabine met rood gecoat stalen paneel, spuitpistool, natte-laagdiktekam, dauwpuntmeter en 2K-mengbekers",
+    description:
+      "6 praktijkgerichte micro-oefeningen (KD 23005): PBM & maskeren, dauwpunt & voorbehandeling, 2K-lak & WFT meten, pistool reinigen & KCA, technisch werkplan/lakfouten en praktijkexamen.",
+    features: [
+      "🎨 Nieuw · 6 coating-oefeningen",
+      "📏 Dauwpunt, 2K-lak & WFT/DFT",
+      "🎓 A4-Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 6 losse oefeningen zijn vergrendeld met ?embed=true voor Canvas. Bij Oefening 6 (Praktijkexamen, ≥ 80%) downloaden studenten een printbaar A4 PDF-certificaat.",
+    keywords: "industriele lakverwerking coating specialist kd 23005 25010 25011 pbm maskeren klimaatmeting dauwpunt voorbehandeling 2k lak spuitcabine wft dft laagdikte pistool reinigen kca afval lakfouten praktijkexamen",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        wp: "Volledig KD 23005",
+        label: "Keuzemenu — Alle 6 Lakverwerking oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/index.html?embed=true" width="100%" height="920" style="border: 1px solid #e5e7eb; border-radius: 12px; max-width: 100%;" title="KD Industriële lakverwerking (23005) — Praktijk-Oefengames | MBO College Westpoort" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "MBO 2",
+        wp: "B1-K1-W1",
+        label: "Oefening 1 — Werkplek, PBM & Maskeren",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/oefening-1-werkplek-pbm-maskeren.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/oefening-1-werkplek-pbm-maskeren.html?embed=true" width="100%" height="840" style="border: 1px solid #e5e7eb; border-radius: 12px; max-width: 100%;" title="Oefening 1: Werkplek, PBM & Maskeren — MBO College Westpoort" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "MBO 2–3",
+        wp: "B1-K1-W2",
+        label: "Oefening 2 — Klimaatmeting & Ondergrondvoorbehandeling",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/oefening-2-klimaat-ondergrond.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/oefening-2-klimaat-ondergrond.html?embed=true" width="100%" height="860" style="border: 1px solid #e5e7eb; border-radius: 12px; max-width: 100%;" title="Oefening 2: Klimaatmeting & Ondergrondvoorbehandeling — MBO College Westpoort" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "MBO 2–3",
+        wp: "B1-K1-W3",
+        label: "Oefening 3 — 2K-Lak Mengen, Spuitcabine & WFT Meten",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/oefening-3-2k-lak-spuitcabine.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/oefening-3-2k-lak-spuitcabine.html?embed=true" width="100%" height="880" style="border: 1px solid #e5e7eb; border-radius: 12px; max-width: 100%;" title="Oefening 3: 2K-Lak Mengen, Spuitcabine & WFT Meten — MBO College Westpoort" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "MBO 2–3",
+        wp: "B1-K1-W4",
+        label: "Oefening 4 — Pistool Reinigen, Opslag & Afval Scheiden",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/oefening-4-reinigen-opslag-afval.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/oefening-4-reinigen-opslag-afval.html?embed=true" width="100%" height="840" style="border: 1px solid #e5e7eb; border-radius: 12px; max-width: 100%;" title="Oefening 4: Pistool Reinigen, Opslag & Afval Scheiden — MBO College Westpoort" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "MBO 3",
+        wp: "P2-K1-W1/W2 · B1-K1-W5 · P2-K2-W4",
+        label: "Oefening 5 — Technisch Werkplan, Laagdikte & Lakfouten",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/oefening-5-werkplan-laagdikte-lakfouten.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/oefening-5-werkplan-laagdikte-lakfouten.html?embed=true" width="100%" height="900" style="border: 1px solid #e5e7eb; border-radius: 12px; max-width: 100%;" title="Oefening 5: Technisch Werkplan, Laagdikte & Lakfouten — MBO College Westpoort" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen",
+        wp: "Alle kern-KD's (B1-K1 + P2)",
+        label: "Oefening 6 — Praktijkexamen & A4 PDF-Certificaat",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/oefening-6-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/oefening-6-praktijkexamen.html?embed=true" width="100%" height="920" style="border: 1px solid #e5e7eb; border-radius: 12px; max-width: 100%;" title="Oefening 6: Praktijkexamen Industriële Lakverwerking — MBO College Westpoort" allowfullscreen loading="lazy"></iframe>'
+      }
+    ]
+  },
+
+  {
+    id: "kaderfunctie-afbouw-2024",
+    title: "Kaderfunctie Afbouw & Onderhoud (KD 23378)",
+    category: "installatie",
+    categoryLabel: "Afbouw & Kader",
+    college: "MBO College Westpoort · Bouw & Afbouw",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 4",
+    kdCode: "23378",
+    kdLabel: "KD 23378 — Kaderfunctie afbouw en onderhoud (2024)",
+    kdMeta: "Geldig vanaf 01-08-2024 · Profielen: P1 Vastgoedadviseur (25946) & P2 Uitvoerder (25947) · B1-K1, B1-K2, P1-K1 & P2-K1",
+    kdKerntaken: [
+      {
+        code: "B1-K1 / K2",
+        title: "Inspectie, calculatie, uitvoeringsplanning & VGM/KAM (Basisdeel)",
+        werkprocessen: [
+          { code: "B1-K1-W3/W4/W5", title: "Gevelinspectie & conditiemeting (NEN 2767) · Hoeveelheden & kostprijscalculatie", levels: "Oefening 1 & 2" },
+          { code: "B1-K2-W1/W2/W3", title: "Uitvoeringsplanning, inkoopafroep & VGM-werkplekinspectie (TRA/KAM)", levels: "Oefening 3 & 4" }
+        ]
+      },
+      {
+        code: "P1-K1 / P2-K1",
+        title: "Vastgoedadvies (MJOP/RGS) & uitvoering Renovatiecomplex De Haven",
+        werkprocessen: [
+          { code: "P1-K1-W1/W2", title: "Onderhoudsscenario's & MJOP bouwen volgens RGS", levels: "Oefening 5 & 6" },
+          { code: "P2-K1-W1/W3/W4/W7", title: "Projectuitvoering, kwaliteitsbewaking & praktijkexamen De Haven", levels: "Oefening 3, 4 & 6" }
+        ]
+      }
+    ],
+    image: "assets/images/kaderfunctie-afbouw-2024.webp",
+    imageAlt: "Illustratie van een bouw- en onderhoudsproject met gevel in de steigers, rode bouwhelm, tablet met planning/NEN 2767 checklist en geveltekeningen",
+    description:
+      "6 MBO-4 micro-oefeningen (KD 23378): NEN 2767 gevelinspectie, kostprijscalculatie, uitvoeringsplanning & inkoop, VGM/TRA/KAM, MJOP/RGS en praktijkexamen Renovatiecomplex De Haven.",
+    features: [
+      "🏗️ Nieuw · 6 MBO-4 casussen",
+      "📋 NEN 2767, Calculatie, VGM & MJOP",
+      "🎓 A4-Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 6 losse oefeningen zijn vergrendeld met ?embed=true en werken op laptop en iPad. Bij Oefening 6 (Renovatiecomplex De Haven, ≥ 80%) downloaden studenten een PDF-certificaat voor Canvas.",
+    keywords: "kaderfunctie afbouw onderhoud vastgoedadviseur uitvoerder kd 23378 25946 25947 nen 2767 gevelinspectie conditiemeting calculatie kostprijs uitvoeringsplanning inkoopafroep vgm tra kam mjop rgs renovatiecomplex de haven praktijkexamen",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        wp: "B1-K1/K2 · P1-K1 · P2-K1",
+        label: "Keuzemenu — Alle 6 Kaderfunctie Afbouw oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/index.html?embed=true" title="Kaderfunctie afbouw en onderhoud (MBO 4) — Alle 6 Micro-oefengames" width="100%" height="920" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "Basis",
+        wp: "B1-K1-W3 (NEN 2767)",
+        label: "Oefening 1 — Gevelinspectie & Conditiemeting (NEN 2767)",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/oefening-1-gevelinspectie.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/oefening-1-gevelinspectie.html?embed=true" title="Oefening 1: Gevelinspectie & Conditiemeting (NEN 2767)" width="100%" height="880" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "Basis/Midden",
+        wp: "B1-K1-W4 · B1-K1-W5",
+        label: "Oefening 2 — Hoeveelheden & Kostprijscalculatie",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/oefening-2-calculatie.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/oefening-2-calculatie.html?embed=true" title="Oefening 2: Hoeveelheden & Kostprijscalculatie" width="100%" height="880" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "Midden",
+        wp: "B1-K2-W1/W3 · P2-K1-W1",
+        label: "Oefening 3 — Uitvoeringsplanning, Werkvolgorde & Inkoopafroep",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/oefening-3-uitvoeringsplanning.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/oefening-3-uitvoeringsplanning.html?embed=true" title="Oefening 3: Uitvoeringsplanning, Werkvolgorde & Inkoopafroep" width="100%" height="880" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "Midden+",
+        wp: "B1-K2-W2 · P2-K1-W3",
+        label: "Oefening 4 — VGM-Werkplekinspectie, TRA & KAM-zorg",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/oefening-4-vgm-inspectie.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/oefening-4-vgm-inspectie.html?embed=true" title="Oefening 4: VGM-Werkplekinspectie, TRA & KAM-zorg" width="100%" height="880" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "P1-K1-W1/W2 · B1-K1-W1",
+        label: "Oefening 5 — Onderhoudsscenario's & MJOP bouwen (RGS)",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/oefening-5-mjop-rgs.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/oefening-5-mjop-rgs.html?embed=true" title="Oefening 5: Onderhoudsscenario\'s & MJOP bouwen (RGS)" width="100%" height="880" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen",
+        wp: "B1-K1/K2 · P1-K1 · P2-K1",
+        label: "Oefening 6 — Praktijkexamen: Renovatiecomplex De Haven",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/oefening-6-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/oefening-6-praktijkexamen.html?embed=true" title="Oefening 6: Praktijkexamen — Renovatiecomplex De Haven" width="100%" height="940" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      }
+    ]
+  },
+
+  {
+    id: "infratechniek-2024",
+    title: "Infratechniek — Kabels & Leidingen (KD 23404)",
+    category: "installatie",
+    categoryLabel: "Infratechniek",
+    college: "MBO College Westpoort · Bouw & Infra",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 2–3",
+    kdCode: "23404",
+    kdLabel: "KD 23404 — Infratechniek (2024)",
+    kdMeta: "Gewijzigd 2024 · Basisdeel B1-K1 (W1 t/m W5) & P2-K1-W3 · MBO niveau 2 & 3 (kabels, leidingen, KLIC, HAK & beproeven)",
+    kdKerntaken: [
+      {
+        code: "B1-K1",
+        title: "Legt kabels en leidingen veilig aan en stelt in bedrijf (Basisdeel · Niv 2 & 3)",
+        werkprocessen: [
+          { code: "B1-K1-W1/W2", title: "Werkplek inrichten & LMRA langs de weg · KLIC-kaart & proefsleuven", levels: "Oefening 1 & 2" },
+          { code: "B1-K1-W3", title: "Veiligstellen & leidingen aanleggen in de sleuf · Huisaansluitkast (HAK) monteren", levels: "Oefening 3 & 4" },
+          { code: "B1-K1-W4/W5", title: "Beproeven, meten & in bedrijf stellen · Storing, revisieschets & oplevering", levels: "Oefening 5 & 6" }
+        ]
+      }
+    ],
+    image: "assets/images/infratechniek-2024.webp",
+    imageAlt: "Illustratie van een infratechniek-werkplek met beschoeide leidingsleuf, gekleurde kabels en leidingen, open huisaansluitkast (HAK), KLIC-tablet en afzetting",
+    description:
+      "6 praktijkgerichte micro-oefeningen (KD 23404): LMRA langs de weg, KLIC-kaart & proefsleuf, veiligstellen & leidingen in de sleuf, huisaansluitkast (HAK), beproeven/meten en praktijkexamen.",
+    features: [
+      "⚡ Nieuw · 6 infra-oefeningen",
+      "🗺️ KLIC, Sleuf, HAK & Beproeven",
+      "🎓 A4-Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 6 losse oefeningen zijn vergrendeld met ?embed=true voor Canvas. Bij Oefening 6 (Storing, Revisieschets & Oplevering, ≥ 80%) downloaden studenten een A4 PDF-certificaat.",
+    keywords: "infratechniek infra kabels leidingen kd 23404 lmra klic proefsleuf veiligstellen sleuf huisaansluitkast hak monteren aansluiten beproeven meten in bedrijf stellen storing revisieschets oplevering praktijkexamen",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        wp: "B1-K1-W1 t/m W5",
+        label: "Keuzemenu — Alle 6 Infratechniek oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Infratechniek_2024/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Infratechniek_2024/index.html?embed=true" title="Micro-oefengames Infratechniek (KD 23404) — MBO College Westpoort" width="100%" height="920" style="border: 1px solid #E2E5EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "Basis",
+        wp: "B1-K1-W1",
+        label: "Oefening 1 — Werkplek inrichten & LMRA langs de weg",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Infratechniek_2024/oefening-1-werkplek-lmra.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Infratechniek_2024/oefening-1-werkplek-lmra.html?embed=true" title="Oefening 1: Werkplek inrichten en LMRA langs de weg (B1-K1-W1)" width="100%" height="880" style="border: 1px solid #E2E5EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "Basis+",
+        wp: "B1-K1-W2",
+        label: "Oefening 2 — KLIC-kaart lezen & veilig proefsleuven graven",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Infratechniek_2024/oefening-2-klic-proefsleuf.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Infratechniek_2024/oefening-2-klic-proefsleuf.html?embed=true" title="Oefening 2: KLIC-kaart lezen en veilig proefsleuven graven (B1-K1-W2)" width="100%" height="880" style="border: 1px solid #E2E5EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K1-W3",
+        label: "Oefening 3 — Veiligstellen & leidingen aanleggen in de sleuf",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Infratechniek_2024/oefening-3-veiligstellen-sleuf.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Infratechniek_2024/oefening-3-veiligstellen-sleuf.html?embed=true" title="Oefening 3: Veiligstellen en leidingen aanleggen in de sleuf (B1-K1-W3)" width="100%" height="880" style="border: 1px solid #E2E5EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K1-W3 · P2-K1-W3",
+        label: "Oefening 4 — Huisaansluitkast (HAK) monteren & aansluiten",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Infratechniek_2024/oefening-4-hak-monteren.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Infratechniek_2024/oefening-4-hak-monteren.html?embed=true" title="Oefening 4: Huisaansluitkast HAK monteren en aansluiten (B1-K1-W3)" width="100%" height="880" style="border: 1px solid #E2E5EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Gevorderd+",
+        wp: "B1-K1-W4",
+        label: "Oefening 5 — Beproeven, meten & veilig in bedrijf stellen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Infratechniek_2024/oefening-5-beproeven-meten.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Infratechniek_2024/oefening-5-beproeven-meten.html?embed=true" title="Oefening 5: Beproeven, meten en veilig in bedrijf stellen (B1-K1-W4)" width="100%" height="900" style="border: 1px solid #E2E5EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen",
+        wp: "B1-K1-W1 t/m W5",
+        label: "Oefening 6 — Praktijkexamen: Storing, Revisieschets & PDF",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Infratechniek_2024/oefening-6-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Infratechniek_2024/oefening-6-praktijkexamen.html?embed=true" title="Oefening 6: Praktijkexamen Infratechniek met certificaat (B1-K1-W1 t/m W5)" width="100%" height="940" style="border: 1px solid #E2E5EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      }
+    ]
+  },
+
+  {
+    id: "fietstechniek-2025",
+    title: "Fietstechniek — Micro-Oefeningen (KD 23415)",
+    category: "mobiliteit",
+    categoryLabel: "Fietstechniek",
+    college: "MBO College Westpoort · Mobiliteit & Fiets",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 2–3",
+    kdCode: "23415",
+    kdLabel: "KD 23415 — Fietstechniek (2025)",
+    kdMeta: "Geldig vanaf 01-08-2025 · Profielen: P1 Fietstechnicus (27038, Niv 2) & P2 Eerste fietstechnicus (27039, Niv 3) · B1-K1 t/m B1-K4 & P2-K1",
+    kdKerntaken: [
+      {
+        code: "B1-K1 / K2",
+        title: "Afleveringsklaar maken & onderhoudsinspectie (Niv 2 & 3)",
+        werkprocessen: [
+          { code: "B1-K1-W1/W2", title: "Nieuwe fiets afleveringsklaar maken (momentsleutel, ETRTO & RVV)", levels: "Oefening 1" },
+          { code: "B1-K2-W1/W2", title: "Onderhoudsinspectie & slijtage meten (ketting, schijf, remblokken)", levels: "Oefening 2" }
+        ]
+      },
+      {
+        code: "B1-K3 / K4",
+        title: "Repareren, afstellen & inruil taxeren",
+        werkprocessen: [
+          { code: "B1-K3-W1/W2", title: "Derailleur & hydraulische schijfrem afstellen (KGA/VGM)", levels: "Oefening 3" },
+          { code: "B1-K4-W2", title: "Inruilfiets taxeren (RDW/Stop Heling, accu-SoH) & werkbon afronden", levels: "Oefening 5" }
+        ]
+      },
+      {
+        code: "P2-K1",
+        title: "Diagnose & storingen aan e-bikes (Eerste fietstechnicus · Niv 3)",
+        werkprocessen: [
+          { code: "P2-K1-W2/W3", title: "E-bike storing uitlezen, PGS 37-2 Li-ion veiligheid & multimeter", levels: "Oefening 4 & 6" }
+        ]
+      }
+    ],
+    image: "assets/images/fietstechniek-2025.webp",
+    imageAlt: "Illustratie van een moderne fietswerkplaats met e-bike op rode montagestandaard, schijfrem, multimeter en rode gereedschapskar",
+    description:
+      "6 praktijkgerichte micro-oefeningen (KD 23415): fiets afleveringsklaar maken, slijtage meten, derailleur & schijfrem, e-bike diagnose (foutcode 503), inruil taxeren en praktijkexamen.",
+    features: [
+      "🚲 Nieuw · 6 werkplaatsoefeningen",
+      "🔋 E-bike diagnose & Hydraulische rem",
+      "🎓 A4-Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 6 losse oefeningen zijn vergrendeld met ?embed=true voor Canvas. Bij Oefening 6 (Praktijkexamen, ≥ 80%) downloaden studenten een officieel MBO College Westpoort PDF-certificaat.",
+    keywords: "fietstechniek fiets e-bike kd 23415 27038 27039 afleveringsklaar momentsleutel etrto kettingslijtage derailleur hydraulische schijfrem li-ion pgs 37-2 foutcode 503 multimeter inruil taxatie praktijkexamen",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        wp: "B1-K1 t/m B1-K4 · P2-K1",
+        label: "Keuzemenu — Alle 6 Fietstechniek oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/index.html?embed=true" width="100%" height="860" style="border:0;border-radius:10px;max-width:100%;" title="KD Fietstechniek 2025 — Alle micro-oefeningen (MBO College Westpoort)" loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "Basis",
+        wp: "B1-K1-W1 · B1-K1-W2",
+        label: "Oefening 1 — Nieuwe fiets afleveringsklaar maken",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-1-afleveringsklaar.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-1-afleveringsklaar.html?embed=true" width="100%" height="780" style="border:0;border-radius:10px;max-width:100%;" title="Oefening 1: Nieuwe fiets afleveringsklaar maken (B1-K1-W1 & B1-K1-W2)" loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "Basis+",
+        wp: "B1-K2-W1 · B1-K2-W2",
+        label: "Oefening 2 — Onderhoudsinspectie & slijtage meten",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-2-onderhoudsinspectie.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-2-onderhoudsinspectie.html?embed=true" width="100%" height="800" style="border:0;border-radius:10px;max-width:100%;" title="Oefening 2: Onderhoudsinspectie & slijtage meten (B1-K2-W1 & B1-K2-W2)" loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K3-W1 · B1-K3-W2",
+        label: "Oefening 3 — Derailleur & hydraulische schijfrem afstellen",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-3-derailleur-schijfrem.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-3-derailleur-schijfrem.html?embed=true" width="100%" height="800" style="border:0;border-radius:10px;max-width:100%;" title="Oefening 3: Derailleur & hydraulische schijfrem afstellen (B1-K3-W1 & B1-K3-W2)" loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "Niv 3 · E-bike",
+        wp: "P2-K1-W2 · P2-K1-W3",
+        label: "Oefening 4 — E-bike storing uitlezen & elektrisch meten",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-4-ebike-diagnose.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-4-ebike-diagnose.html?embed=true" width="100%" height="820" style="border:0;border-radius:10px;max-width:100%;" title="Oefening 4: E-bike storing uitlezen & elektrisch meten (P2-K1-W2 & P2-K1-W3)" loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K4-W2 · P2-K1-W4",
+        label: "Oefening 5 — Inruilfiets taxeren & werkbon afronden",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-5-inruil-taxatie.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-5-inruil-taxatie.html?embed=true" width="100%" height="820" style="border:0;border-radius:10px;max-width:100%;" title="Oefening 5: Inruilfiets taxeren & werkbon afronden (B1-K4-W2 & P2-K1-W4)" loading="lazy"></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen",
+        wp: "B1-K1 t/m B1-K4 · P2-K1",
+        label: "Oefening 6 — Praktijkexamen & A4-Certificaat",
+        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-6-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-6-praktijkexamen.html?embed=true" width="100%" height="880" style="border:0;border-radius:10px;max-width:100%;" title="Oefening 6: Afsluitend Praktijkexamen Fietstechniek + Praktijkcertificaat" loading="lazy"></iframe>'
+      }
+    ]
+  },
+
+  {
     id: "timmeren-2022",
     title: "Timmeren — 13 Werkprocessen (KD 23331)",
     category: "installatie",
@@ -25,6 +488,7 @@ window.GAMES_CATALOG = [
     college: "MBO College Westpoort · Bouw & Hout",
     collegeLogo: "assets/badge-westpoort.webp",
     level: "MBO 2–3",
+    wideTile: true,
     kdCode: "23331",
     kdLabel: "KD 23331 — Timmeren (2022)",
     kdMeta: "Profielen: P1 Timmerman (25829, Niv 2) & P2 Allround timmerman (25828, Niv 3) · Alle 13 werkprocessen (B1-K1-W1..W8 & P2-K1-W1..W5)",
@@ -201,129 +665,6 @@ window.GAMES_CATALOG = [
         playUrl: "https://meuwsene-rocva.github.io/KD-Timmeren-2022/p2-k1-w5-rapporteren-leidinggevende.html",
         embedCode:
           '<iframe src="https://meuwsene-rocva.github.io/KD-Timmeren-2022/p2-k1-w5-rapporteren-leidinggevende.html?embed=true" title="P2-K1-W5: Rapporteert aan leidinggevende — MBO College Westpoort" width="100%" height="780" style="border: 1px solid #E2E5EA; border-radius: 12px; width: 100%; min-height: 760px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
-      }
-    ]
-  },
-
-  {
-    id: "fietstechniek-2025",
-    title: "Fietstechniek — Micro-Oefeningen (KD 23415)",
-    category: "mobiliteit",
-    categoryLabel: "Fietstechniek",
-    college: "MBO College Westpoort · Mobiliteit & Fiets",
-    collegeLogo: "assets/badge-westpoort.webp",
-    level: "MBO 2–3",
-    kdCode: "23415",
-    kdLabel: "KD 23415 — Fietstechniek (2025)",
-    kdMeta: "Geldig vanaf 01-08-2025 · Profielen: P1 Fietstechnicus (27038, Niv 2) & P2 Eerste fietstechnicus (27039, Niv 3) · B1-K1 t/m B1-K4 & P2-K1",
-    kdKerntaken: [
-      {
-        code: "B1-K1 / K2",
-        title: "Afleveringsklaar maken & onderhoudsinspectie (Niv 2 & 3)",
-        werkprocessen: [
-          { code: "B1-K1-W1/W2", title: "Nieuwe fiets afleveringsklaar maken (momentsleutel, ETRTO & RVV)", levels: "Oefening 1" },
-          { code: "B1-K2-W1/W2", title: "Onderhoudsinspectie & slijtage meten (ketting, schijf, remblokken)", levels: "Oefening 2" }
-        ]
-      },
-      {
-        code: "B1-K3 / K4",
-        title: "Repareren, afstellen & inruil taxeren",
-        werkprocessen: [
-          { code: "B1-K3-W1/W2", title: "Derailleur & hydraulische schijfrem afstellen (KGA/VGM)", levels: "Oefening 3" },
-          { code: "B1-K4-W2", title: "Inruilfiets taxeren (RDW/Stop Heling, accu-SoH) & werkbon afronden", levels: "Oefening 5" }
-        ]
-      },
-      {
-        code: "P2-K1",
-        title: "Diagnose & storingen aan e-bikes (Eerste fietstechnicus · Niv 3)",
-        werkprocessen: [
-          { code: "P2-K1-W2/W3", title: "E-bike storing uitlezen, PGS 37-2 Li-ion veiligheid & multimeter", levels: "Oefening 4 & 6" }
-        ]
-      }
-    ],
-    image: "assets/images/fietstechniek-2025.webp",
-    imageAlt: "Illustratie van een moderne fietswerkplaats met e-bike op rode montagestandaard, schijfrem, multimeter en rode gereedschapskar",
-    description:
-      "6 praktijkgerichte micro-oefeningen (KD 23415): fiets afleveringsklaar maken, slijtage meten, derailleur & schijfrem, e-bike diagnose (foutcode 503), inruil taxeren en praktijkexamen.",
-    features: [
-      "🚲 Nieuw · 6 werkplaatsoefeningen",
-      "🔋 E-bike diagnose & Hydraulische rem",
-      "🎓 A4-Praktijkcertificaat (≥ 80%)"
-    ],
-    teacherTip:
-      "Alle 6 losse oefeningen zijn vergrendeld met ?embed=true voor Canvas. Bij Oefening 6 (Praktijkexamen, ≥ 80%) downloaden studenten een officieel MBO College Westpoort PDF-certificaat.",
-    keywords: "fietstechniek fiets e-bike kd 23415 27038 27039 afleveringsklaar momentsleutel etrto kettingslijtage derailleur hydraulische schijfrem li-ion pgs 37-2 foutcode 503 multimeter inruil taxatie praktijkexamen",
-    modules: [
-      {
-        id: "all",
-        isHub: true,
-        isNew: true,
-        badge: "Nieuw · Suite",
-        wp: "B1-K1 t/m B1-K4 · P2-K1",
-        label: "Keuzemenu — Alle 6 Fietstechniek oefeningen",
-        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/index.html?embed=true" width="100%" height="860" style="border:0;border-radius:10px;max-width:100%;" title="KD Fietstechniek 2025 — Alle micro-oefeningen (MBO College Westpoort)" loading="lazy"></iframe>'
-      },
-      {
-        id: "oef-1",
-        isNew: true,
-        badge: "Basis",
-        wp: "B1-K1-W1 · B1-K1-W2",
-        label: "Oefening 1 — Nieuwe fiets afleveringsklaar maken",
-        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-1-afleveringsklaar.html",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-1-afleveringsklaar.html?embed=true" width="100%" height="780" style="border:0;border-radius:10px;max-width:100%;" title="Oefening 1: Nieuwe fiets afleveringsklaar maken (B1-K1-W1 & B1-K1-W2)" loading="lazy"></iframe>'
-      },
-      {
-        id: "oef-2",
-        isNew: true,
-        badge: "Basis+",
-        wp: "B1-K2-W1 · B1-K2-W2",
-        label: "Oefening 2 — Onderhoudsinspectie & slijtage meten",
-        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-2-onderhoudsinspectie.html",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-2-onderhoudsinspectie.html?embed=true" width="100%" height="800" style="border:0;border-radius:10px;max-width:100%;" title="Oefening 2: Onderhoudsinspectie & slijtage meten (B1-K2-W1 & B1-K2-W2)" loading="lazy"></iframe>'
-      },
-      {
-        id: "oef-3",
-        isNew: true,
-        badge: "Gevorderd",
-        wp: "B1-K3-W1 · B1-K3-W2",
-        label: "Oefening 3 — Derailleur & hydraulische schijfrem afstellen",
-        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-3-derailleur-schijfrem.html",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-3-derailleur-schijfrem.html?embed=true" width="100%" height="800" style="border:0;border-radius:10px;max-width:100%;" title="Oefening 3: Derailleur & hydraulische schijfrem afstellen (B1-K3-W1 & B1-K3-W2)" loading="lazy"></iframe>'
-      },
-      {
-        id: "oef-4",
-        isNew: true,
-        badge: "Niv 3 · E-bike",
-        wp: "P2-K1-W2 · P2-K1-W3",
-        label: "Oefening 4 — E-bike storing uitlezen & elektrisch meten",
-        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-4-ebike-diagnose.html",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-4-ebike-diagnose.html?embed=true" width="100%" height="820" style="border:0;border-radius:10px;max-width:100%;" title="Oefening 4: E-bike storing uitlezen & elektrisch meten (P2-K1-W2 & P2-K1-W3)" loading="lazy"></iframe>'
-      },
-      {
-        id: "oef-5",
-        isNew: true,
-        badge: "Gevorderd",
-        wp: "B1-K4-W2 · P2-K1-W4",
-        label: "Oefening 5 — Inruilfiets taxeren & werkbon afronden",
-        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-5-inruil-taxatie.html",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-5-inruil-taxatie.html?embed=true" width="100%" height="820" style="border:0;border-radius:10px;max-width:100%;" title="Oefening 5: Inruilfiets taxeren & werkbon afronden (B1-K4-W2 & P2-K1-W4)" loading="lazy"></iframe>'
-      },
-      {
-        id: "oef-6",
-        isNew: true,
-        badge: "Examen",
-        wp: "B1-K1 t/m B1-K4 · P2-K1",
-        label: "Oefening 6 — Praktijkexamen & A4-Certificaat",
-        playUrl: "https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-6-praktijkexamen.html",
-        embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/KD-Fietstechniek-2025/oefening-6-praktijkexamen.html?embed=true" width="100%" height="880" style="border:0;border-radius:10px;max-width:100%;" title="Oefening 6: Afsluitend Praktijkexamen Fietstechniek + Praktijkcertificaat" loading="lazy"></iframe>'
       }
     ]
   },
@@ -2138,7 +2479,7 @@ window.GAMES_CATALOG = [
 
   {
     id: "travelgame",
-    title: "Reisbureau van de Toekomst (v4)",
+    title: "Reisbureau van de Toekomst (v5)",
     category: "travel",
     categoryLabel: "Travel & Duurzaamheid",
     college: "MBO College Airport · Travel & Hospitality",
@@ -2151,24 +2492,34 @@ window.GAMES_CATALOG = [
     image: "assets/images/travel-game.webp",
     imageAlt: "Illustratie van een wereldbol met trein-, fiets- en vliegroutes, rode reiskoffer, duurzaamheidsmeter en reispaspoort",
     description:
-      "Versie 4 met 24 bestemmingen, Stempelboek, live meter-preview, Klimaatcoach, 26 quizvragen, Docent Code-checker én 3 Balie-opdrachten voor realistisch klantadvies.",
+      "Versie 5 met Uitleg-modal & 3-stappen snelgids, rondleiding, rustige quiz (?timer=off), meter-tooltips, Klimaatcoach, Docent Code-checker én 3 Balie-opdrachten.",
     features: [
-      "✨ v4 · Klimaatcoach & Code-checker",
-      "🛎️ 3 Balie-opdrachten",
+      "✨ v5 · Snelgids, Rondleiding & Rustige Quiz",
+      "🛎️ 3 Balie-opdrachten & Code-checker",
       "🌍 24 bestemmingen · Solo & 2-Teams"
     ],
     teacherTip:
-      "Kies een van de 3 Balie-opdrachten (klantadvies aan het reisbureau) of controleer ingeleverde studentcodes via de ingebouwde Code-checker onder 'Canvas / Info'.",
-    keywords: "travel toerisme luchthaven airport duurzaamheid co2 budget reisbureau bestemmingen klimaatquiz klimaatcoach balie opdrachten jong gezin zakenreiziger backpacker gamechangers paspoort stempelboek code-checker",
+      "Nieuw in v5: gebruik ?timer=off voor een rustige quiz zonder tijdsdruk (ideaal voor dyslexie/NT2 of eerste kennismaking). Controleer ingeleverde studentcodes via de ingebouwde Code-checker.",
+    keywords: "travel toerisme luchthaven airport duurzaamheid co2 budget reisbureau bestemmingen klimaatquiz klimaatcoach balie opdrachten jong gezin zakenreiziger backpacker gamechangers paspoort stempelboek code-checker v5 timer rustige quiz snelgids",
     modules: [
       {
         id: "all",
         isHub: true,
-        badge: "v4 · Standaard",
-        label: "Volledige game v4 — Solo & 2-Teams (24 bestemmingen)",
+        isNew: true,
+        badge: "v5 · Standaard",
+        label: "Volledige game v5 — Solo & 2-Teams (24 bestemmingen)",
         playUrl: "https://meuwsene-rocva.github.io/Travelgame/",
         embedCode:
           '<iframe src="https://meuwsene-rocva.github.io/Travelgame/" title="Reisbureau van de Toekomst — MBO College Airport" width="100%" height="820" style="border: 1px solid #e2e5ea; border-radius: 14px; background: #f4f5f7;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>'
+      },
+      {
+        id: "quiet-quiz",
+        isNew: true,
+        badge: "v5 · Zonder timer",
+        label: "Rustige quiz-modus — Zonder tijdsdruk (?timer=off)",
+        playUrl: "https://meuwsene-rocva.github.io/Travelgame/?timer=off",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/Travelgame/?timer=off" title="Reisbureau van de Toekomst — Rustige quiz zonder timer" width="100%" height="820" style="border: 1px solid #e2e5ea; border-radius: 14px; background: #f4f5f7;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>'
       },
       {
         id: "teams",
