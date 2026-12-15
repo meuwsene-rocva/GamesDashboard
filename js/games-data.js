@@ -18,6 +18,467 @@ window.GAME_CATEGORIES = [
 
 window.GAMES_CATALOG = [
   {
+    id: "metaal-productie-2027",
+    title: "Metaal- & Productietechnologie (KD 23463)",
+    category: "engineering",
+    categoryLabel: "Metaal & CNC",
+    college: "MBO College Westpoort · Metaal & Productie",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 2–4",
+    kdCode: "23463",
+    kdLabel: "KD 23463 — Metaal- en productietechnologie (2027)",
+    kdMeta: "Cohort 2027 · B1-K1 (W1–W4), P2-K1 (W1–W5), P3-K4 & P4-K1 · Veilig opstarten, werktekening, snijparameters, precisiemeten, CNC & 5S",
+    kdKerntaken: [
+      {
+        code: "B1-K1",
+        title: "Bereidt voor, verspaant, meet en rondt af (Basisdeel)",
+        werkprocessen: [
+          { code: "B1-K1-W1", title: "Veilig opstarten & werkplekinspectie · Werktekening lezen & veilig opspannen", levels: "Oefening 1 & 2" },
+          { code: "B1-K1-W2/W3/W4", title: "Snijparameters & procesbewaking · Precisiemeten vlakplaat · 5S & circulair afronden", levels: "Oefening 3, 4 & 5" }
+        ]
+      },
+      {
+        code: "P2 / P3 / P4",
+        title: "CNC-proefloop foutzoeken & productieorder Flenslagerhuis",
+        werkprocessen: [
+          { code: "P2-K1-W1..W5", title: "CNC-instellen, meten, foutzoeken & integrale productieorder Flenslagerhuis", levels: "Oefening 2 t/m 6" }
+        ]
+      }
+    ],
+    image: "assets/images/metaal-productie-2027.webp",
+    imageAlt: "Illustratie van een moderne CNC-verspaningswerkplaats met freesbank, flenslagerhuis in machineklem, vlakplaat met hoogtemeter en micrometer en 5S-gereedschapsbord",
+    description:
+      "6 industriële verspanings- en CNC-oefeningen (KD 23463): veilig opstarten, werktekening & opspannen, snijparameters, precisiemeten op de vlakplaat, CNC-proefloop/5S en praktijkexamen Flenslagerhuis.",
+    features: [
+      "⚙️ Nieuw · 6 CNC & metaalgames",
+      "📏 Vlakplaat, Snijparameters & 5S",
+      "🎓 A4-Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 6 losse oefeningen zijn vergrendeld met ?embed=true voor Canvas. Bij Oefening 6 (Productieorder Flenslagerhuis, ≥ 80%) downloaden studenten een A4 PDF-certificaat.",
+    keywords: "metaal productietechnologie cnc verspanen frezen draaien kd 23463 veiligheid werktekening opspannen snijparameters snijsnelheid vlakplaat precisiemeten micrometer 5s circulair flenslagerhuis praktijkexamen",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        wp: "B1-K1 · P2/P3/P4-K1",
+        label: "Keuzemenu — Alle 6 Metaal & CNC oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/index.html?embed=true" title="Metaal- en productietechnologie — Totaaloverzicht (6 micro-oefeningen) — MBO College Westpoort" width="100%" height="900" style="border: 0; border-radius: 8px; display: block; max-width: 100%;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "Basis",
+        wp: "B1-K1-W1",
+        label: "Oefening 1 — Veilig opstarten & werkplekinspectie",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/oefening-1-veiligheid.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/oefening-1-veiligheid.html?embed=true" title="Oefening 1: Veilig opstarten & werkplekinspectie — MBO College Westpoort" width="100%" height="840" style="border: 0; border-radius: 8px; display: block; max-width: 100%;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "Basis+",
+        wp: "B1-K1-W1 · P2-K1-W1",
+        label: "Oefening 2 — Werktekening lezen, materiaal & opspannen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/oefening-2-tekening-opspannen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/oefening-2-tekening-opspannen.html?embed=true" title="Oefening 2: Werktekening lezen, materiaal kiezen & veilig opspannen — MBO College Westpoort" width="100%" height="860" style="border: 0; border-radius: 8px; display: block; max-width: 100%;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K1-W2 · P2-K1-W2/W3",
+        label: "Oefening 3 — Machine instellen: snijparameters & bewaking",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/oefening-3-snijparameters.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/oefening-3-snijparameters.html?embed=true" title="Oefening 3: Machine instellen — snijparameters & procesbewaking — MBO College Westpoort" width="100%" height="860" style="border: 0; border-radius: 8px; display: block; max-width: 100%;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K1-W3 · P2-K1-W4",
+        label: "Oefening 4 — Precisiemeten op de vlakplaat & meetrapport",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/oefening-4-precisiemeten.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/oefening-4-precisiemeten.html?embed=true" title="Oefening 4: Precisiemeten op de vlakplaat & meetrapport — MBO College Westpoort" width="100%" height="880" style="border: 0; border-radius: 8px; display: block; max-width: 100%;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Verdieping",
+        wp: "B1-K1-W4 · P2/P3/P4",
+        label: "Oefening 5 — CNC-proefloop foutzoeken & circulair (5S)",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/oefening-5-cnc-5s.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/oefening-5-cnc-5s.html?embed=true" title="Oefening 5: CNC-proefloop foutzoeken & circulair afronden (5S) — MBO College Westpoort" width="100%" height="880" style="border: 0; border-radius: 8px; display: block; max-width: 100%;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen",
+        wp: "B1-K1-W1..W4 · P2-K1-W1..W5",
+        label: "Oefening 6 — Praktijkexamen: Productieorder Flenslagerhuis",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/oefening-6-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/oefening-6-praktijkexamen.html?embed=true" title="Oefening 6: Praktijkexamen — Productieorder Flenslagerhuis (Certificaat ≥ 80%) — MBO College Westpoort" width="100%" height="900" style="border: 0; border-radius: 8px; display: block; max-width: 100%;" loading="lazy" allowfullscreen="allowfullscreen"></iframe>'
+      }
+    ]
+  },
+
+  {
+    id: "ict-support-systems-2025",
+    title: "ICT Support & Systems (KD 23405)",
+    category: "cyber-ict",
+    categoryLabel: "ICT & Netwerken",
+    college: "MBO College Westpoort · ICT",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 3–4",
+    kdCode: "23405",
+    kdLabel: "KD 23405 — ICT support and systems (2025)",
+    kdMeta: "Geldig vanaf 01-08-2025 · Profielen: P1 ICT support technician (27015, Niv 3) & P2 ICT system engineer (27016, Niv 4) · B1-K1..K3 & P2-K1/K2",
+    kdKerntaken: [
+      {
+        code: "B1-K1 / K2 / K3",
+        title: "Servicedesk, werkplekuitgifte, 19-inch patchkast & netwerkbeheer",
+        werkprocessen: [
+          { code: "B1-K1-W1/W2/W3", title: "Werkplek & device-uitgifte · Servicedesk triage & SLA-bord", levels: "Oefening 1 & 2" },
+          { code: "B1-K2-W1/W2 · B1-K3-W2", title: "19-inch patchkast (Built as Designed) · Netwerkbeheer, 3-2-1 back-up & foutzoeken", levels: "Oefening 3 & 4" }
+        ]
+      },
+      {
+        code: "P2-K1 / K2",
+        title: "SOC Security Incident Response & Praktijkexamen Westpoort Logistiek (Niv 4)",
+        werkprocessen: [
+          { code: "P2-K2-W1/W2 · P2-K1-W3", title: "SOC incident response, containment & integraal praktijkexamen", levels: "Oefening 5 & 6" }
+        ]
+      }
+    ],
+    image: "assets/images/ict-support-2025.webp",
+    imageAlt: "Illustratie van een ICT-lab met open 19-inch patchkast en netwerkkabels, servicedesk-werkplek met netwerktopologie en SLA-ticketbord en laptop voor uitgifte",
+    description:
+      "6 praktijkgerichte ICT-oefeningen (KD 23405): device-uitgifte, servicedesk triage & SLA, 19-inch patchkast, netwerkbeheer & 3-2-1 back-up, SOC incident response en praktijkexamen Westpoort Logistiek.",
+    features: [
+      "💻 Nieuw · 6 ICT-praktijkgames",
+      "🔌 19-inch Patchkast, SLA & SOC",
+      "🎓 A4-Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 6 losse oefeningen zijn vergrendeld met ?embed=true voor Canvas. Bij Oefening 6 (Westpoort Logistiek, ≥ 80%) downloaden studenten een printbaar A4 PDF-certificaat.",
+    keywords: "ict support systems technician system engineer kd 23405 27015 27016 werkplek device uitgifte servicedesk triage sla 19 inch patchkast switch vlan netwerkbeheer 3-2-1 backup foutzoeken soc security incident response westpoort logistiek praktijkexamen",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        wp: "B1-K1..K3 · P2-K1/K2",
+        label: "Keuzemenu — Alle 6 ICT Support & Systems oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/index.html?embed=true" width="100%" height="920" style="border: 1px solid #D9DDE3; border-radius: 12px;" title="KD ICT support and systems (23405) — Micro-oefengames Overzicht" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "Basis",
+        wp: "B1-K1-W2 · B1-K1-W3",
+        label: "Oefening 1 — Werkplek & Device-uitgifte",
+        playUrl: "https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/oefening-1-werkplek-uitgifte.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/oefening-1-werkplek-uitgifte.html?embed=true" width="100%" height="860" style="border: 1px solid #D9DDE3; border-radius: 12px;" title="Oefening 1: Werkplek & Device-uitgifte (B1-K1-W3, B1-K1-W2)" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "Basis+",
+        wp: "B1-K1-W1",
+        label: "Oefening 2 — Servicedesk Triage & SLA-bord",
+        playUrl: "https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/oefening-2-servicedesk-triage.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/oefening-2-servicedesk-triage.html?embed=true" width="100%" height="860" style="border: 1px solid #D9DDE3; border-radius: 12px;" title="Oefening 2: Servicedesk Triage & SLA-bord (B1-K1-W1)" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "Midden",
+        wp: "B1-K2-W1",
+        label: "Oefening 3 — De 19-inch Patchkast (Built as Designed)",
+        playUrl: "https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/oefening-3-patchkast-aansluiten.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/oefening-3-patchkast-aansluiten.html?embed=true" width="100%" height="920" style="border: 1px solid #D9DDE3; border-radius: 12px;" title="Oefening 3: De 19-inch Patchkast — Built as Designed (B1-K2-W1)" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "Midden+",
+        wp: "B1-K2-W2 · B1-K3-W2",
+        label: "Oefening 4 — Netwerkbeheer, 3-2-1 Back-up & Foutzoeken",
+        playUrl: "https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/oefening-4-netwerk-foutzoeken.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/oefening-4-netwerk-foutzoeken.html?embed=true" width="100%" height="860" style="border: 1px solid #D9DDE3; border-radius: 12px;" title="Oefening 4: Netwerkbeheer & Foutzoeken (B1-K2-W2, B1-K3-W2)" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "P2-K2-W1/W2 · P2-K1-W3",
+        label: "Oefening 5 — SOC & Security Incident Response",
+        playUrl: "https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/oefening-5-soc-incident-response.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/oefening-5-soc-incident-response.html?embed=true" width="100%" height="860" style="border: 1px solid #D9DDE3; border-radius: 12px;" title="Oefening 5: SOC & Security Incident Response (P2-K2, P2-K1-W3)" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen",
+        wp: "Integraal B1-K1..K3 · P2",
+        label: "Oefening 6 — Praktijkexamen: Westpoort Logistiek & PDF",
+        playUrl: "https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/oefening-6-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/oefening-6-praktijkexamen.html?embed=true" width="100%" height="920" style="border: 1px solid #D9DDE3; border-radius: 12px;" title="Oefening 6: Praktijkexamen Westpoort Logistiek (KD 23405)" loading="lazy" allowfullscreen></iframe>'
+      }
+    ]
+  },
+
+  {
+    id: "installatiesystemen-2027",
+    title: "Installatietechnische Systemen (KD 23461)",
+    category: "installatie",
+    categoryLabel: "Installatie · MBO 4",
+    college: "MBO College Westpoort · Installatietechniek",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 4",
+    kdCode: "23461",
+    kdLabel: "KD 23461 — Installatietechniek & systemen (2027)",
+    kdMeta: "Cohort 2027 · MBO niveau 4 · Profielen: P1 Installatietechnicus (27166) & P2 Service en onderhoud (27167) · B1-K1, P1-K1 & P2-K1",
+    kdKerntaken: [
+      {
+        code: "B1-K1 / P1-K1",
+        title: "LMRA/LOTO, appendages, afpersen & waterzijdig inregelen",
+        werkprocessen: [
+          { code: "B1-K1-W1/W2", title: "Werkplek-LMRA & veilig buiten bedrijf stellen", levels: "Oefening 1" },
+          { code: "P1-K1-W1..W4 · B1-K1-W3/W4/W6", title: "Appendages & warmtepomp, afpersen/beproeven & waterzijdig inregelen", levels: "Oefening 2, 3 & 4" }
+        ]
+      },
+      {
+        code: "P2-K1",
+        title: "LBK onderhoudsinspectie, storingsanalyse & integrale oplevering",
+        werkprocessen: [
+          { code: "P2-K1-W1/W2/W3", title: "LBK onderhoudsinspectie & storingsanalyse · Integrale inbedrijfstelling", levels: "Oefening 5 & 6" }
+        ]
+      }
+    ],
+    image: "assets/images/installatiesystemen-2027.webp",
+    imageAlt: "Illustratie van een utiliteits-technische ruimte met luchtbehandelingskast (LBK), ventilatiekanalen, warmtepomp-verdeler met inregelafsluiters, manometers en LOTO-label",
+    description:
+      "6 MBO-4 installatietechniek-oefeningen (KD 23461): LMRA & LOTO, warmtepomp & appendages, afpersen/beproeven, waterzijdig inregelen, LBK-storingsanalyse en integrale inbedrijfstelling.",
+    features: [
+      "🌡️ Nieuw · 6 MBO-4 installatiegames",
+      "💨 LBK, Warmtepomp & Waterzijdig",
+      "🎓 A4-Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 6 losse oefeningen zijn vergrendeld met ?embed=true voor Canvas. Bij Oefening 6 (≥ 80%) ontgrendelt het officiële praktijkcertificaat met verificatiecode en PDF-export.",
+    keywords: "installatietechniek installatietechnische systemen mbo 4 kd 23461 27166 27167 lmra loto appendages warmtepomp leidingrouting afpersen beproeven waterzijdig inregelen energie optimalisatie lbk luchtbehandelingskast storingsanalyse inbedrijfstelling praktijkexamen",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        wp: "B1-K1 · P1-K1 · P2-K1",
+        label: "Keuzemenu — Alle 6 Installatiesystemen oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/index.html?embed=true" width="100%" height="840" style="border:0; min-height:820px;" title="KD 23461 Installatietechniek — Overzicht alle 6 micro-oefengames (MBO College Westpoort)" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "Basis",
+        wp: "B1-K1-W1 · B1-K1-W2",
+        label: "Oefening 1 — Werkplek-LMRA & Veilig Buiten Bedrijf Stellen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/oefening-1-lmra-loto.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/oefening-1-lmra-loto.html?embed=true" width="100%" height="840" style="border:0; min-height:820px;" title="Oefening 1 — Werkplek-LMRA & Veilig Buiten Bedrijf Stellen (KD 23461)" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "Basis+",
+        wp: "P1-K1-W1/W2 · B1-K1-W3",
+        label: "Oefening 2 — Appendages, Leidingrouting & Verbindingstechniek",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/oefening-2-appendages-warmtepomp.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/oefening-2-appendages-warmtepomp.html?embed=true" width="100%" height="840" style="border:0; min-height:820px;" title="Oefening 2 — Appendages, Leidingrouting & Verbindingstechniek (KD 23461)" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "P1-K1-W3 · B1-K1-W4",
+        label: "Oefening 3 — Afpersen & Beproeven van Leidingwerk",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/oefening-3-afpersen-beproeven.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/oefening-3-afpersen-beproeven.html?embed=true" width="100%" height="840" style="border:0; min-height:820px;" title="Oefening 3 — Afpersen & Beproeven van Leidingwerk (KD 23461)" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K1-W4/W6 · P1-K1-W4",
+        label: "Oefening 4 — Waterzijdig Inregelen & Energie-optimalisatie",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/oefening-4-waterzijdig-inregelen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/oefening-4-waterzijdig-inregelen.html?embed=true" width="100%" height="840" style="border:0; min-height:820px;" title="Oefening 4 — Waterzijdig Inregelen & Energie-optimalisatie (KD 23461)" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Gevorderd+",
+        wp: "P2-K1-W1 · W2 · W3",
+        label: "Oefening 5 — LBK Onderhoudsinspectie & Storingsanalyse",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/oefening-5-lbk-onderhoud-storing.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/oefening-5-lbk-onderhoud-storing.html?embed=true" width="100%" height="840" style="border:0; min-height:820px;" title="Oefening 5 — LBK Onderhoudsinspectie & Storingsanalyse (KD 23461)" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen",
+        wp: "B1-K1 · P1-K1 · P2-K1",
+        label: "Oefening 6 — Praktijkexamen: Inbedrijfstelling & Oplevering",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/oefening-6-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/oefening-6-praktijkexamen.html?embed=true" width="100%" height="840" style="border:0; min-height:820px;" title="Oefening 6 — Praktijkexamen Inbedrijfstelling & Oplevering (KD 23461)" allowfullscreen></iframe>'
+      }
+    ]
+  },
+
+  {
+    id: "metselen-2022",
+    title: "Metselen — Micro-Oefeningen (KD 23313)",
+    category: "installatie",
+    categoryLabel: "Metselen",
+    college: "MBO College Westpoort · Bouw & Metselen",
+    collegeLogo: "assets/badge-westpoort.webp",
+    level: "MBO 2–3",
+    kdCode: "23313",
+    kdLabel: "KD 23313 — Metselen (2022)",
+    kdMeta: "Profielen: P1 Metselaar (25786, MBO 2) & P2 Allround Metselaar (25785, MBO 3) · B1-K1, B1-K2 & P2-K1 (W1 t/m W5)",
+    kdKerntaken: [
+      {
+        code: "B1-K1 / K2",
+        title: "Arbo-opperplan, stelwerk, metselverbanden, spouwmuur & voegwerk",
+        werkprocessen: [
+          { code: "B1-K1-W1/W2 · B1-K2-W1/W2", title: "Veilige metselwerkplek & Arbo-opperplan · Profielen stellen, lagenlat & kimlaag", levels: "Oefening 1 & 2" },
+          { code: "B1-K1-W3/W4 · B1-K2-W3/W4", title: "Metselverbanden & kalkzandsteen lijmwerk · Spouwmuur-detaillering & latei/DPC", levels: "Oefening 3 & 4" },
+          { code: "B1-K1-W5/W6/W7", title: "Voegrijp maken, voegwerk (BRL 1905 / CUR 61) & weerbescherming", levels: "Oefening 5" }
+        ]
+      },
+      {
+        code: "P2-K1",
+        title: "Gevelinspectie, kwaliteitsborging & Allround praktijkexamen (Niv 3)",
+        werkprocessen: [
+          { code: "P2-K1-W1..W5", title: "3 bouwplaats-inspectiezones, werktekeningscheck & Allround praktijkcases", levels: "Oefening 6" }
+        ]
+      }
+    ],
+    image: "assets/images/metselen-2022.webp",
+    imageAlt: "Illustratie van een metselwerkplek met halfsteens spouwmuur, isolatie, spouwankers, houten stelprofielen met rood metselkoord, verhoogde speciekuip, troffel en waterpas",
+    description:
+      "6 praktijkgerichte metselgames (KD 23313): Arbo-opperplan & kwartsstof, profielen & kimlaag, metselverbanden & lijmwerk, spouwmuur & DPC, voegwerk/weerbescherming en praktijkexamen.",
+    features: [
+      "🧱 Nieuw · 6 metselgames",
+      "📐 Lagenmaat, Spouwmuur & Voegwerk",
+      "🎓 A4-Praktijkcertificaat (≥ 80%)"
+    ],
+    teacherTip:
+      "Alle 6 losse oefeningen zijn vergrendeld met ?embed=true voor Canvas. Bij Oefening 6 (≥ 80%) downloaden studenten direct een 1-pagina A4 PDF-certificaat met Westpoort-logo.",
+    keywords: "metselen metselaar allround bouw kd 23313 25785 25786 arbo opperplan kwartsstof profielen stellen lagenlat kimlaag halfsteens kruisverband lijmwerk kalkzandsteen spouwmuur spouwankers latei dpc voegwerk brl 1905 cur 61 praktijkexamen",
+    modules: [
+      {
+        id: "all",
+        isHub: true,
+        isNew: true,
+        badge: "Nieuw · Suite",
+        wp: "B1-K1 · B1-K2 · P2-K1",
+        label: "Keuzemenu — Alle 6 Metselen oefeningen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metselen_2022/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metselen_2022/index.html?embed=true" title="Totaaloverzicht: KD Metselen 2022 (Alle 6 micro-oefengames) — MBO College Westpoort" width="100%" height="900" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-1",
+        isNew: true,
+        badge: "Basis",
+        wp: "B1-K1-W1/W8 · B1-K2-W1/W5",
+        label: "Oefening 1 — Veilige Metselwerkplek & Arbo-Opperplan",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metselen_2022/oefening-1-werkplek-arbo.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metselen_2022/oefening-1-werkplek-arbo.html?embed=true" title="Oefening 1: Veilige Metselwerkplek & Arbo-Opperplan — MBO College Westpoort" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-2",
+        isNew: true,
+        badge: "Basis+",
+        wp: "B1-K1-W2 · B1-K2-W2",
+        label: "Oefening 2 — Profielen Stellen, Lagenlat & Kimlaag",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metselen_2022/oefening-2-stelwerk-maatvoering.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metselen_2022/oefening-2-stelwerk-maatvoering.html?embed=true" title="Oefening 2: Profielen Stellen, Lagenlat & Kimlaag — MBO College Westpoort" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-3",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K1-W3 · B1-K2-W4",
+        label: "Oefening 3 — Metselverbanden Bouwen & Handmatig Lijmen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metselen_2022/oefening-3-metselverbanden-lijmwerk.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metselen_2022/oefening-3-metselverbanden-lijmwerk.html?embed=true" title="Oefening 3: Metselverbanden Bouwen & Handmatig Lijmen — MBO College Westpoort" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-4",
+        isNew: true,
+        badge: "Gevorderd",
+        wp: "B1-K1-W4 · B1-K2-W3",
+        label: "Oefening 4 — Spouwmuur-Detaillering & Voorzieningen",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metselen_2022/oefening-4-spouwmuur-voorzieningen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metselen_2022/oefening-4-spouwmuur-voorzieningen.html?embed=true" title="Oefening 4: Spouwmuur-Detaillering & Bouwkundige Voorzieningen — MBO College Westpoort" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-5",
+        isNew: true,
+        badge: "Gevorderd+",
+        wp: "B1-K1-W5 · W6 · W7",
+        label: "Oefening 5 — Voegrijp Maken, Voegwerk & Weerbescherming",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metselen_2022/oefening-5-voegen-afdekken.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metselen_2022/oefening-5-voegen-afdekken.html?embed=true" title="Oefening 5: Voegrijp Maken, Voegwerk & Weerbescherming — MBO College Westpoort" width="100%" height="860" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      },
+      {
+        id: "oef-6",
+        isNew: true,
+        badge: "Examen",
+        wp: "B1-K1 · B1-K2 · P2-K1-W1..W5",
+        label: "Oefening 6 — Praktijkexamen: Gevelinspectie & A4-Certificaat",
+        playUrl: "https://meuwsene-rocva.github.io/KD_Metselen_2022/oefening-6-praktijkexamen.html",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/KD_Metselen_2022/oefening-6-praktijkexamen.html?embed=true" title="Oefening 6: Afsluitend Praktijkexamen — Gevelinspectie, Kwaliteitsborging & Oplevering — MBO College Westpoort" width="100%" height="920" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #F4F5F7;" loading="lazy" allowfullscreen></iframe>'
+      }
+    ]
+  },
+
+  {
     id: "industriele-lakverwerking-2015",
     title: "Industriële Lakverwerking (KD 23005)",
     category: "mobiliteit",

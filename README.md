@@ -6,16 +6,20 @@ Live URL: **https://meuwsene-rocva.github.io/GamesDashboard/**
 
 ## Functies voor Docenten
 
-- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle 188 onderwijsgames en oefeningen direct zichtbaar en aanklikbaar** zijn.
+- **Overzichtelijke vakgebied-tegels met maatwerk-illustraties** waarop **alle 216 onderwijsgames en oefeningen direct zichtbaar en aanklikbaar** zijn.
 - **Direct voorbeeld spelen per game** in de ingebouwde speler — met klikbare tab-balk om direct tussen alle games binnen een tegel te wisselen, een **Herlaad**-knop én **Volledig scherm** voor op het digibord.
 - **1-klik `Link` & `Canvas` achter élke onderwijsgame** voor directe speellinks en kant-en-klare Canvas `<iframe>` embed-codes.
 - **Visuele Canvas-hulp** die docenten in 3 stappen (inclusief visuele weergave van het `</>` icoon in de Canvas-editor) laat zien hoe ze een game in hun lesmodule plakken.
 - **Filteren op vakgebied, kwalificatiedossier (KD) & zoeken**: zoek direct (sneltoets `/`) of deel een voorgefilterde link met collega's, zoals `?kd=23458`, `?vak=mobiliteit`, `?vak=installatie` of `?vak=cyber-ict`.
 
-## Opgenomen Onderwijsgames (23 Tegels · 188 Direct Aanklikbare Onderdelen)
+## Opgenomen Onderwijsgames (27 Tegels · 216 Direct Aanklikbare Onderdelen)
 
 | Game-tegel | Vakgebied / College | Aanklikbare Onderdelen | Live URL |
 | :--- | :--- | :--- | :--- |
+| **Metaal- & Productietechnologie (KD 23463)** | MBO College Westpoort · Metaal & Productie | Keuzemenu + 6 CNC/verspaningsgames (veiligheid, opspannen, snijparameters, vlakplaat, CNC/5S & Flenslagerhuis) | <https://meuwsene-rocva.github.io/KD_Metaal-_en_productietechnologie_2027/> |
+| **ICT Support & Systems (KD 23405)** | MBO College Westpoort · ICT | Keuzemenu + 6 ICT-games (device-uitgifte, SLA triage, 19-inch patchkast, 3-2-1 back-up, SOC & Westpoort Logistiek) | <https://meuwsene-rocva.github.io/KD_ICT_support_and_systems_2025/> |
+| **Installatietechnische Systemen (KD 23461)** | MBO College Westpoort · Installatietechniek | Keuzemenu + 6 MBO-4 games (LMRA/LOTO, warmtepomp/appendages, afpersen, waterzijdig inregelen, LBK & oplevering) | <https://meuwsene-rocva.github.io/KD_Installatietechniek_en_installatietechnische_systemen_2027-/> |
+| **Metselen — Micro-Oefeningen (KD 23313)** | MBO College Westpoort · Bouw & Metselen | Keuzemenu + 6 metselgames (Arbo-opperplan, stelwerk/kimlaag, verbanden/lijmwerk, spouwmuur/DPC, voegwerk & examen) | <https://meuwsene-rocva.github.io/KD_Metselen_2022/> |
 | **Industriële Lakverwerking (KD 23005)** | MBO College Westpoort · Mobiliteit & Coating | Keuzemenu + 6 oefeningen (PBM/maskeren, dauwpunt, 2K-lak & WFT, reinigen/KCA, werkplan/lakfouten & examen) | <https://meuwsene-rocva.github.io/KD_Industriele_lakverwerking_2015/> |
 | **Kaderfunctie Afbouw & Onderhoud (KD 23378)** | MBO College Westpoort · Bouw & Afbouw | Keuzemenu + 6 MBO-4 casussen (NEN 2767, calculatie, planning/inkoop, VGM/TRA/KAM, MJOP/RGS & examen De Haven) | <https://meuwsene-rocva.github.io/KD_Kaderfunctie_afbouw_en_onderhoud_2024/> |
 | **Infratechniek — Kabels & Leidingen (KD 23404)** | MBO College Westpoort · Bouw & Infra | Keuzemenu + 6 infra-oefeningen (LMRA, KLIC/proefsleuf, veiligstellen/sleuf, HAK, beproeven & examen) | <https://meuwsene-rocva.github.io/KD_Infratechniek_2024/> |
