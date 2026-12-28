@@ -581,6 +581,7 @@
 
                 <div class="tile-features" aria-label="Kenmerken">
                   ${featuresHtml}
+                  ${game.teacherUrl ? '<a class="tile-help-link" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(game.teacherUrl) + '">Alle links en embedcodes ↗</a>' : ''}
                 </div>
               </div>
             </div>

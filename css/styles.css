@@ -2189,3 +2189,18 @@ button, select, input {
     box-shadow: none;
   }
 }
+
+/* De dossierkeuze en kopieerbevestiging passen ook op een telefoon. */
+.kd-filter-select { min-width: 0; max-width: min(100%, 520px); }
+@media (max-width: 600px) {
+  .toast { width: calc(100% - 32px); flex-wrap: wrap; border-radius: 16px; }
+  .toast-action { max-width: 100%; white-space: normal; }
+  .toast > span { min-width: 0; overflow-wrap: anywhere; }
+  .brand { gap: 9px; }
+  .brand-org { font-size: 10px; letter-spacing: .03em; }
+  .brand-name { white-space: normal; overflow-wrap: anywhere; font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .brand-logo { width: 65px; height: auto; }
+  .brand-name { font-size: 13px; }
+}

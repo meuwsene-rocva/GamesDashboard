@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 0H48V48" fill="none" stroke="white" opacity=".17" stroke-width="2"/></pattern></defs>
+<rect width="960" height="540" fill="#173f70"/><path d="M0 385Q210 277 420 400T960 330V540H0" fill="#7cdbbf" opacity=".21"/><rect width="960" height="540" fill="url(#grid)"/>
+<circle cx="474" cy="266" r="182" fill="#7cdbbf" opacity=".18"/><circle cx="474" cy="266" r="195" fill="none" stroke="#7cdbbf" stroke-width="3" stroke-dasharray="6 14" opacity=".65"/>
+<path d="M276 174h26m-13-13v26M670 337h34m-17-17v34" stroke="white" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(474 256)" fill="none" stroke="#102740" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><circle cx="-86" cy="-16" r="31" fill="#7cdbbf"/><circle cx="86" cy="-16" r="31" fill="#7cdbbf"/><path d="M-140 73V55Q-140 9 -86 9Q-41 9 -32 73ZM140 73V55Q140 9 86 9Q41 9 32 73Z" fill="#7cdbbf"/><circle cy="-44" r="44" fill="#fff"/><path d="M-68 86V62Q-68 0 0 0Q68 0 68 62V86Z" fill="#fff"/><path d="M-21 45L-2 63L31 28"/></g></svg>

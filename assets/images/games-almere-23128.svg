@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 0H48V48" fill="none" stroke="white" opacity=".17" stroke-width="2"/></pattern></defs>
+<rect width="960" height="540" fill="#a83e0d"/><path d="M0 385Q210 277 420 400T960 330V540H0" fill="#ffd599" opacity=".21"/><rect width="960" height="540" fill="url(#grid)"/>
+<circle cx="474" cy="266" r="182" fill="#ffd599" opacity=".18"/><circle cx="474" cy="266" r="195" fill="none" stroke="#ffd599" stroke-width="3" stroke-dasharray="6 14" opacity=".65"/>
+<path d="M276 174h26m-13-13v26M670 337h34m-17-17v34" stroke="white" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(474 256)" fill="none" stroke="#102740" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M-23 -124H23L30 -94L56 -83L83 -99L114 -62L95 -39L99 -11L128 2L120 47L89 48L72 71L80 96L40 119L20 95H-14L-35 119L-76 96L-68 69L-85 45L-116 44L-124 0L-97 -10L-92 -40L-111 -64L-80 -99L-54 -84L-30 -94Z" fill="#fff"/><circle r="61" fill="#ffd599"/><circle r="25" fill="#fff"/></g></svg>
