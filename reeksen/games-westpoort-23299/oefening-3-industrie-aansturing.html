@@ -11,11 +11,11 @@
   <style>
 :root {
   --wp-text: #36404D;
-  --wp-text-muted: #556171;
+  --wp-text-muted: #526071;
   --wp-bg: #F4F5F7;
   --wp-surface: #FFFFFF;
   --wp-border: #D5DCE4;
-  --wp-border-strong: #B8C4D0;
+  --wp-border-strong: #B4C0CE;
   --wp-primary: #E4002B;
   --wp-primary-hover: #C10D1A;
   --wp-logo-red: #ED1A3B;
@@ -55,8 +55,8 @@ html, body {
   background: var(--wp-bg);
   color: var(--wp-text);
   font-family: 'Figtree', Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 15.5px;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -68,23 +68,72 @@ a { color: var(--wp-primary); }
   outline-offset: 2px;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+.ico {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Functional animations */
+@keyframes wpShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  85% { transform: translateX(2px); }
+}
+
+@keyframes wpPop {
+  0% { transform: scale(0.97); opacity: 0.7; }
+  65% { transform: scale(1.015); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wpPulseRing {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.45; }
+}
+
+@keyframes wpEmcWave {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -32; }
+}
+
+@keyframes wpMeterGlow {
+  0% { opacity: 0.55; }
+  50% { opacity: 1; }
+  100% { opacity: 0.92; }
+}
+
+@keyframes wpStamp {
+  0% { transform: scale(1.25) rotate(-5deg); opacity: 0; }
+  70% { transform: scale(0.98) rotate(-1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-1.5deg); opacity: 1; }
+}
+
+.anim-shake { animation: wpShake 0.36s ease; }
+.anim-pop { animation: wpPop 0.28s ease; }
+.anim-pulse { animation: wpPulseRing 1.8s ease-in-out infinite; }
+.anim-emc { stroke-dasharray: 8 4; animation: wpEmcWave 0.7s linear infinite; }
+.anim-meter-ok { animation: wpMeterGlow 0.8s ease; }
+.anim-stamp { animation: wpStamp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-shake, .anim-pop, .anim-pulse, .anim-emc, .anim-meter-ok, .anim-stamp {
+    animation: none !important;
+  }
+  .progress-fill, .btn, .choice-btn {
+    transition: none !important;
+  }
 }
 
 /* Header */
 .wp-header {
   background: var(--wp-surface);
   border-bottom: 2px solid var(--wp-border);
-  padding: 12px 20px;
+  padding: 10px 18px;
   position: sticky;
   top: 0;
   z-index: 40;
@@ -97,13 +146,13 @@ a { color: var(--wp-primary); }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .wp-brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   background: #FFFFFF;
   padding: 4px 8px;
   border-radius: 6px;
@@ -111,7 +160,7 @@ a { color: var(--wp-primary); }
 
 .wp-logo {
   display: block;
-  height: 46px;
+  height: 44px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -119,11 +168,11 @@ a { color: var(--wp-primary); }
 
 .wp-brand-text {
   border-left: 2px solid var(--wp-border);
-  padding-left: 14px;
+  padding-left: 12px;
 }
 
 .wp-brand-kicker {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -131,7 +180,7 @@ a { color: var(--wp-primary); }
 }
 
 .wp-brand-title {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 800;
   color: var(--wp-text);
   margin: 0;
@@ -144,18 +193,18 @@ a { color: var(--wp-primary); }
   gap: 8px;
 }
 
-/* Buttons */
+/* Buttons — #E4002B strictly reserved for primary action */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 9px 15px;
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
@@ -164,21 +213,14 @@ a { color: var(--wp-primary); }
   background: var(--wp-surface);
 }
 
-.btn:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.btn:disabled {
-  opacity: 0.52;
-  cursor: not-allowed;
-}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .btn-primary {
   background: var(--wp-primary);
   color: #FFFFFF;
   border-color: var(--wp-primary);
 }
-
 .btn-primary:hover:not(:disabled) {
   background: var(--wp-primary-hover);
   border-color: var(--wp-primary-hover);
@@ -189,10 +231,18 @@ a { color: var(--wp-primary); }
   color: var(--wp-text);
   border-color: var(--wp-border-strong);
 }
-
 .btn-secondary:hover:not(:disabled) {
   background: #EDF1F6;
   border-color: var(--wp-text);
+}
+
+.btn-slate {
+  background: var(--wp-text);
+  color: #FFFFFF;
+  border-color: var(--wp-text);
+}
+.btn-slate:hover:not(:disabled) {
+  background: #242C36;
 }
 
 .btn-ghost {
@@ -200,22 +250,19 @@ a { color: var(--wp-primary); }
   color: var(--wp-text);
   border-color: var(--wp-border);
 }
-
-.btn-ghost:hover:not(:disabled) {
-  background: #EDF1F6;
-}
+.btn-ghost:hover:not(:disabled) { background: #EDF1F6; }
 
 .btn-sm {
   min-height: 44px;
-  padding: 8px 12px;
-  font-size: 14px;
+  padding: 7px 12px;
+  font-size: 13.5px;
 }
 
 /* Layout */
 .wp-main {
   max-width: 1140px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 14px 18px 20px 18px;
 }
 
 .card {
@@ -223,207 +270,195 @@ a { color: var(--wp-primary); }
   border: 1px solid var(--wp-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 20px;
-  margin-bottom: 18px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
 }
 
-.card-title {
-  margin: 0 0 8px 0;
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--wp-text);
-}
+.card-title { margin: 0 0 6px 0; font-size: 19px; font-weight: 800; color: var(--wp-text); }
+.card-subtitle { margin: 0 0 12px 0; font-size: 14.5px; color: var(--wp-text-muted); }
 
-.card-subtitle {
-  margin: 0 0 14px 0;
-  font-size: 15px;
-  color: var(--wp-text-muted);
-}
-
-/* Badges & Pills */
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
+/* Badges & Numbered markers */
+.badge-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: 5px;
+  padding: 3px 9px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
+  white-space: nowrap;
   background: #EDF1F6;
   color: var(--wp-text);
   border: 1px solid var(--wp-border);
 }
-
 .badge-ok { background: var(--fb-ok-bg); color: var(--fb-ok-text); border-color: var(--fb-ok-border); }
 .badge-warn { background: var(--fb-warn-bg); color: var(--fb-warn-text); border-color: var(--fb-warn-border); }
 .badge-err { background: var(--fb-err-bg); color: var(--fb-err-text); border-color: var(--fb-err-border); }
 .badge-info { background: var(--fb-info-bg); color: var(--fb-info-text); border-color: var(--fb-info-border); }
 
-/* Status bar */
+.num-pill {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--wp-text);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.choice-btn.correct .num-pill { background: var(--fb-ok-border); }
+.choice-btn.wrong .num-pill { background: var(--fb-err-border); }
+
+/* Compact top strip combining profile & live counters */
 .status-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px 14px;
   background: var(--wp-surface);
   border: 1px solid var(--wp-border);
   border-radius: var(--radius);
-  padding: 12px 16px;
-  margin-bottom: 16px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
 }
 
-.status-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
+.status-item { display: flex; flex-direction: column; gap: 2px; }
+.status-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--wp-text-muted); }
+.status-value { font-size: 15px; font-weight: 800; color: var(--wp-text); }
 
-.status-label {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--wp-text-muted);
-}
-
-.status-value {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--wp-text);
-}
-
-.progress-track {
-  width: 100%;
-  height: 10px;
-  background: #E2E8F0;
-  border-radius: 999px;
-  overflow: hidden;
-  margin-top: 2px;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--wp-primary);
-  border-radius: 999px;
-  transition: width 0.25s ease;
-}
+.progress-track { width: 100%; height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 3px; }
+.progress-fill { height: 100%; background: var(--wp-primary); border-radius: 999px; transition: width 0.28s ease; }
 
 /* Feedback banner */
 .feedback {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 11px;
+  padding: 11px 14px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--wp-border);
-  margin: 14px 0;
-  font-size: 15px;
+  margin: 0 0 12px 0;
+  font-size: 14.5px;
+}
+
+.feedback:focus { outline: none; }
+.feedback:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px; }
+
+.route-next-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--fb-ok-bg);
+  border: 2px solid var(--fb-ok-border);
+  color: var(--fb-ok-text);
+}
+
+.cert-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 2px solid var(--fb-ok-border);
+  border-radius: 8px;
+  color: var(--fb-ok-text);
+  background: #E8F6EE;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+  transform: rotate(-1.5deg);
+}
+
+.drop-target-hover rect.hs-ring {
+  stroke: #1D4ED8 !important;
+  stroke-width: 3.5 !important;
+  fill: #DBEAFE !important;
 }
 
 .feedback-icon {
   flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 16px;
 }
 
-.feedback-ok {
-  background: var(--fb-ok-bg);
-  border-color: var(--fb-ok-border);
-  color: var(--fb-ok-text);
-}
+.feedback-ok { background: var(--fb-ok-bg); border-color: var(--fb-ok-border); color: var(--fb-ok-text); }
 .feedback-ok .feedback-icon { background: var(--fb-ok-border); color: #FFFFFF; }
-
-.feedback-warn {
-  background: var(--fb-warn-bg);
-  border-color: var(--fb-warn-border);
-  color: var(--fb-warn-text);
-}
+.feedback-warn { background: var(--fb-warn-bg); border-color: var(--fb-warn-border); color: var(--fb-warn-text); }
 .feedback-warn .feedback-icon { background: var(--fb-warn-border); color: #FFFFFF; }
-
-.feedback-err {
-  background: var(--fb-err-bg);
-  border-color: var(--fb-err-border);
-  color: var(--fb-err-text);
-}
+.feedback-err { background: var(--fb-err-bg); border-color: var(--fb-err-border); color: var(--fb-err-text); }
 .feedback-err .feedback-icon { background: var(--fb-err-border); color: #FFFFFF; }
-
-.feedback-info {
-  background: var(--fb-info-bg);
-  border-color: var(--fb-info-border);
-  color: var(--fb-info-text);
-}
+.feedback-info { background: var(--fb-info-bg); border-color: var(--fb-info-border); color: var(--fb-info-text); }
 .feedback-info .feedback-icon { background: var(--fb-info-border); color: #FFFFFF; }
 
-/* Safety disclaimer */
+/* Safety disclaimer (compact) */
 .sim-notice {
   background: #F8FAFC;
-  border-left: 4px solid #1D4ED8;
-  padding: 10px 14px;
+  border: 1px solid var(--wp-border);
+  border-left: 4px solid var(--wp-text);
+  padding: 8px 12px;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 13.5px;
-  color: var(--wp-text);
-  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--wp-text-muted);
+  margin-top: 12px;
 }
 
-/* Profile tabs */
+.sim-notice strong { color: var(--wp-text); }
+
+/* Profile selector — slate active styling so brand/error red stays distinct */
 .profile-switcher {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .profile-btn {
   min-height: 44px;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--wp-border-strong);
   background: var(--wp-surface);
   color: var(--wp-text);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
   text-align: left;
-  flex: 1 1 210px;
+  flex: 1 1 200px;
 }
 
-.profile-btn:hover {
-  border-color: var(--wp-text);
-  background: #F8FAFC;
-}
+.profile-btn:hover { border-color: var(--wp-text); background: #F8FAFC; }
 
 .profile-btn.active {
-  border-color: var(--wp-primary);
-  background: #FFF5F6;
+  border-color: var(--wp-text);
+  border-left: 5px solid var(--wp-text);
+  background: #EDF1F6;
   color: var(--wp-text);
-  box-shadow: inset 0 0 0 1px var(--wp-primary);
 }
 
-.profile-btn small {
-  display: block;
-  font-weight: 500;
-  color: var(--wp-text-muted);
-  margin-top: 2px;
-}
+.profile-btn small { display: block; font-weight: 500; color: var(--wp-text-muted); margin-top: 1px; font-size: 12px; }
 
 /* Two-column workplace layout */
 .workplace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
 }
 
@@ -431,427 +466,220 @@ a { color: var(--wp-primary); }
   background: #F8FAFC;
   border: 1.5px solid var(--wp-border);
   border-radius: var(--radius);
-  padding: 12px;
+  padding: 10px;
   overflow: hidden;
 }
 
-.svg-stage svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+.svg-stage svg { display: block; width: 100%; height: auto; }
 
-.svg-hotspot {
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-}
-
-.svg-hotspot:hover .hs-ring,
-.svg-hotspot:focus-visible .hs-ring {
-  stroke: #1D4ED8;
-  stroke-width: 3.5;
+.svg-hotspot { cursor: pointer; }
+.svg-hotspot:hover .hs-ring, .svg-hotspot:focus-visible .hs-ring {
+  stroke: #1D4ED8 !important;
+  stroke-width: 3.5 !important;
 }
 
 .svg-caption {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--wp-text-muted);
-  margin-top: 8px;
+  margin-top: 7px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 /* Controls & Option lists */
-.control-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+.control-panel { display: flex; flex-direction: column; gap: 10px; }
 
-.phase-pills {
+.phase-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
+.phase-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
 .phase-pill {
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   background: #EDF1F6;
   color: var(--wp-text-muted);
   border: 1px solid var(--wp-border);
 }
+.phase-pill.active { background: var(--wp-text); color: #FFFFFF; border-color: var(--wp-text); }
+.phase-pill.done { background: var(--fb-ok-bg); color: var(--fb-ok-text); border-color: var(--fb-ok-border); }
 
-.phase-pill.active {
-  background: var(--wp-text);
-  color: #FFFFFF;
-  border-color: var(--wp-text);
-}
-
-.phase-pill.done {
-  background: var(--fb-ok-bg);
-  color: var(--fb-ok-text);
-  border-color: var(--fb-ok-border);
-}
-
-.choice-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.choice-list { display: flex; flex-direction: column; gap: 7px; }
 
 .choice-btn {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
   width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
+  min-height: 46px;
+  padding: 10px 13px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--wp-border-strong);
   background: var(--wp-surface);
   color: var(--wp-text);
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
-.choice-btn:hover:not(:disabled) {
-  background: #F1F5F9;
-  border-color: var(--wp-text);
-}
+.choice-btn:hover:not(:disabled) { background: #F1F5F9; border-color: var(--wp-text); }
+.choice-btn.selected { border-color: #1D4ED8; background: var(--fb-info-bg); }
+.choice-btn.correct { border-color: var(--fb-ok-border); background: var(--fb-ok-bg); color: var(--fb-ok-text); }
+.choice-btn.wrong { border-color: var(--fb-err-border); background: var(--fb-err-bg); color: var(--fb-err-text); }
 
-.choice-btn.selected {
-  border-color: #1D4ED8;
-  background: var(--fb-info-bg);
-}
+.choice-left { display: flex; align-items: center; gap: 9px; }
 
-.choice-btn.correct {
-  border-color: var(--fb-ok-border);
-  background: var(--fb-ok-bg);
-  color: var(--fb-ok-text);
-}
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0; }
+.data-table th, .data-table td { border: 1px solid var(--wp-border); padding: 8px 9px; text-align: left; vertical-align: middle; }
+.data-table th { background: #EDF1F6; font-weight: 700; }
+.data-table tr.row-afkeur { background: #FFF1F2; }
+.data-table tr.row-clickable { cursor: pointer; }
+.data-table tr.row-clickable:hover { background: #EFF6FF; }
+.data-table tr.row-flagged { background: #E8F6EE; outline: 2px solid var(--fb-ok-border); }
 
-.choice-btn.wrong {
-  border-color: var(--fb-err-border);
-  background: var(--fb-err-bg);
-  color: var(--fb-err-text);
-}
+/* Glossary drawer (click/tap, no hover) */
+.glossary-panel { background: #FFFFFF; border: 2px solid var(--wp-border-strong); border-radius: var(--radius); padding: 14px; margin-bottom: 14px; }
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; margin-top: 10px; }
+.glossary-item { background: #F8FAFC; border: 1px solid var(--wp-border); border-radius: var(--radius-sm); padding: 9px 11px; font-size: 13px; }
+.glossary-item strong { display: block; margin-bottom: 2px; color: var(--wp-text); }
 
-.item-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 10px;
-}
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-  margin: 10px 0;
-}
-
-.data-table th, .data-table td {
-  border: 1px solid var(--wp-border);
-  padding: 9px 10px;
-  text-align: left;
-  vertical-align: top;
-}
-
-.data-table th {
-  background: #EDF1F6;
-  font-weight: 700;
-}
-
-.data-table tr.row-afkeur {
-  background: #FFF1F2;
-}
-
-/* Glossary drawer (no hover required) */
-.glossary-panel {
-  background: #FFFFFF;
-  border: 2px solid var(--wp-border-strong);
-  border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.glossary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.glossary-item {
-  background: #F8FAFC;
-  border: 1px solid var(--wp-border);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 13.5px;
-}
-
-.glossary-item strong {
-  display: block;
-  margin-bottom: 3px;
-  color: var(--wp-text);
-}
-
-.term-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-
+.term-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .term-chip {
   min-height: 36px;
-  padding: 6px 10px;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 1.5px solid var(--wp-border-strong);
   background: #F8FAFC;
   color: var(--wp-text);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
-
-.term-chip:hover, .term-chip.active {
-  border-color: #1D4ED8;
-  background: var(--fb-info-bg);
-  color: var(--fb-info-text);
-}
+.term-chip:hover, .term-chip.active { border-color: #1D4ED8; background: var(--fb-info-bg); color: var(--fb-info-text); }
 
 .term-explain {
-  margin-top: 8px;
-  padding: 10px 12px;
+  margin-top: 7px;
+  padding: 9px 11px;
   border-radius: var(--radius-sm);
   background: var(--fb-info-bg);
   border: 1.5px solid var(--fb-info-border);
   color: var(--fb-info-text);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
-/* Menu cards (index.html) */
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 16px;
-  margin-top: 14px;
-}
-
+/* Menu cards */
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 12px; }
 .game-card {
   background: var(--wp-surface);
   border: 1.5px solid var(--wp-border);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   box-shadow: var(--shadow);
 }
-
-.game-card.inactive-profile {
-  opacity: 0.62;
-  background: #F8FAFC;
-}
-
-.game-card h3 {
-  margin: 4px 0 6px 0;
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.game-card p {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--wp-text-muted);
-}
+.game-card.inactive-profile { opacity: 0.62; background: #F8FAFC; }
+.game-card h3 { margin: 2px 0 5px 0; font-size: 17px; font-weight: 800; }
+.game-card p { margin: 0; font-size: 14px; color: var(--wp-text-muted); }
 
 /* Technical color legend */
 .tech-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  font-size: 12.5px;
-  padding: 8px 12px;
+  font-size: 12px;
+  padding: 7px 10px;
   background: #FFFFFF;
   border: 1px solid var(--wp-border);
   border-radius: var(--radius-sm);
-  margin-top: 8px;
+  margin-top: 7px;
 }
-
-.swatch {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  vertical-align: -2px;
-  margin-right: 4px;
-  border: 1px solid rgba(0,0,0,0.25);
-}
+.swatch { display: inline-block; width: 13px; height: 13px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid rgba(0,0,0,0.25); }
 
 /* Certificate */
 .cert-sheet {
   background: #FFFFFF;
   border: 3px solid var(--wp-text);
   border-radius: var(--radius);
-  padding: 28px;
-  margin-top: 16px;
+  padding: 26px;
+  margin-top: 14px;
 }
-
 .cert-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  border-bottom: 2px solid var(--wp-border);
-  padding-bottom: 16px;
-  margin-bottom: 20px;
-}
-
-.cert-logo-box {
-  background: #FFFFFF;
-  padding: 6px;
-}
-
-.cert-logo {
-  display: block;
-  height: 58px;
-  width: auto;
-}
-
-.cert-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
-  margin: 18px 0;
+  border-bottom: 2px solid var(--wp-border);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
 }
-
-.cert-field {
-  background: #F8FAFC;
-  border: 1px solid var(--wp-border);
-  border-radius: var(--radius-sm);
-  padding: 12px;
-}
-
-.cert-field label, .cert-field .cert-lbl {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--wp-text-muted);
-  margin-bottom: 4px;
-}
-
-.cert-input {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 12px;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--wp-text);
-  border: 2px solid var(--wp-border-strong);
-  border-radius: var(--radius-sm);
-  background: #FFFFFF;
-}
-
-.cert-print-name {
-  display: none;
-  font-size: 18px;
-  font-weight: 800;
-}
+.cert-logo-box { background: #FFFFFF; padding: 6px; }
+.cert-logo { display: block; height: 56px; width: auto; }
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+.cert-field { background: #F8FAFC; border: 1px solid var(--wp-border); border-radius: var(--radius-sm); padding: 11px; }
+.cert-field label, .cert-field .cert-lbl { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--wp-text-muted); margin-bottom: 4px; }
+.cert-input { width: 100%; min-height: 44px; padding: 8px 12px; font-family: inherit; font-size: 15.5px; font-weight: 700; color: var(--wp-text); border: 2px solid var(--wp-border-strong); border-radius: var(--radius-sm); background: #FFFFFF; }
+.cert-print-name { display: none; font-size: 18px; font-weight: 800; }
 
 /* Footer */
 .wp-footer {
   max-width: 1140px;
-  margin: 24px auto 32px auto;
-  padding: 14px 20px;
+  margin: 18px auto 26px auto;
+  padding: 12px 18px;
   border-top: 1px solid var(--wp-border);
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--wp-text-muted);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* Embed mode (?embed=true or inside iframe) */
+/* Embed mode (?embed=true or iframe) — compact for Canvas */
 html.is-embed .wp-footer,
-html.is-embed .non-embed-only {
-  display: none !important;
-}
-
-html.is-embed .wp-header {
-  position: static;
-  padding: 8px 14px;
-}
-
-html.is-embed .wp-main {
-  padding: 12px 14px;
-}
-
-html.is-embed .wp-logo {
-  height: 38px;
-}
+html.is-embed .non-embed-only { display: none !important; }
+html.is-embed .wp-header { position: static; padding: 7px 12px; }
+html.is-embed .wp-main { padding: 8px 12px 12px 12px; }
+html.is-embed .wp-logo { height: 36px; }
+html.is-embed .card { padding: 12px 14px; margin-bottom: 10px; }
+html.is-embed .status-bar { padding: 8px 12px; margin-bottom: 8px; }
+html.is-embed .profile-switcher { margin-bottom: 8px; }
+html.is-embed .profile-btn { padding: 6px 10px; }
 
 /* Responsive Tablet & Mobile */
 @media (max-width: 900px) {
-  .workplace-grid {
-    grid-template-columns: 1fr;
-  }
-  .wp-brand-text {
-    border-left: none;
-    padding-left: 0;
-  }
+  .workplace-grid { grid-template-columns: 1fr; }
+  .wp-brand-text { border-left: none; padding-left: 0; }
 }
 
 /* Print Styles */
 @media print {
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  body {
-    background: #FFFFFF !important;
-    color: #36404D !important;
-  }
-  .no-print, .wp-header, .wp-footer, .status-bar, .phase-pills, .sim-notice, .glossary-panel, .non-cert-view {
-    display: none !important;
-  }
-  .wp-main {
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  .card {
-    box-shadow: none !important;
-    border: none !important;
-    padding: 0 !important;
-  }
-  .cert-sheet {
-    border: 2px solid #36404D !important;
-    padding: 24px !important;
-    margin: 0 !important;
-    page-break-inside: avoid;
-  }
-  .cert-input {
-    display: none !important;
-  }
-  .cert-print-name {
-    display: block !important;
-  }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background: #FFFFFF !important; color: #36404D !important; }
+  .no-print, .wp-header, .wp-footer, .status-bar, .phase-row, .sim-notice, .glossary-panel, .non-cert-view { display: none !important; }
+  .wp-main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+  .cert-sheet { border: 2px solid #36404D !important; padding: 24px !important; margin: 0 !important; page-break-inside: avoid; }
+  .cert-input { display: none !important; }
+  .cert-print-name { display: block !important; }
 }
 </style>
 </head>
@@ -867,9 +695,9 @@ html.is-embed .wp-logo {
       </div>
       <div class="wp-header-actions">
         
-        <button type="button" class="btn btn-ghost btn-sm" data-glossary-toggle aria-expanded="false" onclick="toggleGlossaryPanel()">📖 Begrippen</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-sound-toggle aria-pressed="true" onclick="WPSound.toggle()">🔊 Geluid aan</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-current" onclick="window.WP_RESET_CURRENT && window.WP_RESET_CURRENT()">↺ Opnieuw</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-glossary-toggle aria-expanded="false" onclick="toggleGlossaryPanel()"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 4.5A2.5 2.5 0 0 1 5.5 2H10v15H5.5A2.5 2.5 0 0 0 3 19V4.5Zm14 0A2.5 2.5 0 0 0 14.5 2H10v15h4.5a2.5 2.5 0 0 1 2.5 2V4.5Z"/></svg><span>Begrippen</span></button>
+        <button type="button" class="btn btn-ghost btn-sm" data-sound-toggle aria-pressed="true" onclick="WPSound.toggle()"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h3.5L11 4v12l-4.5-4H3V8Zm11.2-.8a4 4 0 0 1 0 5.6m2.3-7.8a7 7 0 0 1 0 10"/></svg><span>Geluid aan</span></button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-current" onclick="window.WP_RESET_CURRENT && window.WP_RESET_CURRENT()"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 10a6 6 0 1 1 1.8 4.3M4 10V5.5M4 10h4.5"/></svg><span>Opnieuw</span></button>
       </div>
     </div>
   </header>
@@ -878,7 +706,7 @@ html.is-embed .wp-logo {
     <section id="wp-glossary-drawer" class="glossary-panel" hidden aria-label="Begrippenlijst elektrotechniek">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <strong>Begrippenlijst (korte uitleg op mbo-niveau 2/3)</strong>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleGlossaryPanel()">Sluiten ✕</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleGlossaryPanel()"><span>Sluiten</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m5 5 10 10M15 5 5 15"/></svg></button>
       </div>
       <div class="glossary-grid">
         <div class="glossary-item"><strong>LMRA</strong>Laatste Minuut Risico Analyse: korte veiligheidscheck op de werkplek vóór aanvang (VCA/industrie).</div>
@@ -909,7 +737,6 @@ html.is-embed .wp-logo {
   const WP_LOGO_DATA_URL = (document.querySelector('.wp-logo') || {}).src || '';
   
 (function() {
-  // Detect Canvas iframe or ?embed=true
   try {
     const params = new URLSearchParams(window.location.search);
     const inIframe = (function() { try { return window.self !== window.top; } catch (e) { return true; } })();
@@ -918,6 +745,23 @@ html.is-embed .wp-logo {
     }
   } catch (e) {}
 })();
+
+const WP_ICONS = {
+  ok: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m4.5 10.5 3.6 3.6L15.5 6.5"/></svg>',
+  warn: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 3.2 2.6 16.5h14.8L10 3.2ZM10 8v4m0 2.5h.01"/></svg>',
+  err: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="m5.5 5.5 9 9m0-9-9 9"/></svg>',
+  info: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10 9v5.5M10 5.8h.01"/></svg>',
+  soundOn: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h3.5L11 4v12l-4.5-4H3V8Zm11.2-.8a4 4 0 0 1 0 5.6m2.3-7.8a7 7 0 0 1 0 10"/></svg>',
+  soundOff: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h3.5L11 4v12l-4.5-4H3V8Zm11 0 4 4m0-4-4 4"/></svg>',
+  print: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 7V3h10v4M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-4A1.5 1.5 0 0 1 3.5 7h13A1.5 1.5 0 0 1 18 8.5v4a1.5 1.5 0 0 1-1.5 1.5H15M5 11h10v6H5v-6Z"/></svg>',
+  reset: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 10a6 6 0 1 1 1.8 4.3M4 10V5.5M4 10h4.5"/></svg>',
+  recycle: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7.2 4.5 10 2l2.8 2.5M14.5 7l2.5 4.5-2.5 2.5M5.5 14 3 11.5 5.5 7m2 9h5"/></svg>',
+  box: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5v-7Zm0 0L10 10l7-3.5M10 10v7"/></svg>',
+  reuse: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 9a6 6 0 0 1 10.5-4L16 6.5M16 11a6 6 0 0 1-10.5 4L4 13.5M16 3v3.5h-3.5M4 17v-3.5h3.5"/></svg>',
+  toolbox: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h3A1.5 1.5 0 0 1 13 4.5V6M3 6h14v10H3V6Zm0 4h14"/></svg>',
+  trash: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6h12m-9 0V4h6v2m-7 0 1 11h6l1-11"/></svg>',
+  lock: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.5 9V6.5a3.5 3.5 0 1 1 7 0V9M4.5 9h11v8h-11V9Z"/></svg>'
+};
 
 const WP_PROFILES = {
   P1: {
@@ -936,7 +780,7 @@ const WP_PROFILES = {
     code: '25735',
     level: 'mbo-niveau 3',
     exercises: [1, 2, 3, 5, 6],
-    roleNote: 'Voert LMRA uit, bepaalt industriële routes (EMC/IP), stuurt monteurs aan en schakelt gecontroleerd in.'
+    roleNote: 'Voert VCA-LMRA uit, bepaalt industriële routes (EMC/IP), stuurt monteurs aan en schakelt gecontroleerd in.'
   },
   P3: {
     id: 'P3',
@@ -971,10 +815,9 @@ const WPSound = {
   ctx: null,
   toggle() {
     this.enabled = !this.enabled;
-    const btns = document.querySelectorAll('[data-sound-toggle]');
-    btns.forEach(b => {
+    document.querySelectorAll('[data-sound-toggle]').forEach(b => {
       b.setAttribute('aria-pressed', String(this.enabled));
-      b.textContent = this.enabled ? '🔊 Geluid aan' : '🔇 Geluid uit';
+      b.innerHTML = (this.enabled ? WP_ICONS.soundOn + '<span>Geluid aan</span>' : WP_ICONS.soundOff + '<span>Geluid uit</span>');
     });
     if (this.enabled) this.play('info');
   },
@@ -1070,23 +913,23 @@ function escHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function renderFeedbackHtml(type, title, body) {
-  const icons = { ok: '✓', warn: '⚠', err: '✕', info: 'i' };
-  const cls = 'feedback feedback-' + (type || 'info');
-  return '<div class="' + cls + '" role="status" aria-live="polite">' +
-    '<span class="feedback-icon" aria-hidden="true">' + (icons[type] || 'i') + '</span>' +
+function renderFeedbackHtml(type, title, body, animClass) {
+  const t = type || 'info';
+  const cls = 'feedback feedback-' + t + (animClass ? ' ' + animClass : '');
+  return '<div class="' + cls + '" role="status" aria-live="polite" tabindex="-1" data-wp-feedback>' +
+    '<span class="feedback-icon" aria-hidden="true">' + (WP_ICONS[t] || WP_ICONS.info) + '</span>' +
     '<div><strong>' + escHtml(title) + '</strong><div>' + body + '</div></div></div>';
 }
 
-function renderTermBar(terms, activeTerm, targetAttr) {
+function renderTermBar(terms, activeTerm) {
   let html = '<div class="term-bar" aria-label="Vaktermen met korte uitleg">';
   terms.forEach(t => {
     const act = activeTerm === t ? ' active' : '';
-    html += '<button type="button" class="term-chip' + act + '" data-term="' + escHtml(t) + '" ' + (targetAttr || '') + '>Uitleg: ' + escHtml(t) + '</button>';
+    html += '<button type="button" class="term-chip' + act + '" data-term="' + escHtml(t) + '">Uitleg: ' + escHtml(t) + '</button>';
   });
   html += '</div>';
   if (activeTerm && WP_GLOSSARY[activeTerm]) {
-    html += '<div class="term-explain" role="region" aria-live="polite"><strong>' + escHtml(activeTerm) + ':</strong> ' + escHtml(WP_GLOSSARY[activeTerm]) + '</div>';
+    html += '<div class="term-explain anim-pop" role="region" aria-live="polite"><strong>' + escHtml(activeTerm) + ':</strong> ' + escHtml(WP_GLOSSARY[activeTerm]) + '</div>';
   }
   return html;
 }
@@ -1118,41 +961,70 @@ function bindHotspotKeys(container) {
   });
 }
 
+let WP_LAST_INPUT_KB = false;
+document.addEventListener('keydown', () => { WP_LAST_INPUT_KB = true; }, true);
+document.addEventListener('pointerdown', () => { WP_LAST_INPUT_KB = false; }, true);
+
+function wpSafetyBadge(openCount, hasError, idAttr) {
+  const idStr = idAttr ? ' id="' + idAttr + '"' : '';
+  if (openCount === 0) {
+    return '<span class="badge badge-ok"' + idStr + '>✓ 0 open (veilig)</span>';
+  }
+  if (hasError) {
+    return '<span class="badge badge-err"' + idStr + '>⚠ ' + openCount + ' open — afronden geblokkeerd</span>';
+  }
+  return '<span class="badge badge-warn"' + idStr + '>Nog ' + openCount + ' veiligheidschecks open</span>';
+}
+
+function wpRestoreFocus(rootEl, selector) {
+  if (!rootEl || !WP_LAST_INPUT_KB) return;
+  try {
+    const target = selector ? rootEl.querySelector(selector) : null;
+    const fallback = rootEl.querySelector('[data-wp-feedback]');
+    const el = target || fallback;
+    if (el) el.focus({ preventScroll: true });
+  } catch (e) {}
+}
+
   
 function mountGame3(rootEl, _ignoredProfile, onComplete) {
-  const profile = 'P2';
   const DECISIONS = [
     {
       id: 'd1',
       title: '1. Adaptieve instructie aan leerling-monteur Sander (niv. 2)',
-      prompt: 'Sander monteert voor het eerst kabelgootbeugels in een industriële hal. Hoe instrueer je hem?',
+      prompt: 'Sander monteert voor het eerst kabelgootbeugels in een industriële productiehal. Hoe stuur je hem aan?',
       options: [
-        { ok: false, text: '“Hier is de tekening, zoek het zelf maar uit. Ik zie het om 16:00 uur wel.”', fb: 'Onvoldoende begeleiding leidt tot fouten en onveilige situaties. Herstel: geef een duidelijke, adaptieve instructie.' },
-        { ok: true, text: 'Leg stap voor stap de route, veiligheidsregels en EMC-scheiding uit, stel een controlevraag en spreek een tussenmoment af.', fb: 'Sterk! Je sluit aan op het niveau van Sander en borgt de voortgang (P2-K1-W4, p. 22).' },
-        { ok: false, text: 'Laat Sander toekijken en monteer alle beugels zelf zodat het sneller gaat.', fb: 'Zo leert Sander niets en raakt de taakverdeling uit balans. Herstel: begeleid actief.' }
+        { ok: false, text: 'Geef hem de hele werktekening mee en spreek af dat je aan het eind van de middag controleert.', fb: 'Te weinig tussentijdse begeleiding vergroot de kans op fouten en vertraging. Herstel: instrueer stapsgewijs met tussenmoment.' },
+        { ok: true, text: 'Leg stap voor stap route, veiligheidsregels en EMC-scheiding uit, stel een controlevraag en plan een tussenmoment.', fb: 'Sterk! Je sluit aan bij Sanders ervaring en borgt kwaliteit en voortgang (P2-K1-W4, p. 22).' },
+        { ok: false, text: 'Monteer de beugels zelf zodat het sneller gaat en laat Sander alleen materiaal aangeven.', fb: 'Zo ontwikkelt Sander geen zelfstandigheid en raakt de taakverdeling scheef. Herstel: begeleid actief.' }
       ]
     },
     {
       id: 'd2',
-      title: '2. Afstemming planning met machineleverancier',
-      prompt: 'De leverancier van transportband M-03 wil de machine een uur eerder testen. Wat doe je?',
+      title: '2. Planning afstemmen met machineleverancier',
+      prompt: 'De leverancier van transportband M-03 vraagt of hij een uur eerder kan testen in verband met zijn eigen planning.',
       options: [
-        { ok: false, text: 'Sla de revisiecheck over zodat de leverancier direct door kan.', fb: 'Overslaan van controles verhoogt het afbreukrisico. Herstel: stem planning realistisch af zonder veiligheid in te leveren.' },
-        { ok: true, text: 'Overleg met leverancier en leidinggevende, stem volgorde af en houd eigen veiligheidscontrole en planning intact.', fb: 'Juist! Je stemt af met derden zonder je eigen planning en veiligheid uit het oog te verliezen (p. 22).' }
+        { ok: false, text: 'Laat de revisiecheck achterwege zodat de leverancier direct kan starten.', fb: 'Overslaan van controles verhoogt het afbreukrisico in de industrie. Herstel: houd veiligheid en revisie intact.' },
+        { ok: true, text: 'Overleg met leverancier en leidinggevende, stem een nieuw tijdslot af en houd je veiligheidscontrole overeind.', fb: 'Juist! Je stemt professioneel af zonder eigen veiligheid en planning los te laten (p. 22).' },
+        { ok: false, text: 'Wijs elk overleg af zonder alternatief voor te stellen.', fb: 'Samenwerken met derden en leveranciers hoort bij de rol van eerste monteur. Herstel: zoek samen een veilig tijdslot.' }
       ]
     },
     {
       id: 'd3',
       title: '3. Tijdsdruk vóór inschakelen (P2-K1-W3, p. 21)',
-      prompt: 'De productieleider dringt aan: “Laat Sander transportband M-03 alvast inschakelen, die open afschermkap komt morgen wel.”',
+      prompt: 'De productieleider dringt aan: “De lijn staat stil — laat Sander M-03 alvast testen, die open afschermkap monteren we na de proefdraai.”',
       options: [
-        { ok: false, text: 'Geef toe aan de productiedruk en laat Sander kort inschakelen.', fb: 'LEVENSGEVAARLIJK! Je moet proces- en bedrijfsbelangen uitschakelen bij het beoordelen van veiligheid (KD p. 21). Herstel: weiger inschakeling en meld het risico.' },
-        { ok: true, text: 'Weiger inschakelen, meld het risico bij de leidinggevende en laat eerst de afschermkap veilig monteren vóór vrijgave.', fb: 'Uitstekend! Veiligheid gaat altijd boven productiedruk en Sander mag niet onveilig inschakelen.' }
+        { ok: false, text: 'Laat Sander kort proefdraaien op laag toerental om de productiestilstand te beperken.', fb: 'LEVENSGEVAARLIJK! Schakel proces- en bedrijfsbelangen uit bij het beoordelen van veiligheid (KD p. 21). Herstel: weiger inschakeling.' },
+        { ok: true, text: 'Weiger inschakeling, meld het risico bij de leidinggevende en laat eerst de afschermkap volledig monteren.', fb: 'Uitstekend! Veiligheid gaat altijd boven productiedruk en Sander mag niet onveilig inschakelen.' },
+        { ok: false, text: 'Schakel zelf kort in terwijl Sander op afstand kijkt, met de kap nog open.', fb: 'Ook een eerste monteur schakelt geen onbeveiligde machine in. Herstel: eerst kap borgen en risico melden.' }
       ]
     }
   ];
 
   let state = null;
+  let lastAnim = '';
+  let nextFocus = null;
+
   function initState() {
     state = {
       phase: 1,
@@ -1166,8 +1038,10 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
       errors: 0,
       done: false,
       activeTerm: null,
-      fb: { type: 'info', title: 'Start P2 Industrie (25735, niv. 3 — P2-K1-W2/W3/W4)', body: 'Werkplaats: Meelfabriek Zaanstroom (transportband M-03 met PLC en frequentieregelaar). Kies een veilige kabelroute met EMC-scheiding, borg de stofomgeving en geef de revisie door.' }
+      fb: { type: 'info', title: 'Start P2 Industrie (25735, niv. 3 — P2-K1-W2/W3/W4)', body: 'Werkplaats: Meelfabriek Zaanstroom (transportband M-03 met PLC en frequentieregelaar). Beoordeel routes 1–3, de stofzone bij punt 4, de behuizing en de revisieschets.' }
     };
+    lastAnim = '';
+    nextFocus = null;
   }
   initState();
 
@@ -1186,68 +1060,107 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
     return { current: p1 + p2, total: 7 };
   }
 
+  function rBadge(num, x, y, status) {
+    const fill = status === 'ok' ? '#1E7E45' : (status === 'err' ? '#B91C1C' : '#36404D');
+    return `<g>
+      <circle cx="${x}" cy="${y}" r="11" fill="${fill}" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">${status === 'ok' ? '✓' : num}</text>
+    </g>`;
+  }
+
   function renderSvg() {
     return `
       <div class="svg-stage">
-        <svg viewBox="0 0 560 320" role="img" aria-label="Industriële productiehal Meelfabriek Zaanstroom met PLC-kast, transportband M-03, stofzone en drie kabelroutes">
-          <rect x="0" y="0" width="560" height="320" fill="#EDF2F7"/>
-          <!-- Hal vloer & heftruckpad -->
-          <rect x="195" y="12" width="110" height="296" fill="#FEF9C3" stroke="#CA8A04" stroke-dasharray="6,4" stroke-width="1.5"/>
-          <text x="250" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854D0E">HEFTRUCKPAD</text>
+        <svg viewBox="0 0 560 314" role="img" aria-label="Industriële productiehal Meelfabriek Zaanstroom met besturingskast, transportband M-03, meelstorttrechter en drie genummerde kabelroutes">
+          <rect x="0" y="0" width="560" height="314" fill="#EEF2F6"/>
+          <!-- Forklift lane with subtle chevron stripes -->
+          <rect x="196" y="10" width="114" height="252" fill="#FEFCE8" stroke="#CA8A04" stroke-dasharray="6,4" stroke-width="1.5"/>
+          <text x="253" y="27" text-anchor="middle" font-size="10" font-weight="800" fill="#854D0E">HEFTRUCKPAD</text>
+          <!-- Mini forklift icon -->
+          <g opacity="0.55" transform="translate(232,196)">
+            <rect x="4" y="8" width="22" height="14" rx="2" fill="#CA8A04"/>
+            <rect x="26" y="4" width="3" height="20" fill="#475569"/>
+            <line x1="29" y1="22" x2="40" y2="22" stroke="#475569" stroke-width="2.5"/>
+            <circle cx="9" cy="24" r="3.5" fill="#1E293B"/><circle cx="22" cy="24" r="3.5" fill="#1E293B"/>
+          </g>
 
-          <!-- PLC & Frequentieregelaar kast -->
-          <rect x="24" y="65" width="125" height="170" rx="6" fill="#334155" stroke="#0F172A" stroke-width="2.5"/>
-          <text x="86" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Besturingskast</text>
-          <text x="86" y="108" text-anchor="middle" font-size="11" fill="#CBD5E1">PLC + Freq.regelaar</text>
-          <rect x="40" y="124" width="93" height="36" rx="4" fill="${state.emcWarn ? '#FCA5A5' : '#0F172A'}"/>
-          <text x="86" y="146" text-anchor="middle" font-size="11" font-weight="800" fill="${state.emcWarn ? '#7F1D1D' : '#4ADE80'}">${state.emcWarn ? '⚠ EMC STORING' : 'PLC: STABIEL'}</text>
-          <rect x="40" y="172" width="93" height="44" rx="4" fill="${state.ipSelected ? '#DCFCE7' : '#FEF3C7'}"/>
-          <text x="86" y="191" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">Behuizing</text>
-          <text x="86" y="207" text-anchor="middle" font-size="10" font-weight="800" fill="${state.ipSelected ? '#14532D' : '#92400E'}">${state.ipSelected ? '✓ Stofdicht (IP)' : 'Check IP-eis!'}</text>
+          <!-- Besturingskast PLC + Frequentieregelaar -->
+          <rect x="20" y="54" width="132" height="184" rx="6" fill="#334155" stroke="#0F172A" stroke-width="2.5"/>
+          <text x="86" y="75" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Besturingskast</text>
+          <text x="86" y="90" text-anchor="middle" font-size="10" fill="#CBD5E1">PLC + Freq.regelaar</text>
+          <!-- Oscilloscope / PLC status screen with animated EMC wave on error -->
+          <rect x="34" y="100" width="104" height="48" rx="4" fill="#0F172A" stroke="${state.emcWarn ? '#EF4444' : '#475569'}" stroke-width="2"/>
+          ${state.emcWarn ? `
+            <path class="anim-emc" d="M 40 122 Q 48 106, 56 122 T 72 122 T 88 122 T 104 122 T 120 122 T 132 122" fill="none" stroke="#EF4444" stroke-width="2.5"/>
+            <text x="86" y="142" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FCA5A5">EMC-STORING!</text>
+          ` : `
+            <line x1="40" y1="122" x2="132" y2="122" stroke="#4ADE80" stroke-width="2"/>
+            <text x="86" y="142" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4ADE80">PLC SIGNAAL OK</text>
+          `}
+          <!-- IP enclosure status -->
+          <rect x="34" y="158" width="104" height="40" rx="4" fill="${state.ipSelected ? '#DCFCE7' : '#F8FAFC'}"/>
+          <text x="86" y="175" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">Behuizing</text>
+          <text x="86" y="190" text-anchor="middle" font-size="9.5" font-weight="800" fill="${state.ipSelected ? '#14532D' : '#64748B'}">${state.ipSelected ? '✓ Stofdicht (IP)' : 'Nog kiezen'}</text>
+          <!-- Cabinet ventilation louvres -->
+          <line x1="42" y1="212" x2="130" y2="212" stroke="#64748B" stroke-width="2"/>
+          <line x1="42" y1="220" x2="130" y2="220" stroke="#64748B" stroke-width="2"/>
 
           <!-- Steunpilaar obstakel -->
-          <rect x="232" y="128" width="36" height="36" fill="#64748B" stroke="#1E293B" stroke-width="2"/>
-          <text x="250" y="150" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">Pilaar</text>
+          <rect x="235" y="114" width="36" height="34" rx="2" fill="#64748B" stroke="#1E293B" stroke-width="2"/>
+          <text x="253" y="135" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">Pilaar</text>
 
-          <!-- Stofzone / storttrechter -->
-          <g class="svg-hotspot" data-g3-act="dust" role="button" tabindex="0" aria-label="Stofzone bij storttrechter melden">
-            <ellipse class="hs-ring" cx="448" cy="76" rx="84" ry="42" fill="${state.dustReported ? '#DCFCE7' : '#FDE68A'}" stroke="${state.dustReported ? '#1E7E45' : '#B45309'}" stroke-width="2.5"/>
-            <text x="448" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">Meelstof / Storttrechter</text>
-            <text x="448" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="${state.dustReported ? '#14532D' : '#92400E'}">${state.dustReported ? '✓ Stofrisico gemeld' : '⚠ Meld stof/ATEX-risico'}</text>
+          <!-- Punt 4: Storttrechter met meelstofwolk -->
+          <g class="svg-hotspot" data-g3-act="dust" role="button" tabindex="0" aria-label="Punt 4: Storttrechter met meelstof inspecteren">
+            <polygon points="410,20 494,20 468,62 436,62" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+            <ellipse class="hs-ring" cx="452" cy="84" rx="76" ry="30" fill="${state.dustReported ? '#DCFCE7' : '#FEF3C7'}" stroke="${state.dustReported ? '#1E7E45' : '#94A3B8'}" stroke-width="2"/>
+            <circle cx="408" cy="76" r="10" fill="#FDE68A" opacity="0.7"/>
+            <circle cx="496" cy="78" r="12" fill="#FDE68A" opacity="0.7"/>
+            <text x="452" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">Meelstorttrechter</text>
+            <text x="452" y="98" text-anchor="middle" font-size="9.5" font-weight="700" fill="${state.dustReported ? '#14532D' : '#78350F'}">${state.dustReported ? '✓ Stofrisico gemeld' : 'Stofwolk in zone'}</text>
+            ${rBadge(4, 384, 70, state.dustReported ? 'ok' : '')}
           </g>
 
-          <!-- Transportband M-03 -->
-          <rect x="355" y="150" width="180" height="90" rx="8" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
-          <text x="445" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">Transportband M-03</text>
-          <text x="445" y="202" text-anchor="middle" font-size="11" fill="#E2E8F0">Krachtstroom + sensoren</text>
-          <rect x="385" y="214" width="120" height="18" rx="3" fill="${state.decisions.d3 ? '#1E7E45' : '#B91C1C'}"/>
-          <text x="445" y="227" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">${state.decisions.d3 ? '✓ Kap geborgd' : '⚠ Kap nog open'}</text>
+          <!-- Transportband M-03 met rollen en motor -->
+          <rect x="358" y="134" width="184" height="102" rx="8" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
+          <rect x="372" y="146" width="124" height="36" rx="16" fill="#334155" stroke="#94A3B8" stroke-width="2"/>
+          <circle cx="390" cy="164" r="10" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.5"/>
+          <circle cx="434" cy="164" r="10" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.5"/>
+          <circle cx="478" cy="164" r="10" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.5"/>
+          <!-- Motor unit -->
+          <rect x="502" y="148" width="28" height="32" rx="4" fill="#1E293B"/>
+          <text x="516" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#F8FAFC">M</text>
+          <text x="450" y="201" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Transportband M-03</text>
+          <rect x="382" y="209" width="136" height="19" rx="4" fill="${state.decisions.d3 ? '#1E7E45' : '#B91C1C'}"/>
+          <text x="450" y="222" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${state.decisions.d3 ? '✓ Afschermkap geborgd' : 'Afschermkap open'}</text>
 
-          <!-- Route A (EMC fout - direct naast elkaar) -->
-          <g class="svg-hotspot" data-g3-route="A" role="button" tabindex="0" aria-label="Kies Route A: kracht en PLC samen in één goot">
-            <path class="hs-ring" d="M 149 175 L 355 175" fill="none" stroke="${state.emcWarn ? '#B91C1C' : '#94A3B8'}" stroke-width="9" stroke-dasharray="6,3"/>
-            <rect x="172" y="154" width="155" height="20" rx="4" fill="#FFFFFF" stroke="#64748B"/>
-            <text x="250" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">Route A: 1 goot (samen)</text>
+          <!-- Route 1 (A: 1 goot samen — neutraal tot klik) -->
+          <g class="svg-hotspot" data-g3-route="A" role="button" tabindex="0" aria-label="Route 1: kracht- en PLC-kabel samen in één goot">
+            <path class="hs-ring" d="M 152 168 L 358 168" fill="none" stroke="${state.emcWarn ? '#B91C1C' : '#64748B'}" stroke-width="8" stroke-dasharray="6,3"/>
+            <rect x="180" y="152" width="146" height="20" rx="4" fill="#FFFFFF" stroke="#64748B"/>
+            <text x="253" y="166" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">Route 1: 1 goot (samen)</text>
+            ${rBadge(1, 174, 162, state.emcWarn ? 'err' : '')}
           </g>
 
-          <!-- Route B (Heftruckpad laag) -->
-          <g class="svg-hotspot" data-g3-route="B" role="button" tabindex="0" aria-label="Kies Route B: laag over heftruckpad">
-            <path class="hs-ring" d="M 149 225 L 355 225" fill="none" stroke="${state.forkliftWarn ? '#B91C1C' : '#94A3B8'}" stroke-width="9"/>
-            <rect x="172" y="232" width="155" height="20" rx="4" fill="#FFFFFF" stroke="#64748B"/>
-            <text x="250" y="246" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">Route B: over vloerpad</text>
+          <!-- Route 2 (B: laag over heftruckpad) -->
+          <g class="svg-hotspot" data-g3-route="B" role="button" tabindex="0" aria-label="Route 2: laag over het vloerpad">
+            <path class="hs-ring" d="M 152 224 L 358 224" fill="none" stroke="${state.forkliftWarn ? '#B91C1C' : '#64748B'}" stroke-width="8"/>
+            <rect x="180" y="232" width="146" height="20" rx="4" fill="#FFFFFF" stroke="#64748B"/>
+            <text x="253" y="246" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">Route 2: over vloerpad</text>
+            ${rBadge(2, 174, 242, state.forkliftWarn ? 'err' : '')}
           </g>
 
-          <!-- Route C (Juist: hoge gescheiden goot om pilaar heen) -->
-          <g class="svg-hotspot" data-g3-route="C" role="button" tabindex="0" aria-label="Kies Route C: hoge gescheiden kabelgoten met EMC-scheiding">
-            <path class="hs-ring" d="M 149 92 L 210 92 L 210 62 L 330 62 L 330 165 L 355 165" fill="none" stroke="${state.routeOk ? '#1E7E45' : '#1D4ED8'}" stroke-width="8"/>
-            <rect x="180" y="42" width="175" height="22" rx="4" fill="${state.routeOk ? '#DCFCE7' : '#DBEAFE'}" stroke="${state.routeOk ? '#1E7E45' : '#1D4ED8'}" stroke-width="1.5"/>
-            <text x="267" y="57" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F172A">${state.routeOk ? '✓ Route C: EMC-gescheiden' : 'Route C: Gescheiden goten'}</text>
+          <!-- Route 3 (C: hoge gescheiden goten om pilaar — neutraal tot klik!) -->
+          <g class="svg-hotspot" data-g3-route="C" role="button" tabindex="0" aria-label="Route 3: hoge gescheiden kabelgoten om pilaar">
+            <path class="hs-ring" d="M 152 84 L 210 84 L 210 56 L 336 56 L 336 154 L 358 154" fill="none" stroke="${state.routeOk ? '#1E7E45' : '#64748B'}" stroke-width="7"/>
+            <rect x="182" y="38" width="166" height="20" rx="4" fill="${state.routeOk ? '#DCFCE7' : '#FFFFFF'}" stroke="${state.routeOk ? '#1E7E45' : '#64748B'}" stroke-width="1.5"/>
+            <text x="265" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">${state.routeOk ? '✓ Route 3: Gescheiden goten' : 'Route 3: Gescheiden goten'}</text>
+            ${rBadge(3, 176, 48, state.routeOk ? 'ok' : '')}
           </g>
 
-          <!-- Revisiebadge -->
-          <rect x="24" y="266" width="512" height="36" rx="6" fill="${state.revisionSent ? '#DCFCE7' : '#F8FAFC'}" stroke="${state.revisionSent ? '#1E7E45' : '#94A3B8'}" stroke-width="1.5"/>
-          <text x="280" y="289" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">
-            ${state.revisionSent ? '✓ Revisieschets Route C doorgegeven aan werkvoorbereiding/ontwerpafdeling' : 'Revisiestatus: Route C wijkt af bij steunpilaar — geef revisie door'}
+          <!-- Revisiebalk -->
+          <rect x="20" y="270" width="522" height="32" rx="6" fill="${state.revisionSent ? '#DCFCE7' : '#FFFFFF'}" stroke="${state.revisionSent ? '#1E7E45' : '#94A3B8'}" stroke-width="1.5"/>
+          <text x="281" y="290" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">
+            ${state.revisionSent ? '✓ Revisieschets Route 3 doorgegeven aan werkvoorbereiding/ontwerpafdeling' : 'Revisiestatus: bij afwijking van de tekening (pilaar) eerst revisie doorgeven'}
           </text>
         </svg>
         <div class="svg-caption">
@@ -1265,36 +1178,36 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
     let phaseHtml = '';
     if (state.phase === 1) {
       phaseHtml = `
-        <h3 style="margin:0 0 6px 0;">Fase 1: Route, EMC/IP, stofmelding &amp; revisie</h3>
+        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 1: Route (1–3), stofzone (4), IP &amp; revisie</h3>
         <div class="choice-list">
-          <button type="button" class="choice-btn ${state.emcWarn ? 'wrong' : ''}" data-g3-route="A"><span>Route A: Kracht- en PLC-kabel samen in één goot</span></button>
-          <button type="button" class="choice-btn ${state.forkliftWarn ? 'wrong' : ''}" data-g3-route="B"><span>Route B: Kabels laag over het heftruckpad leiden</span></button>
-          <button type="button" class="choice-btn ${state.routeOk ? 'correct' : ''}" data-g3-route="C"><span>${state.routeOk ? '✓ ' : ''}Route C: Hoge goten met EMC-scheiding en ruimte rond obstakel</span></button>
+          <button type="button" class="choice-btn ${state.emcWarn ? 'wrong' : ''}" data-g3-route="A"><span class="choice-left"><span class="num-pill">1</span><span>Route 1: Kracht- en PLC-kabel samen in één goot</span></span></button>
+          <button type="button" class="choice-btn ${state.forkliftWarn ? 'wrong' : ''}" data-g3-route="B"><span class="choice-left"><span class="num-pill">2</span><span>Route 2: Kabels laag over het heftruckpad leiden</span></span></button>
+          <button type="button" class="choice-btn ${state.routeOk ? 'correct' : ''}" data-g3-route="C"><span class="choice-left"><span class="num-pill">${state.routeOk ? '✓' : '3'}</span><span>Route 3: Hoge gescheiden goten om steunpilaar</span></span></button>
         </div>
-        <hr style="border:none;border-top:1px solid var(--wp-border);margin:10px 0;">
+        <hr style="border:none;border-top:1px solid var(--wp-border);margin:6px 0;">
         <div class="choice-list">
-          <button type="button" class="choice-btn ${state.ipSelected ? 'correct' : ''}" id="g3-ip">
-            <span>${state.ipSelected ? '✓ ' : ''}Kies stofdichte behuizing passend bij fictieve IP-projecteis</span>
-            <span class="badge ${state.ipSelected ? 'badge-ok' : 'badge-warn'}">${state.ipSelected ? 'Gekozen' : 'Vereist'}</span>
-          </button>
           <button type="button" class="choice-btn ${state.dustReported ? 'correct' : ''}" data-g3-act="dust">
-            <span>${state.dustReported ? '✓ ' : ''}Stofophoping (mogelijk ATEX-aandachtspunt) melden bij leidinggevende</span>
+            <span class="choice-left"><span class="num-pill">${state.dustReported ? '✓' : '4'}</span><span>Stofophoping (mogelijk ATEX-risico) melden bij leidinggevende</span></span>
             <span class="badge ${state.dustReported ? 'badge-ok' : 'badge-warn'}">${state.dustReported ? 'Gemeld' : 'Meld risico'}</span>
           </button>
+          <button type="button" class="choice-btn ${state.ipSelected ? 'correct' : ''}" id="g3-ip">
+            <span class="choice-left"><span class="num-pill">${state.ipSelected ? '✓' : '5'}</span><span>Stofdichte behuizing kiezen volgens fictieve IP-projecteis</span></span>
+            <span class="badge ${state.ipSelected ? 'badge-ok' : 'badge-warn'}">${state.ipSelected ? 'Gekozen' : 'Vereist'}</span>
+          </button>
           <button type="button" class="choice-btn ${state.revisionSent ? 'correct' : ''}" id="g3-rev">
-            <span>${state.revisionSent ? '✓ ' : ''}Routewijziging rond pilaar vastleggen op revisieschets en doorgeven</span>
+            <span class="choice-left"><span class="num-pill">${state.revisionSent ? '✓' : '6'}</span><span>Routewijziging op revisieschets vastleggen en doorgeven</span></span>
             <span class="badge ${state.revisionSent ? 'badge-ok' : ''}">${state.revisionSent ? 'Verzonden' : 'Revisie'}</span>
           </button>
         </div>
-        <div style="margin-top:12px;">
+        <div style="margin-top:8px;">
           <button type="button" class="btn btn-primary" id="g3-to-p2">Naar Fase 2: Aansturing Sander &amp; planning →</button>
         </div>`;
     } else {
       const decHtml = DECISIONS.map(d => {
         const done = !!state.decisions[d.id];
-        return `<div class="card" style="padding:12px;margin:0;background:#F8FAFC;">
-          <div style="font-weight:800;font-size:14.5px;margin-bottom:4px;">${done ? '✓ ' : ''}${escHtml(d.title)}</div>
-          <p style="margin:0 0 8px 0;font-size:14px;color:var(--wp-text-muted);">${escHtml(d.prompt)}</p>
+        return `<div class="card" style="padding:11px;margin:0;background:#F8FAFC;">
+          <div style="font-weight:800;font-size:14px;margin-bottom:3px;">${done ? '✓ ' : ''}${escHtml(d.title)}</div>
+          <p style="margin:0 0 7px 0;font-size:13.5px;color:var(--wp-text-muted);">${escHtml(d.prompt)}</p>
           <div class="choice-list">
             ${d.options.map((opt, idx) => `
               <button type="button" class="choice-btn ${done && opt.ok ? 'correct' : ''}" data-g3-dec="${d.id}" data-g3-idx="${idx}">
@@ -1304,18 +1217,15 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
         </div>`;
       }).join('');
       phaseHtml = `
-        <h3 style="margin:0 0 6px 0;">Fase 2: Aansturen monteur Sander &amp; veilig inschakelen</h3>
+        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 2: Aansturen monteur Sander &amp; veilig inschakelen</h3>
         ${decHtml}
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
           <button type="button" class="btn btn-secondary" id="g3-back-p1">← Terug</button>
           <button type="button" class="btn btn-primary" id="g3-finish">Oefening 3 afronden ✓</button>
         </div>`;
     }
 
     rootEl.innerHTML = `
-      <div class="sim-notice">
-        <strong>Alleen voor P2 — Industrie (opleidingscode 25735, mbo-niveau 3 · P2-K1-W2/W3/W4, p. 21–22):</strong> Fictieve casus met projecteisen voor EMC/IP en risicomelding. Vakdocent controleert specifieke industriële normen/ATEX-eisen.
-      </div>
       <div class="status-bar">
         <div class="status-item">
           <span class="status-label">Voortgang</span>
@@ -1327,8 +1237,8 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
           <span class="status-value" id="g3-errors">${state.errors}</span>
         </div>
         <div class="status-item">
-          <span class="status-label">Open veiligheidsfouten</span>
-          <span class="status-value"><span class="badge ${openSafety === 0 ? 'badge-ok' : 'badge-err'}" id="g3-open-safety">${openSafety === 0 ? '✓ 0 open' : '⚠ ' + openSafety + ' open (afronden geblokkeerd)'}</span></span>
+          <span class="status-label">Open veiligheidspunten</span>
+          <span class="status-value">${wpSafetyBadge(openSafety, state.errors > 0, 'g3-open-safety')}</span>
         </div>
         <div class="status-item">
           <span class="status-label">Profiel</span>
@@ -1337,11 +1247,14 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
       </div>
 
       <div class="card">
-        <div class="phase-pills">
-          <span class="phase-pill ${state.phase === 1 ? 'active' : 'done'}">1. Route, EMC/IP &amp; Revisie</span>
-          <span class="phase-pill ${state.phase === 2 ? 'active' : (state.done ? 'done' : '')}">2. Aansturing Sander &amp; Planning</span>
+        <div class="phase-row">
+          <div class="phase-pills">
+            <span class="phase-pill ${state.phase === 1 ? 'active' : 'done'}">1. Route, EMC/IP &amp; Revisie</span>
+            <span class="phase-pill ${state.phase === 2 ? 'active' : (state.done ? 'done' : '')}">2. Aansturing Sander &amp; Planning</span>
+          </div>
+          <span class="badge">P2-K1-W2/W3/W4 · p. 21–22</span>
         </div>
-        ${renderFeedbackHtml(state.fb.type, state.fb.title, state.fb.body)}
+        ${renderFeedbackHtml(state.fb.type, state.fb.title, state.fb.body, lastAnim)}
         <div class="workplace-grid">
           <div>
             ${renderSvg()}
@@ -1349,9 +1262,13 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
           </div>
           <div class="control-panel">${phaseHtml}</div>
         </div>
+        <div class="sim-notice">
+          <strong>Alleen voor P2 — Industrie (code 25735, niv. 3):</strong> Fictieve casus met projecteisen voor EMC/IP en stof-/ATEX-melding. Vakdocent controleert geldende industriële normen.
+        </div>
       </div>`;
 
     bindEvents();
+    if (nextFocus) { wpRestoreFocus(rootEl, nextFocus); nextFocus = null; }
   }
 
   function bindEvents() {
@@ -1359,56 +1276,59 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
     rootEl.querySelectorAll('[data-g3-route]').forEach(el => {
       el.addEventListener('click', () => {
         const r = el.getAttribute('data-g3-route');
+        nextFocus = '[data-wp-feedback]';
         if (r === 'A') {
-          state.emcWarn = true; state.errors++; WPSound.play('err');
-          state.fb = { type: 'err', title: 'EMC-storing op PLC-signaal!', body: '<strong>Gevolg:</strong> Krachtstroom/frequentieregelaar stoort stuurkabels in dezelfde goot. <strong>Herstel:</strong> Kies Route C met EMC-scheiding.' };
+          state.emcWarn = true; state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+          state.fb = { type: 'err', title: 'EMC-storing op PLC-signaal!', body: '<strong>Gevolg:</strong> Krachtstroom/frequentieregelaar stoort stuurkabels in dezelfde goot (zie rode storingsgolf op PLC). <strong>Herstel:</strong> Kies Route 3.' };
         } else if (r === 'B') {
-          state.forkliftWarn = true; state.errors++; WPSound.play('err');
-          state.fb = { type: 'err', title: 'Aanrijd- en beschadigingsgevaar!', body: '<strong>Gevolg:</strong> Kabels over het heftruckpad worden beschadigd. <strong>Herstel:</strong> Kies Route C hoog buiten het rijpad.' };
+          state.forkliftWarn = true; state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+          state.fb = { type: 'err', title: 'Aanrijd- en beschadigingsgevaar!', body: '<strong>Gevolg:</strong> Kabels over het heftruckpad worden beschadigd. <strong>Herstel:</strong> Kies Route 3 hoog boven het rijpad.' };
         } else {
-          state.routeOk = true; state.emcWarn = false; state.forkliftWarn = false; WPSound.play('ok');
-          state.fb = { type: 'ok', title: 'Route C gekozen (EMC-gescheiden)', body: 'Kracht- en stuurstroom liggen gescheiden en veilig boven het heftruckpad. Geef nu de afwijking rond de pilaar door als revisie.' };
+          state.routeOk = true; state.emcWarn = false; state.forkliftWarn = false; lastAnim = 'anim-pop'; WPSound.play('ok');
+          state.fb = { type: 'ok', title: 'Route 3 gekozen (EMC-gescheiden)', body: 'Kracht- en stuurstroom liggen gescheiden en veilig boven het heftruckpad. Geef de afwijking rond de pilaar door als revisie.' };
         }
         render();
       });
     });
     const ipBtn = rootEl.querySelector('#g3-ip');
     if (ipBtn) ipBtn.addEventListener('click', () => {
-      state.ipSelected = true; WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'Stofdichte behuizing gekozen', body: 'De behuizing voldoet aan de fictieve IP-projecteis voor de meelhal.' };
+      state.ipSelected = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
+      state.fb = { type: 'ok', title: 'Stofdichte behuizing gekozen', body: 'De behuizing sluit aan op de fictieve IP-projecteis voor de meelhal.' };
       render();
     });
     rootEl.querySelectorAll('[data-g3-act="dust"]').forEach(el => {
       el.addEventListener('click', () => {
-        state.dustReported = true; WPSound.play('ok');
-        state.fb = { type: 'ok', title: 'Stof-/ATEX-aandachtspunt gemeld', body: 'Je meldt de stofontwikkeling bij de leidinggevende en opdrachtgever vóór aanleg (KD p. 21).' };
+        state.dustReported = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
+        state.fb = { type: 'ok', title: 'Stof-/ATEX-aandachtspunt gemeld', body: 'Je meldt de stofontwikkeling bij leidinggevende en opdrachtgever vóór aanleg (KD p. 21).' };
         render();
       });
     });
     const revBtn = rootEl.querySelector('#g3-rev');
     if (revBtn) revBtn.addEventListener('click', () => {
+      nextFocus = '[data-wp-feedback]';
       if (!state.routeOk) {
-        state.errors++; WPSound.play('err');
-        state.fb = { type: 'warn', title: 'Kies eerst de juiste route', body: 'Bepaal eerst Route C voordat je de revisieschets indient.' };
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'warn', title: 'Kies eerst de veilige route', body: 'Selecteer eerst Route 3 voordat je de revisieschets verzendt.' };
       } else {
-        state.revisionSent = true; WPSound.play('ok');
+        state.revisionSent = true; lastAnim = 'anim-pop'; WPSound.play('ok');
         state.fb = { type: 'ok', title: 'Revisietekening doorgegeven', body: 'Werkvoorbereiding/ontwerpafdeling ontvangt de gewijzigde route rond de pilaar.' };
       }
       render();
     });
     const toP2 = rootEl.querySelector('#g3-to-p2');
     if (toP2) toP2.addEventListener('click', () => {
+      nextFocus = '[data-wp-feedback]';
       if (!state.routeOk || !state.ipSelected || !state.dustReported || !state.revisionSent) {
-        state.errors++; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Fase 1 nog niet compleet', body: 'Zorg dat route C, IP-behuizing, stofrisicomelding én revisie allemaal zijn afgerond.' };
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'err', title: 'Fase 1 nog niet compleet', body: 'Rond eerst Route 3, stofrisicomelding (punt 4), IP-behuizing én revisie af.' };
       } else {
-        state.phase = 2; WPSound.play('ok');
+        state.phase = 2; lastAnim = 'anim-pop'; WPSound.play('ok');
         state.fb = { type: 'info', title: 'Fase 2: Aansturing Sander & veilige planning', body: 'Neem 3 keuzes als eerste monteur (P2) bij begeleiding, planning en tijdsdruk.' };
       }
       render();
     });
     const b1 = rootEl.querySelector('#g3-back-p1');
-    if (b1) b1.addEventListener('click', () => { state.phase = 1; render(); });
+    if (b1) b1.addEventListener('click', () => { state.phase = 1; lastAnim = ''; render(); });
 
     rootEl.querySelectorAll('[data-g3-dec]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1416,11 +1336,12 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
         const idx = Number(btn.getAttribute('data-g3-idx'));
         const dec = DECISIONS.find(d => d.id === did);
         const opt = dec.options[idx];
+        nextFocus = '[data-wp-feedback]';
         if (opt.ok) {
-          state.decisions[did] = true; WPSound.play('ok');
+          state.decisions[did] = true; lastAnim = 'anim-pop'; WPSound.play('ok');
           state.fb = { type: 'ok', title: 'Juiste keuze (' + dec.title + ')', body: opt.fb };
         } else {
-          state.errors++; WPSound.play('err');
+          state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
           state.fb = { type: 'err', title: 'Onveilige of onjuiste keuze', body: opt.fb };
         }
         render();
@@ -1428,21 +1349,18 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
     });
 
     rootEl.querySelectorAll('[data-term]').forEach(el => {
-      el.addEventListener('click', () => {
-        const t = el.getAttribute('data-term');
-        state.activeTerm = (state.activeTerm === t) ? null : t;
-        render();
-      });
+      el.addEventListener('click', () => { const t = el.getAttribute('data-term'); state.activeTerm = (state.activeTerm === t) ? null : t; lastAnim = ''; render(); });
     });
 
     const fin = rootEl.querySelector('#g3-finish');
     if (fin) fin.addEventListener('click', () => {
       const open = openSafetyCount();
+      nextFocus = '[data-wp-feedback]';
       if (open > 0 || Object.keys(state.decisions).length < 3) {
-        state.errors++; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Afronden geblokkeerd', body: 'Rond eerst alle veiligheids-, revisie- en aansturingsstappen correct af (open veiligheidsfouten: ' + open + ').' };
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'err', title: 'Afronden geblokkeerd', body: 'Rond eerst alle veiligheids- en aansturingsstappen af (open veiligheidsfouten: ' + open + ').' };
       } else {
-        state.done = true;
+        state.done = true; lastAnim = 'anim-pop';
         const score = Math.max(60, 100 - state.errors * 10);
         WPStore.markDone(3, 'P2', score);
         WPSound.play('win');

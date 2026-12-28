@@ -11,11 +11,11 @@
   <style>
 :root {
   --wp-text: #36404D;
-  --wp-text-muted: #556171;
+  --wp-text-muted: #526071;
   --wp-bg: #F4F5F7;
   --wp-surface: #FFFFFF;
   --wp-border: #D5DCE4;
-  --wp-border-strong: #B8C4D0;
+  --wp-border-strong: #B4C0CE;
   --wp-primary: #E4002B;
   --wp-primary-hover: #C10D1A;
   --wp-logo-red: #ED1A3B;
@@ -55,8 +55,8 @@ html, body {
   background: var(--wp-bg);
   color: var(--wp-text);
   font-family: 'Figtree', Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 15.5px;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -68,23 +68,72 @@ a { color: var(--wp-primary); }
   outline-offset: 2px;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+.ico {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Functional animations */
+@keyframes wpShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  85% { transform: translateX(2px); }
+}
+
+@keyframes wpPop {
+  0% { transform: scale(0.97); opacity: 0.7; }
+  65% { transform: scale(1.015); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wpPulseRing {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.45; }
+}
+
+@keyframes wpEmcWave {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -32; }
+}
+
+@keyframes wpMeterGlow {
+  0% { opacity: 0.55; }
+  50% { opacity: 1; }
+  100% { opacity: 0.92; }
+}
+
+@keyframes wpStamp {
+  0% { transform: scale(1.25) rotate(-5deg); opacity: 0; }
+  70% { transform: scale(0.98) rotate(-1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-1.5deg); opacity: 1; }
+}
+
+.anim-shake { animation: wpShake 0.36s ease; }
+.anim-pop { animation: wpPop 0.28s ease; }
+.anim-pulse { animation: wpPulseRing 1.8s ease-in-out infinite; }
+.anim-emc { stroke-dasharray: 8 4; animation: wpEmcWave 0.7s linear infinite; }
+.anim-meter-ok { animation: wpMeterGlow 0.8s ease; }
+.anim-stamp { animation: wpStamp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-shake, .anim-pop, .anim-pulse, .anim-emc, .anim-meter-ok, .anim-stamp {
+    animation: none !important;
+  }
+  .progress-fill, .btn, .choice-btn {
+    transition: none !important;
+  }
 }
 
 /* Header */
 .wp-header {
   background: var(--wp-surface);
   border-bottom: 2px solid var(--wp-border);
-  padding: 12px 20px;
+  padding: 10px 18px;
   position: sticky;
   top: 0;
   z-index: 40;
@@ -97,13 +146,13 @@ a { color: var(--wp-primary); }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .wp-brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   background: #FFFFFF;
   padding: 4px 8px;
   border-radius: 6px;
@@ -111,7 +160,7 @@ a { color: var(--wp-primary); }
 
 .wp-logo {
   display: block;
-  height: 46px;
+  height: 44px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -119,11 +168,11 @@ a { color: var(--wp-primary); }
 
 .wp-brand-text {
   border-left: 2px solid var(--wp-border);
-  padding-left: 14px;
+  padding-left: 12px;
 }
 
 .wp-brand-kicker {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -131,7 +180,7 @@ a { color: var(--wp-primary); }
 }
 
 .wp-brand-title {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 800;
   color: var(--wp-text);
   margin: 0;
@@ -144,18 +193,18 @@ a { color: var(--wp-primary); }
   gap: 8px;
 }
 
-/* Buttons */
+/* Buttons — #E4002B strictly reserved for primary action */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 9px 15px;
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
@@ -164,21 +213,14 @@ a { color: var(--wp-primary); }
   background: var(--wp-surface);
 }
 
-.btn:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.btn:disabled {
-  opacity: 0.52;
-  cursor: not-allowed;
-}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .btn-primary {
   background: var(--wp-primary);
   color: #FFFFFF;
   border-color: var(--wp-primary);
 }
-
 .btn-primary:hover:not(:disabled) {
   background: var(--wp-primary-hover);
   border-color: var(--wp-primary-hover);
@@ -189,10 +231,18 @@ a { color: var(--wp-primary); }
   color: var(--wp-text);
   border-color: var(--wp-border-strong);
 }
-
 .btn-secondary:hover:not(:disabled) {
   background: #EDF1F6;
   border-color: var(--wp-text);
+}
+
+.btn-slate {
+  background: var(--wp-text);
+  color: #FFFFFF;
+  border-color: var(--wp-text);
+}
+.btn-slate:hover:not(:disabled) {
+  background: #242C36;
 }
 
 .btn-ghost {
@@ -200,22 +250,19 @@ a { color: var(--wp-primary); }
   color: var(--wp-text);
   border-color: var(--wp-border);
 }
-
-.btn-ghost:hover:not(:disabled) {
-  background: #EDF1F6;
-}
+.btn-ghost:hover:not(:disabled) { background: #EDF1F6; }
 
 .btn-sm {
   min-height: 44px;
-  padding: 8px 12px;
-  font-size: 14px;
+  padding: 7px 12px;
+  font-size: 13.5px;
 }
 
 /* Layout */
 .wp-main {
   max-width: 1140px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 14px 18px 20px 18px;
 }
 
 .card {
@@ -223,207 +270,195 @@ a { color: var(--wp-primary); }
   border: 1px solid var(--wp-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 20px;
-  margin-bottom: 18px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
 }
 
-.card-title {
-  margin: 0 0 8px 0;
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--wp-text);
-}
+.card-title { margin: 0 0 6px 0; font-size: 19px; font-weight: 800; color: var(--wp-text); }
+.card-subtitle { margin: 0 0 12px 0; font-size: 14.5px; color: var(--wp-text-muted); }
 
-.card-subtitle {
-  margin: 0 0 14px 0;
-  font-size: 15px;
-  color: var(--wp-text-muted);
-}
-
-/* Badges & Pills */
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
+/* Badges & Numbered markers */
+.badge-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: 5px;
+  padding: 3px 9px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
+  white-space: nowrap;
   background: #EDF1F6;
   color: var(--wp-text);
   border: 1px solid var(--wp-border);
 }
-
 .badge-ok { background: var(--fb-ok-bg); color: var(--fb-ok-text); border-color: var(--fb-ok-border); }
 .badge-warn { background: var(--fb-warn-bg); color: var(--fb-warn-text); border-color: var(--fb-warn-border); }
 .badge-err { background: var(--fb-err-bg); color: var(--fb-err-text); border-color: var(--fb-err-border); }
 .badge-info { background: var(--fb-info-bg); color: var(--fb-info-text); border-color: var(--fb-info-border); }
 
-/* Status bar */
+.num-pill {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--wp-text);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.choice-btn.correct .num-pill { background: var(--fb-ok-border); }
+.choice-btn.wrong .num-pill { background: var(--fb-err-border); }
+
+/* Compact top strip combining profile & live counters */
 .status-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px 14px;
   background: var(--wp-surface);
   border: 1px solid var(--wp-border);
   border-radius: var(--radius);
-  padding: 12px 16px;
-  margin-bottom: 16px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
 }
 
-.status-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
+.status-item { display: flex; flex-direction: column; gap: 2px; }
+.status-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--wp-text-muted); }
+.status-value { font-size: 15px; font-weight: 800; color: var(--wp-text); }
 
-.status-label {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--wp-text-muted);
-}
-
-.status-value {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--wp-text);
-}
-
-.progress-track {
-  width: 100%;
-  height: 10px;
-  background: #E2E8F0;
-  border-radius: 999px;
-  overflow: hidden;
-  margin-top: 2px;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--wp-primary);
-  border-radius: 999px;
-  transition: width 0.25s ease;
-}
+.progress-track { width: 100%; height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 3px; }
+.progress-fill { height: 100%; background: var(--wp-primary); border-radius: 999px; transition: width 0.28s ease; }
 
 /* Feedback banner */
 .feedback {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 11px;
+  padding: 11px 14px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--wp-border);
-  margin: 14px 0;
-  font-size: 15px;
+  margin: 0 0 12px 0;
+  font-size: 14.5px;
+}
+
+.feedback:focus { outline: none; }
+.feedback:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px; }
+
+.route-next-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--fb-ok-bg);
+  border: 2px solid var(--fb-ok-border);
+  color: var(--fb-ok-text);
+}
+
+.cert-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 2px solid var(--fb-ok-border);
+  border-radius: 8px;
+  color: var(--fb-ok-text);
+  background: #E8F6EE;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+  transform: rotate(-1.5deg);
+}
+
+.drop-target-hover rect.hs-ring {
+  stroke: #1D4ED8 !important;
+  stroke-width: 3.5 !important;
+  fill: #DBEAFE !important;
 }
 
 .feedback-icon {
   flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 16px;
 }
 
-.feedback-ok {
-  background: var(--fb-ok-bg);
-  border-color: var(--fb-ok-border);
-  color: var(--fb-ok-text);
-}
+.feedback-ok { background: var(--fb-ok-bg); border-color: var(--fb-ok-border); color: var(--fb-ok-text); }
 .feedback-ok .feedback-icon { background: var(--fb-ok-border); color: #FFFFFF; }
-
-.feedback-warn {
-  background: var(--fb-warn-bg);
-  border-color: var(--fb-warn-border);
-  color: var(--fb-warn-text);
-}
+.feedback-warn { background: var(--fb-warn-bg); border-color: var(--fb-warn-border); color: var(--fb-warn-text); }
 .feedback-warn .feedback-icon { background: var(--fb-warn-border); color: #FFFFFF; }
-
-.feedback-err {
-  background: var(--fb-err-bg);
-  border-color: var(--fb-err-border);
-  color: var(--fb-err-text);
-}
+.feedback-err { background: var(--fb-err-bg); border-color: var(--fb-err-border); color: var(--fb-err-text); }
 .feedback-err .feedback-icon { background: var(--fb-err-border); color: #FFFFFF; }
-
-.feedback-info {
-  background: var(--fb-info-bg);
-  border-color: var(--fb-info-border);
-  color: var(--fb-info-text);
-}
+.feedback-info { background: var(--fb-info-bg); border-color: var(--fb-info-border); color: var(--fb-info-text); }
 .feedback-info .feedback-icon { background: var(--fb-info-border); color: #FFFFFF; }
 
-/* Safety disclaimer */
+/* Safety disclaimer (compact) */
 .sim-notice {
   background: #F8FAFC;
-  border-left: 4px solid #1D4ED8;
-  padding: 10px 14px;
+  border: 1px solid var(--wp-border);
+  border-left: 4px solid var(--wp-text);
+  padding: 8px 12px;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 13.5px;
-  color: var(--wp-text);
-  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--wp-text-muted);
+  margin-top: 12px;
 }
 
-/* Profile tabs */
+.sim-notice strong { color: var(--wp-text); }
+
+/* Profile selector — slate active styling so brand/error red stays distinct */
 .profile-switcher {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .profile-btn {
   min-height: 44px;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--wp-border-strong);
   background: var(--wp-surface);
   color: var(--wp-text);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
   text-align: left;
-  flex: 1 1 210px;
+  flex: 1 1 200px;
 }
 
-.profile-btn:hover {
-  border-color: var(--wp-text);
-  background: #F8FAFC;
-}
+.profile-btn:hover { border-color: var(--wp-text); background: #F8FAFC; }
 
 .profile-btn.active {
-  border-color: var(--wp-primary);
-  background: #FFF5F6;
+  border-color: var(--wp-text);
+  border-left: 5px solid var(--wp-text);
+  background: #EDF1F6;
   color: var(--wp-text);
-  box-shadow: inset 0 0 0 1px var(--wp-primary);
 }
 
-.profile-btn small {
-  display: block;
-  font-weight: 500;
-  color: var(--wp-text-muted);
-  margin-top: 2px;
-}
+.profile-btn small { display: block; font-weight: 500; color: var(--wp-text-muted); margin-top: 1px; font-size: 12px; }
 
 /* Two-column workplace layout */
 .workplace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
 }
 
@@ -431,427 +466,220 @@ a { color: var(--wp-primary); }
   background: #F8FAFC;
   border: 1.5px solid var(--wp-border);
   border-radius: var(--radius);
-  padding: 12px;
+  padding: 10px;
   overflow: hidden;
 }
 
-.svg-stage svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+.svg-stage svg { display: block; width: 100%; height: auto; }
 
-.svg-hotspot {
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-}
-
-.svg-hotspot:hover .hs-ring,
-.svg-hotspot:focus-visible .hs-ring {
-  stroke: #1D4ED8;
-  stroke-width: 3.5;
+.svg-hotspot { cursor: pointer; }
+.svg-hotspot:hover .hs-ring, .svg-hotspot:focus-visible .hs-ring {
+  stroke: #1D4ED8 !important;
+  stroke-width: 3.5 !important;
 }
 
 .svg-caption {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--wp-text-muted);
-  margin-top: 8px;
+  margin-top: 7px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 /* Controls & Option lists */
-.control-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+.control-panel { display: flex; flex-direction: column; gap: 10px; }
 
-.phase-pills {
+.phase-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
+.phase-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
 .phase-pill {
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   background: #EDF1F6;
   color: var(--wp-text-muted);
   border: 1px solid var(--wp-border);
 }
+.phase-pill.active { background: var(--wp-text); color: #FFFFFF; border-color: var(--wp-text); }
+.phase-pill.done { background: var(--fb-ok-bg); color: var(--fb-ok-text); border-color: var(--fb-ok-border); }
 
-.phase-pill.active {
-  background: var(--wp-text);
-  color: #FFFFFF;
-  border-color: var(--wp-text);
-}
-
-.phase-pill.done {
-  background: var(--fb-ok-bg);
-  color: var(--fb-ok-text);
-  border-color: var(--fb-ok-border);
-}
-
-.choice-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.choice-list { display: flex; flex-direction: column; gap: 7px; }
 
 .choice-btn {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
   width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
+  min-height: 46px;
+  padding: 10px 13px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--wp-border-strong);
   background: var(--wp-surface);
   color: var(--wp-text);
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
-.choice-btn:hover:not(:disabled) {
-  background: #F1F5F9;
-  border-color: var(--wp-text);
-}
+.choice-btn:hover:not(:disabled) { background: #F1F5F9; border-color: var(--wp-text); }
+.choice-btn.selected { border-color: #1D4ED8; background: var(--fb-info-bg); }
+.choice-btn.correct { border-color: var(--fb-ok-border); background: var(--fb-ok-bg); color: var(--fb-ok-text); }
+.choice-btn.wrong { border-color: var(--fb-err-border); background: var(--fb-err-bg); color: var(--fb-err-text); }
 
-.choice-btn.selected {
-  border-color: #1D4ED8;
-  background: var(--fb-info-bg);
-}
+.choice-left { display: flex; align-items: center; gap: 9px; }
 
-.choice-btn.correct {
-  border-color: var(--fb-ok-border);
-  background: var(--fb-ok-bg);
-  color: var(--fb-ok-text);
-}
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0; }
+.data-table th, .data-table td { border: 1px solid var(--wp-border); padding: 8px 9px; text-align: left; vertical-align: middle; }
+.data-table th { background: #EDF1F6; font-weight: 700; }
+.data-table tr.row-afkeur { background: #FFF1F2; }
+.data-table tr.row-clickable { cursor: pointer; }
+.data-table tr.row-clickable:hover { background: #EFF6FF; }
+.data-table tr.row-flagged { background: #E8F6EE; outline: 2px solid var(--fb-ok-border); }
 
-.choice-btn.wrong {
-  border-color: var(--fb-err-border);
-  background: var(--fb-err-bg);
-  color: var(--fb-err-text);
-}
+/* Glossary drawer (click/tap, no hover) */
+.glossary-panel { background: #FFFFFF; border: 2px solid var(--wp-border-strong); border-radius: var(--radius); padding: 14px; margin-bottom: 14px; }
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; margin-top: 10px; }
+.glossary-item { background: #F8FAFC; border: 1px solid var(--wp-border); border-radius: var(--radius-sm); padding: 9px 11px; font-size: 13px; }
+.glossary-item strong { display: block; margin-bottom: 2px; color: var(--wp-text); }
 
-.item-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 10px;
-}
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-  margin: 10px 0;
-}
-
-.data-table th, .data-table td {
-  border: 1px solid var(--wp-border);
-  padding: 9px 10px;
-  text-align: left;
-  vertical-align: top;
-}
-
-.data-table th {
-  background: #EDF1F6;
-  font-weight: 700;
-}
-
-.data-table tr.row-afkeur {
-  background: #FFF1F2;
-}
-
-/* Glossary drawer (no hover required) */
-.glossary-panel {
-  background: #FFFFFF;
-  border: 2px solid var(--wp-border-strong);
-  border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.glossary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.glossary-item {
-  background: #F8FAFC;
-  border: 1px solid var(--wp-border);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 13.5px;
-}
-
-.glossary-item strong {
-  display: block;
-  margin-bottom: 3px;
-  color: var(--wp-text);
-}
-
-.term-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-
+.term-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .term-chip {
   min-height: 36px;
-  padding: 6px 10px;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 1.5px solid var(--wp-border-strong);
   background: #F8FAFC;
   color: var(--wp-text);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
-
-.term-chip:hover, .term-chip.active {
-  border-color: #1D4ED8;
-  background: var(--fb-info-bg);
-  color: var(--fb-info-text);
-}
+.term-chip:hover, .term-chip.active { border-color: #1D4ED8; background: var(--fb-info-bg); color: var(--fb-info-text); }
 
 .term-explain {
-  margin-top: 8px;
-  padding: 10px 12px;
+  margin-top: 7px;
+  padding: 9px 11px;
   border-radius: var(--radius-sm);
   background: var(--fb-info-bg);
   border: 1.5px solid var(--fb-info-border);
   color: var(--fb-info-text);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
-/* Menu cards (index.html) */
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 16px;
-  margin-top: 14px;
-}
-
+/* Menu cards */
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 12px; }
 .game-card {
   background: var(--wp-surface);
   border: 1.5px solid var(--wp-border);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   box-shadow: var(--shadow);
 }
-
-.game-card.inactive-profile {
-  opacity: 0.62;
-  background: #F8FAFC;
-}
-
-.game-card h3 {
-  margin: 4px 0 6px 0;
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.game-card p {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--wp-text-muted);
-}
+.game-card.inactive-profile { opacity: 0.62; background: #F8FAFC; }
+.game-card h3 { margin: 2px 0 5px 0; font-size: 17px; font-weight: 800; }
+.game-card p { margin: 0; font-size: 14px; color: var(--wp-text-muted); }
 
 /* Technical color legend */
 .tech-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  font-size: 12.5px;
-  padding: 8px 12px;
+  font-size: 12px;
+  padding: 7px 10px;
   background: #FFFFFF;
   border: 1px solid var(--wp-border);
   border-radius: var(--radius-sm);
-  margin-top: 8px;
+  margin-top: 7px;
 }
-
-.swatch {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  vertical-align: -2px;
-  margin-right: 4px;
-  border: 1px solid rgba(0,0,0,0.25);
-}
+.swatch { display: inline-block; width: 13px; height: 13px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid rgba(0,0,0,0.25); }
 
 /* Certificate */
 .cert-sheet {
   background: #FFFFFF;
   border: 3px solid var(--wp-text);
   border-radius: var(--radius);
-  padding: 28px;
-  margin-top: 16px;
+  padding: 26px;
+  margin-top: 14px;
 }
-
 .cert-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  border-bottom: 2px solid var(--wp-border);
-  padding-bottom: 16px;
-  margin-bottom: 20px;
-}
-
-.cert-logo-box {
-  background: #FFFFFF;
-  padding: 6px;
-}
-
-.cert-logo {
-  display: block;
-  height: 58px;
-  width: auto;
-}
-
-.cert-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
-  margin: 18px 0;
+  border-bottom: 2px solid var(--wp-border);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
 }
-
-.cert-field {
-  background: #F8FAFC;
-  border: 1px solid var(--wp-border);
-  border-radius: var(--radius-sm);
-  padding: 12px;
-}
-
-.cert-field label, .cert-field .cert-lbl {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--wp-text-muted);
-  margin-bottom: 4px;
-}
-
-.cert-input {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 12px;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--wp-text);
-  border: 2px solid var(--wp-border-strong);
-  border-radius: var(--radius-sm);
-  background: #FFFFFF;
-}
-
-.cert-print-name {
-  display: none;
-  font-size: 18px;
-  font-weight: 800;
-}
+.cert-logo-box { background: #FFFFFF; padding: 6px; }
+.cert-logo { display: block; height: 56px; width: auto; }
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+.cert-field { background: #F8FAFC; border: 1px solid var(--wp-border); border-radius: var(--radius-sm); padding: 11px; }
+.cert-field label, .cert-field .cert-lbl { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--wp-text-muted); margin-bottom: 4px; }
+.cert-input { width: 100%; min-height: 44px; padding: 8px 12px; font-family: inherit; font-size: 15.5px; font-weight: 700; color: var(--wp-text); border: 2px solid var(--wp-border-strong); border-radius: var(--radius-sm); background: #FFFFFF; }
+.cert-print-name { display: none; font-size: 18px; font-weight: 800; }
 
 /* Footer */
 .wp-footer {
   max-width: 1140px;
-  margin: 24px auto 32px auto;
-  padding: 14px 20px;
+  margin: 18px auto 26px auto;
+  padding: 12px 18px;
   border-top: 1px solid var(--wp-border);
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--wp-text-muted);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* Embed mode (?embed=true or inside iframe) */
+/* Embed mode (?embed=true or iframe) — compact for Canvas */
 html.is-embed .wp-footer,
-html.is-embed .non-embed-only {
-  display: none !important;
-}
-
-html.is-embed .wp-header {
-  position: static;
-  padding: 8px 14px;
-}
-
-html.is-embed .wp-main {
-  padding: 12px 14px;
-}
-
-html.is-embed .wp-logo {
-  height: 38px;
-}
+html.is-embed .non-embed-only { display: none !important; }
+html.is-embed .wp-header { position: static; padding: 7px 12px; }
+html.is-embed .wp-main { padding: 8px 12px 12px 12px; }
+html.is-embed .wp-logo { height: 36px; }
+html.is-embed .card { padding: 12px 14px; margin-bottom: 10px; }
+html.is-embed .status-bar { padding: 8px 12px; margin-bottom: 8px; }
+html.is-embed .profile-switcher { margin-bottom: 8px; }
+html.is-embed .profile-btn { padding: 6px 10px; }
 
 /* Responsive Tablet & Mobile */
 @media (max-width: 900px) {
-  .workplace-grid {
-    grid-template-columns: 1fr;
-  }
-  .wp-brand-text {
-    border-left: none;
-    padding-left: 0;
-  }
+  .workplace-grid { grid-template-columns: 1fr; }
+  .wp-brand-text { border-left: none; padding-left: 0; }
 }
 
 /* Print Styles */
 @media print {
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  body {
-    background: #FFFFFF !important;
-    color: #36404D !important;
-  }
-  .no-print, .wp-header, .wp-footer, .status-bar, .phase-pills, .sim-notice, .glossary-panel, .non-cert-view {
-    display: none !important;
-  }
-  .wp-main {
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  .card {
-    box-shadow: none !important;
-    border: none !important;
-    padding: 0 !important;
-  }
-  .cert-sheet {
-    border: 2px solid #36404D !important;
-    padding: 24px !important;
-    margin: 0 !important;
-    page-break-inside: avoid;
-  }
-  .cert-input {
-    display: none !important;
-  }
-  .cert-print-name {
-    display: block !important;
-  }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background: #FFFFFF !important; color: #36404D !important; }
+  .no-print, .wp-header, .wp-footer, .status-bar, .phase-row, .sim-notice, .glossary-panel, .non-cert-view { display: none !important; }
+  .wp-main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+  .cert-sheet { border: 2px solid #36404D !important; padding: 24px !important; margin: 0 !important; page-break-inside: avoid; }
+  .cert-input { display: none !important; }
+  .cert-print-name { display: block !important; }
 }
 </style>
 </head>
@@ -867,9 +695,9 @@ html.is-embed .wp-logo {
       </div>
       <div class="wp-header-actions">
         
-        <button type="button" class="btn btn-ghost btn-sm" data-glossary-toggle aria-expanded="false" onclick="toggleGlossaryPanel()">📖 Begrippen</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-sound-toggle aria-pressed="true" onclick="WPSound.toggle()">🔊 Geluid aan</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-current" onclick="window.WP_RESET_CURRENT && window.WP_RESET_CURRENT()">↺ Opnieuw</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-glossary-toggle aria-expanded="false" onclick="toggleGlossaryPanel()"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 4.5A2.5 2.5 0 0 1 5.5 2H10v15H5.5A2.5 2.5 0 0 0 3 19V4.5Zm14 0A2.5 2.5 0 0 0 14.5 2H10v15h4.5a2.5 2.5 0 0 1 2.5 2V4.5Z"/></svg><span>Begrippen</span></button>
+        <button type="button" class="btn btn-ghost btn-sm" data-sound-toggle aria-pressed="true" onclick="WPSound.toggle()"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h3.5L11 4v12l-4.5-4H3V8Zm11.2-.8a4 4 0 0 1 0 5.6m2.3-7.8a7 7 0 0 1 0 10"/></svg><span>Geluid aan</span></button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-current" onclick="window.WP_RESET_CURRENT && window.WP_RESET_CURRENT()"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 10a6 6 0 1 1 1.8 4.3M4 10V5.5M4 10h4.5"/></svg><span>Opnieuw</span></button>
       </div>
     </div>
   </header>
@@ -878,7 +706,7 @@ html.is-embed .wp-logo {
     <section id="wp-glossary-drawer" class="glossary-panel" hidden aria-label="Begrippenlijst elektrotechniek">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <strong>Begrippenlijst (korte uitleg op mbo-niveau 2/3)</strong>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleGlossaryPanel()">Sluiten ✕</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleGlossaryPanel()"><span>Sluiten</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m5 5 10 10M15 5 5 15"/></svg></button>
       </div>
       <div class="glossary-grid">
         <div class="glossary-item"><strong>LMRA</strong>Laatste Minuut Risico Analyse: korte veiligheidscheck op de werkplek vóór aanvang (VCA/industrie).</div>
@@ -909,7 +737,6 @@ html.is-embed .wp-logo {
   const WP_LOGO_DATA_URL = (document.querySelector('.wp-logo') || {}).src || '';
   
 (function() {
-  // Detect Canvas iframe or ?embed=true
   try {
     const params = new URLSearchParams(window.location.search);
     const inIframe = (function() { try { return window.self !== window.top; } catch (e) { return true; } })();
@@ -918,6 +745,23 @@ html.is-embed .wp-logo {
     }
   } catch (e) {}
 })();
+
+const WP_ICONS = {
+  ok: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m4.5 10.5 3.6 3.6L15.5 6.5"/></svg>',
+  warn: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 3.2 2.6 16.5h14.8L10 3.2ZM10 8v4m0 2.5h.01"/></svg>',
+  err: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="m5.5 5.5 9 9m0-9-9 9"/></svg>',
+  info: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10 9v5.5M10 5.8h.01"/></svg>',
+  soundOn: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h3.5L11 4v12l-4.5-4H3V8Zm11.2-.8a4 4 0 0 1 0 5.6m2.3-7.8a7 7 0 0 1 0 10"/></svg>',
+  soundOff: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h3.5L11 4v12l-4.5-4H3V8Zm11 0 4 4m0-4-4 4"/></svg>',
+  print: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 7V3h10v4M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-4A1.5 1.5 0 0 1 3.5 7h13A1.5 1.5 0 0 1 18 8.5v4a1.5 1.5 0 0 1-1.5 1.5H15M5 11h10v6H5v-6Z"/></svg>',
+  reset: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 10a6 6 0 1 1 1.8 4.3M4 10V5.5M4 10h4.5"/></svg>',
+  recycle: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7.2 4.5 10 2l2.8 2.5M14.5 7l2.5 4.5-2.5 2.5M5.5 14 3 11.5 5.5 7m2 9h5"/></svg>',
+  box: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5v-7Zm0 0L10 10l7-3.5M10 10v7"/></svg>',
+  reuse: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 9a6 6 0 0 1 10.5-4L16 6.5M16 11a6 6 0 0 1-10.5 4L4 13.5M16 3v3.5h-3.5M4 17v-3.5h3.5"/></svg>',
+  toolbox: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h3A1.5 1.5 0 0 1 13 4.5V6M3 6h14v10H3V6Zm0 4h14"/></svg>',
+  trash: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6h12m-9 0V4h6v2m-7 0 1 11h6l1-11"/></svg>',
+  lock: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.5 9V6.5a3.5 3.5 0 1 1 7 0V9M4.5 9h11v8h-11V9Z"/></svg>'
+};
 
 const WP_PROFILES = {
   P1: {
@@ -936,7 +780,7 @@ const WP_PROFILES = {
     code: '25735',
     level: 'mbo-niveau 3',
     exercises: [1, 2, 3, 5, 6],
-    roleNote: 'Voert LMRA uit, bepaalt industriële routes (EMC/IP), stuurt monteurs aan en schakelt gecontroleerd in.'
+    roleNote: 'Voert VCA-LMRA uit, bepaalt industriële routes (EMC/IP), stuurt monteurs aan en schakelt gecontroleerd in.'
   },
   P3: {
     id: 'P3',
@@ -971,10 +815,9 @@ const WPSound = {
   ctx: null,
   toggle() {
     this.enabled = !this.enabled;
-    const btns = document.querySelectorAll('[data-sound-toggle]');
-    btns.forEach(b => {
+    document.querySelectorAll('[data-sound-toggle]').forEach(b => {
       b.setAttribute('aria-pressed', String(this.enabled));
-      b.textContent = this.enabled ? '🔊 Geluid aan' : '🔇 Geluid uit';
+      b.innerHTML = (this.enabled ? WP_ICONS.soundOn + '<span>Geluid aan</span>' : WP_ICONS.soundOff + '<span>Geluid uit</span>');
     });
     if (this.enabled) this.play('info');
   },
@@ -1070,23 +913,23 @@ function escHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function renderFeedbackHtml(type, title, body) {
-  const icons = { ok: '✓', warn: '⚠', err: '✕', info: 'i' };
-  const cls = 'feedback feedback-' + (type || 'info');
-  return '<div class="' + cls + '" role="status" aria-live="polite">' +
-    '<span class="feedback-icon" aria-hidden="true">' + (icons[type] || 'i') + '</span>' +
+function renderFeedbackHtml(type, title, body, animClass) {
+  const t = type || 'info';
+  const cls = 'feedback feedback-' + t + (animClass ? ' ' + animClass : '');
+  return '<div class="' + cls + '" role="status" aria-live="polite" tabindex="-1" data-wp-feedback>' +
+    '<span class="feedback-icon" aria-hidden="true">' + (WP_ICONS[t] || WP_ICONS.info) + '</span>' +
     '<div><strong>' + escHtml(title) + '</strong><div>' + body + '</div></div></div>';
 }
 
-function renderTermBar(terms, activeTerm, targetAttr) {
+function renderTermBar(terms, activeTerm) {
   let html = '<div class="term-bar" aria-label="Vaktermen met korte uitleg">';
   terms.forEach(t => {
     const act = activeTerm === t ? ' active' : '';
-    html += '<button type="button" class="term-chip' + act + '" data-term="' + escHtml(t) + '" ' + (targetAttr || '') + '>Uitleg: ' + escHtml(t) + '</button>';
+    html += '<button type="button" class="term-chip' + act + '" data-term="' + escHtml(t) + '">Uitleg: ' + escHtml(t) + '</button>';
   });
   html += '</div>';
   if (activeTerm && WP_GLOSSARY[activeTerm]) {
-    html += '<div class="term-explain" role="region" aria-live="polite"><strong>' + escHtml(activeTerm) + ':</strong> ' + escHtml(WP_GLOSSARY[activeTerm]) + '</div>';
+    html += '<div class="term-explain anim-pop" role="region" aria-live="polite"><strong>' + escHtml(activeTerm) + ':</strong> ' + escHtml(WP_GLOSSARY[activeTerm]) + '</div>';
   }
   return html;
 }
@@ -1118,26 +961,54 @@ function bindHotspotKeys(container) {
   });
 }
 
+let WP_LAST_INPUT_KB = false;
+document.addEventListener('keydown', () => { WP_LAST_INPUT_KB = true; }, true);
+document.addEventListener('pointerdown', () => { WP_LAST_INPUT_KB = false; }, true);
+
+function wpSafetyBadge(openCount, hasError, idAttr) {
+  const idStr = idAttr ? ' id="' + idAttr + '"' : '';
+  if (openCount === 0) {
+    return '<span class="badge badge-ok"' + idStr + '>✓ 0 open (veilig)</span>';
+  }
+  if (hasError) {
+    return '<span class="badge badge-err"' + idStr + '>⚠ ' + openCount + ' open — afronden geblokkeerd</span>';
+  }
+  return '<span class="badge badge-warn"' + idStr + '>Nog ' + openCount + ' veiligheidschecks open</span>';
+}
+
+function wpRestoreFocus(rootEl, selector) {
+  if (!rootEl || !WP_LAST_INPUT_KB) return;
+  try {
+    const target = selector ? rootEl.querySelector(selector) : null;
+    const fallback = rootEl.querySelector('[data-wp-feedback]');
+    const el = target || fallback;
+    if (el) el.focus({ preventScroll: true });
+  } catch (e) {}
+}
+
   
 function mountGame5(rootEl, initialProfile, onComplete) {
   let profile = WP_PROFILES[initialProfile] ? initialProfile : 'P1';
 
   const SORT_ITEMS = [
-    { id: 'copper', name: 'Koperdraad- & kabelresten', bin: 'koper', err: 'Koper is waardevol metaal en hoort niet bij restafval. Kies Koper / Metaalrecycling.' },
-    { id: 'box', name: 'Kartonnen verpakkingen', bin: 'papier', err: 'Karton hoort gescheiden bij Papier / Karton volgens milieuvoorschriften.' },
-    { id: 'clamps', name: 'Onbeschadigde DIN-rail klemmen (gedemonteerd)', bin: 'hergebruik', err: 'Onbeschadigde componenten selecteer je voor hergebruik (circulariteit, KD p. 10).' },
-    { id: 'driver', name: 'Geïsoleerde VDE-schroevendraaier', bin: 'koffer', err: 'Gereedschap laat je niet achter op de werkplek; berg dit op in de gereedschapskoffer.' }
+    { id: 'copper', short: 'Koperdraad', svgLabel: 'Koperdraad', name: 'Koperdraad- & kabelresten', bin: 'koper', doneMsg: 'Koperdraad- en kabelresten zijn gescheiden voor metaalrecycling.', err: 'Koper is waardevol metaal en hoort niet bij restafval. Herstel: kies Koper / Metaalrecycling.' },
+    { id: 'box', short: 'Karton', svgLabel: 'Karton', name: 'Kartonnen verpakkingen', bin: 'papier', doneMsg: 'Kartonnen verpakkingen staan op de juiste plek bij Papier / Karton.', err: 'Karton hoort gescheiden bij Papier / Karton volgens milieuvoorschriften.' },
+    { id: 'clamps', short: 'DIN-klemmen', svgLabel: 'DIN-klemmen', name: 'Onbeschadigde gedemonteerde DIN-rail klemmen', bin: 'hergebruik', doneMsg: 'Onbeschadigde DIN-klemmen zijn veilig apart gezet voor hergebruik (circulariteit).', err: 'Onbeschadigde componenten selecteer je voor hergebruik (circulariteit, KD p. 10).' },
+    { id: 'driver', short: 'VDE-schroevendraaier', svgLabel: 'VDE-gereedsch.', name: 'Geïsoleerde VDE-schroevendraaier', bin: 'koffer', doneMsg: 'De VDE-schroevendraaier is veilig teruggeplaatst in de gereedschapskoffer.', err: 'Gereedschap laat je niet achter op de werkplek; berg dit op in de gereedschapskoffer.' }
   ];
 
   const BINS = [
-    { id: 'koper', label: '♻ Koper / Metaal' },
-    { id: 'papier', label: '📦 Papier / Karton' },
-    { id: 'hergebruik', label: '🔁 Hergebruik (circulariteit)' },
-    { id: 'koffer', label: '🧰 Gereedschapskoffer' },
-    { id: 'rest', label: '🗑 Restafval' }
+    { id: 'koper', icon: 'recycle', label: 'Koper / Metaalrecycling', short: 'Koper', color: '#D97706' },
+    { id: 'papier', icon: 'box', label: 'Papier / Karton', short: 'Papier', color: '#2563EB' },
+    { id: 'hergebruik', icon: 'reuse', label: 'Hergebruik (circulariteit)', short: 'Hergebruik', color: '#1E7E45' },
+    { id: 'koffer', icon: 'toolbox', label: 'Gereedschapskoffer', short: 'Koffer', color: '#334155' },
+    { id: 'rest', icon: 'trash', label: 'Restafval', short: 'Restafval', color: '#64748B' }
   ];
 
   let state = null;
+  let lastAnim = '';
+  let nextFocus = null;
+
   function initState() {
     state = {
       phase: 1,
@@ -1151,8 +1022,10 @@ function mountGame5(rootEl, initialProfile, onComplete) {
       errors: 0,
       done: false,
       activeTerm: null,
-      fb: { type: 'info', title: 'Start overdracht & oplevering (B1-K1-W5)', body: 'Werkplek: Bakkerij De Molen (verdeler VK-01, klant mevr. De Vries). Plaats eerst het waarschuwingsteken op het niet-schakelbare deel en sorteer alle 4 materialen.' }
+      fb: { type: 'info', title: 'Start overdracht & oplevering (B1-K1-W5)', body: 'Werkplek: Bakkerij De Molen (verdeler VK-01, klant mevr. De Vries). Plaats eerst het waarschuwingsteken op het niet-schakelbare deel en sleep of klik alle 4 materialen in de juiste bak.' }
     };
+    lastAnim = '';
+    nextFocus = null;
   }
   initState();
 
@@ -1167,61 +1040,141 @@ function mountGame5(rootEl, initialProfile, onComplete) {
   }
 
   function calcProgress() {
-    const p1 = (state.warningSignPlaced ? 1 : 0) + Object.keys(state.sorted).length; // 5
-    const p2 = (state.authDone ? 1 : 0) + (state.clientExplainOk ? 1 : 0) + (state.clientLsdOk ? 1 : 0); // 3
+    const p1 = (state.warningSignPlaced ? 1 : 0) + Object.keys(state.sorted).length;
+    const p2 = (state.authDone ? 1 : 0) + (state.clientExplainOk ? 1 : 0) + (state.clientLsdOk ? 1 : 0);
     const p3 = state.workOrderSigned ? 1 : 0;
     return { current: p1 + p2 + p3, total: 9 };
   }
 
+  function miniObjectSvg(id, x, y) {
+    if (id === 'copper') {
+      return `<g transform="translate(${x},${y})">
+        <path d="M 4 14 Q 10 2, 18 12 T 32 10" fill="none" stroke="#B45309" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M 6 18 Q 14 8, 22 16 T 34 15" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+      </g>`;
+    }
+    if (id === 'box') {
+      return `<g transform="translate(${x},${y})">
+        <rect x="4" y="5" width="28" height="17" rx="2" fill="#D97706" fill-opacity="0.3" stroke="#92400E" stroke-width="1.8"/>
+        <line x1="4" y1="10" x2="32" y2="10" stroke="#92400E" stroke-width="1.5"/>
+        <line x1="18" y1="5" x2="18" y2="22" stroke="#92400E" stroke-width="1.2"/>
+      </g>`;
+    }
+    if (id === 'clamps') {
+      return `<g transform="translate(${x},${y})">
+        <rect x="4" y="6" width="12" height="14" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="1.6"/>
+        <rect x="20" y="6" width="12" height="14" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="1.6"/>
+        <circle cx="10" cy="13" r="2.2" fill="#475569"/><circle cx="26" cy="13" r="2.2" fill="#475569"/>
+      </g>`;
+    }
+    // VDE screwdriver
+    return `<g transform="translate(${x},${y})">
+      <rect x="3" y="9" width="16" height="8" rx="3" fill="#EAB308" stroke="#B91C1C" stroke-width="1.8"/>
+      <line x1="19" y1="13" x2="34" y2="13" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+    </g>`;
+  }
+
   function renderSvg() {
-    const sortedCount = Object.keys(state.sorted).length;
+    const binItem = binId => SORT_ITEMS.find(i => i.bin === binId && state.sorted[i.id]);
+    const workbenchItems = SORT_ITEMS.map((item, idx) => {
+      const x = 192 + idx * 86;
+      const isSorted = !!state.sorted[item.id];
+      const isSel = state.selectedSortItem === item.id && !isSorted;
+      if (isSorted) {
+        return `<rect x="${x}" y="160" width="78" height="40" rx="5" fill="#E2E8F0" fill-opacity="0.45" stroke="#94A3B8" stroke-dasharray="4,3"/>
+                <text x="${x + 39}" y="184" text-anchor="middle" font-size="9" font-weight="700" fill="#64748B">✓ Weg</text>`;
+      }
+      return `<g class="svg-hotspot" data-g5-pick="${item.id}" role="button" tabindex="0" aria-label="Selecteer ${item.short}">
+        <rect class="hs-ring" x="${x}" y="156" width="78" height="44" rx="6" fill="${isSel ? '#DBEAFE' : '#FFFFFF'}" stroke="${isSel ? '#1D4ED8' : '#475569'}" stroke-width="${isSel ? '2.5' : '1.6'}"/>
+        ${miniObjectSvg(item.id, x + 20, 159)}
+        <text x="${x + 39}" y="194" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1E293B">${escHtml(item.svgLabel)}</text>
+      </g>`;
+    }).join('');
+
+    const binsSvg = BINS.map((b, idx) => {
+      const x = 22 + idx * 105;
+      const itemInBin = binItem(b.id);
+      return `
+        <g class="svg-hotspot" data-g5-bin="${b.id}" data-drop-bin="${b.id}" role="button" tabindex="0" aria-label="Plaats in ${b.label}">
+          <rect class="hs-ring" x="${x}" y="220" width="97" height="84" rx="7" fill="${itemInBin ? '#DCFCE7' : '#FFFFFF'}" stroke="${itemInBin ? '#1E7E45' : b.color}" stroke-width="2"/>
+          <rect x="${x}" y="220" width="97" height="20" rx="6" fill="${itemInBin ? '#1E7E45' : b.color}"/>
+          <text x="${x + 48}" y="234" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${escHtml(b.short)}</text>
+          ${itemInBin ? `
+            ${miniObjectSvg(itemInBin.id, x + 30, 246)}
+            <text x="${x + 48}" y="286" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532D">✓ ${escHtml(itemInBin.svgLabel)}</text>
+          ` : `
+            <text x="${x + 48}" y="268" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">Sleep / klik</text>
+            <text x="${x + 48}" y="284" text-anchor="middle" font-size="8.5" fill="#94A3B8">hierheen</text>
+          `}
+        </g>`;
+    }).join('');
+
     return `
       <div class="svg-stage">
-        <svg viewBox="0 0 560 320" role="img" aria-label="Opleveringsruimte Bakkerij De Molen met verdeler VK-01, waarschuwingsteken, klant mevr. De Vries en afvalscheiding">
-          <rect x="0" y="0" width="560" height="320" fill="#EDF2F7"/>
-          <rect x="0" y="215" width="560" height="105" fill="#CBD5E1"/>
+        <svg viewBox="0 0 560 316" role="img" aria-label="Bakkerij De Molen met verdeler VK-01, klant mevr. De Vries, werkbank met 4 materialen en 5 sorteerbakken">
+          <!-- Warm tiled bakery wall & floor -->
+          <rect x="0" y="0" width="560" height="208" fill="#F1F5F9"/>
+          <line x1="0" y1="70" x2="560" y2="70" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="0" y1="140" x2="560" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+          <rect x="0" y="208" width="560" height="108" fill="#CBD5E1"/>
 
           <!-- Verdeler VK-01 -->
-          <rect x="30" y="42" width="135" height="168" rx="6" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
-          <text x="97" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">Verdeler VK-01</text>
-          <rect x="44" y="78" width="107" height="40" rx="4" fill="#E2E8F0"/>
-          <text x="97" y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">Bedienbare groepen</text>
+          <rect x="20" y="18" width="150" height="184" rx="6" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="95" y="39" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Verdeler VK-01</text>
+          <rect x="32" y="48" width="126" height="44" rx="4" fill="#E2E8F0"/>
+          <text x="95" y="66" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">Bedienbare groepen</text>
+          <rect x="44" y="73" width="16" height="11" rx="2" fill="#334155"/>
+          <rect x="66" y="73" width="16" height="11" rx="2" fill="#334155"/>
+          <rect x="88" y="73" width="16" height="11" rx="2" fill="#334155"/>
+          <rect x="110" y="73" width="16" height="11" rx="2" fill="#334155"/>
 
-          <!-- Niet-schakelbaar voedingsdeel hotspot -->
           <g class="svg-hotspot" data-g5-sign="1" role="button" tabindex="0" aria-label="Plaats waarschuwingsteken op niet-schakelbaar voedingsdeel">
-            <rect class="hs-ring" x="44" y="128" width="107" height="68" rx="4" fill="${state.warningSignPlaced ? '#FEF08A' : '#FEE2E2'}" stroke="${state.warningSignPlaced ? '#A16207' : '#B91C1C'}" stroke-width="2.5"/>
-            <text x="97" y="148" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">Niet-schakelbaar</text>
-            <text x="97" y="164" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">voedingsdeel</text>
-            <text x="97" y="185" text-anchor="middle" font-size="11" font-weight="800" fill="${state.warningSignPlaced ? '#854D0E' : '#991B1B'}">${state.warningSignPlaced ? '⚠ Teken geplaatst ✓' : '+ Plaats teken'}</text>
+            <rect class="hs-ring" x="32" y="102" width="126" height="88" rx="4" fill="${state.warningSignPlaced ? '#FEF9C3' : '#F8FAFC'}" stroke="${state.warningSignPlaced ? '#A16207' : '#64748B'}" stroke-width="2" stroke-dasharray="${state.warningSignPlaced ? 'none' : '5,3'}"/>
+            ${state.warningSignPlaced ? `
+              <polygon points="95,112 76,146 114,146" fill="#FACC15" stroke="#1E293B" stroke-width="2"/>
+              <path d="M 96 121 L 90 132 L 95 132 L 92 141 L 101 130 L 96 130 Z" fill="#1E293B"/>
+              <text x="95" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#854D0E">NIET SCHAKELBAAR</text>
+              <text x="95" y="179" text-anchor="middle" font-size="9" font-weight="800" fill="#14532D">✓ Teken geplaatst</text>
+            ` : `
+              <text x="95" y="134" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">Niet-schakelbaar</text>
+              <text x="95" y="149" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">voedingsdeel</text>
+              <text x="95" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">+ Plaats sticker</text>
+            `}
           </g>
 
-          <!-- Klant mevr. De Vries -->
-          <rect x="200" y="48" width="170" height="145" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
-          <circle cx="285" cy="90" r="20" fill="#FDBA74" stroke="#36404D" stroke-width="2"/>
-          <rect x="257" y="114" width="56" height="44" rx="10" fill="#1D4ED8"/>
-          <text x="285" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">Klant: mevr. De Vries</text>
-          <text x="285" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="${state.clientExplainOk && state.clientLsdOk ? '#14532D' : '#64748B'}">${state.clientExplainOk && state.clientLsdOk ? '✓ Helder geïnformeerd' : 'Wacht op uitleg'}</text>
+          <!-- Klant mevr. De Vries + Overdrachtstatus -->
+          <rect x="184" y="18" width="214" height="122" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+          <!-- Hair + face + baker apron -->
+          <circle cx="228" cy="58" r="17" fill="#78350F"/>
+          <circle cx="228" cy="61" r="14" fill="#FDBA74" stroke="#36404D" stroke-width="1.5"/>
+          <path d="M 210 80 Q 228 73 246 80 L 249 124 L 207 124 Z" fill="#1D4ED8" stroke="#36404D" stroke-width="1.4"/>
+          <rect x="215" y="88" width="26" height="36" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+          <rect x="260" y="30" width="128" height="54" rx="8" fill="${state.clientExplainOk && state.clientLsdOk ? '#DCFCE7' : '#F8FAFC'}" stroke="${state.clientExplainOk && state.clientLsdOk ? '#1E7E45' : '#94A3B8'}"/>
+          <text x="324" y="51" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">${state.clientExplainOk && state.clientLsdOk ? '“Helder uitgelegd,' : '“Welke knoppen mag'}</text>
+          <text x="324" y="66" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">${state.clientExplainOk && state.clientLsdOk ? 'bedankt!”' : 'ik zelf bedienen?”'}</text>
+          <text x="324" y="106" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">mevr. De Vries</text>
+          <text x="324" y="121" text-anchor="middle" font-size="9" fill="#64748B">Bakkerij De Molen</text>
 
-          <!-- Bevoegdheid / Werkbon kaart -->
-          <rect x="392" y="48" width="144" height="145" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
-          <text x="464" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">Overdracht &amp; Bon</text>
-          <rect x="404" y="84" width="120" height="38" rx="4" fill="${state.authDone ? '#DCFCE7' : '#FEF3C7'}"/>
-          <text x="464" y="101" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">${profile === 'P1' ? 'Akkoord 1e monteur' : 'Overleg leidingg.'}</text>
-          <text x="464" y="115" text-anchor="middle" font-size="10" font-weight="800" fill="${state.authDone ? '#14532D' : '#92400E'}">${state.authDone ? '✓ Bevestigd' : 'Nog vereist'}</text>
-          <rect x="404" y="132" width="120" height="44" rx="4" fill="${state.workOrderSigned ? '#DCFCE7' : '#F1F5F9'}"/>
-          <text x="464" y="151" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">Werkbon WB-088</text>
-          <text x="464" y="167" text-anchor="middle" font-size="10" font-weight="800" fill="${state.workOrderSigned ? '#14532D' : '#64748B'}">${state.workOrderSigned ? '✓ Ingevuld' : 'Nog invullen'}</text>
+          <!-- Bevoegdheid & Werkbon -->
+          <rect x="408" y="18" width="132" height="122" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="474" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">Overdracht &amp; Bon</text>
+          <rect x="418" y="46" width="112" height="38" rx="4" fill="${state.authDone ? '#DCFCE7' : '#F8FAFC'}" stroke="${state.authDone ? '#1E7E45' : '#CBD5E1'}"/>
+          <text x="474" y="62" text-anchor="middle" font-size="9" font-weight="800" fill="#1E293B">${profile === 'P1' ? 'Akkoord 1e monteur' : 'Overleg leidingg.'}</text>
+          <text x="474" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="${state.authDone ? '#14532D' : '#64748B'}">${state.authDone ? '✓ Bevestigd' : 'Fase 2'}</text>
+          <rect x="418" y="92" width="112" height="40" rx="4" fill="${state.workOrderSigned ? '#DCFCE7' : '#F8FAFC'}" stroke="${state.workOrderSigned ? '#1E7E45' : '#CBD5E1'}"/>
+          <text x="474" y="109" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">Werkbon WB-088</text>
+          <text x="474" y="123" text-anchor="middle" font-size="9" font-weight="700" fill="${state.workOrderSigned ? '#14532D' : '#64748B'}">${state.workOrderSigned ? '✓ Overgedragen' : 'Fase 3'}</text>
 
-          <!-- Onderbalk: opruim- en scheidingsstatus -->
-          <rect x="28" y="232" width="508" height="68" rx="8" fill="${sortedCount === 4 ? '#DCFCE7' : '#FFFFFF'}" stroke="${sortedCount === 4 ? '#1E7E45' : '#94A3B8'}" stroke-width="2"/>
-          <text x="282" y="256" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">Werkplek &amp; Circulariteit (${sortedCount} / 4 gesorteerd)</text>
-          <text x="282" y="278" text-anchor="middle" font-size="11" fill="#334155">
-            ${sortedCount === 4 ? '✓ Alle restmaterialen gescheiden, herbruikbare klemmen gered en gereedschap opgeborgen!' : 'Selecteer een item rechts en klik de juiste afval-/hergebruikbak.'}
-          </text>
+          <!-- Werkbank met 4 herkenbare objecten -->
+          <rect x="184" y="148" width="356" height="58" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+          ${workbenchItems}
+
+          <!-- 5 interactieve sorteerbakken (klik & drag-drop) -->
+          ${binsSvg}
         </svg>
         <div class="svg-caption">
           <span><strong>Locatie:</strong> Bakkerij De Molen · Oplevering VK-01 (fictief)</span>
-          <span>Let op bevoegdheidsverschil P1 (niv. 2) vs. P2/P3 (niv. 3).</span>
+          <span>Sleep de materiaalchips naar een bak óf klik om te sorteren.</span>
         </div>
       </div>`;
   }
@@ -1239,20 +1192,20 @@ function mountGame5(rootEl, initialProfile, onComplete) {
       if (curItem) state.selectedSortItem = curItem.id;
 
       phaseHtml = `
-        <h3 style="margin:0 0 6px 0;">Fase 1: Waarschuwingsteken &amp; gescheiden opruimen</h3>
+        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 1: Waarschuwingsteken &amp; gescheiden opruimen</h3>
         <button type="button" class="choice-btn ${state.warningSignPlaced ? 'correct' : ''}" data-g5-sign="1">
-          <span>${state.warningSignPlaced ? '✓ ' : ''}Waarschuwingsteken plaatsen op niet-schakelbaar voedingsdeel</span>
+          <span class="choice-left"><span class="num-pill">${state.warningSignPlaced ? '✓' : '1'}</span><span>Waarschuwingsteken plaatsen op niet-schakelbaar voedingsdeel</span></span>
           <span class="badge ${state.warningSignPlaced ? 'badge-ok' : 'badge-warn'}">${state.warningSignPlaced ? 'Geplaatst' : 'Verplicht'}</span>
         </button>
-        <div class="card" style="padding:12px;margin:10px 0;background:#F8FAFC;">
-          <strong style="font-size:14.5px;">Materialen sorteren (${Object.keys(state.sorted).length}/4):</strong>
+        <div class="card" style="padding:11px;margin:4px 0;background:#F8FAFC;">
+          <strong style="font-size:14px;">Materialen sorteren (${Object.keys(state.sorted).length}/4):</strong>
           ${curItem ? `
-            <div style="margin:8px 0;font-size:14.5px;">Kies de juiste bestemming voor: <span class="badge badge-info">${escHtml(curItem.name)}</span></div>
+            <div style="margin:6px 0;font-size:13.5px;">Sleep een chip naar een bak links óf kies hieronder voor: <span class="badge badge-info">${escHtml(curItem.name)}</span></div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-              ${SORT_ITEMS.map(i => `<button type="button" class="btn btn-sm ${state.sorted[i.id] ? 'btn-ghost' : (curItem.id === i.id ? 'btn-primary' : 'btn-secondary')}" data-g5-pick="${i.id}" ${state.sorted[i.id] ? 'disabled' : ''}>${state.sorted[i.id] ? '✓ ' : ''}${escHtml(i.name.split(' ')[0])}</button>`).join('')}
+              ${SORT_ITEMS.map(i => `<button type="button" draggable="${!state.sorted[i.id]}" class="btn btn-sm ${state.sorted[i.id] ? 'btn-ghost' : (curItem.id === i.id ? 'btn-slate' : 'btn-secondary')}" data-g5-pick="${i.id}" data-drag-item="${i.id}" ${state.sorted[i.id] ? 'disabled' : ''}>${state.sorted[i.id] ? '✓ ' : ''}${escHtml(i.short)}</button>`).join('')}
             </div>
             <div class="choice-list">
-              ${BINS.map(b => `<button type="button" class="choice-btn" data-g5-bin="${b.id}"><span>${b.label}</span></button>`).join('')}
+              ${BINS.map(b => `<button type="button" class="choice-btn" data-g5-bin="${b.id}" data-drop-bin="${b.id}"><span class="choice-left">${WP_ICONS[b.icon]}<span>${escHtml(b.label)}</span></span></button>`).join('')}
             </div>` : '<div class="badge badge-ok" style="margin-top:8px;">✓ Alle 4 materialen juist gesorteerd en gereedschap opgeborgen!</div>'}
         </div>
         <button type="button" class="btn btn-primary" id="g5-to-p2">Naar Fase 2: Bevoegdheid &amp; Klantinstructie →</button>`;
@@ -1262,40 +1215,42 @@ function mountGame5(rootEl, initialProfile, onComplete) {
             title: '1. Bevoegdheid bij inbedrijfstelling — P1 Monteur (25737, niv. 2 · KD p. 13)',
             prompt: 'De verdeler is gereed. Hoe handel je als P1-monteur vóór het in bedrijf stellen?',
             opts: [
-              { ok: false, text: 'Ik schakel de installatie direct zelfstandig in zonder melding; ik heb het zelf gemonteerd.', fb: 'Onbevoegd! Als P1-monteur vraag je eerst controle/akkoord aan de eerste monteur of leidinggevende en handel je onder toezicht (KD p. 13).' },
-              { ok: true, text: 'Ik vraag de eerste monteur/leidinggevende te controleren en stel na akkoord en onder toezicht in bedrijf.', fb: 'Exact volgens KD p. 13! Veilige rolgrens voor P1 (mbo-niveau 2).' }
+              { ok: false, text: 'Schakel de installatie direct zelfstandig in; de visuele controle was immers goed.', fb: 'Onbevoegd! Als P1-monteur vraag je eerst controle en akkoord aan de eerste monteur/leidinggevende en handel je onder toezicht (KD p. 13).' },
+              { ok: true, text: 'Vraag de eerste monteur/leidinggevende te controleren en stel na akkoord en onder toezicht in bedrijf.', fb: 'Exact volgens KD p. 13! Veilige rolgrens voor P1 (mbo-niveau 2).' },
+              { ok: false, text: 'Laat klant mevr. De Vries de hoofdschakelaar zelf voor het eerst aanzetten.', fb: 'Onveilig en onprofessioneel: inbedrijfstelling valt onder verantwoordelijkheid van de installateur. Herstel: vraag akkoord eerste monteur.' }
             ]
           }
         : {
             title: '1. Bevoegdheid bij inbedrijfstelling — ' + profile + ' Eerste monteur (niv. 3 · KD p. 13)',
             prompt: 'De verdeler is gereed. Hoe handel je als eerste monteur (niv. 3) bij inbedrijfstelling?',
             opts: [
-              { ok: false, text: 'Inschakelen zonder beoordeling of overleg met de leidinggevende.', fb: 'Onveilig! Ook een eerste monteur beoordeelt de veiligheid expliciet en stelt in overleg/samenwerking met de leidinggevende in bedrijf (KD p. 13).' },
-              { ok: true, text: 'Ik beoordeel of de installatie aantoonbaar veilig is en stel deze in overleg met de leidinggevende in bedrijf.', fb: 'Juist! Passend bij de verantwoordelijkheid van een eerste monteur (KD p. 13).' }
+              { ok: false, text: 'Inschakelen zonder veiligheidsbeoordeling of afstemming met de leidinggevende.', fb: 'Onveilig! Ook een eerste monteur beoordeelt de veiligheid expliciet en schakelt in overleg met de leidinggevende in (KD p. 13).' },
+              { ok: true, text: 'Beoordeel of de installatie aantoonbaar veilig is en stel deze in overleg met de leidinggevende in bedrijf.', fb: 'Juist! Passend bij de verantwoordelijkheid van een eerste monteur (KD p. 13).' },
+              { ok: false, text: 'Laat een onbevoegde leerling-monteur zelfstandig inschakelen terwijl jij de werkbon invult.', fb: 'Onjuiste taakverdeling: de eerste monteur blijft verantwoordelijk voor veilige inbedrijfstelling. Herstel: stel in overleg in bedrijf.' }
             ]
           };
 
       phaseHtml = `
-        <h3 style="margin:0 0 6px 0;">Fase 2: Bevoegdheid &amp; Klantinstructie (mevr. De Vries)</h3>
-        <div class="card" style="padding:12px;margin:0;background:#F8FAFC;">
+        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 2: Bevoegdheid &amp; Klantinstructie (mevr. De Vries)</h3>
+        <div class="card" style="padding:11px;margin:0;background:#F8FAFC;">
           <strong>${state.authDone ? '✓ ' : ''}${escHtml(authQuestion.title)}</strong>
-          <p style="margin:4px 0 8px 0;font-size:14px;">${escHtml(authQuestion.prompt)}</p>
+          <p style="margin:3px 0 7px 0;font-size:13.5px;">${escHtml(authQuestion.prompt)}</p>
           <div class="choice-list">
             ${authQuestion.opts.map((o, idx) => `<button type="button" class="choice-btn ${state.authDone && o.ok ? 'correct' : ''}" data-g5-auth="${idx}"><span>${escHtml(o.text)}</span></button>`).join('')}
           </div>
         </div>
-        <div class="card" style="padding:12px;margin:0;background:#F8FAFC;">
-          <strong>${state.clientExplainOk ? '✓ ' : ''}2. Uitleg aan klant mevr. De Vries over bediening &amp; waarschuwingsteken</strong>
+        <div class="card" style="padding:11px;margin:0;background:#F8FAFC;">
+          <strong>${state.clientExplainOk ? '✓ ' : ''}2. Bedieningsuitleg &amp; waarschuwingsteken</strong>
           <div class="choice-list" style="margin-top:6px;">
-            <button type="button" class="choice-btn" data-g5-exp="bad"><span>“De hoofdschakelaar onder de 400 V-rail is niet-schakelbaar conform selectiviteit.” (veel vakjargon)</span></button>
-            <button type="button" class="choice-btn ${state.clientExplainOk ? 'correct' : ''}" data-g5-exp="ok"><span>“Hier bedient u de ovens en verlichting. Het gele teken betekent dat dit deel onder spanning blijft; blijf daar vanaf.”</span></button>
+            <button type="button" class="choice-btn" data-g5-exp="bad"><span>“De voorbeveiliging op de niet-schakelbare voedingsrail is selectief uitgevoerd.”</span></button>
+            <button type="button" class="choice-btn ${state.clientExplainOk ? 'correct' : ''}" data-g5-exp="ok"><span>“Hier bedient u ovens en verlichting. Het gele teken geeft aan dat dit deel onder spanning blijft; blijf daar vanaf.”</span></button>
           </div>
         </div>
-        <div class="card" style="padding:12px;margin:0;background:#F8FAFC;">
+        <div class="card" style="padding:11px;margin:0;background:#F8FAFC;">
           <strong>${state.clientLsdOk ? '✓ ' : ''}3. Afrondend klantcontact (LSD-techniek)</strong>
           <div class="choice-list" style="margin-top:6px;">
             <button type="button" class="choice-btn ${state.clientLsdOk ? 'correct' : ''}" data-g5-lsd="ok"><span>Vraag of alles duidelijk en naar wens is, luister naar haar vraag en vat de afspraak kort samen.</span></button>
-            <button type="button" class="choice-btn" data-g5-lsd="bad"><span>Loop direct weg zodra de schakelaar aan staat om tijd te besparen.</span></button>
+            <button type="button" class="choice-btn" data-g5-lsd="bad"><span>Geef alleen het telefoonnummer van kantoor voor eventuele vragen en vertrek direct.</span></button>
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
@@ -1304,7 +1259,7 @@ function mountGame5(rootEl, initialProfile, onComplete) {
         </div>`;
     } else {
       phaseHtml = `
-        <h3 style="margin:0 0 6px 0;">Fase 3: Werkbon WB-088 &amp; overdracht aan werkvoorbereider</h3>
+        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 3: Werkbon WB-088 &amp; overdracht</h3>
         <table class="data-table" aria-label="Samenvatting werkbon WB-088">
           <tbody>
             <tr><th>Opdracht</th><td>Oplevering verdeler VK-01 · Bakkerij De Molen (fictief)</td></tr>
@@ -1314,18 +1269,15 @@ function mountGame5(rootEl, initialProfile, onComplete) {
           </tbody>
         </table>
         <button type="button" class="choice-btn ${state.workOrderSigned ? 'correct' : ''}" id="g5-sign-wb">
-          <span>${state.workOrderSigned ? '✓ ' : ''}Werkbon WB-088 feitelijk invullen en overdragen aan leidinggevende/werkvoorbereider</span>
+          <span class="choice-left"><span class="num-pill">${state.workOrderSigned ? '✓' : '1'}</span><span>Werkbon WB-088 feitelijk invullen en overdragen aan leidinggevende/werkvoorbereider</span></span>
         </button>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
           <button type="button" class="btn btn-secondary" id="g5-back-p2">← Terug</button>
           <button type="button" class="btn btn-primary" id="g5-finish">Oefening 5 afronden ✓</button>
         </div>`;
     }
 
     rootEl.innerHTML = `
-      <div class="sim-notice">
-        <strong>Veilige simulatie (KD 23299 · B1-K1-W5 &amp; profiel-communicatie, p. 13–14, 18, 22–23, 27–28):</strong> Oplevering met bevoegdheidscheck, circulariteit en klantinstructie.
-      </div>
       <div class="profile-switcher" role="group" aria-label="Kies profiel voor oefening 5">
         ${['P1','P2','P3'].map(pid => `
           <button type="button" class="profile-btn ${profile === pid ? 'active' : ''}" data-g5-prof="${pid}">
@@ -1344,8 +1296,8 @@ function mountGame5(rootEl, initialProfile, onComplete) {
           <span class="status-value" id="g5-errors">${state.errors}</span>
         </div>
         <div class="status-item">
-          <span class="status-label">Open veiligheidsfouten</span>
-          <span class="status-value"><span class="badge ${openSafety === 0 ? 'badge-ok' : 'badge-err'}" id="g5-open-safety">${openSafety === 0 ? '✓ 0 open' : '⚠ ' + openSafety + ' open (afronden geblokkeerd)'}</span></span>
+          <span class="status-label">Open veiligheidspunten</span>
+          <span class="status-value">${wpSafetyBadge(openSafety, state.errors > 0, 'g5-open-safety')}</span>
         </div>
         <div class="status-item">
           <span class="status-label">Actief profiel</span>
@@ -1354,12 +1306,15 @@ function mountGame5(rootEl, initialProfile, onComplete) {
       </div>
 
       <div class="card">
-        <div class="phase-pills">
-          <span class="phase-pill ${state.phase === 1 ? 'active' : 'done'}">1. Teken &amp; Circulariteit</span>
-          <span class="phase-pill ${state.phase === 2 ? 'active' : (state.phase > 2 ? 'done' : '')}">2. Bevoegdheid &amp; Klant</span>
-          <span class="phase-pill ${state.phase === 3 ? 'active' : (state.done ? 'done' : '')}">3. Werkbon &amp; Overdracht</span>
+        <div class="phase-row">
+          <div class="phase-pills">
+            <span class="phase-pill ${state.phase === 1 ? 'active' : 'done'}">1. Teken &amp; Circulariteit</span>
+            <span class="phase-pill ${state.phase === 2 ? 'active' : (state.phase > 2 ? 'done' : '')}">2. Bevoegdheid &amp; Klant</span>
+            <span class="phase-pill ${state.phase === 3 ? 'active' : (state.done ? 'done' : '')}">3. Werkbon &amp; Overdracht</span>
+          </div>
+          <span class="badge">B1-K1-W5 + P-W4/W5</span>
         </div>
-        ${renderFeedbackHtml(state.fb.type, state.fb.title, state.fb.body)}
+        ${renderFeedbackHtml(state.fb.type, state.fb.title, state.fb.body, lastAnim)}
         <div class="workplace-grid">
           <div>
             ${renderSvg()}
@@ -1367,94 +1322,122 @@ function mountGame5(rootEl, initialProfile, onComplete) {
           </div>
           <div class="control-panel">${phaseHtml}</div>
         </div>
+        <div class="sim-notice">
+          <strong>Veilige simulatie:</strong> Oplevering met bevoegdheidscheck, circulariteit en klantinstructie bij <em>Bakkerij De Molen</em> (fictief).
+        </div>
       </div>`;
 
     bindEvents();
+    if (nextFocus) { wpRestoreFocus(rootEl, nextFocus); nextFocus = null; }
+  }
+
+  function attemptSort(itemId, binId) {
+    if (state.phase !== 1) return;
+    const item = SORT_ITEMS.find(i => i.id === itemId && !state.sorted[i.id]);
+    if (!item) return;
+    nextFocus = '[data-wp-feedback]';
+    if (item.bin === binId) {
+      state.sorted[item.id] = true; lastAnim = 'anim-pop'; WPSound.play('ok');
+      state.fb = { type: 'ok', title: 'Juist gesorteerd: ' + item.short, body: item.doneMsg };
+    } else {
+      state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+      state.fb = { type: 'err', title: 'Verkeerde bestemming voor ' + item.short, body: item.err };
+    }
+    render();
   }
 
   function bindEvents() {
     bindHotspotKeys(rootEl);
     rootEl.querySelectorAll('[data-g5-prof]').forEach(btn => {
       btn.addEventListener('click', () => {
-        profile = btn.getAttribute('data-g5-prof');
-        WPStore.setProfile(profile);
-        state.authDone = false;
+        profile = btn.getAttribute('data-g5-prof'); WPStore.setProfile(profile);
+        state.authDone = false; lastAnim = 'anim-pop';
         state.fb = { type: 'info', title: 'Profiel gewijzigd naar ' + WP_PROFILES[profile].short, body: 'Let op de bijbehorende bevoegdheid in Fase 2.' };
         render();
       });
     });
     rootEl.querySelectorAll('[data-g5-sign]').forEach(el => {
       el.addEventListener('click', () => {
-        state.warningSignPlaced = true; WPSound.play('ok');
-        state.fb = { type: 'ok', title: 'Waarschuwingsteken geplaatst', body: 'Het niet-schakelbare voedingsdeel is duidelijk gemarkeerd voor de gebruiker (KD p. 13).' };
+        state.warningSignPlaced = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
+        state.fb = { type: 'ok', title: 'Waarschuwingsteken geplaatst', body: 'Het niet-schakelbare voedingsdeel op VK-01 is nu duidelijk gemarkeerd (KD p. 13).' };
         render();
       });
     });
     rootEl.querySelectorAll('[data-g5-pick]').forEach(el => {
-      el.addEventListener('click', () => { state.selectedSortItem = el.getAttribute('data-g5-pick'); render(); });
+      el.addEventListener('click', () => { state.selectedSortItem = el.getAttribute('data-g5-pick'); lastAnim = ''; render(); });
+    });
+    // HTML5 drag-and-drop support from item chips to SVG/button bins
+    rootEl.querySelectorAll('[data-drag-item]').forEach(el => {
+      el.addEventListener('dragstart', ev => {
+        const id = el.getAttribute('data-drag-item');
+        state.selectedSortItem = id;
+        if (ev.dataTransfer) { ev.dataTransfer.setData('text/plain', id); ev.dataTransfer.effectAllowed = 'move'; }
+      });
+    });
+    rootEl.querySelectorAll('[data-drop-bin]').forEach(el => {
+      el.addEventListener('dragover', ev => { ev.preventDefault(); el.classList.add('drop-target-hover'); });
+      el.addEventListener('dragleave', () => { el.classList.remove('drop-target-hover'); });
+      el.addEventListener('drop', ev => {
+        ev.preventDefault();
+        el.classList.remove('drop-target-hover');
+        const dragged = (ev.dataTransfer && ev.dataTransfer.getData('text/plain')) || state.selectedSortItem;
+        attemptSort(dragged, el.getAttribute('data-drop-bin'));
+      });
     });
     rootEl.querySelectorAll('[data-g5-bin]').forEach(el => {
-      el.addEventListener('click', () => {
-        const bin = el.getAttribute('data-g5-bin');
-        const item = SORT_ITEMS.find(i => i.id === state.selectedSortItem);
-        if (!item) return;
-        if (item.bin === bin) {
-          state.sorted[item.id] = true; WPSound.play('ok');
-          state.fb = { type: 'ok', title: 'Juist gesorteerd: ' + item.name, body: 'Netjes volgens Arbo-, milieu- en circulariteitsrichtlijnen.' };
-        } else {
-          state.errors++; WPSound.play('err');
-          state.fb = { type: 'err', title: 'Verkeerde bestemming voor ' + item.name, body: item.err };
-        }
-        render();
-      });
+      el.addEventListener('click', () => { attemptSort(state.selectedSortItem, el.getAttribute('data-g5-bin')); });
     });
     const toP2 = rootEl.querySelector('#g5-to-p2');
     if (toP2) toP2.addEventListener('click', () => {
+      nextFocus = '[data-wp-feedback]';
       if (!state.warningSignPlaced || Object.keys(state.sorted).length < 4) {
-        state.errors++; WPSound.play('err');
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
         state.fb = { type: 'err', title: 'Werkplek nog niet opleverklaar', body: 'Plaats eerst het waarschuwingsteken én sorteer alle 4 materialen.' };
       } else {
-        state.phase = 2; WPSound.play('ok');
+        state.phase = 2; lastAnim = 'anim-pop'; WPSound.play('ok');
         state.fb = { type: 'info', title: 'Fase 2: Bevoegdheid & klantinstructie', body: 'Doorloop de bevoegdheidscheck en informeer mevr. De Vries helder.' };
       }
       render();
     });
     const b1 = rootEl.querySelector('#g5-back-p1');
-    if (b1) b1.addEventListener('click', () => { state.phase = 1; render(); });
+    if (b1) b1.addEventListener('click', () => { state.phase = 1; lastAnim = ''; render(); });
 
     rootEl.querySelectorAll('[data-g5-auth]').forEach(el => {
       el.addEventListener('click', () => {
         const idx = Number(el.getAttribute('data-g5-auth'));
+        nextFocus = '[data-wp-feedback]';
         if (idx === 1) {
-          state.authDone = true; WPSound.play('ok');
+          state.authDone = true; lastAnim = 'anim-pop'; WPSound.play('ok');
           state.fb = { type: 'ok', title: 'Bevoegdheid correct toegepast', body: profile === 'P1' ? 'Eerste monteur Kees controleert en geeft akkoord onder toezicht.' : 'Je beoordeelt veilig en schakelt in overleg met de leidinggevende in.' };
         } else {
-          state.errors++; WPSound.play('err');
-          state.fb = { type: 'err', title: 'Bevoegdheidsfout!', body: profile === 'P1' ? 'Als P1 (niv. 2) mag je niet zonder akkoord en toezicht van de eerste monteur inschakelen (KD p. 13). Herstel: kies de juiste stap.' : 'Ook op niv. 3 schakel je pas in na veiligheidsbeoordeling en in overleg met je leidinggevende. Herstel: kies de juiste stap.' };
+          state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+          state.fb = { type: 'err', title: 'Bevoegdheidsfout!', body: profile === 'P1' ? 'Als P1 (niv. 2) schakel je alleen in na akkoord en onder toezicht van de eerste monteur (KD p. 13). Herstel: kies de juiste stap.' : 'Stel als eerste monteur zelf in overleg met de leidinggevende in bedrijf na veiligheidsbeoordeling.' };
         }
         render();
       });
     });
     rootEl.querySelectorAll('[data-g5-exp]').forEach(el => {
       el.addEventListener('click', () => {
+        nextFocus = '[data-wp-feedback]';
         if (el.getAttribute('data-g5-exp') === 'ok') {
-          state.clientExplainOk = true; WPSound.play('ok');
+          state.clientExplainOk = true; lastAnim = 'anim-pop'; WPSound.play('ok');
           state.fb = { type: 'ok', title: 'Heldere klantuitleg gegeven', body: 'Mevr. De Vries begrijpt de bediening en weet wat het waarschuwingsteken betekent.' };
         } else {
-          state.errors++; WPSound.play('err');
-          state.fb = { type: 'warn', title: 'Te veel vakjargon', body: '<strong>Gevolg:</strong> De klant begrijpt het gevaar van het niet-schakelbare deel niet. <strong>Herstel:</strong> Kies begrijpelijke taal.' };
+          state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+          state.fb = { type: 'warn', title: 'Te veel vakjargon', body: '<strong>Gevolg:</strong> De klant begrijpt het gevaar niet. <strong>Herstel:</strong> Kies begrijpelijke taal.' };
         }
         render();
       });
     });
     rootEl.querySelectorAll('[data-g5-lsd]').forEach(el => {
       el.addEventListener('click', () => {
+        nextFocus = '[data-wp-feedback]';
         if (el.getAttribute('data-g5-lsd') === 'ok') {
-          state.clientLsdOk = true; WPSound.play('ok');
-          state.fb = { type: 'ok', title: 'Klantgericht afgerond (LSD)', body: 'Je controleert of alles naar wens is en rondt het contact netjes af.' };
+          state.clientLsdOk = true; lastAnim = 'anim-pop'; WPSound.play('ok');
+          state.fb = { type: 'ok', title: 'Klantgericht afgerond (LSD)', body: 'Je controleert of alles duidelijk en naar wens is.' };
         } else {
-          state.errors++; WPSound.play('err');
-          state.fb = { type: 'warn', title: 'Klantcontact niet goed afgerond', body: 'Vraag altijd actief of alles duidelijk en naar wens is (KD p. 13, 18).' };
+          state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+          state.fb = { type: 'warn', title: 'Klantcontact niet goed afgerond', body: 'Vraag actief na of alles duidelijk en naar wens is (KD p. 13, 18).' };
         }
         render();
       });
@@ -1462,40 +1445,38 @@ function mountGame5(rootEl, initialProfile, onComplete) {
 
     const toP3 = rootEl.querySelector('#g5-to-p3');
     if (toP3) toP3.addEventListener('click', () => {
+      nextFocus = '[data-wp-feedback]';
       if (!state.authDone || !state.clientExplainOk || !state.clientLsdOk) {
-        state.errors++; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Fase 2 nog niet compleet', body: 'Rond eerst de bevoegdheidscheck, bedieningsuitleg en LSD-afronding af.' };
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'err', title: 'Fase 2 nog niet compleet', body: 'Rond eerst bevoegdheidscheck, bedieningsuitleg en LSD-afronding af.' };
       } else {
-        state.phase = 3; WPSound.play('ok');
+        state.phase = 3; lastAnim = 'anim-pop'; WPSound.play('ok');
         state.fb = { type: 'info', title: 'Fase 3: Werkbon invullen', body: 'Controleer alle gegevens op werkbon WB-088 en draag deze over.' };
       }
       render();
     });
     const b2 = rootEl.querySelector('#g5-back-p2');
-    if (b2) b2.addEventListener('click', () => { state.phase = 2; render(); });
+    if (b2) b2.addEventListener('click', () => { state.phase = 2; lastAnim = ''; render(); });
 
     const sign = rootEl.querySelector('#g5-sign-wb');
     if (sign) sign.addEventListener('click', () => {
-      state.workOrderSigned = true; WPSound.play('ok');
+      state.workOrderSigned = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
       state.fb = { type: 'ok', title: 'Werkbon WB-088 geregistreerd', body: 'Alle feitelijke gegevens staan vast voor collega’s en werkvoorbereider.' };
       render();
     });
     rootEl.querySelectorAll('[data-term]').forEach(el => {
-      el.addEventListener('click', () => {
-        const t = el.getAttribute('data-term');
-        state.activeTerm = (state.activeTerm === t) ? null : t;
-        render();
-      });
+      el.addEventListener('click', () => { const t = el.getAttribute('data-term'); state.activeTerm = (state.activeTerm === t) ? null : t; lastAnim = ''; render(); });
     });
 
     const fin = rootEl.querySelector('#g5-finish');
     if (fin) fin.addEventListener('click', () => {
       const open = openSafetyCount();
+      nextFocus = '[data-wp-feedback]';
       if (open > 0) {
-        state.errors++; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Afronden geblokkeerd (' + open + ' open veiligheidsfouten)', body: 'Voltooi eerst alle verplichte overdrachtsstappen en de werkbon.' };
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'err', title: 'Afronden geblokkeerd (' + open + ' open veiligheidspunten)', body: 'Voltooi eerst alle overdrachtsstappen en de werkbon.' };
       } else {
-        state.done = true;
+        state.done = true; lastAnim = 'anim-pop';
         const score = Math.max(60, 100 - state.errors * 10);
         WPStore.markDone(5, profile, score);
         WPSound.play('win');

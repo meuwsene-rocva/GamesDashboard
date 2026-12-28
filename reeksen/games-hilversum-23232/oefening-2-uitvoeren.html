@@ -14,13 +14,13 @@
   --brand-primary-hover: #C10D1A;
   --brand-logo-red: #ED1A3B;
   --text-main: #36404D;
-  --text-muted: #556272;
+  --text-muted: #526071;
   --bg-page: #F4F5F7;
   --bg-surface: #FFFFFF;
   --border-subtle: #D5DCE4;
-  --border-strong: #9AA6B5;
+  --border-strong: #94A3B8;
 
-  /* Functionele / semantische kleuren (gescheiden van huisstijlrood) */
+  /* Functionele / semantische kleuren (scherp gescheiden van huisstijlrood #E4002B) */
   --sem-ok-text: #14532D;
   --sem-ok-bg: #DCFCE7;
   --sem-ok-border: #16A34A;
@@ -29,9 +29,9 @@
   --sem-warn-bg: #FEF3C7;
   --sem-warn-border: #D97706;
 
-  --sem-err-text: #7F1D1D;
-  --sem-err-bg: #FEE2E2;
-  --sem-err-border: #B91C1C;
+  --sem-err-text: #6B1A26;
+  --sem-err-bg: #FDF2F4;
+  --sem-err-border: #9F1239;
 
   --sem-info-text: #1E3A8A;
   --sem-info-bg: #EFF6FF;
@@ -41,7 +41,7 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --shadow-sm: 0 1px 3px rgba(54, 64, 77, 0.08);
-  --shadow-md: 0 4px 14px rgba(54, 64, 77, 0.10);
+  --shadow-md: 0 6px 18px rgba(54, 64, 77, 0.11);
 }
 
 *, *::before, *::after {
@@ -58,7 +58,6 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Focus zichtbaarheid voor toetsenbordgebruikers */
 :focus-visible {
   outline: 3px solid #1E40AF;
   outline-offset: 2px;
@@ -80,6 +79,110 @@ html, body {
   display: none !important;
 }
 
+/* Inline SVG-iconen */
+.ui-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Doelgerichte animaties */
+@keyframes pulseBeacon {
+  0% { opacity: 0.9; transform: scale(0.95); }
+  50% { opacity: 0.35; transform: scale(1.12); }
+  100% { opacity: 0.9; transform: scale(0.95); }
+}
+
+@keyframes shakeErr {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  90% { transform: translateX(2px); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0.72; transform: translateY(3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sparkBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes shutterClose {
+  0% { transform: scaleY(0.08); opacity: 0.5; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes cartSlide {
+  0% { transform: translate(116px, 300px); }
+  100% { transform: translate(268px, 294px); }
+}
+
+@keyframes pinDrop {
+  0% { opacity: 0.4; transform: translateY(-8px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes goggleSnap {
+  0% { opacity: 0.3; transform: translateY(-6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.anim-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseBeacon 1.9s ease-in-out infinite;
+}
+
+.anim-spark {
+  animation: sparkBlink 1.1s ease-in-out infinite;
+}
+
+.anim-shake {
+  animation: shakeErr 0.34s ease;
+}
+
+.anim-pop {
+  animation: popIn 0.16s ease-out both;
+}
+
+.anim-shutter {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: shutterClose 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-cart-slide {
+  animation: cartSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-pin {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: pinDrop 0.28s ease-out both;
+}
+
+.anim-goggle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: goggleSnap 0.26s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-pulse, .anim-spark, .anim-shake, .anim-pop,
+  .anim-shutter, .anim-cart-slide, .anim-pin, .anim-goggle {
+    animation: none !important;
+  }
+  .progress-fill, .svg-meter-bar, .btn, .choice-btn, .exercise-card {
+    transition: none !important;
+  }
+}
+
 /* Header met echt logo linksboven op wit met ruime vrije ruimte */
 .site-header {
   background: var(--bg-surface);
@@ -90,7 +193,7 @@ html, body {
 }
 
 .header-inner {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   padding: 12px 20px;
   display: flex;
@@ -162,7 +265,7 @@ html, body {
   border-radius: var(--radius-sm);
   border: 1.5px solid transparent;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
@@ -211,6 +314,18 @@ html, body {
   background-color: #EEF2F6;
 }
 
+.btn-toggle-active {
+  background-color: #EFF6FF;
+  color: #1E3A8A;
+  border-color: #2563EB;
+}
+
+.btn-toggle-locked {
+  background-color: var(--sem-ok-bg);
+  color: var(--sem-ok-text);
+  border-color: var(--sem-ok-border);
+}
+
 .btn-sm {
   min-height: 40px;
   padding: 8px 12px;
@@ -219,7 +334,7 @@ html, body {
 
 /* Hoofdcontainer */
 .main-container {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -230,10 +345,6 @@ html, body {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   padding: 20px;
-}
-
-.card + .card {
-  margin-top: 16px;
 }
 
 /* Badges en labels */
@@ -278,6 +389,38 @@ html, body {
   border: 1px solid var(--sem-info-border);
 }
 
+/* Klikbare vaktermen inline (geen hover nodig) */
+.term-btn {
+  display: inline;
+  background: none;
+  border: none;
+  border-bottom: 1.5px dashed #1E40AF;
+  color: #1E3A8A;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  padding: 0 1px;
+  cursor: pointer;
+}
+
+.term-btn:hover {
+  background: #EFF6FF;
+}
+
+.term-popover {
+  background: #EFF6FF;
+  border: 1.5px solid #2563EB;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  color: var(--sem-info-text);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 /* Keuzemenu */
 .menu-intro {
   display: flex;
@@ -305,12 +448,12 @@ html, body {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 12px 16px;
-  min-width: 220px;
+  min-width: 230px;
 }
 
 .exercise-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
   gap: 16px;
 }
 
@@ -323,12 +466,13 @@ html, body {
   flex-direction: column;
   gap: 10px;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .exercise-card:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
 }
 
 .exercise-card-top {
@@ -378,7 +522,7 @@ html, body {
   flex-shrink: 0;
 }
 
-/* HUD-balk binnen een oefening */
+/* HUD-balk binnen een oefening (één vaste plek voor KD-code) */
 .hud-bar {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -396,7 +540,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  flex: 1 1 280px;
+  flex: 1 1 300px;
   min-width: 0;
 }
 
@@ -409,13 +553,13 @@ html, body {
 
 .hud-title {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   font-weight: 700;
 }
 
 .progress-track {
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
   height: 10px;
   background: #E2E8F0;
   border-radius: 999px;
@@ -426,14 +570,14 @@ html, body {
   height: 100%;
   background: #15803D;
   border-radius: 999px;
-  transition: width 0.25s ease;
+  transition: width 0.35s ease;
 }
 
 .hud-stats {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .stat-chip {
@@ -448,10 +592,16 @@ html, body {
   font-weight: 700;
 }
 
-/* Werkruimte: SVG links/boven + interactiepaneel rechts/onder */
+.stat-chip.has-err {
+  background: var(--sem-warn-bg);
+  border-color: var(--sem-warn-border);
+  color: var(--sem-warn-text);
+}
+
+/* Werkruimte */
 .workspace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -493,19 +643,22 @@ html, body {
   height: auto;
 }
 
-/* Klikbare SVG-onderdelen */
 .svg-interactive {
   cursor: pointer;
   transition: opacity 0.15s ease, filter 0.15s ease;
 }
 
 .svg-interactive:hover {
-  filter: brightness(0.96);
+  filter: brightness(0.97);
 }
 
 .svg-interactive:focus-visible {
   outline: 3px solid #1E40AF;
   outline-offset: 2px;
+}
+
+.svg-meter-bar {
+  transition: width 0.35s ease, fill 0.25s ease;
 }
 
 .svg-legend {
@@ -540,6 +693,21 @@ html, body {
   box-shadow: var(--shadow-sm);
 }
 
+/* Compacte bevestigingsstrip van vorige stap bovenaan actiepaneel */
+.step-banner {
+  background: var(--sem-ok-bg);
+  border: 1px solid var(--sem-ok-border);
+  color: var(--sem-ok-text);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .step-header {
   display: flex;
   flex-wrap: wrap;
@@ -555,13 +723,17 @@ html, body {
   font-weight: 700;
 }
 
+.step-title:focus {
+  outline: none;
+}
+
 .scenario-box {
   background: #F8FAFC;
   border-left: 4px solid #36404D;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   padding: 12px 14px;
   margin-bottom: 14px;
-  font-size: 0.94rem;
+  font-size: 0.93rem;
 }
 
 .scenario-box p {
@@ -590,7 +762,7 @@ html, body {
   padding: 12px 14px;
   min-height: 48px;
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   cursor: pointer;
   display: flex;
   align-items: flex-start;
@@ -645,7 +817,108 @@ html, body {
 }
 
 .choice-btn.is-wrong .choice-icon {
-  background: #B91C1C;
+  background: #9F1239;
+  color: #FFFFFF;
+}
+
+/* Compacte keuzegroep voor kaartkeuzes (i.p.v. saaie select-dropdowns) */
+.card-group {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #FAFBFD;
+}
+
+.card-group-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--text-main);
+}
+
+.mini-choice-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.mini-choice-btn {
+  width: 100%;
+  text-align: left;
+  background: #FFFFFF;
+  color: var(--text-main);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  min-height: 44px;
+  font-family: inherit;
+  font-size: 0.89rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-choice-btn:hover:not(:disabled) {
+  border-color: var(--text-main);
+}
+
+.mini-choice-btn.is-selected {
+  background: #EFF6FF;
+  border-color: #2563EB;
+  font-weight: 600;
+}
+
+.mini-choice-btn.is-wrong {
+  background: var(--sem-err-bg);
+  border-color: var(--sem-err-border);
+  color: var(--sem-err-text);
+}
+
+/* Feit/Oordeel sorteerrijen in Oefening 4 */
+.sort-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sort-card.is-wrong {
+  border-color: var(--sem-err-border);
+  background: var(--sem-err-bg);
+}
+
+.sort-card.is-ok {
+  border-color: var(--sem-ok-border);
+  background: var(--sem-ok-bg);
+}
+
+.sort-toggle-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sort-pill {
+  flex: 1;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sort-pill.is-picked {
+  background: #1E3A8A;
+  border-color: #1E3A8A;
   color: #FFFFFF;
 }
 
@@ -659,7 +932,7 @@ html, body {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 0.93rem;
+  font-size: 0.92rem;
 }
 
 .feedback-box.ok {
@@ -708,14 +981,14 @@ html, body {
   color: var(--sem-info-text);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   margin-top: 12px;
   display: flex;
   align-items: flex-start;
   gap: 8px;
 }
 
-/* Volgorde-oefening (Oefening 2) */
+/* Volgorde-oefening */
 .order-item {
   display: flex;
   align-items: center;
@@ -739,12 +1012,12 @@ html, body {
   padding: 6px 10px;
 }
 
-/* Hotspot-knoppenlijst (toetsenbord + tablet-alternatief naast SVG) */
+/* Hotspot-knoppenlijst */
 .hotspot-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .hotspot-chip {
@@ -755,7 +1028,7 @@ html, body {
   background: #FFFFFF;
   color: var(--text-main);
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   display: flex;
@@ -792,13 +1065,13 @@ html, body {
   border: 1.5px solid #94A3B8;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .svs-topbar {
   background: #1E293B;
   color: #FFFFFF;
-  padding: 8px 12px;
+  padding: 9px 12px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -811,23 +1084,23 @@ html, body {
 .svs-body {
   padding: 12px;
   background: #F8FAFC;
+  display: grid;
+  gap: 10px;
 }
 
-.svs-row {
+.svs-privacy-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border-subtle);
+  gap: 10px;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
 }
 
-.svs-row:last-child {
-  border-bottom: none;
-}
-
-.svs-select, .text-input {
+.text-input {
   min-height: 44px;
   padding: 8px 12px;
   border: 1.5px solid var(--border-strong);
@@ -836,14 +1109,10 @@ html, body {
   font-size: 0.94rem;
   color: var(--text-main);
   background: #FFFFFF;
-}
-
-.text-input {
   width: 100%;
   max-width: 380px;
 }
 
-/* Formuliervelden & actierij */
 .action-row {
   display: flex;
   flex-wrap: wrap;
@@ -852,7 +1121,7 @@ html, body {
   margin-top: 14px;
 }
 
-/* Vaktaal drawer / modal (geen hover nodig) */
+/* Vaktaal modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -862,10 +1131,6 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 16px;
-}
-
-.modal-backdrop[hidden] {
-  display: none;
 }
 
 .modal-dialog {
@@ -921,7 +1186,6 @@ html, body {
   border-radius: var(--radius-md);
   padding: 28px;
   margin-top: 16px;
-  position: relative;
 }
 
 .certificate-header {
@@ -991,7 +1255,7 @@ html, body {
 
 /* Voettekst */
 .site-footer {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 12px auto 28px;
   padding: 0 20px;
   color: var(--text-muted);
@@ -1020,7 +1284,6 @@ body.is-embedded .main-container {
   padding: 12px 14px;
 }
 
-/* Responsive: tablet & smal scherm */
 @media (max-width: 920px) {
   .workspace-grid {
     grid-template-columns: 1fr;
@@ -1042,7 +1305,7 @@ body.is-embedded .main-container {
   }
 }
 
-/* Afdrukken / Opslaan als PDF (vooral oefencertificaat) */
+/* Afdrukken / Opslaan als PDF */
 @media print {
   * {
     -webkit-print-color-adjust: exact !important;
@@ -1109,8 +1372,8 @@ body.is-embedded .main-container {
       </div>
       <div class="header-actions">
         
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-glossary">📖 Vaktaal</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-sound" aria-pressed="true">🔊 Geluid: Aan</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-glossary"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Vaktaal</span></button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-sound" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Geluid: Aan</span></button>
       </div>
     </div>
   </header>
@@ -1138,48 +1401,74 @@ body.is-embedded .main-container {
 
   const GLOSSARY = [
     {
+      key: 'curriculum',
       term: 'Onderwijsteam & curriculum',
       def: 'Het team van docenten en instructeurs dat samen het vastgestelde onderwijsprogramma verzorgt. De docent is eindverantwoordelijk voor het gehele onderwijsleerproces (KD p. 7).'
     },
     {
+      key: 'differentiatie',
       term: 'Differentiatie',
       def: 'Aansluiten bij verschillen tussen studenten, zoals tempo, leerbehoefte en taalniveau (bijvoorbeeld met een visuele stappenkaart of verdiepingsopdracht).'
     },
     {
+      key: 'basisbehoeften',
       term: 'Pedagogische basisbehoeften',
       def: 'Relatie (je gezien voelen), competentie (vertrouwen dat je het kunt) en autonomie (ruimte voor eigen initiatief). Cruciaal voor een veilig leerklimaat (KD p. 9).'
     },
     {
+      key: 'deescaleren',
       term: 'De-escaleren',
       def: 'Rustig en stellig begrenzen zonder de spanning verder op te laten lopen, zodat fysieke en sociale veiligheid worden hersteld.'
     },
     {
+      key: 'observeren',
       term: 'Objectief observeren',
       def: 'Alleen vastleggen wat je feitelijk ziet of hoort (gedrag), zonder waardeoordelen of aannames zoals "slordig" of "ongemotiveerd" (KD p. 7, 10).'
     },
     {
+      key: 'afnamecondities',
       term: 'Afnamecondities',
       def: 'De voorgeschreven omstandigheden tijdens een praktijkbeoordeling of examen (tijd, hulpmiddelen, werkplek) die voor iedere student gelijk moeten zijn (KD p. 10).'
     },
     {
+      key: 'svs',
       term: 'Studentenvolgsysteem (SVS)',
       def: 'Digitaal systeem waarin voortgang en leerresultaten worden vastgelegd. Bevat vertrouwelijke gegevens: altijd scherm afschermen bij weglopen (KD p. 6, 10).'
     },
     {
+      key: 'slb',
       term: 'SLB’er / mentor',
       def: 'Studieloopbaanbegeleider die de student begeleidt bij leer- en persoonlijke vraagstukken. De instructeur draagt zorgsignalen tijdig over (KD p. 7–10).'
     },
     {
+      key: 'deskundigheid',
       term: 'Deskundigheidsbevordering',
       def: 'Planmatig werken aan je eigen vakbekwaamheid via reflectie, teamfeedback, vakliteratuur, bijscholing en kennisdeling met collega’s (B1-K2-W1, p. 12).'
     },
     {
+      key: 'kwaliteitszorg',
       term: 'Kwaliteitszorg',
       def: 'Volgen van protocollen en actief melden van knelpunten en verbetervoorstellen om de kwaliteit van het onderwijs te bewaken en verbeteren (B1-K2-W2, p. 13).'
     }
   ];
 
-  // Subtiele Web Audio API geluidseffecten (uitschakelbaar)
+  // Uniforme inline SVG-iconen (geen wisselende systeem-emoji's)
+  const ICONS = {
+    book: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    soundOn: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>',
+    soundOff: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+    reset: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+    clock: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    lock: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    unlock: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>',
+    print: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+    info: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+    check: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+    warn: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    stop: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+    back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+  };
+
   const Sound = {
     enabled: true,
     ctx: null,
@@ -1230,9 +1519,7 @@ body.is-embedded .main-container {
           osc.start(now);
           osc.stop(now + 0.44);
         }
-      } catch (e) {
-        // Negeer audiofouten op gesloten/headless omgevingen
-      }
+      } catch (e) {}
     }
   };
 
@@ -1240,11 +1527,7 @@ body.is-embedded .main-container {
     const params = new URLSearchParams(window.location.search);
     const paramEmbed = params.get('embed') === 'true';
     let inIframe = false;
-    try {
-      inIframe = window.self !== window.top;
-    } catch (e) {
-      inIframe = true;
-    }
+    try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
     if (paramEmbed || inIframe) {
       document.body.classList.add('is-embedded');
       return true;
@@ -1261,13 +1544,57 @@ body.is-embedded .main-container {
       .replace(/'/g, '&#39;');
   }
 
+  function icon(name) {
+    return ICONS[name] || '';
+  }
+
+  function termBtn(key, label) {
+    return '<button type="button" class="term-btn" data-term="' + esc(key) + '">' + esc(label) + '</button>';
+  }
+
+  function renderTermPopover(termKey) {
+    if (!termKey) return '';
+    const item = GLOSSARY.find(function (g) { return g.key === termKey; });
+    if (!item) return '';
+    return (
+      '<div class="term-popover anim-pop" role="status" aria-live="polite">' +
+        '<div><strong>Vakterm · ' + esc(item.term) + ':</strong> ' + esc(item.def) + '</div>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-close-term aria-label="Vakterm sluiten" style="min-height:32px;padding:4px 8px;">✕</button>' +
+      '</div>'
+    );
+  }
+
+  function bindTermHandlers(root, onChange) {
+    root.querySelectorAll('[data-term]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        onChange(btn.getAttribute('data-term'));
+      });
+    });
+    const close = root.querySelector('[data-close-term]');
+    if (close) {
+      close.addEventListener('click', function () {
+        onChange(null);
+      });
+    }
+  }
+
+  function renderStepBanner(text) {
+    if (!text) return '';
+    return (
+      '<div class="step-banner anim-pop" role="status" aria-live="polite">' +
+        '<span style="display:inline-flex;align-items:center;gap:8px;">' + icon('check') + '<span>' + esc(text) + '</span></span>' +
+      '</div>'
+    );
+  }
+
   function renderFeedback(type, title, body, recovery) {
     if (!title && !body) return '';
-    const symbols = { ok: '✓', warn: '⚠', err: '⛔', info: 'ℹ' };
+    const symMap = { ok: icon('check'), warn: icon('warn'), err: icon('stop'), info: icon('info') };
     const roleAttr = type === 'err' || type === 'warn' ? 'alert' : 'status';
+    const animClass = type === 'err' ? ' anim-shake' : ' anim-pop';
     return (
-      '<div class="feedback-box ' + type + '" role="' + roleAttr + '" aria-live="polite">' +
-        '<span class="feedback-symbol" aria-hidden="true">' + (symbols[type] || 'ℹ') + '</span>' +
+      '<div class="feedback-box ' + type + animClass + '" role="' + roleAttr + '" aria-live="polite" tabindex="-1">' +
+        '<span class="feedback-symbol">' + (symMap[type] || icon('info')) + '</span>' +
         '<div class="feedback-content">' +
           '<p><strong>' + esc(title) + '</strong></p>' +
           (body ? '<p>' + esc(body) + '</p>' : '') +
@@ -1280,7 +1607,7 @@ body.is-embedded .main-container {
   function renderDocentNote(text) {
     return (
       '<div class="docent-note">' +
-        '<span aria-hidden="true">ℹ</span>' +
+        icon('info') +
         '<div><strong>Docentcontrole (lokale procedure):</strong> ' + esc(text) + '</div>' +
       '</div>'
     );
@@ -1293,18 +1620,118 @@ body.is-embedded .main-container {
     return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
   }
 
-  // Basis-SVGs voor het praktijklokaal 1.14
-  function renderClassroomBaseDefs() {
+  // Geïllustreerde basis voor Praktijklokaal 1.14 (tegelvloer, muren, ramen, deur-markering)
+  function renderClassroomBaseDefs(titleText) {
+    const heading = titleText || 'Praktijklokaal 1.14 · MBO College Hilversum (fictieve simulatie)';
     return (
       '<defs>' +
-        '<pattern id="gridFloor" width="24" height="24" patternUnits="userSpaceOnUse">' +
-          '<path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="1"/>' +
+        '<pattern id="tileFloor" width="28" height="28" patternUnits="userSpaceOnUse">' +
+          '<rect width="28" height="28" fill="#F8FAFC"/>' +
+          '<path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E2E8F0" stroke-width="1"/>' +
         '</pattern>' +
+        '<linearGradient id="woodBench" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#F6E6CE"/>' +
+          '<stop offset="100%" stop-color="#E7CCA5"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#E2E8F0"/>' +
+          '<stop offset="100%" stop-color="#CBD5E1"/>' +
+        '</linearGradient>' +
+        '<filter id="softShadow" x="-8%" y="-8%" width="116%" height="120%">' +
+          '<feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#334155" flood-opacity="0.14"/>' +
+        '</filter>' +
       '</defs>' +
-      '<rect x="0" y="0" width="600" height="380" fill="#F8FAFC"/>' +
-      '<rect x="16" y="16" width="568" height="348" rx="10" fill="url(#gridFloor)" stroke="#64748B" stroke-width="3"/>' +
-      '<text x="30" y="38" font-size="13" font-weight="700" fill="#36404D">Praktijklokaal 1.14 · MBO College Hilversum (fictieve simulatie)</text>'
+      '<rect x="0" y="0" width="600" height="390" fill="#EDF2F7"/>' +
+      // Buitenmuur & tegelvloer
+      '<rect x="14" y="14" width="572" height="362" rx="12" fill="url(#tileFloor)" stroke="#475569" stroke-width="4"/>' +
+      // Bovenste muurstrip met ramen links/rechts
+      '<rect x="16" y="16" width="568" height="28" rx="8" fill="#36404D"/>' +
+      '<text x="30" y="34" font-size="11.5" font-weight="700" fill="#FFFFFF">' + esc(heading) + '</text>' +
+      // Ramen op rechterwand (decoratief lokaaldetail)
+      '<rect x="582" y="88" width="6" height="62" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>' +
+      '<rect x="582" y="170" width="6" height="62" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>'
     );
+  }
+
+  // Herbruikbare avatar SVG met kapsel, rolaccent (docent/SLB/student), stemming en veiligheidsbril
+  function svgAvatar(cx, cy, shirtColor, skinColor, mood, hasGoggles, opts) {
+    const o = opts || {};
+    const hairColor = o.hair || '#334155';
+    const hairStyle = o.hairStyle || 'short'; // short | long | bun | side
+    const roleTag = o.role || ''; // 'staff' voegt kraag + lanyard toe
+    const goggleAnim = o.goggleAnim ? ' anim-goggle' : '';
+
+    let hairBack = '';
+    let hairTop = '';
+    if (hairStyle === 'long') {
+      hairBack = '<path d="M ' + (cx - 12) + ' ' + (cy - 2) + ' C ' + (cx - 14) + ' ' + (cy + 14) + ', ' + (cx - 8) + ' ' + (cy + 16) + ', ' + (cx - 6) + ' ' + (cy + 13) + ' L ' + (cx + 6) + ' ' + (cy + 13) + ' C ' + (cx + 8) + ' ' + (cy + 16) + ', ' + (cx + 14) + ' ' + (cy + 14) + ', ' + (cx + 12) + ' ' + (cy - 2) + ' Z" fill="' + hairColor + '"/>';
+      hairTop = '<path d="M ' + (cx - 11.5) + ' ' + (cy - 2) + ' A 11.5 11.5 0 0 1 ' + (cx + 11.5) + ' ' + (cy - 2) + ' Q ' + cx + ' ' + (cy - 7) + ' ' + (cx - 11.5) + ' ' + (cy - 2) + ' Z" fill="' + hairColor + '"/>';
+    } else if (hairStyle === 'bun') {
+      hairBack = '<circle cx="' + cx + '" cy="' + (cy - 13) + '" r="5" fill="' + hairColor + '"/>';
+      hairTop = '<path d="M ' + (cx - 11) + ' ' + (cy - 3) + ' A 11 11 0 0 1 ' + (cx + 11) + ' ' + (cy - 3) + ' Q ' + cx + ' ' + (cy - 8) + ' ' + (cx - 11) + ' ' + (cy - 3) + ' Z" fill="' + hairColor + '"/>';
+    } else if (hairStyle === 'side') {
+      hairTop = '<path d="M ' + (cx - 11) + ' ' + (cy - 2) + ' A 11.5 11.5 0 0 1 ' + (cx + 11) + ' ' + (cy - 4) + ' Q ' + (cx + 2) + ' ' + (cy - 9) + ' ' + (cx - 11) + ' ' + (cy - 2) + ' Z" fill="' + hairColor + '"/>';
+    } else {
+      hairTop = '<path d="M ' + (cx - 11) + ' ' + (cy - 3) + ' A 11 11 0 0 1 ' + (cx + 11) + ' ' + (cy - 3) + ' Q ' + cx + ' ' + (cy - 9) + ' ' + (cx - 11) + ' ' + (cy - 3) + ' Z" fill="' + hairColor + '"/>';
+    }
+
+    const staffDetail = roleTag === 'staff'
+      ? '<polygon points="' + (cx - 5) + ',' + (cy + 14) + ' ' + cx + ',' + (cy + 20) + ' ' + (cx + 5) + ',' + (cy + 14) + '" fill="#FFFFFF" stroke="#36404D" stroke-width="0.9"/>' +
+        '<rect x="' + (cx + 4) + '" y="' + (cy + 19) + '" width="7" height="5" rx="1" fill="#F8FAFC" stroke="#36404D" stroke-width="0.8"/>'
+      : '';
+
+    const mouth = mood === 'happy'
+      ? '<path d="M ' + (cx - 4) + ' ' + (cy + 3) + ' Q ' + cx + ' ' + (cy + 7) + ' ' + (cx + 4) + ' ' + (cy + 3) + '" fill="none" stroke="#36404D" stroke-width="1.6" stroke-linecap="round"/>'
+      : mood === 'sad'
+        ? '<path d="M ' + (cx - 4) + ' ' + (cy + 6) + ' Q ' + cx + ' ' + (cy + 2) + ' ' + (cx + 4) + ' ' + (cy + 6) + '" fill="none" stroke="#36404D" stroke-width="1.6" stroke-linecap="round"/>'
+        : '<line x1="' + (cx - 3.5) + '" y1="' + (cy + 4) + '" x2="' + (cx + 3.5) + '" y2="' + (cy + 4) + '" stroke="#36404D" stroke-width="1.6" stroke-linecap="round"/>';
+    const goggles = hasGoggles
+      ? '<g class="' + goggleAnim.trim() + '"><rect x="' + (cx - 9) + '" y="' + (cy - 5) + '" width="18" height="6" rx="2.5" fill="#DBEAFE" fill-opacity="0.88" stroke="#1D4ED8" stroke-width="1.4"/><line x1="' + cx + '" y1="' + (cy - 5) + '" x2="' + cx + '" y2="' + (cy + 1) + '" stroke="#1D4ED8" stroke-width="1"/></g>'
+      : '';
+
+    return (
+      '<g>' +
+        hairBack +
+        '<path d="M ' + (cx - 15) + ' ' + (cy + 28) + ' C ' + (cx - 15) + ' ' + (cy + 15) + ', ' + (cx + 15) + ' ' + (cy + 15) + ', ' + (cx + 15) + ' ' + (cy + 28) + ' Z" fill="' + shirtColor + '" stroke="#36404D" stroke-width="1.4"/>' +
+        staffDetail +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="' + skinColor + '" stroke="#36404D" stroke-width="1.4"/>' +
+        hairTop +
+        '<circle cx="' + (cx - 3.5) + '" cy="' + (cy - 1) + '" r="1.4" fill="#36404D"/>' +
+        '<circle cx="' + (cx + 3.5) + '" cy="' + (cy - 1) + '" r="1.4" fill="#36404D"/>' +
+        mouth +
+        goggles +
+      '</g>'
+    );
+  }
+
+  // Vloeiende balk- en SVG-meteranimatie ondanks volledige template-render
+  const prevBarStore = {};
+  function animateBars(root, prefix) {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.querySelectorAll('[data-anim-bar]').forEach(function (el) {
+      const key = prefix + ':' + el.getAttribute('data-anim-bar');
+      const target = el.getAttribute('data-target-w');
+      const prev = prevBarStore[key];
+      prevBarStore[key] = target;
+      if (reduce || prev === undefined || prev === target) return;
+      const isSvg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+      if (isSvg) {
+        el.setAttribute('width', prev);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            el.setAttribute('width', target);
+          });
+        });
+      } else {
+        el.style.transition = 'none';
+        el.style.width = prev;
+        void el.offsetWidth;
+        el.style.transition = '';
+        requestAnimationFrame(function () {
+          el.style.width = target;
+        });
+      }
+    });
   }
 
   function setupGlossaryModal() {
@@ -1342,7 +1769,7 @@ body.is-embedded .main-container {
     if (!btn) return;
     function updateLabel() {
       btn.setAttribute('aria-pressed', String(Sound.enabled));
-      btn.innerHTML = Sound.enabled ? '🔊 Geluid: Aan' : '🔇 Geluid: Uit';
+      btn.innerHTML = (Sound.enabled ? icon('soundOn') : icon('soundOff')) + '<span>Geluid: ' + (Sound.enabled ? 'Aan' : 'Uit') + '</span>';
     }
     updateLabel();
     btn.addEventListener('click', function () {
@@ -1352,7 +1779,6 @@ body.is-embedded .main-container {
     });
   }
 
-  // Hulpfunctie voor toetsenbord-activatie op klikbare SVG-groepen
   function bindSvgKeyHandlers(container) {
     container.querySelectorAll('.svg-interactive').forEach(function (el) {
       el.addEventListener('keydown', function (e) {
@@ -1364,18 +1790,33 @@ body.is-embedded .main-container {
     });
   }
 
-  // Gedeelde app-namespace
+  // Bewust focusbeheer na stapovergang of foutmelding (toegankelijkheid)
+  function focusAfterRender(root, selector) {
+    const el = root.querySelector(selector);
+    if (el) {
+      try { el.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
   window.KDGame = {
     Sound: Sound,
     detectEmbed: detectEmbed,
     esc: esc,
+    icon: icon,
+    termBtn: termBtn,
+    renderTermPopover: renderTermPopover,
+    bindTermHandlers: bindTermHandlers,
+    renderStepBanner: renderStepBanner,
     renderFeedback: renderFeedback,
     renderDocentNote: renderDocentNote,
     formatTime: formatTime,
     renderClassroomBaseDefs: renderClassroomBaseDefs,
+    svgAvatar: svgAvatar,
+    animateBars: animateBars,
     setupGlossaryModal: setupGlossaryModal,
     setupSoundToggle: setupSoundToggle,
     bindSvgKeyHandlers: bindSvgKeyHandlers,
+    focusAfterRender: focusAfterRender,
     ordered: function (arr, shift) {
       if (!arr || arr.length <= 1) return arr || [];
       const n = arr.length;
@@ -1405,7 +1846,10 @@ body.is-embedded .main-container {
     const state = {
       step: 1, // 1: Demo-volgorde, 2: Begeleiden 3 stations, 3: Signaleren aan docent, 4: Klaar
       errors: 0,
+      banner: '',
       feedback: null,
+      activeTerm: null,
+      lastWrongOpt: '',
       timerOn: false,
       timeLeft: 180,
       order: [
@@ -1416,9 +1860,9 @@ body.is-embedded .main-container {
       ],
       activeStation: 'yasmin',
       stations: {
-        yasmin: { name: 'Yasmin (Station 1)', issue: 'Loopt vast op vaktaal in de werkkaart', done: false },
-        daan:   { name: 'Daan (Station 2)',   issue: 'Werkt snel, slaat veiligheidscontrole over', done: false },
-        bram:   { name: 'Bram (Station 3)',   issue: 'Twijfelt en vraagt of jij het werk afmaakt', done: false }
+        yasmin: { name: 'Yasmin (Station 1)', done: false },
+        daan:   { name: 'Daan (Station 2)',   done: false },
+        bram:   { name: 'Bram (Station 3)',   done: false }
       },
       w4ReportDone: false
     };
@@ -1433,10 +1877,7 @@ body.is-embedded .main-container {
       G.clearTimer();
       if (state.timerOn) {
         G.activeTimerId = setInterval(function () {
-          if (state.step === 4) {
-            G.clearTimer();
-            return;
-          }
+          if (state.step === 4) { G.clearTimer(); return; }
           if (state.timeLeft > 0) {
             state.timeLeft -= 1;
             updateTimerUi();
@@ -1448,7 +1889,7 @@ body.is-embedded .main-container {
               body: 'Je kunt de oefening rustig afronden of opnieuw starten om je tempo te oefenen.',
               recovery: ''
             };
-            render();
+            render('.feedback-box');
           }
         }, 1000);
       }
@@ -1459,80 +1900,88 @@ body.is-embedded .main-container {
       return Object.keys(state.stations).filter(function (k) { return state.stations[k].done; }).length;
     }
 
+    function nextOpenStation() {
+      return ['yasmin', 'daan', 'bram'].find(function (k) { return !state.stations[k].done; }) || null;
+    }
+
     function renderSvg() {
-      function stStyle(key) {
+      function stMeta(key) {
         const s = state.stations[key];
-        if (s.done) return { bg: '#DCFCE7', stroke: '#15803D', label: '✓ Taakgericht klaar', bar: 120 };
-        if (state.step === 2 && state.activeStation === key) return { bg: '#EFF6FF', stroke: '#2563EB', label: '● Begeleiden', bar: 46 };
-        return { bg: '#FEF3C7', stroke: '#D97706', label: '⚠ Hulp / sturing nodig', bar: 34 };
+        if (s.done) return { stroke: '#16A34A', badgeBg: '#DCFCE7', badgeTxt: '#14532D', label: '✓ Taakgericht klaar', bar: 120, mood: 'happy' };
+        if (state.step === 2 && state.activeStation === key) return { stroke: '#2563EB', badgeBg: '#EFF6FF', badgeTxt: '#1E3A8A', label: '● Nu begeleiden', bar: 48, mood: 'neutral' };
+        return { stroke: '#D97706', badgeBg: '#FEF3C7', badgeTxt: '#78350F', label: '⚠ Hulp nodig', bar: 32, mood: 'sad' };
       }
-      const sY = stStyle('yasmin');
-      const sD = stStyle('daan');
-      const sB = stStyle('bram');
+
+      const sY = stMeta('yasmin');
+      const sD = stMeta('daan');
+      const sB = stMeta('bram');
+
+      // Live volgorde-preview op het digibord in stap 1
+      const demoPreview = state.step === 1
+        ? state.order.map(function (it, i) {
+            const x = 148 + i * 78;
+            return '<rect x="' + x + '" y="82" width="70" height="22" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>' +
+                   '<text x="' + (x + 35) + '" y="96" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Stap ' + (i + 1) + ': ' + it.id.toUpperCase() + '</text>';
+          }).join('')
+        : '<text x="300" y="97" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532D">✓ Korte demonstratie afgerond · 3 stations actief aan het werk</text>';
+
+      function stationCard(key, x, title, sub1, bubbleText, shirt, skin, hasGoggles, meta, avOpts) {
+        const pulse = (state.step === 2 && !state.stations[key].done && state.activeStation !== key)
+          ? '<circle cx="' + (x + 150) + '" cy="154" r="6" fill="#D97706" class="anim-pulse"/>'
+          : '';
+        return (
+          '<g class="svg-interactive" data-station="' + key + '" role="button" tabindex="0" aria-label="' + title + ' openen" filter="url(#softShadow)">' +
+            '<rect x="' + x + '" y="140" width="166" height="148" rx="10" fill="#FFFFFF" stroke="' + meta.stroke + '" stroke-width="2.5"/>' +
+            '<rect x="' + (x + 10) + '" y="206" width="146" height="20" rx="4" fill="url(#woodBench)" stroke="#B48A5A" stroke-width="1"/>' +
+            G.svgAvatar(x + 42, 180, shirt, skin, meta.mood, hasGoggles, avOpts) +
+            '<rect x="' + (x + 64) + '" y="156" width="92" height="36" rx="6" fill="' + meta.badgeBg + '" stroke="' + meta.stroke + '" stroke-width="1"/>' +
+            '<text x="' + (x + 110) + '" y="172" text-anchor="middle" font-size="9" font-weight="700" fill="' + meta.badgeTxt + '">' + bubbleText + '</text>' +
+            '<text x="' + (x + 110) + '" y="185" text-anchor="middle" font-size="8.5" fill="#526071">' + sub1 + '</text>' +
+            '<text x="' + (x + 83) + '" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#36404D">' + title + '</text>' +
+            '<rect x="' + (x + 23) + '" y="250" width="120" height="9" rx="4.5" fill="#E2E8F0"/>' +
+            '<rect class="svg-meter-bar" data-anim-bar="st-' + key + '" data-target-w="' + meta.bar + '" x="' + (x + 23) + '" y="250" width="' + meta.bar + '" height="9" rx="4.5" fill="' + meta.stroke + '"/>' +
+            '<text x="' + (x + 83) + '" y="276" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + meta.badgeTxt + '">' + meta.label + '</text>' +
+            pulse +
+          '</g>'
+        );
+      }
 
       return (
-        '<svg viewBox="0 0 600 380" role="img" aria-label="Praktijklokaal tijdens uitvoering van de les met drie werkstations">' +
+        '<svg viewBox="0 0 600 390" role="img" aria-label="Geïllustreerd praktijklokaal met drie actieve werkstations en student-avatars">' +
           G.renderClassroomBaseDefs() +
 
-          // Demonstratietafel voorin
-          '<g>' +
-            '<rect x="140" y="54" width="320" height="62" rx="8" fill="' + (state.step >= 2 ? '#DCFCE7' : '#EFF6FF') + '" stroke="' + (state.step >= 2 ? '#15803D' : '#2563EB') + '" stroke-width="2"/>' +
-            '<text x="300" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#36404D">Instructie- &amp; demonstratietafel</text>' +
-            '<text x="300" y="95" text-anchor="middle" font-size="10.5" fill="#556272">' + (state.step >= 2 ? '✓ Korte demo afgerond · studenten oefenen' : 'Stap 1: Zet de 4 demonstratiestappen op volgorde') + '</text>' +
+          '<g filter="url(#softShadow)">' +
+            '<rect x="130" y="54" width="340" height="66" rx="8" fill="' + (state.step >= 2 ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + (state.step >= 2 ? '#16A34A' : '#2563EB') + '" stroke-width="2"/>' +
+            '<text x="300" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Instructie- &amp; demonstratietafel</text>' +
+            demoPreview +
           '</g>' +
 
-          // Station 1: Yasmin
-          '<g class="svg-interactive" data-station="yasmin" role="button" tabindex="0" aria-label="Werkstation 1 Yasmin openen">' +
-            '<rect x="30" y="144" width="166" height="128" rx="8" fill="' + sY.bg + '" stroke="' + sY.stroke + '" stroke-width="2.5"/>' +
-            '<text x="113" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#36404D">Station 1 · Yasmin</text>' +
-            '<text x="113" y="188" text-anchor="middle" font-size="10.5" fill="#556272">Vaktaal op werkkaart</text>' +
-            '<text x="113" y="204" text-anchor="middle" font-size="10.5" fill="#556272">' + (state.stations.yasmin.done ? 'Begrijpt stappenkaart' : 'Vraagt: "Wat is dit?"') + '</text>' +
-            '<rect x="53" y="218" width="120" height="10" rx="5" fill="#E2E8F0"/>' +
-            '<rect x="53" y="218" width="' + sY.bar + '" height="10" rx="5" fill="' + sY.stroke + '"/>' +
-            '<text x="113" y="252" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + sY.stroke + '">' + sY.label + '</text>' +
-          '</g>' +
+          stationCard('yasmin', 30, 'Station 1 · Yasmin', state.stations.yasmin.done ? 'Stappenkaart werkt' : 'Vaktaal onduidelijk', state.stations.yasmin.done ? 'Ik snap het!' : 'Wat is dit?', '#60A5FA', '#E9B993', true, sY, { hairStyle: 'long', hair: '#1E293B' }) +
+          stationCard('daan', 217, 'Station 2 · Daan', state.stations.daan.done ? 'Check + verdieping' : 'Slaat check over', state.stations.daan.done ? 'Check gedaan!' : 'Al klaar!', '#34D399', '#F4C9A8', true, sD, { hairStyle: 'short', hair: '#92400E' }) +
+          stationCard('bram', 404, 'Station 3 · Bram', state.stations.bram.done ? 'Oefent deelstap zelf' : 'Vraagt overname', state.stations.bram.done ? 'Lukt zelf!' : 'Doet u het?', '#A78BFA', '#F2C6A0', true, sB, { hairStyle: 'side', hair: '#475569' }) +
 
-          // Station 2: Daan
-          '<g class="svg-interactive" data-station="daan" role="button" tabindex="0" aria-label="Werkstation 2 Daan openen">' +
-            '<rect x="217" y="144" width="166" height="128" rx="8" fill="' + sD.bg + '" stroke="' + sD.stroke + '" stroke-width="2.5"/>' +
-            '<text x="300" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#36404D">Station 2 · Daan</text>' +
-            '<text x="300" y="188" text-anchor="middle" font-size="10.5" fill="#556272">Hoog tempo</text>' +
-            '<text x="300" y="204" text-anchor="middle" font-size="10.5" fill="#556272">' + (state.stations.daan.done ? 'Check hersteld + verdieping' : 'Slaat veiligheidscheck over') + '</text>' +
-            '<rect x="240" y="218" width="120" height="10" rx="5" fill="#E2E8F0"/>' +
-            '<rect x="240" y="218" width="' + sD.bar + '" height="10" rx="5" fill="' + sD.stroke + '"/>' +
-            '<text x="300" y="252" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + sD.stroke + '">' + sD.label + '</text>' +
-          '</g>' +
-
-          // Station 3: Bram
-          '<g class="svg-interactive" data-station="bram" role="button" tabindex="0" aria-label="Werkstation 3 Bram openen">' +
-            '<rect x="404" y="144" width="166" height="128" rx="8" fill="' + sB.bg + '" stroke="' + sB.stroke + '" stroke-width="2.5"/>' +
-            '<text x="487" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#36404D">Station 3 · Bram</text>' +
-            '<text x="487" y="188" text-anchor="middle" font-size="10.5" fill="#556272">Onzeker over stap 2</text>' +
-            '<text x="487" y="204" text-anchor="middle" font-size="10.5" fill="#556272">' + (state.stations.bram.done ? 'Voert stap zelf uit' : '"Kunt u het afmaken?"') + '</text>' +
-            '<rect x="427" y="218" width="120" height="10" rx="5" fill="#E2E8F0"/>' +
-            '<rect x="427" y="218" width="' + sB.bar + '" height="10" rx="5" fill="' + sB.stroke + '"/>' +
-            '<text x="487" y="252" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + sB.stroke + '">' + sB.label + '</text>' +
-          '</g>' +
-
-          // Docent-terugkoppeling onderaan
-          '<g>' +
-            '<rect x="30" y="294" width="540" height="54" rx="8" fill="' + (state.w4ReportDone ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + (state.w4ReportDone ? '#15803D' : '#64748B') + '" stroke-width="2"/>' +
-            '<text x="300" y="317" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Voortgangsstatus: ' + doneStationsCount() + ' / 3 stations begeleid · Docent Sander Bakker: ' + (state.w4ReportDone ? '✓ Geïnformeerd' : 'Wacht op terugkoppeling') + '</text>' +
-            '<text x="300" y="336" text-anchor="middle" font-size="10.5" fill="#556272">Koppel vaktaal aan beroepspraktijk, stimuleer zelfstandigheid en signaleer bijzonderheden (B1-K1-W4)</text>' +
+          // Docent-terugkoppelingsbalk
+          '<g filter="url(#softShadow)">' +
+            '<rect x="30" y="306" width="540" height="54" rx="8" fill="' + (state.w4ReportDone ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + (state.w4ReportDone ? '#16A34A' : '#64748B') + '" stroke-width="2"/>' +
+            '<text x="300" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Stations begeleid: ' + doneStationsCount() + ' / 3 · Docent Sander Bakker: ' + (state.w4ReportDone ? '✓ Geïnformeerd' : 'Wacht op terugkoppeling') + '</text>' +
+            '<text x="300" y="347" text-anchor="middle" font-size="10" fill="#526071">Heldere vaktaal, opbouwende feedback zonder overnemen en tijdig signaleren (B1-K1-W4)</text>' +
           '</g>' +
         '</svg>'
       );
     }
 
     function renderStepContent() {
+      const termBox = G.renderTermPopover(state.activeTerm);
+      const bannerBox = G.renderStepBanner(state.banner);
+
       if (state.step === 1) {
         return (
+          bannerBox + termBox +
           '<div class="step-header">' +
-            '<h3 class="step-title">Stap 1 van 3 · Korte demonstratie opbouwen</h3>' +
-            '<span class="badge badge-kd">B1-K1-W4 · p. 9</span>' +
+            '<h3 class="step-title" tabindex="-1">Stap 1 van 3 · Korte demonstratie opbouwen</h3>' +
           '</div>' +
           '<div class="scenario-box">' +
-            '<p><strong>Opdracht:</strong> Zet de 4 instructiestappen in een logische, activerende volgorde met de knoppen <strong>Omhoog</strong> en <strong>Omlaag</strong>.</p>' +
+            '<p><strong>Opdracht:</strong> Zet de 4 instructiestappen in een logische, activerende volgorde met <strong>↑</strong> en <strong>↓</strong>. Op de demonstratietafel zie je live jouw volgorde.</p>' +
           '</div>' +
           '<div class="choice-list">' +
             state.order.map(function (item, idx) {
@@ -1557,37 +2006,38 @@ body.is-embedded .main-container {
       if (state.step === 2) {
         const scenarios = {
           yasmin: {
-            intro: 'Yasmin wijst naar een vakterm op de opdrachtkaart en kijkt twijfelend. Ze begrijpt niet wat de eerste handeling precies is.',
+            intro: 'Yasmin wijst naar een vakterm op de opdrachtkaart en kijkt twijfelend. Ze begrijpt niet wat de eerste handeling is.',
             options: [
               { id: 'ok', text: 'Leg de vakterm in helder Nederlands uit, koppel die aan de beroepspraktijk en pak samen de visuele stappenkaart erbij.' },
-              { id: 'bad1', text: 'Herhaal precies dezelfde vakterm luider en sneller zodat de planning niet uitloopt.', err: 'Onverklaard jargon belemmert het leren (taalbeheersing, KD p. 7 & 9).', rec: 'Vertaal de vakterm naar een herkenbaar praktijkvoorbeeld en gebruik de visuele stappenkaart.' },
-              { id: 'bad2', text: 'Zeg dat Yasmin het thuis maar moet opzoeken en loop direct door.', err: 'Yasmin blijft vastzitten en haakt af in de praktijkles.', rec: 'Stem je uitleg direct af op haar taalniveau zodat ze verder kan oefenen.' }
+              { id: 'bad1', text: 'Herhaal precies dezelfde vakterm luider en sneller zodat de planning niet uitloopt.' },
+              { id: 'bad2', text: 'Zeg dat Yasmin het thuis maar moet opzoeken en loop direct door.' }
             ]
           },
           daan: {
             intro: 'Daan is bijna klaar, maar sloeg de verplichte veiligheidscontrole over om als eerste klaar te zijn.',
             options: [
               { id: 'ok', text: 'Stel een stimulerende controlevraag over het risico in de beroepspraktijk, laat hem de controle herstellen en bied daarna de verdiepingsopdracht aan.' },
-              { id: 'bad1', text: 'Geef een compliment voor zijn snelheid en laat de overgeslagen controle zitten.', err: 'Veiligheidsfout: onveilig werken aanleren geeft risico in de les en op stage (B1-K1-W4/W5).', rec: 'Laat Daan eerst de veiligheidscontrole herstellen met een gerichte vraag en geef daarna pas verdieping.' },
-              { id: 'bad2', text: 'Stuur Daan zonder uitleg naar de gang.', err: 'Zonder inhoudelijke feedback leert Daan het vaktechnische waarom niet.', rec: 'Spreek hem constructief aan op de veiligheidscontrole en benut zijn tempo voor verdieping.' }
+              { id: 'bad1', text: 'Geef een compliment voor zijn snelheid en laat de overgeslagen controle zitten.' },
+              { id: 'bad2', text: 'Stuur Daan zonder inhoudelijke uitleg naar de gang.' }
             ]
           },
           bram: {
             intro: 'Bram blijft hangen bij stap 2 en vraagt: "Kunt u het anders even snel voor mij afmaken, dan klopt het tenminste?"',
             options: [
               { id: 'ok', text: 'Geef gerichte opbouwende feedback op wat al goed ging, breek stap 2 op in één kleine deelstap en laat Bram die zelf uitvoeren.' },
-              { id: 'bad1', text: 'Neem het gereedschap over en maak de hele opstelling voor Bram af.', err: 'Door het werk over te nemen verwerft Bram de beroepsvaardigheid zelf niet (KD p. 9).', rec: 'Laat Bram zelf handelen met gerichte aanwijzingen en aanmoediging.' },
-              { id: 'bad2', text: 'Zeg: "Dat had je bij de demo maar moeten opletten" en geef geen hint.', err: 'Demotiveert de student en blokkeert het leerproces.', rec: 'Geef opbouwende feedback en daag hem met een kleine tussenstap uit.' }
+              { id: 'bad1', text: 'Neem het gereedschap over en maak de hele opstelling voor Bram af.' },
+              { id: 'bad2', text: 'Zeg: "Dat had je bij de demo maar moeten opletten" en geef geen hint.' }
             ]
           }
         };
         const cur = scenarios[state.activeStation];
         const done = state.stations[state.activeStation].done;
+        const nxt = nextOpenStation();
 
         return (
+          bannerBox + termBox +
           '<div class="step-header">' +
-            '<h3 class="step-title">Stap 2 van 3 · Begeleiden aan de 3 werkstations</h3>' +
-            '<span class="badge badge-kd">B1-K1-W4 · p. 9</span>' +
+            '<h3 class="step-title" tabindex="-1">Stap 2 van 3 · Begeleiden aan de 3 werkstations</h3>' +
           '</div>' +
           '<div class="hotspot-grid" role="group" aria-label="Werkstations selecteren">' +
             Object.keys(state.stations).map(function (k) {
@@ -1601,47 +2051,52 @@ body.is-embedded .main-container {
             }).join('') +
           '</div>' +
           '<div class="scenario-box" style="margin-top:12px;">' +
-            '<p><strong>' + G.esc(state.stations[state.activeStation].name) + ':</strong> ' + G.esc(cur.intro) + '</p>' +
+            '<p><strong>' + G.esc(state.stations[state.activeStation].name) + ':</strong> ' + G.esc(cur.intro) + ' (Pas ' + G.termBtn('differentiatie', 'differentiatie') + ' toe waar nodig.)</p>' +
           '</div>' +
           '<div class="choice-list">' +
             G.ordered(cur.options, state.activeStation.charCodeAt(0)).map(function (o) {
+              const isWrong = state.lastWrongOpt === o.id;
               return (
-                '<button type="button" class="choice-btn' + (done && o.id === 'ok' ? ' is-correct' : '') + '" data-st-opt="' + o.id + '"' + (done ? ' disabled' : '') + '>' +
-                  '<span class="choice-icon" aria-hidden="true">' + (done && o.id === 'ok' ? '✓' : '→') + '</span>' +
+                '<button type="button" class="choice-btn' + (done && o.id === 'ok' ? ' is-correct' : (isWrong ? ' is-wrong anim-shake' : '')) + '" data-st-opt="' + o.id + '"' + (done ? ' disabled' : '') + '>' +
+                  '<span class="choice-icon" aria-hidden="true">' + (done && o.id === 'ok' ? '✓' : (isWrong ? '✕' : '→')) + '</span>' +
                   '<span>' + G.esc(o.text) + '</span>' +
                 '</button>'
               );
             }).join('') +
           '</div>' +
           (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
-          (doneStationsCount() === 3
-            ? '<div class="action-row"><button type="button" class="btn btn-primary" id="btn-to-step3">Door naar terugkoppeling aan docent →</button></div>'
-            : '')
+          '<div class="action-row">' +
+            (doneStationsCount() === 3
+              ? '<button type="button" class="btn btn-primary" id="btn-to-step3">Door naar terugkoppeling aan docent →</button>'
+              : (done && nxt ? '<button type="button" class="btn btn-primary btn-sm" id="btn-next-st">Naar volgend open station →</button>' : '')) +
+          '</div>'
         );
       }
 
       if (state.step === 3) {
+        const repOpts = [
+          { id: 'rol', text: 'Besluit zelfstandig om de moeilijke vaktaal voortaan uit het examenprogramma te halen zonder de docent te informeren.' },
+          { id: 'ok', text: 'Informeer docent Sander concreet over het taalstruikelblok op de werkkaart (Yasmin), de versnelde voortgang van Daan en de extra oefenbehoefte van Bram.' },
+          { id: 'skip', text: 'Meld niets aan de docent omdat iedereen uiteindelijk toch klaar was.' }
+        ];
         return (
+          bannerBox + termBox +
           '<div class="step-header">' +
-            '<h3 class="step-title">Stap 3 van 3 · Voortgang &amp; bijzonderheden signaleren</h3>' +
-            '<span class="badge badge-kd">B1-K1-W4 · p. 9</span>' +
+            '<h3 class="step-title" tabindex="-1">Stap 3 van 3 · Voortgang &amp; bijzonderheden signaleren</h3>' +
           '</div>' +
           '<div class="scenario-box">' +
-            '<p><strong>Situatie:</strong> De praktijkles zit er bijna op. Alle drie stations hebben de handeling afgerond. Hoe koppel je jouw bevindingen terug aan eindverantwoordelijk docent <strong>Sander Bakker</strong>?</p>' +
+            '<p><strong>Situatie:</strong> Alle drie stations hebben de praktijkhandeling afgerond. Hoe koppel je jouw bevindingen terug aan eindverantwoordelijk docent <strong>Sander Bakker</strong> (' + G.termBtn('curriculum', 'rolverdeling') + ')?</p>' +
           '</div>' +
           '<div class="choice-list">' +
-            '<button type="button" class="choice-btn" data-rep="rol">' +
-              '<span class="choice-icon" aria-hidden="true">→</span>' +
-              '<span>Besluit zelfstandig om de moeilijke vaktaal voortaan uit het examenprogramma te halen zonder de docent te informeren.</span>' +
-            '</button>' +
-            '<button type="button" class="choice-btn" data-rep="ok">' +
-              '<span class="choice-icon" aria-hidden="true">→</span>' +
-              '<span>Informeer docent Sander concreet over het taalstruikelblok op de werkkaart (Yasmin), de versnelde voortgang van Daan en de extra oefenbehoefte van Bram.</span>' +
-            '</button>' +
-            '<button type="button" class="choice-btn" data-rep="skip">' +
-              '<span class="choice-icon" aria-hidden="true">→</span>' +
-              '<span>Meld niets aan de docent omdat iedereen uiteindelijk toch klaar was.</span>' +
-            '</button>' +
+            repOpts.map(function (o) {
+              const isWrong = state.lastWrongOpt === o.id;
+              return (
+                '<button type="button" class="choice-btn' + (isWrong ? ' is-wrong anim-shake' : '') + '" data-rep="' + o.id + '">' +
+                  '<span class="choice-icon" aria-hidden="true">' + (isWrong ? '✕' : '→') + '</span>' +
+                  '<span>' + G.esc(o.text) + '</span>' +
+                '</button>'
+              );
+            }).join('') +
           '</div>' +
           (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
         );
@@ -1649,7 +2104,7 @@ body.is-embedded .main-container {
 
       return (
         '<div class="step-header">' +
-          '<h3 class="step-title">Oefening 2 afgerond</h3>' +
+          '<h3 class="step-title" tabindex="-1">Oefening 2 afgerond</h3>' +
           '<span class="badge badge-ok">✓ Succescriterium behaald</span>' +
         '</div>' +
         G.renderFeedback(
@@ -1662,7 +2117,7 @@ body.is-embedded .main-container {
       );
     }
 
-    function render() {
+    function render(focusSel) {
       const pct = state.step === 1 ? 20 : state.step === 2 ? 35 + doneStationsCount() * 15 : state.step === 3 ? 85 : 100;
       root.innerHTML =
         '<div class="hud-bar">' +
@@ -1671,12 +2126,12 @@ body.is-embedded .main-container {
               '<h2 class="hud-title">2. Praktijkles uitvoeren &amp; instrueren</h2>' +
               '<span class="badge badge-kd">B1-K1-W4 · p. 9</span>' +
             '</div>' +
-            '<div class="progress-track" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Voortgang oefening 2"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="progress-track" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Voortgang oefening 2"><div class="progress-fill" data-anim-bar="pct" data-target-w="' + pct + '%" style="width:' + pct + '%"></div></div>' +
           '</div>' +
           '<div class="hud-stats">' +
-            '<button type="button" class="btn btn-ghost btn-sm" id="btn-timer-toggle" aria-pressed="' + state.timerOn + '">⏱ Tijdsdruk: ' + (state.timerOn ? 'Aan (<span id="timer-val">' + G.formatTime(state.timeLeft) + '</span>)' : 'Uit (optioneel)') + '</button>' +
-            '<span class="stat-chip" aria-live="polite">Fouten: ' + state.errors + '</span>' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="btn-reset-ex">↻ Opnieuw</button>' +
+            '<button type="button" class="btn ' + (state.timerOn ? 'btn-toggle-active' : 'btn-ghost') + ' btn-sm" id="btn-timer-toggle" aria-pressed="' + state.timerOn + '">' + G.icon('clock') + '<span>Tijdsdruk: ' + (state.timerOn ? 'Aan (<span id="timer-val">' + G.formatTime(state.timeLeft) + '</span>)' : 'Uit (optioneel)') + '</span></button>' +
+            '<span class="stat-chip' + (state.errors > 0 ? ' has-err' : '') + '" aria-live="polite">Fouten: ' + state.errors + '</span>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="btn-reset-ex">' + G.icon('reset') + '<span>Opnieuw</span></button>' +
           '</div>' +
         '</div>' +
         '<div class="workspace-grid">' +
@@ -1694,13 +2149,16 @@ body.is-embedded .main-container {
         mount(root, onComplete);
       });
       root.querySelector('#btn-timer-toggle').addEventListener('click', toggleTimer);
-
+      G.bindTermHandlers(root, function (t) { state.activeTerm = t; render(); });
       G.bindSvgKeyHandlers(root);
-      root.querySelectorAll('[data-station]').forEach(function (el) {
+
+      root.querySelectorAll('[data-station], [data-st-btn]').forEach(function (el) {
         el.addEventListener('click', function () {
           if (state.step === 2) {
-            state.activeStation = el.getAttribute('data-station');
+            state.activeStation = el.getAttribute('data-station') || el.getAttribute('data-st-btn');
+            state.banner = '';
             state.feedback = null;
+            state.lastWrongOpt = '';
             render();
           }
         });
@@ -1710,9 +2168,7 @@ body.is-embedded .main-container {
         root.querySelectorAll('[data-move-up]').forEach(function (b) {
           b.addEventListener('click', function () {
             const i = Number(b.getAttribute('data-move-up'));
-            const tmp = state.order[i - 1];
-            state.order[i - 1] = state.order[i];
-            state.order[i] = tmp;
+            const tmp = state.order[i - 1]; state.order[i - 1] = state.order[i]; state.order[i] = tmp;
             state.feedback = null;
             render();
           });
@@ -1720,9 +2176,7 @@ body.is-embedded .main-container {
         root.querySelectorAll('[data-move-down]').forEach(function (b) {
           b.addEventListener('click', function () {
             const i = Number(b.getAttribute('data-move-down'));
-            const tmp = state.order[i + 1];
-            state.order[i + 1] = state.order[i];
-            state.order[i] = tmp;
+            const tmp = state.order[i + 1]; state.order[i + 1] = state.order[i]; state.order[i] = tmp;
             state.feedback = null;
             render();
           });
@@ -1738,43 +2192,35 @@ body.is-embedded .main-container {
               body: 'Gevolg: studenten weten niet waarom ze de handeling uitvoeren of starten zonder begripcheck.',
               recovery: 'Begin met leerdoel/beroepspraktijk, doe kort voor, check begrip en laat daarna oefenen.'
             };
-            render();
+            render('.feedback-box');
             return;
           }
           state.step = 2;
-          state.feedback = {
-            type: 'ok',
-            title: 'Korte demonstratie geslaagd',
-            body: 'De groep is aan de slag. Begeleid nu alle drie de werkstations op de plattegrond.',
-            recovery: ''
-          };
+          state.feedback = null;
+          state.banner = 'Stap 1 afgerond: korte demonstratie geslaagd. Begeleid nu alle 3 stations.';
           G.Sound.play('ok');
-          render();
+          render('.step-title');
         });
       }
 
       if (state.step === 2) {
-        root.querySelectorAll('[data-st-btn]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            state.activeStation = b.getAttribute('data-st-btn');
-            state.feedback = null;
-            render();
-          });
-        });
         root.querySelectorAll('[data-st-opt]').forEach(function (b) {
           b.addEventListener('click', function () {
             const optId = b.getAttribute('data-st-opt');
+            state.banner = '';
             if (optId === 'ok') {
               state.stations[state.activeStation].done = true;
+              state.lastWrongOpt = '';
               G.Sound.play('ok');
               state.feedback = {
                 type: 'ok',
                 title: state.stations[state.activeStation].name + ' effectief begeleid',
-                body: 'De student werkt weer veilig, zelfstandig en taakgericht verder.',
+                body: 'Kijk op het station: de student werkt weer veilig, zelfstandig en taakgericht verder.',
                 recovery: ''
               };
             } else {
               state.errors += 1;
+              state.lastWrongOpt = optId;
               G.Sound.play('err');
               const map = {
                 yasmin: {
@@ -1782,7 +2228,7 @@ body.is-embedded .main-container {
                   bad2: ['Begeleiding gemist', 'Yasmin blijft vastlopen en verliest motivatie.', 'Geef korte, toegankelijke uitleg op haar niveau.']
                 },
                 daan: {
-                  bad1: ['Veiligheidsfout bij hoog tempo', 'Een overgeslagen veiligheidscontrole kan leiden tot ongelukken in lokaal of beroepspraktijk.', 'Stel een gerichte controlevraag, laat herstellen en geef dan verdieping.'],
+                  bad1: ['Veiligheidsfout bij hoog tempo', 'Een overgeslagen veiligheidscontrole geeft risico op ongelukken in lokaal of beroepspraktijk.', 'Stel een gerichte controlevraag, laat herstellen en geef dan verdieping.'],
                   bad2: ['Geen opbouwende feedback', 'Wegsturen zonder uitleg leert Daan het vakinhoudelijke risico niet.', 'Bespreek het risico constructief en bied daarna extra uitdaging.']
                 },
                 bram: {
@@ -1793,15 +2239,31 @@ body.is-embedded .main-container {
               const msg = map[state.activeStation][optId];
               state.feedback = { type: 'err', title: msg[0], body: msg[1], recovery: msg[2] };
             }
-            render();
+            render('.feedback-box');
           });
         });
+
+        const nextSt = root.querySelector('#btn-next-st');
+        if (nextSt) {
+          nextSt.addEventListener('click', function () {
+            const nxt = nextOpenStation();
+            if (nxt) {
+              state.activeStation = nxt;
+              state.feedback = null;
+              state.lastWrongOpt = '';
+              render();
+            }
+          });
+        }
+
         const nextBtn = root.querySelector('#btn-to-step3');
         if (nextBtn) {
           nextBtn.addEventListener('click', function () {
             state.step = 3;
             state.feedback = null;
-            render();
+            state.lastWrongOpt = '';
+            state.banner = 'Stap 2 afgerond: alle 3 werkstations taakgericht begeleid.';
+            render('.step-title');
           });
         }
       }
@@ -1810,15 +2272,19 @@ body.is-embedded .main-container {
         root.querySelectorAll('[data-rep]').forEach(function (b) {
           b.addEventListener('click', function () {
             const v = b.getAttribute('data-rep');
+            state.banner = '';
             if (v === 'ok') {
               state.w4ReportDone = true;
               state.step = 4;
+              state.lastWrongOpt = '';
+              state.feedback = null;
               G.clearTimer();
               G.Sound.play('finish');
               if (onComplete) onComplete({ id: 'ex2', errors: state.errors });
-              render();
+              render('.step-title');
             } else if (v === 'rol') {
               state.errors += 1;
+              state.lastWrongOpt = v;
               G.Sound.play('err');
               state.feedback = {
                 type: 'err',
@@ -1826,21 +2292,25 @@ body.is-embedded .main-container {
                 body: 'De docent is eindverantwoordelijk voor het onderwijsprogramma en exameninhoud (KD p. 7).',
                 recovery: 'Signaleer het taalstruikelblok concreet aan docent Sander zodat jullie samen het lesmateriaal verbeteren.'
               };
-              render();
+              render('.feedback-box');
             } else {
               state.errors += 1;
+              state.lastWrongOpt = v;
               G.Sound.play('err');
               state.feedback = {
                 type: 'warn',
                 title: 'Belangrijke voortgangssignalen niet gedeeld',
-                body: 'Zonder terugkoppeling mist de docent waardevolle info voor vervolglessen en begeleiding (B1-K1-W4).',
+                body: 'Zonder terugkoppeling mist de docent waardevolle info voor vervolglessen (B1-K1-W4).',
                 recovery: 'Geef een korte, concrete samenvatting door aan docent Sander.'
               };
-              render();
+              render('.feedback-box');
             }
           });
         });
       }
+
+      G.animateBars(root, 'ex2');
+      if (focusSel) G.focusAfterRender(root, focusSel);
     }
 
     render();

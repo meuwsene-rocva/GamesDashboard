@@ -11,11 +11,11 @@
   <style>
 :root {
   --wp-text: #36404D;
-  --wp-text-muted: #556171;
+  --wp-text-muted: #526071;
   --wp-bg: #F4F5F7;
   --wp-surface: #FFFFFF;
   --wp-border: #D5DCE4;
-  --wp-border-strong: #B8C4D0;
+  --wp-border-strong: #B4C0CE;
   --wp-primary: #E4002B;
   --wp-primary-hover: #C10D1A;
   --wp-logo-red: #ED1A3B;
@@ -55,8 +55,8 @@ html, body {
   background: var(--wp-bg);
   color: var(--wp-text);
   font-family: 'Figtree', Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 15.5px;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -68,23 +68,72 @@ a { color: var(--wp-primary); }
   outline-offset: 2px;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+.ico {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Functional animations */
+@keyframes wpShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  85% { transform: translateX(2px); }
+}
+
+@keyframes wpPop {
+  0% { transform: scale(0.97); opacity: 0.7; }
+  65% { transform: scale(1.015); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wpPulseRing {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.45; }
+}
+
+@keyframes wpEmcWave {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -32; }
+}
+
+@keyframes wpMeterGlow {
+  0% { opacity: 0.55; }
+  50% { opacity: 1; }
+  100% { opacity: 0.92; }
+}
+
+@keyframes wpStamp {
+  0% { transform: scale(1.25) rotate(-5deg); opacity: 0; }
+  70% { transform: scale(0.98) rotate(-1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-1.5deg); opacity: 1; }
+}
+
+.anim-shake { animation: wpShake 0.36s ease; }
+.anim-pop { animation: wpPop 0.28s ease; }
+.anim-pulse { animation: wpPulseRing 1.8s ease-in-out infinite; }
+.anim-emc { stroke-dasharray: 8 4; animation: wpEmcWave 0.7s linear infinite; }
+.anim-meter-ok { animation: wpMeterGlow 0.8s ease; }
+.anim-stamp { animation: wpStamp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-shake, .anim-pop, .anim-pulse, .anim-emc, .anim-meter-ok, .anim-stamp {
+    animation: none !important;
+  }
+  .progress-fill, .btn, .choice-btn {
+    transition: none !important;
+  }
 }
 
 /* Header */
 .wp-header {
   background: var(--wp-surface);
   border-bottom: 2px solid var(--wp-border);
-  padding: 12px 20px;
+  padding: 10px 18px;
   position: sticky;
   top: 0;
   z-index: 40;
@@ -97,13 +146,13 @@ a { color: var(--wp-primary); }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .wp-brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   background: #FFFFFF;
   padding: 4px 8px;
   border-radius: 6px;
@@ -111,7 +160,7 @@ a { color: var(--wp-primary); }
 
 .wp-logo {
   display: block;
-  height: 46px;
+  height: 44px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -119,11 +168,11 @@ a { color: var(--wp-primary); }
 
 .wp-brand-text {
   border-left: 2px solid var(--wp-border);
-  padding-left: 14px;
+  padding-left: 12px;
 }
 
 .wp-brand-kicker {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -131,7 +180,7 @@ a { color: var(--wp-primary); }
 }
 
 .wp-brand-title {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 800;
   color: var(--wp-text);
   margin: 0;
@@ -144,18 +193,18 @@ a { color: var(--wp-primary); }
   gap: 8px;
 }
 
-/* Buttons */
+/* Buttons — #E4002B strictly reserved for primary action */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 9px 15px;
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
@@ -164,21 +213,14 @@ a { color: var(--wp-primary); }
   background: var(--wp-surface);
 }
 
-.btn:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.btn:disabled {
-  opacity: 0.52;
-  cursor: not-allowed;
-}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .btn-primary {
   background: var(--wp-primary);
   color: #FFFFFF;
   border-color: var(--wp-primary);
 }
-
 .btn-primary:hover:not(:disabled) {
   background: var(--wp-primary-hover);
   border-color: var(--wp-primary-hover);
@@ -189,10 +231,18 @@ a { color: var(--wp-primary); }
   color: var(--wp-text);
   border-color: var(--wp-border-strong);
 }
-
 .btn-secondary:hover:not(:disabled) {
   background: #EDF1F6;
   border-color: var(--wp-text);
+}
+
+.btn-slate {
+  background: var(--wp-text);
+  color: #FFFFFF;
+  border-color: var(--wp-text);
+}
+.btn-slate:hover:not(:disabled) {
+  background: #242C36;
 }
 
 .btn-ghost {
@@ -200,22 +250,19 @@ a { color: var(--wp-primary); }
   color: var(--wp-text);
   border-color: var(--wp-border);
 }
-
-.btn-ghost:hover:not(:disabled) {
-  background: #EDF1F6;
-}
+.btn-ghost:hover:not(:disabled) { background: #EDF1F6; }
 
 .btn-sm {
   min-height: 44px;
-  padding: 8px 12px;
-  font-size: 14px;
+  padding: 7px 12px;
+  font-size: 13.5px;
 }
 
 /* Layout */
 .wp-main {
   max-width: 1140px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 14px 18px 20px 18px;
 }
 
 .card {
@@ -223,207 +270,195 @@ a { color: var(--wp-primary); }
   border: 1px solid var(--wp-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 20px;
-  margin-bottom: 18px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
 }
 
-.card-title {
-  margin: 0 0 8px 0;
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--wp-text);
-}
+.card-title { margin: 0 0 6px 0; font-size: 19px; font-weight: 800; color: var(--wp-text); }
+.card-subtitle { margin: 0 0 12px 0; font-size: 14.5px; color: var(--wp-text-muted); }
 
-.card-subtitle {
-  margin: 0 0 14px 0;
-  font-size: 15px;
-  color: var(--wp-text-muted);
-}
-
-/* Badges & Pills */
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
+/* Badges & Numbered markers */
+.badge-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: 5px;
+  padding: 3px 9px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
+  white-space: nowrap;
   background: #EDF1F6;
   color: var(--wp-text);
   border: 1px solid var(--wp-border);
 }
-
 .badge-ok { background: var(--fb-ok-bg); color: var(--fb-ok-text); border-color: var(--fb-ok-border); }
 .badge-warn { background: var(--fb-warn-bg); color: var(--fb-warn-text); border-color: var(--fb-warn-border); }
 .badge-err { background: var(--fb-err-bg); color: var(--fb-err-text); border-color: var(--fb-err-border); }
 .badge-info { background: var(--fb-info-bg); color: var(--fb-info-text); border-color: var(--fb-info-border); }
 
-/* Status bar */
+.num-pill {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--wp-text);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.choice-btn.correct .num-pill { background: var(--fb-ok-border); }
+.choice-btn.wrong .num-pill { background: var(--fb-err-border); }
+
+/* Compact top strip combining profile & live counters */
 .status-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px 14px;
   background: var(--wp-surface);
   border: 1px solid var(--wp-border);
   border-radius: var(--radius);
-  padding: 12px 16px;
-  margin-bottom: 16px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
 }
 
-.status-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
+.status-item { display: flex; flex-direction: column; gap: 2px; }
+.status-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--wp-text-muted); }
+.status-value { font-size: 15px; font-weight: 800; color: var(--wp-text); }
 
-.status-label {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--wp-text-muted);
-}
-
-.status-value {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--wp-text);
-}
-
-.progress-track {
-  width: 100%;
-  height: 10px;
-  background: #E2E8F0;
-  border-radius: 999px;
-  overflow: hidden;
-  margin-top: 2px;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--wp-primary);
-  border-radius: 999px;
-  transition: width 0.25s ease;
-}
+.progress-track { width: 100%; height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 3px; }
+.progress-fill { height: 100%; background: var(--wp-primary); border-radius: 999px; transition: width 0.28s ease; }
 
 /* Feedback banner */
 .feedback {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 11px;
+  padding: 11px 14px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--wp-border);
-  margin: 14px 0;
-  font-size: 15px;
+  margin: 0 0 12px 0;
+  font-size: 14.5px;
+}
+
+.feedback:focus { outline: none; }
+.feedback:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px; }
+
+.route-next-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--fb-ok-bg);
+  border: 2px solid var(--fb-ok-border);
+  color: var(--fb-ok-text);
+}
+
+.cert-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 2px solid var(--fb-ok-border);
+  border-radius: 8px;
+  color: var(--fb-ok-text);
+  background: #E8F6EE;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+  transform: rotate(-1.5deg);
+}
+
+.drop-target-hover rect.hs-ring {
+  stroke: #1D4ED8 !important;
+  stroke-width: 3.5 !important;
+  fill: #DBEAFE !important;
 }
 
 .feedback-icon {
   flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 16px;
 }
 
-.feedback-ok {
-  background: var(--fb-ok-bg);
-  border-color: var(--fb-ok-border);
-  color: var(--fb-ok-text);
-}
+.feedback-ok { background: var(--fb-ok-bg); border-color: var(--fb-ok-border); color: var(--fb-ok-text); }
 .feedback-ok .feedback-icon { background: var(--fb-ok-border); color: #FFFFFF; }
-
-.feedback-warn {
-  background: var(--fb-warn-bg);
-  border-color: var(--fb-warn-border);
-  color: var(--fb-warn-text);
-}
+.feedback-warn { background: var(--fb-warn-bg); border-color: var(--fb-warn-border); color: var(--fb-warn-text); }
 .feedback-warn .feedback-icon { background: var(--fb-warn-border); color: #FFFFFF; }
-
-.feedback-err {
-  background: var(--fb-err-bg);
-  border-color: var(--fb-err-border);
-  color: var(--fb-err-text);
-}
+.feedback-err { background: var(--fb-err-bg); border-color: var(--fb-err-border); color: var(--fb-err-text); }
 .feedback-err .feedback-icon { background: var(--fb-err-border); color: #FFFFFF; }
-
-.feedback-info {
-  background: var(--fb-info-bg);
-  border-color: var(--fb-info-border);
-  color: var(--fb-info-text);
-}
+.feedback-info { background: var(--fb-info-bg); border-color: var(--fb-info-border); color: var(--fb-info-text); }
 .feedback-info .feedback-icon { background: var(--fb-info-border); color: #FFFFFF; }
 
-/* Safety disclaimer */
+/* Safety disclaimer (compact) */
 .sim-notice {
   background: #F8FAFC;
-  border-left: 4px solid #1D4ED8;
-  padding: 10px 14px;
+  border: 1px solid var(--wp-border);
+  border-left: 4px solid var(--wp-text);
+  padding: 8px 12px;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 13.5px;
-  color: var(--wp-text);
-  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--wp-text-muted);
+  margin-top: 12px;
 }
 
-/* Profile tabs */
+.sim-notice strong { color: var(--wp-text); }
+
+/* Profile selector — slate active styling so brand/error red stays distinct */
 .profile-switcher {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .profile-btn {
   min-height: 44px;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--wp-border-strong);
   background: var(--wp-surface);
   color: var(--wp-text);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
   text-align: left;
-  flex: 1 1 210px;
+  flex: 1 1 200px;
 }
 
-.profile-btn:hover {
-  border-color: var(--wp-text);
-  background: #F8FAFC;
-}
+.profile-btn:hover { border-color: var(--wp-text); background: #F8FAFC; }
 
 .profile-btn.active {
-  border-color: var(--wp-primary);
-  background: #FFF5F6;
+  border-color: var(--wp-text);
+  border-left: 5px solid var(--wp-text);
+  background: #EDF1F6;
   color: var(--wp-text);
-  box-shadow: inset 0 0 0 1px var(--wp-primary);
 }
 
-.profile-btn small {
-  display: block;
-  font-weight: 500;
-  color: var(--wp-text-muted);
-  margin-top: 2px;
-}
+.profile-btn small { display: block; font-weight: 500; color: var(--wp-text-muted); margin-top: 1px; font-size: 12px; }
 
 /* Two-column workplace layout */
 .workplace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
 }
 
@@ -431,427 +466,220 @@ a { color: var(--wp-primary); }
   background: #F8FAFC;
   border: 1.5px solid var(--wp-border);
   border-radius: var(--radius);
-  padding: 12px;
+  padding: 10px;
   overflow: hidden;
 }
 
-.svg-stage svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+.svg-stage svg { display: block; width: 100%; height: auto; }
 
-.svg-hotspot {
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-}
-
-.svg-hotspot:hover .hs-ring,
-.svg-hotspot:focus-visible .hs-ring {
-  stroke: #1D4ED8;
-  stroke-width: 3.5;
+.svg-hotspot { cursor: pointer; }
+.svg-hotspot:hover .hs-ring, .svg-hotspot:focus-visible .hs-ring {
+  stroke: #1D4ED8 !important;
+  stroke-width: 3.5 !important;
 }
 
 .svg-caption {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--wp-text-muted);
-  margin-top: 8px;
+  margin-top: 7px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 /* Controls & Option lists */
-.control-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+.control-panel { display: flex; flex-direction: column; gap: 10px; }
 
-.phase-pills {
+.phase-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
+.phase-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
 .phase-pill {
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   background: #EDF1F6;
   color: var(--wp-text-muted);
   border: 1px solid var(--wp-border);
 }
+.phase-pill.active { background: var(--wp-text); color: #FFFFFF; border-color: var(--wp-text); }
+.phase-pill.done { background: var(--fb-ok-bg); color: var(--fb-ok-text); border-color: var(--fb-ok-border); }
 
-.phase-pill.active {
-  background: var(--wp-text);
-  color: #FFFFFF;
-  border-color: var(--wp-text);
-}
-
-.phase-pill.done {
-  background: var(--fb-ok-bg);
-  color: var(--fb-ok-text);
-  border-color: var(--fb-ok-border);
-}
-
-.choice-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.choice-list { display: flex; flex-direction: column; gap: 7px; }
 
 .choice-btn {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
   width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
+  min-height: 46px;
+  padding: 10px 13px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--wp-border-strong);
   background: var(--wp-surface);
   color: var(--wp-text);
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
-.choice-btn:hover:not(:disabled) {
-  background: #F1F5F9;
-  border-color: var(--wp-text);
-}
+.choice-btn:hover:not(:disabled) { background: #F1F5F9; border-color: var(--wp-text); }
+.choice-btn.selected { border-color: #1D4ED8; background: var(--fb-info-bg); }
+.choice-btn.correct { border-color: var(--fb-ok-border); background: var(--fb-ok-bg); color: var(--fb-ok-text); }
+.choice-btn.wrong { border-color: var(--fb-err-border); background: var(--fb-err-bg); color: var(--fb-err-text); }
 
-.choice-btn.selected {
-  border-color: #1D4ED8;
-  background: var(--fb-info-bg);
-}
+.choice-left { display: flex; align-items: center; gap: 9px; }
 
-.choice-btn.correct {
-  border-color: var(--fb-ok-border);
-  background: var(--fb-ok-bg);
-  color: var(--fb-ok-text);
-}
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0; }
+.data-table th, .data-table td { border: 1px solid var(--wp-border); padding: 8px 9px; text-align: left; vertical-align: middle; }
+.data-table th { background: #EDF1F6; font-weight: 700; }
+.data-table tr.row-afkeur { background: #FFF1F2; }
+.data-table tr.row-clickable { cursor: pointer; }
+.data-table tr.row-clickable:hover { background: #EFF6FF; }
+.data-table tr.row-flagged { background: #E8F6EE; outline: 2px solid var(--fb-ok-border); }
 
-.choice-btn.wrong {
-  border-color: var(--fb-err-border);
-  background: var(--fb-err-bg);
-  color: var(--fb-err-text);
-}
+/* Glossary drawer (click/tap, no hover) */
+.glossary-panel { background: #FFFFFF; border: 2px solid var(--wp-border-strong); border-radius: var(--radius); padding: 14px; margin-bottom: 14px; }
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; margin-top: 10px; }
+.glossary-item { background: #F8FAFC; border: 1px solid var(--wp-border); border-radius: var(--radius-sm); padding: 9px 11px; font-size: 13px; }
+.glossary-item strong { display: block; margin-bottom: 2px; color: var(--wp-text); }
 
-.item-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 10px;
-}
-
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-  margin: 10px 0;
-}
-
-.data-table th, .data-table td {
-  border: 1px solid var(--wp-border);
-  padding: 9px 10px;
-  text-align: left;
-  vertical-align: top;
-}
-
-.data-table th {
-  background: #EDF1F6;
-  font-weight: 700;
-}
-
-.data-table tr.row-afkeur {
-  background: #FFF1F2;
-}
-
-/* Glossary drawer (no hover required) */
-.glossary-panel {
-  background: #FFFFFF;
-  border: 2px solid var(--wp-border-strong);
-  border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.glossary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.glossary-item {
-  background: #F8FAFC;
-  border: 1px solid var(--wp-border);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 13.5px;
-}
-
-.glossary-item strong {
-  display: block;
-  margin-bottom: 3px;
-  color: var(--wp-text);
-}
-
-.term-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-
+.term-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .term-chip {
   min-height: 36px;
-  padding: 6px 10px;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 1.5px solid var(--wp-border-strong);
   background: #F8FAFC;
   color: var(--wp-text);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
-
-.term-chip:hover, .term-chip.active {
-  border-color: #1D4ED8;
-  background: var(--fb-info-bg);
-  color: var(--fb-info-text);
-}
+.term-chip:hover, .term-chip.active { border-color: #1D4ED8; background: var(--fb-info-bg); color: var(--fb-info-text); }
 
 .term-explain {
-  margin-top: 8px;
-  padding: 10px 12px;
+  margin-top: 7px;
+  padding: 9px 11px;
   border-radius: var(--radius-sm);
   background: var(--fb-info-bg);
   border: 1.5px solid var(--fb-info-border);
   color: var(--fb-info-text);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
-/* Menu cards (index.html) */
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 16px;
-  margin-top: 14px;
-}
-
+/* Menu cards */
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 12px; }
 .game-card {
   background: var(--wp-surface);
   border: 1.5px solid var(--wp-border);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   box-shadow: var(--shadow);
 }
-
-.game-card.inactive-profile {
-  opacity: 0.62;
-  background: #F8FAFC;
-}
-
-.game-card h3 {
-  margin: 4px 0 6px 0;
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.game-card p {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--wp-text-muted);
-}
+.game-card.inactive-profile { opacity: 0.62; background: #F8FAFC; }
+.game-card h3 { margin: 2px 0 5px 0; font-size: 17px; font-weight: 800; }
+.game-card p { margin: 0; font-size: 14px; color: var(--wp-text-muted); }
 
 /* Technical color legend */
 .tech-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  font-size: 12.5px;
-  padding: 8px 12px;
+  font-size: 12px;
+  padding: 7px 10px;
   background: #FFFFFF;
   border: 1px solid var(--wp-border);
   border-radius: var(--radius-sm);
-  margin-top: 8px;
+  margin-top: 7px;
 }
-
-.swatch {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  vertical-align: -2px;
-  margin-right: 4px;
-  border: 1px solid rgba(0,0,0,0.25);
-}
+.swatch { display: inline-block; width: 13px; height: 13px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid rgba(0,0,0,0.25); }
 
 /* Certificate */
 .cert-sheet {
   background: #FFFFFF;
   border: 3px solid var(--wp-text);
   border-radius: var(--radius);
-  padding: 28px;
-  margin-top: 16px;
+  padding: 26px;
+  margin-top: 14px;
 }
-
 .cert-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  border-bottom: 2px solid var(--wp-border);
-  padding-bottom: 16px;
-  margin-bottom: 20px;
-}
-
-.cert-logo-box {
-  background: #FFFFFF;
-  padding: 6px;
-}
-
-.cert-logo {
-  display: block;
-  height: 58px;
-  width: auto;
-}
-
-.cert-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
-  margin: 18px 0;
+  border-bottom: 2px solid var(--wp-border);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
 }
-
-.cert-field {
-  background: #F8FAFC;
-  border: 1px solid var(--wp-border);
-  border-radius: var(--radius-sm);
-  padding: 12px;
-}
-
-.cert-field label, .cert-field .cert-lbl {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--wp-text-muted);
-  margin-bottom: 4px;
-}
-
-.cert-input {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 12px;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--wp-text);
-  border: 2px solid var(--wp-border-strong);
-  border-radius: var(--radius-sm);
-  background: #FFFFFF;
-}
-
-.cert-print-name {
-  display: none;
-  font-size: 18px;
-  font-weight: 800;
-}
+.cert-logo-box { background: #FFFFFF; padding: 6px; }
+.cert-logo { display: block; height: 56px; width: auto; }
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+.cert-field { background: #F8FAFC; border: 1px solid var(--wp-border); border-radius: var(--radius-sm); padding: 11px; }
+.cert-field label, .cert-field .cert-lbl { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--wp-text-muted); margin-bottom: 4px; }
+.cert-input { width: 100%; min-height: 44px; padding: 8px 12px; font-family: inherit; font-size: 15.5px; font-weight: 700; color: var(--wp-text); border: 2px solid var(--wp-border-strong); border-radius: var(--radius-sm); background: #FFFFFF; }
+.cert-print-name { display: none; font-size: 18px; font-weight: 800; }
 
 /* Footer */
 .wp-footer {
   max-width: 1140px;
-  margin: 24px auto 32px auto;
-  padding: 14px 20px;
+  margin: 18px auto 26px auto;
+  padding: 12px 18px;
   border-top: 1px solid var(--wp-border);
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--wp-text-muted);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* Embed mode (?embed=true or inside iframe) */
+/* Embed mode (?embed=true or iframe) — compact for Canvas */
 html.is-embed .wp-footer,
-html.is-embed .non-embed-only {
-  display: none !important;
-}
-
-html.is-embed .wp-header {
-  position: static;
-  padding: 8px 14px;
-}
-
-html.is-embed .wp-main {
-  padding: 12px 14px;
-}
-
-html.is-embed .wp-logo {
-  height: 38px;
-}
+html.is-embed .non-embed-only { display: none !important; }
+html.is-embed .wp-header { position: static; padding: 7px 12px; }
+html.is-embed .wp-main { padding: 8px 12px 12px 12px; }
+html.is-embed .wp-logo { height: 36px; }
+html.is-embed .card { padding: 12px 14px; margin-bottom: 10px; }
+html.is-embed .status-bar { padding: 8px 12px; margin-bottom: 8px; }
+html.is-embed .profile-switcher { margin-bottom: 8px; }
+html.is-embed .profile-btn { padding: 6px 10px; }
 
 /* Responsive Tablet & Mobile */
 @media (max-width: 900px) {
-  .workplace-grid {
-    grid-template-columns: 1fr;
-  }
-  .wp-brand-text {
-    border-left: none;
-    padding-left: 0;
-  }
+  .workplace-grid { grid-template-columns: 1fr; }
+  .wp-brand-text { border-left: none; padding-left: 0; }
 }
 
 /* Print Styles */
 @media print {
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  body {
-    background: #FFFFFF !important;
-    color: #36404D !important;
-  }
-  .no-print, .wp-header, .wp-footer, .status-bar, .phase-pills, .sim-notice, .glossary-panel, .non-cert-view {
-    display: none !important;
-  }
-  .wp-main {
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  .card {
-    box-shadow: none !important;
-    border: none !important;
-    padding: 0 !important;
-  }
-  .cert-sheet {
-    border: 2px solid #36404D !important;
-    padding: 24px !important;
-    margin: 0 !important;
-    page-break-inside: avoid;
-  }
-  .cert-input {
-    display: none !important;
-  }
-  .cert-print-name {
-    display: block !important;
-  }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background: #FFFFFF !important; color: #36404D !important; }
+  .no-print, .wp-header, .wp-footer, .status-bar, .phase-row, .sim-notice, .glossary-panel, .non-cert-view { display: none !important; }
+  .wp-main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+  .cert-sheet { border: 2px solid #36404D !important; padding: 24px !important; margin: 0 !important; page-break-inside: avoid; }
+  .cert-input { display: none !important; }
+  .cert-print-name { display: block !important; }
 }
 </style>
 </head>
@@ -867,9 +695,9 @@ html.is-embed .wp-logo {
       </div>
       <div class="wp-header-actions">
         
-        <button type="button" class="btn btn-ghost btn-sm" data-glossary-toggle aria-expanded="false" onclick="toggleGlossaryPanel()">📖 Begrippen</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-sound-toggle aria-pressed="true" onclick="WPSound.toggle()">🔊 Geluid aan</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-current" onclick="window.WP_RESET_CURRENT && window.WP_RESET_CURRENT()">↺ Opnieuw</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-glossary-toggle aria-expanded="false" onclick="toggleGlossaryPanel()"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 4.5A2.5 2.5 0 0 1 5.5 2H10v15H5.5A2.5 2.5 0 0 0 3 19V4.5Zm14 0A2.5 2.5 0 0 0 14.5 2H10v15h4.5a2.5 2.5 0 0 1 2.5 2V4.5Z"/></svg><span>Begrippen</span></button>
+        <button type="button" class="btn btn-ghost btn-sm" data-sound-toggle aria-pressed="true" onclick="WPSound.toggle()"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h3.5L11 4v12l-4.5-4H3V8Zm11.2-.8a4 4 0 0 1 0 5.6m2.3-7.8a7 7 0 0 1 0 10"/></svg><span>Geluid aan</span></button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-current" onclick="window.WP_RESET_CURRENT && window.WP_RESET_CURRENT()"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 10a6 6 0 1 1 1.8 4.3M4 10V5.5M4 10h4.5"/></svg><span>Opnieuw</span></button>
       </div>
     </div>
   </header>
@@ -878,7 +706,7 @@ html.is-embed .wp-logo {
     <section id="wp-glossary-drawer" class="glossary-panel" hidden aria-label="Begrippenlijst elektrotechniek">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <strong>Begrippenlijst (korte uitleg op mbo-niveau 2/3)</strong>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleGlossaryPanel()">Sluiten ✕</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleGlossaryPanel()"><span>Sluiten</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m5 5 10 10M15 5 5 15"/></svg></button>
       </div>
       <div class="glossary-grid">
         <div class="glossary-item"><strong>LMRA</strong>Laatste Minuut Risico Analyse: korte veiligheidscheck op de werkplek vóór aanvang (VCA/industrie).</div>
@@ -909,7 +737,6 @@ html.is-embed .wp-logo {
   const WP_LOGO_DATA_URL = (document.querySelector('.wp-logo') || {}).src || '';
   
 (function() {
-  // Detect Canvas iframe or ?embed=true
   try {
     const params = new URLSearchParams(window.location.search);
     const inIframe = (function() { try { return window.self !== window.top; } catch (e) { return true; } })();
@@ -918,6 +745,23 @@ html.is-embed .wp-logo {
     }
   } catch (e) {}
 })();
+
+const WP_ICONS = {
+  ok: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m4.5 10.5 3.6 3.6L15.5 6.5"/></svg>',
+  warn: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 3.2 2.6 16.5h14.8L10 3.2ZM10 8v4m0 2.5h.01"/></svg>',
+  err: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="m5.5 5.5 9 9m0-9-9 9"/></svg>',
+  info: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10 9v5.5M10 5.8h.01"/></svg>',
+  soundOn: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h3.5L11 4v12l-4.5-4H3V8Zm11.2-.8a4 4 0 0 1 0 5.6m2.3-7.8a7 7 0 0 1 0 10"/></svg>',
+  soundOff: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 8h3.5L11 4v12l-4.5-4H3V8Zm11 0 4 4m0-4-4 4"/></svg>',
+  print: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 7V3h10v4M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-4A1.5 1.5 0 0 1 3.5 7h13A1.5 1.5 0 0 1 18 8.5v4a1.5 1.5 0 0 1-1.5 1.5H15M5 11h10v6H5v-6Z"/></svg>',
+  reset: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 10a6 6 0 1 1 1.8 4.3M4 10V5.5M4 10h4.5"/></svg>',
+  recycle: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7.2 4.5 10 2l2.8 2.5M14.5 7l2.5 4.5-2.5 2.5M5.5 14 3 11.5 5.5 7m2 9h5"/></svg>',
+  box: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5v-7Zm0 0L10 10l7-3.5M10 10v7"/></svg>',
+  reuse: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 9a6 6 0 0 1 10.5-4L16 6.5M16 11a6 6 0 0 1-10.5 4L4 13.5M16 3v3.5h-3.5M4 17v-3.5h3.5"/></svg>',
+  toolbox: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h3A1.5 1.5 0 0 1 13 4.5V6M3 6h14v10H3V6Zm0 4h14"/></svg>',
+  trash: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6h12m-9 0V4h6v2m-7 0 1 11h6l1-11"/></svg>',
+  lock: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.5 9V6.5a3.5 3.5 0 1 1 7 0V9M4.5 9h11v8h-11V9Z"/></svg>'
+};
 
 const WP_PROFILES = {
   P1: {
@@ -936,7 +780,7 @@ const WP_PROFILES = {
     code: '25735',
     level: 'mbo-niveau 3',
     exercises: [1, 2, 3, 5, 6],
-    roleNote: 'Voert LMRA uit, bepaalt industriële routes (EMC/IP), stuurt monteurs aan en schakelt gecontroleerd in.'
+    roleNote: 'Voert VCA-LMRA uit, bepaalt industriële routes (EMC/IP), stuurt monteurs aan en schakelt gecontroleerd in.'
   },
   P3: {
     id: 'P3',
@@ -971,10 +815,9 @@ const WPSound = {
   ctx: null,
   toggle() {
     this.enabled = !this.enabled;
-    const btns = document.querySelectorAll('[data-sound-toggle]');
-    btns.forEach(b => {
+    document.querySelectorAll('[data-sound-toggle]').forEach(b => {
       b.setAttribute('aria-pressed', String(this.enabled));
-      b.textContent = this.enabled ? '🔊 Geluid aan' : '🔇 Geluid uit';
+      b.innerHTML = (this.enabled ? WP_ICONS.soundOn + '<span>Geluid aan</span>' : WP_ICONS.soundOff + '<span>Geluid uit</span>');
     });
     if (this.enabled) this.play('info');
   },
@@ -1070,23 +913,23 @@ function escHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function renderFeedbackHtml(type, title, body) {
-  const icons = { ok: '✓', warn: '⚠', err: '✕', info: 'i' };
-  const cls = 'feedback feedback-' + (type || 'info');
-  return '<div class="' + cls + '" role="status" aria-live="polite">' +
-    '<span class="feedback-icon" aria-hidden="true">' + (icons[type] || 'i') + '</span>' +
+function renderFeedbackHtml(type, title, body, animClass) {
+  const t = type || 'info';
+  const cls = 'feedback feedback-' + t + (animClass ? ' ' + animClass : '');
+  return '<div class="' + cls + '" role="status" aria-live="polite" tabindex="-1" data-wp-feedback>' +
+    '<span class="feedback-icon" aria-hidden="true">' + (WP_ICONS[t] || WP_ICONS.info) + '</span>' +
     '<div><strong>' + escHtml(title) + '</strong><div>' + body + '</div></div></div>';
 }
 
-function renderTermBar(terms, activeTerm, targetAttr) {
+function renderTermBar(terms, activeTerm) {
   let html = '<div class="term-bar" aria-label="Vaktermen met korte uitleg">';
   terms.forEach(t => {
     const act = activeTerm === t ? ' active' : '';
-    html += '<button type="button" class="term-chip' + act + '" data-term="' + escHtml(t) + '" ' + (targetAttr || '') + '>Uitleg: ' + escHtml(t) + '</button>';
+    html += '<button type="button" class="term-chip' + act + '" data-term="' + escHtml(t) + '">Uitleg: ' + escHtml(t) + '</button>';
   });
   html += '</div>';
   if (activeTerm && WP_GLOSSARY[activeTerm]) {
-    html += '<div class="term-explain" role="region" aria-live="polite"><strong>' + escHtml(activeTerm) + ':</strong> ' + escHtml(WP_GLOSSARY[activeTerm]) + '</div>';
+    html += '<div class="term-explain anim-pop" role="region" aria-live="polite"><strong>' + escHtml(activeTerm) + ':</strong> ' + escHtml(WP_GLOSSARY[activeTerm]) + '</div>';
   }
   return html;
 }
@@ -1118,61 +961,80 @@ function bindHotspotKeys(container) {
   });
 }
 
+let WP_LAST_INPUT_KB = false;
+document.addEventListener('keydown', () => { WP_LAST_INPUT_KB = true; }, true);
+document.addEventListener('pointerdown', () => { WP_LAST_INPUT_KB = false; }, true);
+
+function wpSafetyBadge(openCount, hasError, idAttr) {
+  const idStr = idAttr ? ' id="' + idAttr + '"' : '';
+  if (openCount === 0) {
+    return '<span class="badge badge-ok"' + idStr + '>✓ 0 open (veilig)</span>';
+  }
+  if (hasError) {
+    return '<span class="badge badge-err"' + idStr + '>⚠ ' + openCount + ' open — afronden geblokkeerd</span>';
+  }
+  return '<span class="badge badge-warn"' + idStr + '>Nog ' + openCount + ' veiligheidschecks open</span>';
+}
+
+function wpRestoreFocus(rootEl, selector) {
+  if (!rootEl || !WP_LAST_INPUT_KB) return;
+  try {
+    const target = selector ? rootEl.querySelector(selector) : null;
+    const fallback = rootEl.querySelector('[data-wp-feedback]');
+    const el = target || fallback;
+    if (el) el.focus({ preventScroll: true });
+  } catch (e) {}
+}
+
   
 function mountGame1(rootEl, initialProfile, onComplete) {
   let profile = WP_PROFILES[initialProfile] ? initialProfile : 'P1';
   const HAZARDS = [
     {
-      id: 'water',
-      label: 'Plas water bij verdeler VK-04',
-      cx: 155, cy: 255,
+      num: 1, id: 'order',
+      label: 'Werkopdrachtbord WO-204',
       risk: true,
-      reportText: 'Natte vloer bij verdeler VK-04 melden en werkzone droog/veilig maken.',
-      whyWrong: 'Doorwerken bij water geeft direct elektrocutie- en uitglijdgevaar.'
+      reportText: 'Onvolledige werkopdracht gemeld: groepsnummer op VK-04 ontbrak. Leidinggevende Kees vult dit aan (B1-K1-W1, p. 9).',
     },
     {
-      id: 'ladder',
-      label: 'Ongezekerde ladder (werken op hoogte)',
-      cx: 410, cy: 135,
+      num: 2, id: 'water',
+      label: 'Vloer direct voor verdeler VK-04',
       risk: true,
-      reportText: 'Werken op hoogte: specifieke instructie vragen en ladder borgen (KD p. 9).',
-      whyWrong: 'Zonder instructie en geborgde opstelling ontstaat ernstig valgevaar.'
+      reportText: 'Natte vloer bij verdeler VK-04 gemeld en opgedroogd/afgezet tegen elektrocutie- en uitglijdgevaar.',
     },
     {
-      id: 'bystander',
-      label: 'Collega in onbeveiligde werkzone',
-      cx: 295, cy: 235,
+      num: 3, id: 'bystander',
+      label: 'Looproute naast open werkzone',
       risk: true,
-      reportText: 'Werkzone afzetten en aanwezige collega waarschuwen/op afstand houden.',
-      whyWrong: 'Onbevoegden in de werkzone lopen risico bij open kasten en gereedschap.'
+      reportText: 'Aanwezige collega uit de werkzone gewezen en afzetlint geplaatst (KD p. 9).',
     },
     {
-      id: 'order',
-      label: 'Onvolledige werkopdracht WO-204',
-      cx: 85, cy: 120,
+      num: 4, id: 'ladder',
+      label: 'Ladder bij kabelgoot (werken op hoogte)',
       risk: true,
-      reportText: 'Ontbrekende groepsaanduiding op werkopdracht melden bij leidinggevende Kees.',
-      whyWrong: 'Starten met een onvolledige opdracht leidt tot verkeerde schakelingen of uitval.'
+      reportText: 'Ongezekerde ladder gemeld: specifieke instructie voor werken op hoogte gevraagd en opstelling geborgd (KD p. 9).',
     },
     {
-      id: 'exit',
-      label: 'Vrije nooduitgang (veilig punt)',
-      cx: 495, cy: 225,
+      num: 5, id: 'exit',
+      label: 'Nooduitgang rechts achterin',
       risk: false,
-      safeNote: 'De nooduitgang is vrij en duidelijk gemarkeerd. Dit is in orde — geen veiligheidsfout.'
+      safeNote: 'De nooduitgang is vrij van obstakels en duidelijk gemarkeerd. Dit punt is in orde — geen risico om te melden.'
     }
   ];
 
   const TOOLS = [
-    { id: 'vde', name: 'Geïsoleerd handgereedschap (VDE-markering)', need: true },
-    { id: 'pbm', name: 'Veiligheidsbril & veiligheidsschoenen (PBM)', need: true },
-    { id: 'tester', name: 'Tweepolige spanningstester + LOTO-label', need: true },
-    { id: 'map', name: 'Actuele opdrachtmap WO-204 met schema', need: true },
-    { id: 'unins', name: 'Ongeïsoleerde combinatietang (ongeschikt)', need: false, err: 'Ongeïsoleerd gereedschap vergroot het risico op aanraking en kortsluiting. Verwijder deze en kies VDE-gereedschap.' },
-    { id: 'old', name: 'Oude conceptschets zonder revisienummer', need: false, err: 'Een verouderde schets wijkt mogelijk af van de echte situatie. Kies de actuele opdrachtmap WO-204.' }
+    { id: 'vde', name: 'Geïsoleerde schroevendraaier- en tangenset (VDE)', short: 'VDE-set', need: true },
+    { id: 'pbm', name: 'Veiligheidsbril & veiligheidsschoenen (PBM)', short: 'PBM-set', need: true },
+    { id: 'tester', name: 'Tweepolige spanningstester + LOTO-slot', short: 'Tester + LOTO', need: true },
+    { id: 'map', name: 'Actuele opdrachtmap WO-204 met schema', short: 'Map WO-204', need: true },
+    { id: 'unins', name: 'Stalen combinatietang zonder isolatiemarkering', short: 'Ongeïsoleerd', need: false, err: 'Ongeïsoleerd gereedschap verhoogt het risico op aanraking en kortsluiting. Herstel: kies de VDE-geïsoleerde set.' },
+    { id: 'old', name: 'Conceptschets van vorig jaar zonder revisienummer', short: 'Oude schets', need: false, err: 'Een verouderde schets kan afwijken van de werkelijke installatie. Herstel: kies de actuele opdrachtmap WO-204.' }
   ];
 
   let state = null;
+  let lastAnim = '';
+  let nextFocus = null;
+
   function initState() {
     state = {
       phase: 1,
@@ -1184,8 +1046,10 @@ function mountGame1(rootEl, initialProfile, onComplete) {
       errors: 0,
       done: false,
       activeTerm: null,
-      fb: { type: 'info', title: 'Start werkvoorbereiding (B1-K1-W1)', body: 'Scan de werkplek van Werkplaats Havenkade 12 (verdeler VK-04). Klik op alle 4 onveilige of onvolledige punten in de tekening of de lijst en meld elk risico.' }
+      fb: { type: 'info', title: 'Start werkvoorbereiding (B1-K1-W1)', body: 'Inspecteer de 5 genummerde punten op Werkplaats Havenkade 12 (verdeler VK-04). Meld alleen de 4 echte risico’s of onvolledigheden.' }
     };
+    lastAnim = '';
+    nextFocus = null;
   }
   initState();
 
@@ -1197,79 +1061,191 @@ function mountGame1(rootEl, initialProfile, onComplete) {
   }
 
   function calcProgress() {
-    const hCount = Object.keys(state.resolvedHazards).length; // max 4
-    const tCount = TOOLS.filter(t => t.need && state.selectedTools[t.id]).length; // max 4
+    const hCount = Object.keys(state.resolvedHazards).length;
+    const tCount = TOOLS.filter(t => t.need && state.selectedTools[t.id]).length;
     const step3 = (state.reportedToLead ? 1 : 0) + (profile === 'P2' ? (state.lmraDone ? 1 : 0) : 0);
     const total = 4 + 4 + (profile === 'P2' ? 2 : 1);
     return { current: hCount + tCount + step3, total: total };
   }
 
+  function markerBadge(num, x, y, done) {
+    return `<g>
+      <circle cx="${x}" cy="${y}" r="12" fill="${done ? '#1E7E45' : '#36404D'}" stroke="#FFFFFF" stroke-width="2" class="${done ? '' : 'anim-pulse'}"/>
+      <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">${done ? '✓' : num}</text>
+    </g>`;
+  }
+
   function renderSvg() {
+    if (state.phase === 2) {
+      // Dynamic SVG: Rolling workshop tool cart
+      const has = id => !!state.selectedTools[id];
+      return `
+        <div class="svg-stage">
+          <svg viewBox="0 0 560 300" role="img" aria-label="Werkplaatskar met vier vakken voor materialen, gereedschap en PBM">
+            <rect x="0" y="0" width="560" height="300" fill="#EEF2F6"/>
+            <rect x="0" y="232" width="560" height="68" fill="#CBD5E1"/>
+            <!-- Cart frame -->
+            <rect x="70" y="34" width="420" height="190" rx="10" fill="#334155" stroke="#1E293B" stroke-width="3"/>
+            <rect x="84" y="48" width="392" height="24" rx="4" fill="#1E293B"/>
+            <text x="280" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#F8FAFC">WERKPLAATSKAR · OPDRACHT WO-204 (${TOOLS.filter(t => t.need && has(t.id)).length} / 4 GEREED)</text>
+            <!-- Cart handle & wheels -->
+            <path d="M 490 56 L 520 56 L 520 112 L 490 112" fill="none" stroke="#475569" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="122" cy="242" r="18" fill="#1E293B"/><circle cx="122" cy="242" r="7" fill="#94A3B8"/>
+            <circle cx="438" cy="242" r="18" fill="#1E293B"/><circle cx="438" cy="242" r="7" fill="#94A3B8"/>
+
+            <!-- Slot 1: VDE set -->
+            <rect x="92" y="84" width="180" height="58" rx="6" fill="${has('vde') ? '#DCFCE7' : '#475569'}" stroke="${has('vde') ? '#1E7E45' : '#94A3B8'}" stroke-width="2" stroke-dasharray="${has('vde') ? 'none' : '5,4'}"/>
+            ${has('vde') ? `
+              <rect x="108" y="102" width="42" height="12" rx="3" fill="#EAB308" stroke="#B91C1C" stroke-width="2"/>
+              <line x1="150" y1="108" x2="182" y2="108" stroke="#475569" stroke-width="4"/>
+              <text x="192" y="108" font-size="11.5" font-weight="800" fill="#14532D">VDE-set</text>
+              <text x="192" y="124" font-size="10" fill="#14532D">✓ Geïsoleerd</text>
+            ` : `<text x="182" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Vak 1: Geïsoleerd gereedschap</text>`}
+
+            <!-- Slot 2: PBM -->
+            <rect x="288" y="84" width="180" height="58" rx="6" fill="${has('pbm') ? '#DCFCE7' : '#475569'}" stroke="${has('pbm') ? '#1E7E45' : '#94A3B8'}" stroke-width="2" stroke-dasharray="${has('pbm') ? 'none' : '5,4'}"/>
+            ${has('pbm') ? `
+              <rect x="304" y="100" width="24" height="16" rx="5" fill="#93C5FD" stroke="#1E3A8A" stroke-width="2"/>
+              <rect x="332" y="100" width="24" height="16" rx="5" fill="#93C5FD" stroke="#1E3A8A" stroke-width="2"/>
+              <line x1="328" y1="108" x2="332" y2="108" stroke="#1E3A8A" stroke-width="2"/>
+              <text x="368" y="108" font-size="11.5" font-weight="800" fill="#14532D">PBM-set</text>
+              <text x="368" y="124" font-size="10" fill="#14532D">✓ Bril + schoenen</text>
+            ` : `<text x="378" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Vak 2: PBM (bril &amp; schoenen)</text>`}
+
+            <!-- Slot 3: Tester + LOTO -->
+            <rect x="92" y="152" width="180" height="58" rx="6" fill="${has('tester') ? '#DCFCE7' : '#475569'}" stroke="${has('tester') ? '#1E7E45' : '#94A3B8'}" stroke-width="2" stroke-dasharray="${has('tester') ? 'none' : '5,4'}"/>
+            ${has('tester') ? `
+              <rect x="108" y="164" width="26" height="34" rx="4" fill="#1E293B"/>
+              <rect x="112" y="170" width="18" height="10" rx="2" fill="#4ADE80"/>
+              <rect x="142" y="174" width="22" height="18" rx="3" fill="#B91C1C"/>
+              <path d="M 147 174 V 168 A 6 6 0 0 1 159 168 V 174" fill="none" stroke="#475569" stroke-width="2.5"/>
+              <text x="176" y="178" font-size="11.5" font-weight="800" fill="#14532D">Tester + LOTO</text>
+              <text x="176" y="194" font-size="10" fill="#14532D">✓ Tweepolig + slot</text>
+            ` : `<text x="182" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Vak 3: Tester &amp; LOTO-slot</text>`}
+
+            <!-- Slot 4: Opdrachtmap -->
+            <rect x="288" y="152" width="180" height="58" rx="6" fill="${has('map') ? '#DCFCE7' : '#475569'}" stroke="${has('map') ? '#1E7E45' : '#94A3B8'}" stroke-width="2" stroke-dasharray="${has('map') ? 'none' : '5,4'}"/>
+            ${has('map') ? `
+              <rect x="306" y="164" width="32" height="36" rx="3" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+              <line x1="312" y1="174" x2="332" y2="174" stroke="#64748B" stroke-width="2"/>
+              <line x1="312" y1="182" x2="328" y2="182" stroke="#64748B" stroke-width="2"/>
+              <text x="348" y="178" font-size="11.5" font-weight="800" fill="#14532D">Map WO-204</text>
+              <text x="348" y="194" font-size="10" fill="#14532D">✓ Actueel schema</text>
+            ` : `<text x="378" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Vak 4: Actuele opdrachtmap</text>`}
+          </svg>
+          <div class="svg-caption">
+            <span><strong>Fase 2:</strong> Werkplaatskar vullen met juiste materialen &amp; PBM</span>
+            <span>Kies de 4 benodigde middelen rechts.</span>
+          </div>
+        </div>`;
+    }
+
+    // Fase 1 & 3 SVG: Recognizable workshop Havenkade 12 (NO pre-labeled answer giveaways!)
     const done = id => !!state.resolvedHazards[id];
+    const allSafe = openSafetyCount() === 0;
     return `
       <div class="svg-stage">
-        <svg viewBox="0 0 560 320" role="img" aria-label="Werkplek Werkplaats Havenkade 12 met verdeler VK-04 en risicopunten">
-          <!-- Room background -->
-          <rect x="0" y="0" width="560" height="320" fill="#EDF2F7"/>
-          <rect x="0" y="210" width="560" height="110" fill="#CBD5E1"/>
-          <line x1="0" y1="210" x2="560" y2="210" stroke="#94A3B8" stroke-width="2"/>
+        <svg viewBox="0 0 560 300" role="img" aria-label="Werkplaats Havenkade 12 met verdeler VK-04 en vijf genummerde inspectiepunten">
+          <!-- Back wall & tiled workshop floor -->
+          <rect x="0" y="0" width="560" height="196" fill="#E9EEF4"/>
+          <rect x="0" y="196" width="560" height="104" fill="#CBD5E1"/>
+          <line x1="0" y1="196" x2="560" y2="196" stroke="#94A3B8" stroke-width="2.5"/>
+          <!-- Overhead cable tray & water pipe -->
+          <rect x="0" y="24" width="560" height="14" fill="#94A3B8"/>
+          <rect x="0" y="28" width="560" height="4" fill="#64748B"/>
+          <path d="M 110 38 L 110 56 L 200 56" fill="none" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/>
 
-          <!-- Verdeler VK-04 -->
-          <rect x="125" y="70" width="85" height="135" rx="6" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
-          <rect x="135" y="82" width="65" height="32" rx="3" fill="#E2E8F0"/>
-          <text x="167" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="#1E293B">VK-04</text>
-          <polygon points="167,130 153,156 181,156" fill="#FACC15" stroke="#1E293B" stroke-width="1.5"/>
-          <text x="167" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#1E293B">⚡</text>
-          <text x="167" y="190" text-anchor="middle" font-size="10" fill="#E2E8F0">Verdeler</text>
+          <!-- Verdeler VK-04 (detailed industrial cabinet + real SVG lightning path) -->
+          <rect x="132" y="62" width="90" height="132" rx="5" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
+          <rect x="138" y="68" width="78" height="120" rx="3" fill="#64748B" stroke="#334155" stroke-width="1.5"/>
+          <rect x="148" y="76" width="58" height="24" rx="3" fill="#F8FAFC"/>
+          <text x="177" y="92" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E293B">VK-04</text>
+          <!-- Real SVG warning triangle + bolt path -->
+          <polygon points="177,112 160,142 194,142" fill="#FACC15" stroke="#1E293B" stroke-width="2"/>
+          <path d="M 178 119 L 172 130 L 177 130 L 174 139 L 183 128 L 178 128 Z" fill="#1E293B"/>
+          <!-- Cabinet handle & hinges -->
+          <rect x="206" y="122" width="5" height="22" rx="2" fill="#1E293B"/>
+          <rect x="135" y="84" width="4" height="12" fill="#1E293B"/>
+          <rect x="135" y="160" width="4" height="12" fill="#1E293B"/>
 
-          <!-- Werkopdracht bord -->
-          <g class="svg-hotspot" data-hazard="order" role="button" tabindex="0" aria-label="Werkopdracht WO-204 controleren">
-            <rect class="hs-ring" x="45" y="82" width="68" height="78" rx="5" fill="${done('order') ? '#DCFCE7' : '#FEF3C7'}" stroke="${done('order') ? '#1E7E45' : '#B45309'}" stroke-width="2.5"/>
-            <text x="79" y="103" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">WO-204</text>
-            <line x1="55" y1="115" x2="102" y2="115" stroke="#64748B" stroke-width="2"/>
-            <line x1="55" y1="126" x2="92" y2="126" stroke="#64748B" stroke-width="2"/>
-            <text x="79" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="${done('order') ? '#14532D' : '#B91C1C'}">${done('order') ? '✓ Gemeld' : 'Groep: ???'}</text>
+          <!-- Punt 1: Werkopdrachtbord WO-204 (neutral until inspected) -->
+          <g class="svg-hotspot" data-hazard="order" role="button" tabindex="0" aria-label="Punt 1: Werkopdrachtbord WO-204 inspecteren">
+            <rect class="hs-ring" x="34" y="78" width="76" height="86" rx="5" fill="${done('order') ? '#DCFCE7' : '#FFFFFF'}" stroke="${done('order') ? '#1E7E45' : '#475569'}" stroke-width="2"/>
+            <rect x="54" y="72" width="36" height="10" rx="2" fill="#334155"/>
+            <text x="72" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">WO-204</text>
+            <line x1="44" y1="108" x2="100" y2="108" stroke="#94A3B8" stroke-width="2"/>
+            <line x1="44" y1="118" x2="96" y2="118" stroke="#94A3B8" stroke-width="2"/>
+            <text x="72" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${done('order') ? 'Groep: B3 ✓' : 'Groep: [leeg]'}</text>
+            <text x="72" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="${done('order') ? '#14532D' : '#64748B'}">${done('order') ? 'Gemeld' : 'Bekijk kaart'}</text>
+            ${markerBadge(1, 38, 80, done('order'))}
           </g>
 
-          <!-- Natte vloer / plas water -->
-          <g class="svg-hotspot" data-hazard="water" role="button" tabindex="0" aria-label="Natte vloer bij verdeler VK-04">
-            <ellipse class="hs-ring" cx="165" cy="255" rx="60" ry="22" fill="${done('water') ? '#DCFCE7' : '#60A5FA'}" fill-opacity="${done('water') ? '0.9' : '0.75'}" stroke="${done('water') ? '#1E7E45' : '#1D4ED8'}" stroke-width="2.5"/>
-            <text x="165" y="259" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">${done('water') ? '✓ Droog/Veilig' : '⚠ Waterplas'}</text>
+          <!-- Punt 2: Waterplas bij VK-04 (visual drops + puddle, neutral label) -->
+          <g class="svg-hotspot" data-hazard="water" role="button" tabindex="0" aria-label="Punt 2: Vloer voor verdeler VK-04 inspecteren">
+            ${done('water') ? `
+              <rect class="hs-ring" x="116" y="218" width="118" height="44" rx="10" fill="#DCFCE7" stroke="#1E7E45" stroke-width="2"/>
+              <text x="175" y="244" text-anchor="middle" font-size="11" font-weight="800" fill="#14532D">✓ Droog &amp; veilig</text>
+            ` : `
+              <circle cx="195" cy="70" r="3" fill="#3B82F6"/>
+              <circle cx="195" cy="198" r="2.5" fill="#3B82F6"/>
+              <path class="hs-ring" d="M 118 242 C 122 222, 162 216, 195 224 C 228 232, 236 250, 212 260 C 182 270, 114 260, 118 242 Z" fill="#60A5FA" fill-opacity="0.78" stroke="#2563EB" stroke-width="2"/>
+              <path d="M 144 236 Q 170 230 198 237" fill="none" stroke="#DBEAFE" stroke-width="2.5" stroke-linecap="round"/>
+            `}
+            ${markerBadge(2, 124, 224, done('water'))}
           </g>
 
-          <!-- Collega in werkzone -->
-          <g class="svg-hotspot" data-hazard="bystander" role="button" tabindex="0" aria-label="Collega in onbeveiligde werkzone">
-            <rect class="hs-ring" x="255" y="168" width="90" height="106" rx="8" fill="${done('bystander') ? '#DCFCE7' : '#FFF7ED'}" stroke="${done('bystander') ? '#1E7E45' : '#C2410C'}" stroke-width="2.5" stroke-dasharray="${done('bystander') ? 'none' : '5,3'}"/>
-            <circle cx="300" cy="196" r="14" fill="#FDBA74" stroke="#36404D" stroke-width="2"/>
-            <rect x="285" y="213" width="30" height="32" rx="6" fill="#3B82F6"/>
-            <text x="300" y="263" text-anchor="middle" font-size="11" font-weight="800" fill="${done('bystander') ? '#14532D' : '#9A3412'}">${done('bystander') ? '✓ Afgezet' : '⚠ Derde in zone'}</text>
+          <!-- Punt 3: Collega in loopzone (realistic hi-vis vest silhouette) -->
+          <g class="svg-hotspot" data-hazard="bystander" role="button" tabindex="0" aria-label="Punt 3: Looproute en aanwezige collega inspecteren">
+            <rect class="hs-ring" x="252" y="138" width="84" height="118" rx="8" fill="${done('bystander') ? '#DCFCE7' : 'rgba(255,255,255,0.5)'}" stroke="${done('bystander') ? '#1E7E45' : '#64748B'}" stroke-width="2" stroke-dasharray="${done('bystander') ? 'none' : '5,4'}"/>
+            ${done('bystander') ? `
+              <!-- Barrier posts + tape -->
+              <rect x="262" y="176" width="8" height="66" fill="#334155"/>
+              <rect x="318" y="176" width="8" height="66" fill="#334155"/>
+              <line x1="266" y1="190" x2="322" y2="190" stroke="#FACC15" stroke-width="6"/>
+              <line x1="266" y1="190" x2="322" y2="190" stroke="#1E293B" stroke-width="6" stroke-dasharray="8,8"/>
+              <text x="294" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532D">✓ Zone afgezet</text>
+            ` : `
+              <!-- Technician figure -->
+              <circle cx="294" cy="166" r="13" fill="#FDBA74" stroke="#36404D" stroke-width="1.8"/>
+              <path d="M 278 184 Q 294 178 310 184 L 314 218 L 274 218 Z" fill="#F59E0B" stroke="#36404D" stroke-width="1.8"/>
+              <line x1="277" y1="198" x2="311" y2="198" stroke="#FEF08A" stroke-width="3"/>
+              <line x1="276" y1="208" x2="312" y2="208" stroke="#FEF08A" stroke-width="3"/>
+              <rect x="281" y="218" width="10" height="28" rx="3" fill="#334155"/>
+              <rect x="297" y="218" width="10" height="28" rx="3" fill="#334155"/>
+            `}
+            ${markerBadge(3, 258, 144, done('bystander'))}
           </g>
 
-          <!-- Ladder / werken op hoogte -->
-          <g class="svg-hotspot" data-hazard="ladder" role="button" tabindex="0" aria-label="Ongezekerde ladder voor werken op hoogte">
-            <rect class="hs-ring" x="372" y="62" width="76" height="150" rx="6" fill="${done('ladder') ? '#DCFCE7' : '#FEF2F2'}" stroke="${done('ladder') ? '#1E7E45' : '#B91C1C'}" stroke-width="2.5"/>
-            <line x1="395" y1="75" x2="386" y2="195" stroke="#475569" stroke-width="4"/>
-            <line x1="425" y1="75" x2="416" y2="195" stroke="#475569" stroke-width="4"/>
-            <line x1="393" y1="100" x2="423" y2="100" stroke="#475569" stroke-width="3"/>
-            <line x1="391" y1="128" x2="421" y2="128" stroke="#475569" stroke-width="3"/>
-            <line x1="389" y1="156" x2="419" y2="156" stroke="#475569" stroke-width="3"/>
-            <text x="410" y="206" text-anchor="middle" font-size="10.5" font-weight="800" fill="${done('ladder') ? '#14532D' : '#991B1B'}">${done('ladder') ? '✓ Geborgd' : '⚠ Hoogte!'}</text>
+          <!-- Punt 4: Schuine aluminium ladder -->
+          <g class="svg-hotspot" data-hazard="ladder" role="button" tabindex="0" aria-label="Punt 4: Ladder bij kabelgoot inspecteren">
+            <rect class="hs-ring" x="358" y="48" width="84" height="170" rx="8" fill="${done('ladder') ? '#DCFCE7' : 'rgba(255,255,255,0.45)'}" stroke="${done('ladder') ? '#1E7E45' : '#64748B'}" stroke-width="2" stroke-dasharray="${done('ladder') ? 'none' : '5,4'}"/>
+            <line x1="406" y1="56" x2="372" y2="206" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            <line x1="432" y1="56" x2="398" y2="206" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            <line x1="401" y1="80" x2="427" y2="80" stroke="#475569" stroke-width="3.5"/>
+            <line x1="395" y1="106" x2="421" y2="106" stroke="#475569" stroke-width="3.5"/>
+            <line x1="389" y1="132" x2="415" y2="132" stroke="#475569" stroke-width="3.5"/>
+            <line x1="383" y1="158" x2="409" y2="158" stroke="#475569" stroke-width="3.5"/>
+            <line x1="377" y1="184" x2="403" y2="184" stroke="#475569" stroke-width="3.5"/>
+            ${done('ladder') ? '<rect x="364" y="198" width="46" height="10" rx="3" fill="#1E7E45"/><text x="400" y="216" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532D">✓ Geborgd</text>' : ''}
+            ${markerBadge(4, 366, 56, done('ladder'))}
           </g>
 
-          <!-- Nooduitgang (veilig afleiderpunt) -->
-          <g class="svg-hotspot" data-hazard="exit" role="button" tabindex="0" aria-label="Vrije nooduitgang controleren">
-            <rect class="hs-ring" x="468" y="96" width="68" height="114" rx="4" fill="#F8FAFC" stroke="#1E7E45" stroke-width="2"/>
-            <rect x="477" y="72" width="50" height="20" rx="3" fill="#1E7E45"/>
-            <text x="502" y="86" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">UITGANG</text>
-            <text x="502" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#14532D">Vrij pad</text>
+          <!-- Punt 5: Nooduitgang (real exit door with push bar, neutral marker 5) -->
+          <g class="svg-hotspot" data-hazard="exit" role="button" tabindex="0" aria-label="Punt 5: Nooduitgang inspecteren">
+            <rect class="hs-ring" x="466" y="76" width="72" height="120" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="2.5"/>
+            <rect x="476" y="50" width="52" height="20" rx="3" fill="#1E7E45"/>
+            <text x="502" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">UITGANG</text>
+            <rect x="476" y="88" width="52" height="40" rx="2" fill="#E2E8F0"/>
+            <rect x="474" y="138" width="56" height="7" rx="3" fill="#1E7E45"/>
+            ${markerBadge(5, 472, 82, false)}
           </g>
 
-          <!-- Afzetlint wanneer alle gevaren opgelost -->
-          ${openSafetyCount() === 0 ? '<rect x="115" y="286" width="330" height="22" rx="4" fill="#1E7E45"/><text x="280" y="301" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">✓ WERKPLEK VEILIG VOORBEREID EN AFGESTEMD</text>' : ''}
+          <!-- Status strip when phase 3 complete -->
+          ${allSafe ? '<rect x="85" y="268" width="390" height="24" rx="5" fill="#1E7E45" class="anim-pop"/><text x="280" y="284" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">✓ WERKPLEK VEILIG VOORBEREID EN AFGESTEMD MET KEES</text>' : ''}
         </svg>
         <div class="svg-caption">
           <span><strong>Werkplek:</strong> Werkplaats Havenkade 12 · Verdeler VK-04 (fictief)</span>
-          <span>Klik op de tekening óf gebruik de knoppen rechts.</span>
+          <span>Klik op markers 1–5 óf gebruik de knoppen rechts.</span>
         </div>
       </div>`;
   }
@@ -1285,73 +1261,68 @@ function mountGame1(rootEl, initialProfile, onComplete) {
       const hazardBtns = HAZARDS.map(h => {
         const isDone = !!state.resolvedHazards[h.id];
         return `<button type="button" class="choice-btn ${isDone ? 'correct' : ''}" data-hazard-btn="${h.id}">
-          <span>${isDone ? '✓ ' : ''}${escHtml(h.label)}</span>
-          <span class="badge ${isDone ? 'badge-ok' : ''}">${isDone ? 'Gemeld' : 'Inspecteer'}</span>
+          <span class="choice-left"><span class="num-pill">${isDone ? '✓' : h.num}</span><span>${escHtml(h.label)}</span></span>
+          <span class="badge ${isDone ? 'badge-ok' : ''}">${isDone ? 'Gemeld' : 'Meld risico'}</span>
         </button>`;
       }).join('');
-      const allHazardsDone = HAZARDS.filter(h => h.risk).every(h => state.resolvedHazards[h.id]);
       phaseHtml = `
-        <h3 style="margin:0 0 6px 0;">Fase 1: Werkplekscan &amp; risico’s melden</h3>
-        <p style="margin:0 0 10px 0;font-size:14.5px;color:var(--wp-text-muted);">
-          Spoor alle 4 onveilige of onvolledige situaties op bij <strong>VK-04</strong> en meld ze. Pas op voor het veilige afleiderpunt.
+        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 1: Werkplekscan &amp; risico’s melden</h3>
+        <p style="margin:0 0 8px 0;font-size:13.5px;color:var(--wp-text-muted);">
+          Inspecteer punten <strong>1 t/m 5</strong> bij verdeler <strong>VK-04</strong>. Meld alleen de 4 echte risico’s of onvolledigheden; laat wat veilig is met rust.
         </p>
         <div class="choice-list">${hazardBtns}</div>
-        <div style="margin-top:12px;">
+        <div style="margin-top:8px;">
           <button type="button" class="btn btn-primary" id="g1-to-p2">Naar Fase 2: Materiaalkar &amp; PBM →</button>
-          ${!allHazardsDone ? '<div style="font-size:13px;color:var(--wp-text-muted);margin-top:6px;">Tip: Los eerst alle 4 risicopunten op voordat je naar de materiaalkar gaat.</div>' : ''}
         </div>`;
     } else if (state.phase === 2) {
-      const toolBtns = TOOLS.map(t => {
+      const toolBtns = TOOLS.map((t, idx) => {
         const isSel = !!state.selectedTools[t.id];
         const isWr = !!state.wrongTools[t.id];
         return `<button type="button" class="choice-btn ${isSel ? 'correct' : (isWr ? 'wrong' : '')}" data-tool-btn="${t.id}">
-          <span>${isSel ? '✓ ' : (isWr ? '✕ ' : '')}${escHtml(t.name)}</span>
-          <span class="badge ${isSel ? 'badge-ok' : (isWr ? 'badge-err' : '')}">${isSel ? 'Op kar' : (isWr ? 'Ongeschikt' : 'Kies')}</span>
+          <span class="choice-left"><span class="num-pill">${isSel ? '✓' : (isWr ? '✕' : idx + 1)}</span><span>${escHtml(t.name)}</span></span>
+          <span class="badge ${isSel ? 'badge-ok' : (isWr ? 'badge-err' : '')}">${isSel ? 'Op kar' : (isWr ? 'Afgewezen' : 'Kies')}</span>
         </button>`;
       }).join('');
       phaseHtml = `
-        <h3 style="margin:0 0 6px 0;">Fase 2: Materialen, gereedschap &amp; PBM kiezen</h3>
-        <p style="margin:0 0 10px 0;font-size:14.5px;color:var(--wp-text-muted);">
-          Kies de 4 juiste middelen voor deze fictieve opdracht <code>WO-204</code>. Laat ongeschikte middelen staan.
+        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 2: Materialen, gereedschap &amp; PBM kiezen</h3>
+        <p style="margin:0 0 8px 0;font-size:13.5px;color:var(--wp-text-muted);">
+          Selecteer de 4 juiste middelen voor opdracht <code>WO-204</code>. Ze verschijnen direct op de werkplaatskar.
         </p>
         <div class="choice-list">${toolBtns}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
           <button type="button" class="btn btn-secondary" id="g1-back-p1">← Terug</button>
-          <button type="button" class="btn btn-primary" id="g1-to-p3">Naar Fase 3: Afstemmen &amp; LMRA →</button>
+          <button type="button" class="btn btn-primary" id="g1-to-p3">Naar Fase 3: Afstemmen →</button>
         </div>`;
     } else {
       const p2Block = profile === 'P2' ? `
-        <div class="card" style="padding:14px;margin:10px 0;background:#F8FAFC;">
-          <strong>Aanvullend voor P2 (Industrie · 25735, niv. 3 — KD p. 10): VCA-LMRA</strong>
-          <p style="margin:6px 0 10px 0;font-size:14px;">In industriële omgevingen voer je een LMRA (Laatste Minuut Risico Analyse) uit en registreer je deze vóór aanvang.</p>
+        <div class="card" style="padding:12px;margin:6px 0;background:#F8FAFC;">
+          <strong>Verplicht voor P2 (Industrie · 25735, niv. 3 — KD p. 10): VCA-LMRA</strong>
+          <p style="margin:4px 0 8px 0;font-size:13.5px;">Voer een Laatste Minuut Risico Analyse uit en registreer deze in de VCA-werkmap.</p>
           <button type="button" class="choice-btn ${state.lmraDone ? 'correct' : ''}" id="g1-lmra-btn">
-            <span>${state.lmraDone ? '✓ ' : ''}LMRA uitvoeren en registreren in VCA-werkmap</span>
+            <span class="choice-left"><span class="num-pill">${state.lmraDone ? '✓' : '2'}</span><span>VCA-LMRA uitvoeren en registreren</span></span>
             <span class="badge ${state.lmraDone ? 'badge-ok' : 'badge-warn'}">${state.lmraDone ? 'Geregistreerd' : 'Verplicht P2'}</span>
           </button>
         </div>` : '';
 
       phaseHtml = `
-        <h3 style="margin:0 0 6px 0;">Fase 3: Plan van aanpak &amp; risicomelding bevestigen</h3>
-        <p style="margin:0 0 10px 0;font-size:14.5px;color:var(--wp-text-muted);">
+        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 3: Plan van aanpak &amp; overleg bevestigen</h3>
+        <p style="margin:0 0 8px 0;font-size:13.5px;color:var(--wp-text-muted);">
           ${profile === 'P1'
-            ? 'Als monteur (P1, niv. 2) bespreek je je plan van aanpak en de gemelde risico’s eerst met leidinggevende/eerste monteur Kees.'
-            : 'Stem je plan van aanpak, gemelde risico’s en ontbrekende opdrachtgegevens af met leidinggevende Kees op locatie.'}
+            ? 'Als monteur (P1, niv. 2) bespreek je het werkplan en de gemelde risico’s eerst met eerste monteur/leidinggevende Kees.'
+            : 'Stem het werkplan, gemelde risico’s en ontbrekende opdrachtinfo af met leidinggevende Kees op locatie.'}
         </p>
         <button type="button" class="choice-btn ${state.reportedToLead ? 'correct' : ''}" id="g1-report-btn">
-          <span>${state.reportedToLead ? '✓ ' : ''}Plan van aanpak &amp; risicomelding (WO-204 + 4 risico’s) afstemmen met Kees</span>
+          <span class="choice-left"><span class="num-pill">${state.reportedToLead ? '✓' : '1'}</span><span>Werkplan &amp; 4 risicomeldingen (WO-204) afstemmen met Kees</span></span>
           <span class="badge ${state.reportedToLead ? 'badge-ok' : 'badge-warn'}">${state.reportedToLead ? 'Afgestemd' : 'Vereist'}</span>
         </button>
         ${p2Block}
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
           <button type="button" class="btn btn-secondary" id="g1-back-p2">← Terug</button>
           <button type="button" class="btn btn-primary" id="g1-finish">Oefening 1 afronden ✓</button>
         </div>`;
     }
 
     rootEl.innerHTML = `
-      <div class="sim-notice">
-        <strong>Veilige simulatie (KD 23299 · B1-K1-W1, p. 9–10):</strong> Fictieve werkopdracht <code>WO-204</code> bij <em>Westpoort Elektro B.V.</em>. Geen instructie voor echte schakelingen; normen en bevoegdheden ter controle door de vakdocent.
-      </div>
       <div class="profile-switcher" role="group" aria-label="Kies profiel voor oefening 1">
         ${['P1','P2','P3'].map(pid => `
           <button type="button" class="profile-btn ${profile === pid ? 'active' : ''}" data-g1-prof="${pid}">
@@ -1370,8 +1341,8 @@ function mountGame1(rootEl, initialProfile, onComplete) {
           <span class="status-value" id="g1-errors">${state.errors}</span>
         </div>
         <div class="status-item">
-          <span class="status-label">Open veiligheidsfouten</span>
-          <span class="status-value"><span class="badge ${openSafety === 0 ? 'badge-ok' : 'badge-err'}" id="g1-open-safety">${openSafety === 0 ? '✓ 0 open' : '⚠ ' + openSafety + ' open (afronden geblokkeerd)'}</span></span>
+          <span class="status-label">Open veiligheidspunten</span>
+          <span class="status-value">${wpSafetyBadge(openSafety, state.errors > 0, 'g1-open-safety')}</span>
         </div>
         <div class="status-item">
           <span class="status-label">Actief profiel</span>
@@ -1380,24 +1351,29 @@ function mountGame1(rootEl, initialProfile, onComplete) {
       </div>
 
       <div class="card">
-        <div class="phase-pills">
-          <span class="phase-pill ${state.phase === 1 ? 'active' : 'done'}">1. Werkplekscan</span>
-          <span class="phase-pill ${state.phase === 2 ? 'active' : (state.phase > 2 ? 'done' : '')}">2. Materiaalkar &amp; PBM</span>
-          <span class="phase-pill ${state.phase === 3 ? 'active' : (state.done ? 'done' : '')}">3. Afstemmen${profile === 'P2' ? ' &amp; LMRA' : ''}</span>
+        <div class="phase-row">
+          <div class="phase-pills">
+            <span class="phase-pill ${state.phase === 1 ? 'active' : 'done'}">1. Werkplekscan</span>
+            <span class="phase-pill ${state.phase === 2 ? 'active' : (state.phase > 2 ? 'done' : '')}">2. Materiaalkar &amp; PBM</span>
+            <span class="phase-pill ${state.phase === 3 ? 'active' : (state.done ? 'done' : '')}">3. Afstemmen${profile === 'P2' ? ' &amp; LMRA' : ''}</span>
+          </div>
+          <span class="badge">B1-K1-W1 · p. 9–10</span>
         </div>
-        ${renderFeedbackHtml(state.fb.type, state.fb.title, state.fb.body)}
+        ${renderFeedbackHtml(state.fb.type, state.fb.title, state.fb.body, lastAnim)}
         <div class="workplace-grid">
           <div>
             ${renderSvg()}
             ${renderTermBar(['LMRA', 'PBM', 'LOTO'], state.activeTerm)}
           </div>
-          <div class="control-panel">
-            ${phaseHtml}
-          </div>
+          <div class="control-panel">${phaseHtml}</div>
+        </div>
+        <div class="sim-notice">
+          <strong>Veilige simulatie:</strong> Fictieve werkopdracht <code>WO-204</code> bij <em>Westpoort Elektro B.V.</em> Geen instructie voor echte schakelingen; normen en bevoegdheden ter controle door de vakdocent.
         </div>
       </div>`;
 
     bindEvents();
+    if (nextFocus) { wpRestoreFocus(rootEl, nextFocus); nextFocus = null; }
   }
 
   function handleHazard(id) {
@@ -1405,15 +1381,19 @@ function mountGame1(rootEl, initialProfile, onComplete) {
     if (!h) return;
     if (!h.risk) {
       state.errors++;
+      lastAnim = 'anim-shake';
+      nextFocus = '[data-wp-feedback]';
       WPSound.play('err');
-      state.fb = { type: 'warn', title: 'Geen risicopunt (' + h.label + ')', body: h.safeNote + ' <strong>Herstel:</strong> Richt je op de 4 echte gevaren/onvolledigheden.' };
+      state.fb = { type: 'warn', title: 'Punt ' + h.num + ' is veilig (' + h.label + ')', body: h.safeNote + ' <strong>Herstel:</strong> Focus op de 4 echte gevaren/onvolledigheden.' };
       render();
       return;
     }
     if (!state.resolvedHazards[id]) {
       state.resolvedHazards[id] = true;
+      lastAnim = 'anim-pop';
+      nextFocus = '[data-wp-feedback]';
       WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'Risico gemeld: ' + h.label, body: h.reportText };
+      state.fb = { type: 'ok', title: 'Risico ' + h.num + ' gemeld: ' + h.label, body: h.reportText };
       render();
     }
   }
@@ -1424,29 +1404,25 @@ function mountGame1(rootEl, initialProfile, onComplete) {
       btn.addEventListener('click', () => {
         profile = btn.getAttribute('data-g1-prof');
         WPStore.setProfile(profile);
+        lastAnim = 'anim-pop';
         state.fb = { type: 'info', title: 'Profiel gewijzigd naar ' + WP_PROFILES[profile].short, body: WP_PROFILES[profile].roleNote };
         render();
       });
     });
-    rootEl.querySelectorAll('[data-hazard]').forEach(el => {
-      el.addEventListener('click', () => handleHazard(el.getAttribute('data-hazard')));
-    });
-    rootEl.querySelectorAll('[data-hazard-btn]').forEach(el => {
-      el.addEventListener('click', () => handleHazard(el.getAttribute('data-hazard-btn')));
+    rootEl.querySelectorAll('[data-hazard], [data-hazard-btn]').forEach(el => {
+      el.addEventListener('click', () => handleHazard(el.getAttribute('data-hazard') || el.getAttribute('data-hazard-btn')));
     });
     rootEl.querySelectorAll('[data-tool-btn]').forEach(el => {
       el.addEventListener('click', () => {
         const id = el.getAttribute('data-tool-btn');
         const t = TOOLS.find(x => x.id === id);
         if (!t) return;
+        nextFocus = '[data-wp-feedback]';
         if (t.need) {
-          state.selectedTools[id] = true;
-          WPSound.play('ok');
-          state.fb = { type: 'ok', title: 'Middel toegevoegd: ' + t.name, body: 'Dit hoort op de werkkar voor opdracht WO-204.' };
+          state.selectedTools[id] = true; lastAnim = 'anim-pop'; WPSound.play('ok');
+          state.fb = { type: 'ok', title: 'Geplaatst op kar: ' + t.short, body: t.name + ' is geschikt voor opdracht WO-204.' };
         } else {
-          state.wrongTools[id] = true;
-          state.errors++;
-          WPSound.play('err');
+          state.wrongTools[id] = true; state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
           state.fb = { type: 'err', title: 'Ongeschikt middel: ' + t.name, body: t.err };
         }
         render();
@@ -1456,6 +1432,7 @@ function mountGame1(rootEl, initialProfile, onComplete) {
       el.addEventListener('click', () => {
         const t = el.getAttribute('data-term');
         state.activeTerm = (state.activeTerm === t) ? null : t;
+        lastAnim = '';
         render();
       });
     });
@@ -1463,76 +1440,68 @@ function mountGame1(rootEl, initialProfile, onComplete) {
     const b2 = rootEl.querySelector('#g1-to-p2');
     if (b2) b2.addEventListener('click', () => {
       const rem = HAZARDS.filter(h => h.risk && !state.resolvedHazards[h.id]).length;
+      nextFocus = '[data-wp-feedback]';
       if (rem > 0) {
-        state.errors++;
-        WPSound.play('err');
-        state.fb = { type: 'err', title: 'Werkplek nog niet veilig!', body: 'Er staan nog ' + rem + ' open veiligheidsrisico’s op de werkplek. <strong>Gevolg:</strong> Je mag nog niet starten. <strong>Herstel:</strong> Klik en meld alle 4 risicopunten.' };
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'err', title: 'Werkplek nog niet veilig!', body: 'Er staan nog ' + rem + ' open risico’s. <strong>Gevolg:</strong> Je mag nog niet starten. <strong>Herstel:</strong> Inspecteer en meld alle 4 echte risicopunten.' };
       } else {
-        state.phase = 2;
-        WPSound.play('ok');
-        state.fb = { type: 'info', title: 'Fase 2: Materiaalkar samenstellen', body: 'Selecteer de 4 juiste materialen/PBM voor opdracht WO-204.' };
+        state.phase = 2; lastAnim = 'anim-pop'; WPSound.play('ok');
+        state.fb = { type: 'info', title: 'Fase 2: Werkplaatskar vullen', body: 'Kies de 4 geschikte materialen en PBM voor opdracht WO-204.' };
       }
       render();
     });
     const b1 = rootEl.querySelector('#g1-back-p1');
-    if (b1) b1.addEventListener('click', () => { state.phase = 1; render(); });
+    if (b1) b1.addEventListener('click', () => { state.phase = 1; lastAnim = ''; render(); });
 
     const b3 = rootEl.querySelector('#g1-to-p3');
     if (b3) b3.addEventListener('click', () => {
       const missing = TOOLS.filter(t => t.need && !state.selectedTools[t.id]).length;
+      nextFocus = '[data-wp-feedback]';
       if (missing > 0) {
-        state.errors++;
-        WPSound.play('err');
-        state.fb = { type: 'err', title: 'Materiaalkar niet compleet', body: 'Je mist nog ' + missing + ' verplichte middelen. <strong>Herstel:</strong> Selecteer alle 4 benodigde middelen.' };
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'err', title: 'Werkplaatskar niet compleet', body: 'Je mist nog ' + missing + ' verplichte middelen. <strong>Herstel:</strong> Kies alle 4 benodigde items.' };
       } else {
-        state.phase = 3;
-        WPSound.play('ok');
-        state.fb = { type: 'info', title: 'Fase 3: Afstemmen met leidinggevende', body: 'Bevestig het overleg met Kees' + (profile === 'P2' ? ' en registreer de VCA-LMRA.' : '.') };
+        state.phase = 3; lastAnim = 'anim-pop'; WPSound.play('ok');
+        state.fb = { type: 'info', title: 'Fase 3: Afstemmen met leidinggevende Kees', body: 'Bevestig het overleg' + (profile === 'P2' ? ' en registreer de VCA-LMRA.' : '.') };
       }
       render();
     });
     const bb2 = rootEl.querySelector('#g1-back-p2');
-    if (bb2) bb2.addEventListener('click', () => { state.phase = 2; render(); });
+    if (bb2) bb2.addEventListener('click', () => { state.phase = 2; lastAnim = ''; render(); });
 
     const rep = rootEl.querySelector('#g1-report-btn');
     if (rep) rep.addEventListener('click', () => {
-      state.reportedToLead = true;
-      WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'Afgestemd met leidinggevende Kees', body: 'Kees bevestigt de juiste groep op VK-04 en geeft akkoord op het veilige werkplan.' };
+      state.reportedToLead = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
+      state.fb = { type: 'ok', title: 'Afgestemd met leidinggevende Kees', body: 'Kees vult groep B3 aan op WO-204 en geeft akkoord op het veilige werkplan.' };
       render();
     });
     const lmra = rootEl.querySelector('#g1-lmra-btn');
     if (lmra) lmra.addEventListener('click', () => {
-      state.lmraDone = true;
-      WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'VCA-LMRA geregistreerd (P2)', body: 'Alle risico’s en maatregelen staan vast in de werkmap volgens de VCA-procedure.' };
+      state.lmraDone = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
+      state.fb = { type: 'ok', title: 'VCA-LMRA geregistreerd (P2)', body: 'Risico’s en maatregelen zijn vastgelegd volgens de VCA-procedure.' };
       render();
     });
 
     const fin = rootEl.querySelector('#g1-finish');
     if (fin) fin.addEventListener('click', () => {
       const open = openSafetyCount();
+      nextFocus = '[data-wp-feedback]';
       if (open > 0) {
-        state.errors++;
-        WPSound.play('err');
-        state.fb = { type: 'err', title: 'Afronden geblokkeerd (' + open + ' open veiligheidsfouten)', body: 'Je kunt deze oefening niet afronden zolang overleg of LMRA nog openstaat. <strong>Herstel:</strong> Rond de verplichte veiligheidsstappen hierboven af.' };
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'err', title: 'Afronden geblokkeerd (' + open + ' open veiligheidsfouten)', body: 'Rond eerst alle verplichte overleg- en LMRA-stappen af voordat je de voorbereiding afsluit.' };
       } else {
-        state.done = true;
+        state.done = true; lastAnim = 'anim-pop';
         const score = Math.max(60, 100 - state.errors * 10);
         WPStore.markDone(1, profile, score);
         WPSound.play('win');
-        state.fb = { type: 'ok', title: 'Oefening 1 voltooid! (' + score + '%)', body: 'Werkplek VK-04 is veilig voorbereid, alle risico’s zijn gemeld en materialen/PBM zijn compleet.' };
+        state.fb = { type: 'ok', title: 'Oefening 1 voltooid! (' + score + '%)', body: 'Werkplek VK-04 is veilig voorbereid, alle risico’s zijn gemeld en de werkplaatskar is compleet.' };
         if (onComplete) onComplete(score);
       }
       render();
     });
   }
 
-  window.WP_RESET_CURRENT = function() {
-    initState();
-    WPSound.play('info');
-    render();
-  };
+  window.WP_RESET_CURRENT = function() { initState(); WPSound.play('info'); render(); };
   render();
 }
 

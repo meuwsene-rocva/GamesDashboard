@@ -14,13 +14,13 @@
   --brand-primary-hover: #C10D1A;
   --brand-logo-red: #ED1A3B;
   --text-main: #36404D;
-  --text-muted: #556272;
+  --text-muted: #526071;
   --bg-page: #F4F5F7;
   --bg-surface: #FFFFFF;
   --border-subtle: #D5DCE4;
-  --border-strong: #9AA6B5;
+  --border-strong: #94A3B8;
 
-  /* Functionele / semantische kleuren (gescheiden van huisstijlrood) */
+  /* Functionele / semantische kleuren (scherp gescheiden van huisstijlrood #E4002B) */
   --sem-ok-text: #14532D;
   --sem-ok-bg: #DCFCE7;
   --sem-ok-border: #16A34A;
@@ -29,9 +29,9 @@
   --sem-warn-bg: #FEF3C7;
   --sem-warn-border: #D97706;
 
-  --sem-err-text: #7F1D1D;
-  --sem-err-bg: #FEE2E2;
-  --sem-err-border: #B91C1C;
+  --sem-err-text: #6B1A26;
+  --sem-err-bg: #FDF2F4;
+  --sem-err-border: #9F1239;
 
   --sem-info-text: #1E3A8A;
   --sem-info-bg: #EFF6FF;
@@ -41,7 +41,7 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --shadow-sm: 0 1px 3px rgba(54, 64, 77, 0.08);
-  --shadow-md: 0 4px 14px rgba(54, 64, 77, 0.10);
+  --shadow-md: 0 6px 18px rgba(54, 64, 77, 0.11);
 }
 
 *, *::before, *::after {
@@ -58,7 +58,6 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Focus zichtbaarheid voor toetsenbordgebruikers */
 :focus-visible {
   outline: 3px solid #1E40AF;
   outline-offset: 2px;
@@ -80,6 +79,110 @@ html, body {
   display: none !important;
 }
 
+/* Inline SVG-iconen */
+.ui-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Doelgerichte animaties */
+@keyframes pulseBeacon {
+  0% { opacity: 0.9; transform: scale(0.95); }
+  50% { opacity: 0.35; transform: scale(1.12); }
+  100% { opacity: 0.9; transform: scale(0.95); }
+}
+
+@keyframes shakeErr {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  90% { transform: translateX(2px); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0.72; transform: translateY(3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sparkBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes shutterClose {
+  0% { transform: scaleY(0.08); opacity: 0.5; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes cartSlide {
+  0% { transform: translate(116px, 300px); }
+  100% { transform: translate(268px, 294px); }
+}
+
+@keyframes pinDrop {
+  0% { opacity: 0.4; transform: translateY(-8px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes goggleSnap {
+  0% { opacity: 0.3; transform: translateY(-6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.anim-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseBeacon 1.9s ease-in-out infinite;
+}
+
+.anim-spark {
+  animation: sparkBlink 1.1s ease-in-out infinite;
+}
+
+.anim-shake {
+  animation: shakeErr 0.34s ease;
+}
+
+.anim-pop {
+  animation: popIn 0.16s ease-out both;
+}
+
+.anim-shutter {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: shutterClose 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-cart-slide {
+  animation: cartSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-pin {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: pinDrop 0.28s ease-out both;
+}
+
+.anim-goggle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: goggleSnap 0.26s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-pulse, .anim-spark, .anim-shake, .anim-pop,
+  .anim-shutter, .anim-cart-slide, .anim-pin, .anim-goggle {
+    animation: none !important;
+  }
+  .progress-fill, .svg-meter-bar, .btn, .choice-btn, .exercise-card {
+    transition: none !important;
+  }
+}
+
 /* Header met echt logo linksboven op wit met ruime vrije ruimte */
 .site-header {
   background: var(--bg-surface);
@@ -90,7 +193,7 @@ html, body {
 }
 
 .header-inner {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   padding: 12px 20px;
   display: flex;
@@ -162,7 +265,7 @@ html, body {
   border-radius: var(--radius-sm);
   border: 1.5px solid transparent;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
@@ -211,6 +314,18 @@ html, body {
   background-color: #EEF2F6;
 }
 
+.btn-toggle-active {
+  background-color: #EFF6FF;
+  color: #1E3A8A;
+  border-color: #2563EB;
+}
+
+.btn-toggle-locked {
+  background-color: var(--sem-ok-bg);
+  color: var(--sem-ok-text);
+  border-color: var(--sem-ok-border);
+}
+
 .btn-sm {
   min-height: 40px;
   padding: 8px 12px;
@@ -219,7 +334,7 @@ html, body {
 
 /* Hoofdcontainer */
 .main-container {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -230,10 +345,6 @@ html, body {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   padding: 20px;
-}
-
-.card + .card {
-  margin-top: 16px;
 }
 
 /* Badges en labels */
@@ -278,6 +389,38 @@ html, body {
   border: 1px solid var(--sem-info-border);
 }
 
+/* Klikbare vaktermen inline (geen hover nodig) */
+.term-btn {
+  display: inline;
+  background: none;
+  border: none;
+  border-bottom: 1.5px dashed #1E40AF;
+  color: #1E3A8A;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  padding: 0 1px;
+  cursor: pointer;
+}
+
+.term-btn:hover {
+  background: #EFF6FF;
+}
+
+.term-popover {
+  background: #EFF6FF;
+  border: 1.5px solid #2563EB;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  color: var(--sem-info-text);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 /* Keuzemenu */
 .menu-intro {
   display: flex;
@@ -305,12 +448,12 @@ html, body {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 12px 16px;
-  min-width: 220px;
+  min-width: 230px;
 }
 
 .exercise-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
   gap: 16px;
 }
 
@@ -323,12 +466,13 @@ html, body {
   flex-direction: column;
   gap: 10px;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .exercise-card:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
 }
 
 .exercise-card-top {
@@ -378,7 +522,7 @@ html, body {
   flex-shrink: 0;
 }
 
-/* HUD-balk binnen een oefening */
+/* HUD-balk binnen een oefening (één vaste plek voor KD-code) */
 .hud-bar {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -396,7 +540,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  flex: 1 1 280px;
+  flex: 1 1 300px;
   min-width: 0;
 }
 
@@ -409,13 +553,13 @@ html, body {
 
 .hud-title {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   font-weight: 700;
 }
 
 .progress-track {
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
   height: 10px;
   background: #E2E8F0;
   border-radius: 999px;
@@ -426,14 +570,14 @@ html, body {
   height: 100%;
   background: #15803D;
   border-radius: 999px;
-  transition: width 0.25s ease;
+  transition: width 0.35s ease;
 }
 
 .hud-stats {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .stat-chip {
@@ -448,10 +592,16 @@ html, body {
   font-weight: 700;
 }
 
-/* Werkruimte: SVG links/boven + interactiepaneel rechts/onder */
+.stat-chip.has-err {
+  background: var(--sem-warn-bg);
+  border-color: var(--sem-warn-border);
+  color: var(--sem-warn-text);
+}
+
+/* Werkruimte */
 .workspace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -493,19 +643,22 @@ html, body {
   height: auto;
 }
 
-/* Klikbare SVG-onderdelen */
 .svg-interactive {
   cursor: pointer;
   transition: opacity 0.15s ease, filter 0.15s ease;
 }
 
 .svg-interactive:hover {
-  filter: brightness(0.96);
+  filter: brightness(0.97);
 }
 
 .svg-interactive:focus-visible {
   outline: 3px solid #1E40AF;
   outline-offset: 2px;
+}
+
+.svg-meter-bar {
+  transition: width 0.35s ease, fill 0.25s ease;
 }
 
 .svg-legend {
@@ -540,6 +693,21 @@ html, body {
   box-shadow: var(--shadow-sm);
 }
 
+/* Compacte bevestigingsstrip van vorige stap bovenaan actiepaneel */
+.step-banner {
+  background: var(--sem-ok-bg);
+  border: 1px solid var(--sem-ok-border);
+  color: var(--sem-ok-text);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .step-header {
   display: flex;
   flex-wrap: wrap;
@@ -555,13 +723,17 @@ html, body {
   font-weight: 700;
 }
 
+.step-title:focus {
+  outline: none;
+}
+
 .scenario-box {
   background: #F8FAFC;
   border-left: 4px solid #36404D;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   padding: 12px 14px;
   margin-bottom: 14px;
-  font-size: 0.94rem;
+  font-size: 0.93rem;
 }
 
 .scenario-box p {
@@ -590,7 +762,7 @@ html, body {
   padding: 12px 14px;
   min-height: 48px;
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   cursor: pointer;
   display: flex;
   align-items: flex-start;
@@ -645,7 +817,108 @@ html, body {
 }
 
 .choice-btn.is-wrong .choice-icon {
-  background: #B91C1C;
+  background: #9F1239;
+  color: #FFFFFF;
+}
+
+/* Compacte keuzegroep voor kaartkeuzes (i.p.v. saaie select-dropdowns) */
+.card-group {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #FAFBFD;
+}
+
+.card-group-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--text-main);
+}
+
+.mini-choice-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.mini-choice-btn {
+  width: 100%;
+  text-align: left;
+  background: #FFFFFF;
+  color: var(--text-main);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  min-height: 44px;
+  font-family: inherit;
+  font-size: 0.89rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-choice-btn:hover:not(:disabled) {
+  border-color: var(--text-main);
+}
+
+.mini-choice-btn.is-selected {
+  background: #EFF6FF;
+  border-color: #2563EB;
+  font-weight: 600;
+}
+
+.mini-choice-btn.is-wrong {
+  background: var(--sem-err-bg);
+  border-color: var(--sem-err-border);
+  color: var(--sem-err-text);
+}
+
+/* Feit/Oordeel sorteerrijen in Oefening 4 */
+.sort-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sort-card.is-wrong {
+  border-color: var(--sem-err-border);
+  background: var(--sem-err-bg);
+}
+
+.sort-card.is-ok {
+  border-color: var(--sem-ok-border);
+  background: var(--sem-ok-bg);
+}
+
+.sort-toggle-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sort-pill {
+  flex: 1;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sort-pill.is-picked {
+  background: #1E3A8A;
+  border-color: #1E3A8A;
   color: #FFFFFF;
 }
 
@@ -659,7 +932,7 @@ html, body {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 0.93rem;
+  font-size: 0.92rem;
 }
 
 .feedback-box.ok {
@@ -708,14 +981,14 @@ html, body {
   color: var(--sem-info-text);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   margin-top: 12px;
   display: flex;
   align-items: flex-start;
   gap: 8px;
 }
 
-/* Volgorde-oefening (Oefening 2) */
+/* Volgorde-oefening */
 .order-item {
   display: flex;
   align-items: center;
@@ -739,12 +1012,12 @@ html, body {
   padding: 6px 10px;
 }
 
-/* Hotspot-knoppenlijst (toetsenbord + tablet-alternatief naast SVG) */
+/* Hotspot-knoppenlijst */
 .hotspot-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .hotspot-chip {
@@ -755,7 +1028,7 @@ html, body {
   background: #FFFFFF;
   color: var(--text-main);
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   display: flex;
@@ -792,13 +1065,13 @@ html, body {
   border: 1.5px solid #94A3B8;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .svs-topbar {
   background: #1E293B;
   color: #FFFFFF;
-  padding: 8px 12px;
+  padding: 9px 12px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -811,23 +1084,23 @@ html, body {
 .svs-body {
   padding: 12px;
   background: #F8FAFC;
+  display: grid;
+  gap: 10px;
 }
 
-.svs-row {
+.svs-privacy-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border-subtle);
+  gap: 10px;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
 }
 
-.svs-row:last-child {
-  border-bottom: none;
-}
-
-.svs-select, .text-input {
+.text-input {
   min-height: 44px;
   padding: 8px 12px;
   border: 1.5px solid var(--border-strong);
@@ -836,14 +1109,10 @@ html, body {
   font-size: 0.94rem;
   color: var(--text-main);
   background: #FFFFFF;
-}
-
-.text-input {
   width: 100%;
   max-width: 380px;
 }
 
-/* Formuliervelden & actierij */
 .action-row {
   display: flex;
   flex-wrap: wrap;
@@ -852,7 +1121,7 @@ html, body {
   margin-top: 14px;
 }
 
-/* Vaktaal drawer / modal (geen hover nodig) */
+/* Vaktaal modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -862,10 +1131,6 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 16px;
-}
-
-.modal-backdrop[hidden] {
-  display: none;
 }
 
 .modal-dialog {
@@ -921,7 +1186,6 @@ html, body {
   border-radius: var(--radius-md);
   padding: 28px;
   margin-top: 16px;
-  position: relative;
 }
 
 .certificate-header {
@@ -991,7 +1255,7 @@ html, body {
 
 /* Voettekst */
 .site-footer {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 12px auto 28px;
   padding: 0 20px;
   color: var(--text-muted);
@@ -1020,7 +1284,6 @@ body.is-embedded .main-container {
   padding: 12px 14px;
 }
 
-/* Responsive: tablet & smal scherm */
 @media (max-width: 920px) {
   .workspace-grid {
     grid-template-columns: 1fr;
@@ -1042,7 +1305,7 @@ body.is-embedded .main-container {
   }
 }
 
-/* Afdrukken / Opslaan als PDF (vooral oefencertificaat) */
+/* Afdrukken / Opslaan als PDF */
 @media print {
   * {
     -webkit-print-color-adjust: exact !important;
@@ -1109,8 +1372,8 @@ body.is-embedded .main-container {
       </div>
       <div class="header-actions">
         
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-glossary">📖 Vaktaal</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-sound" aria-pressed="true">🔊 Geluid: Aan</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-glossary"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Vaktaal</span></button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-sound" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Geluid: Aan</span></button>
       </div>
     </div>
   </header>
@@ -1138,48 +1401,74 @@ body.is-embedded .main-container {
 
   const GLOSSARY = [
     {
+      key: 'curriculum',
       term: 'Onderwijsteam & curriculum',
       def: 'Het team van docenten en instructeurs dat samen het vastgestelde onderwijsprogramma verzorgt. De docent is eindverantwoordelijk voor het gehele onderwijsleerproces (KD p. 7).'
     },
     {
+      key: 'differentiatie',
       term: 'Differentiatie',
       def: 'Aansluiten bij verschillen tussen studenten, zoals tempo, leerbehoefte en taalniveau (bijvoorbeeld met een visuele stappenkaart of verdiepingsopdracht).'
     },
     {
+      key: 'basisbehoeften',
       term: 'Pedagogische basisbehoeften',
       def: 'Relatie (je gezien voelen), competentie (vertrouwen dat je het kunt) en autonomie (ruimte voor eigen initiatief). Cruciaal voor een veilig leerklimaat (KD p. 9).'
     },
     {
+      key: 'deescaleren',
       term: 'De-escaleren',
       def: 'Rustig en stellig begrenzen zonder de spanning verder op te laten lopen, zodat fysieke en sociale veiligheid worden hersteld.'
     },
     {
+      key: 'observeren',
       term: 'Objectief observeren',
       def: 'Alleen vastleggen wat je feitelijk ziet of hoort (gedrag), zonder waardeoordelen of aannames zoals "slordig" of "ongemotiveerd" (KD p. 7, 10).'
     },
     {
+      key: 'afnamecondities',
       term: 'Afnamecondities',
       def: 'De voorgeschreven omstandigheden tijdens een praktijkbeoordeling of examen (tijd, hulpmiddelen, werkplek) die voor iedere student gelijk moeten zijn (KD p. 10).'
     },
     {
+      key: 'svs',
       term: 'Studentenvolgsysteem (SVS)',
       def: 'Digitaal systeem waarin voortgang en leerresultaten worden vastgelegd. Bevat vertrouwelijke gegevens: altijd scherm afschermen bij weglopen (KD p. 6, 10).'
     },
     {
+      key: 'slb',
       term: 'SLB’er / mentor',
       def: 'Studieloopbaanbegeleider die de student begeleidt bij leer- en persoonlijke vraagstukken. De instructeur draagt zorgsignalen tijdig over (KD p. 7–10).'
     },
     {
+      key: 'deskundigheid',
       term: 'Deskundigheidsbevordering',
       def: 'Planmatig werken aan je eigen vakbekwaamheid via reflectie, teamfeedback, vakliteratuur, bijscholing en kennisdeling met collega’s (B1-K2-W1, p. 12).'
     },
     {
+      key: 'kwaliteitszorg',
       term: 'Kwaliteitszorg',
       def: 'Volgen van protocollen en actief melden van knelpunten en verbetervoorstellen om de kwaliteit van het onderwijs te bewaken en verbeteren (B1-K2-W2, p. 13).'
     }
   ];
 
-  // Subtiele Web Audio API geluidseffecten (uitschakelbaar)
+  // Uniforme inline SVG-iconen (geen wisselende systeem-emoji's)
+  const ICONS = {
+    book: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    soundOn: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>',
+    soundOff: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+    reset: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+    clock: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    lock: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    unlock: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>',
+    print: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+    info: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+    check: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+    warn: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    stop: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+    back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+  };
+
   const Sound = {
     enabled: true,
     ctx: null,
@@ -1230,9 +1519,7 @@ body.is-embedded .main-container {
           osc.start(now);
           osc.stop(now + 0.44);
         }
-      } catch (e) {
-        // Negeer audiofouten op gesloten/headless omgevingen
-      }
+      } catch (e) {}
     }
   };
 
@@ -1240,11 +1527,7 @@ body.is-embedded .main-container {
     const params = new URLSearchParams(window.location.search);
     const paramEmbed = params.get('embed') === 'true';
     let inIframe = false;
-    try {
-      inIframe = window.self !== window.top;
-    } catch (e) {
-      inIframe = true;
-    }
+    try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
     if (paramEmbed || inIframe) {
       document.body.classList.add('is-embedded');
       return true;
@@ -1261,13 +1544,57 @@ body.is-embedded .main-container {
       .replace(/'/g, '&#39;');
   }
 
+  function icon(name) {
+    return ICONS[name] || '';
+  }
+
+  function termBtn(key, label) {
+    return '<button type="button" class="term-btn" data-term="' + esc(key) + '">' + esc(label) + '</button>';
+  }
+
+  function renderTermPopover(termKey) {
+    if (!termKey) return '';
+    const item = GLOSSARY.find(function (g) { return g.key === termKey; });
+    if (!item) return '';
+    return (
+      '<div class="term-popover anim-pop" role="status" aria-live="polite">' +
+        '<div><strong>Vakterm · ' + esc(item.term) + ':</strong> ' + esc(item.def) + '</div>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-close-term aria-label="Vakterm sluiten" style="min-height:32px;padding:4px 8px;">✕</button>' +
+      '</div>'
+    );
+  }
+
+  function bindTermHandlers(root, onChange) {
+    root.querySelectorAll('[data-term]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        onChange(btn.getAttribute('data-term'));
+      });
+    });
+    const close = root.querySelector('[data-close-term]');
+    if (close) {
+      close.addEventListener('click', function () {
+        onChange(null);
+      });
+    }
+  }
+
+  function renderStepBanner(text) {
+    if (!text) return '';
+    return (
+      '<div class="step-banner anim-pop" role="status" aria-live="polite">' +
+        '<span style="display:inline-flex;align-items:center;gap:8px;">' + icon('check') + '<span>' + esc(text) + '</span></span>' +
+      '</div>'
+    );
+  }
+
   function renderFeedback(type, title, body, recovery) {
     if (!title && !body) return '';
-    const symbols = { ok: '✓', warn: '⚠', err: '⛔', info: 'ℹ' };
+    const symMap = { ok: icon('check'), warn: icon('warn'), err: icon('stop'), info: icon('info') };
     const roleAttr = type === 'err' || type === 'warn' ? 'alert' : 'status';
+    const animClass = type === 'err' ? ' anim-shake' : ' anim-pop';
     return (
-      '<div class="feedback-box ' + type + '" role="' + roleAttr + '" aria-live="polite">' +
-        '<span class="feedback-symbol" aria-hidden="true">' + (symbols[type] || 'ℹ') + '</span>' +
+      '<div class="feedback-box ' + type + animClass + '" role="' + roleAttr + '" aria-live="polite" tabindex="-1">' +
+        '<span class="feedback-symbol">' + (symMap[type] || icon('info')) + '</span>' +
         '<div class="feedback-content">' +
           '<p><strong>' + esc(title) + '</strong></p>' +
           (body ? '<p>' + esc(body) + '</p>' : '') +
@@ -1280,7 +1607,7 @@ body.is-embedded .main-container {
   function renderDocentNote(text) {
     return (
       '<div class="docent-note">' +
-        '<span aria-hidden="true">ℹ</span>' +
+        icon('info') +
         '<div><strong>Docentcontrole (lokale procedure):</strong> ' + esc(text) + '</div>' +
       '</div>'
     );
@@ -1293,18 +1620,118 @@ body.is-embedded .main-container {
     return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
   }
 
-  // Basis-SVGs voor het praktijklokaal 1.14
-  function renderClassroomBaseDefs() {
+  // Geïllustreerde basis voor Praktijklokaal 1.14 (tegelvloer, muren, ramen, deur-markering)
+  function renderClassroomBaseDefs(titleText) {
+    const heading = titleText || 'Praktijklokaal 1.14 · MBO College Hilversum (fictieve simulatie)';
     return (
       '<defs>' +
-        '<pattern id="gridFloor" width="24" height="24" patternUnits="userSpaceOnUse">' +
-          '<path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="1"/>' +
+        '<pattern id="tileFloor" width="28" height="28" patternUnits="userSpaceOnUse">' +
+          '<rect width="28" height="28" fill="#F8FAFC"/>' +
+          '<path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E2E8F0" stroke-width="1"/>' +
         '</pattern>' +
+        '<linearGradient id="woodBench" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#F6E6CE"/>' +
+          '<stop offset="100%" stop-color="#E7CCA5"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#E2E8F0"/>' +
+          '<stop offset="100%" stop-color="#CBD5E1"/>' +
+        '</linearGradient>' +
+        '<filter id="softShadow" x="-8%" y="-8%" width="116%" height="120%">' +
+          '<feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#334155" flood-opacity="0.14"/>' +
+        '</filter>' +
       '</defs>' +
-      '<rect x="0" y="0" width="600" height="380" fill="#F8FAFC"/>' +
-      '<rect x="16" y="16" width="568" height="348" rx="10" fill="url(#gridFloor)" stroke="#64748B" stroke-width="3"/>' +
-      '<text x="30" y="38" font-size="13" font-weight="700" fill="#36404D">Praktijklokaal 1.14 · MBO College Hilversum (fictieve simulatie)</text>'
+      '<rect x="0" y="0" width="600" height="390" fill="#EDF2F7"/>' +
+      // Buitenmuur & tegelvloer
+      '<rect x="14" y="14" width="572" height="362" rx="12" fill="url(#tileFloor)" stroke="#475569" stroke-width="4"/>' +
+      // Bovenste muurstrip met ramen links/rechts
+      '<rect x="16" y="16" width="568" height="28" rx="8" fill="#36404D"/>' +
+      '<text x="30" y="34" font-size="11.5" font-weight="700" fill="#FFFFFF">' + esc(heading) + '</text>' +
+      // Ramen op rechterwand (decoratief lokaaldetail)
+      '<rect x="582" y="88" width="6" height="62" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>' +
+      '<rect x="582" y="170" width="6" height="62" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>'
     );
+  }
+
+  // Herbruikbare avatar SVG met kapsel, rolaccent (docent/SLB/student), stemming en veiligheidsbril
+  function svgAvatar(cx, cy, shirtColor, skinColor, mood, hasGoggles, opts) {
+    const o = opts || {};
+    const hairColor = o.hair || '#334155';
+    const hairStyle = o.hairStyle || 'short'; // short | long | bun | side
+    const roleTag = o.role || ''; // 'staff' voegt kraag + lanyard toe
+    const goggleAnim = o.goggleAnim ? ' anim-goggle' : '';
+
+    let hairBack = '';
+    let hairTop = '';
+    if (hairStyle === 'long') {
+      hairBack = '<path d="M ' + (cx - 12) + ' ' + (cy - 2) + ' C ' + (cx - 14) + ' ' + (cy + 14) + ', ' + (cx - 8) + ' ' + (cy + 16) + ', ' + (cx - 6) + ' ' + (cy + 13) + ' L ' + (cx + 6) + ' ' + (cy + 13) + ' C ' + (cx + 8) + ' ' + (cy + 16) + ', ' + (cx + 14) + ' ' + (cy + 14) + ', ' + (cx + 12) + ' ' + (cy - 2) + ' Z" fill="' + hairColor + '"/>';
+      hairTop = '<path d="M ' + (cx - 11.5) + ' ' + (cy - 2) + ' A 11.5 11.5 0 0 1 ' + (cx + 11.5) + ' ' + (cy - 2) + ' Q ' + cx + ' ' + (cy - 7) + ' ' + (cx - 11.5) + ' ' + (cy - 2) + ' Z" fill="' + hairColor + '"/>';
+    } else if (hairStyle === 'bun') {
+      hairBack = '<circle cx="' + cx + '" cy="' + (cy - 13) + '" r="5" fill="' + hairColor + '"/>';
+      hairTop = '<path d="M ' + (cx - 11) + ' ' + (cy - 3) + ' A 11 11 0 0 1 ' + (cx + 11) + ' ' + (cy - 3) + ' Q ' + cx + ' ' + (cy - 8) + ' ' + (cx - 11) + ' ' + (cy - 3) + ' Z" fill="' + hairColor + '"/>';
+    } else if (hairStyle === 'side') {
+      hairTop = '<path d="M ' + (cx - 11) + ' ' + (cy - 2) + ' A 11.5 11.5 0 0 1 ' + (cx + 11) + ' ' + (cy - 4) + ' Q ' + (cx + 2) + ' ' + (cy - 9) + ' ' + (cx - 11) + ' ' + (cy - 2) + ' Z" fill="' + hairColor + '"/>';
+    } else {
+      hairTop = '<path d="M ' + (cx - 11) + ' ' + (cy - 3) + ' A 11 11 0 0 1 ' + (cx + 11) + ' ' + (cy - 3) + ' Q ' + cx + ' ' + (cy - 9) + ' ' + (cx - 11) + ' ' + (cy - 3) + ' Z" fill="' + hairColor + '"/>';
+    }
+
+    const staffDetail = roleTag === 'staff'
+      ? '<polygon points="' + (cx - 5) + ',' + (cy + 14) + ' ' + cx + ',' + (cy + 20) + ' ' + (cx + 5) + ',' + (cy + 14) + '" fill="#FFFFFF" stroke="#36404D" stroke-width="0.9"/>' +
+        '<rect x="' + (cx + 4) + '" y="' + (cy + 19) + '" width="7" height="5" rx="1" fill="#F8FAFC" stroke="#36404D" stroke-width="0.8"/>'
+      : '';
+
+    const mouth = mood === 'happy'
+      ? '<path d="M ' + (cx - 4) + ' ' + (cy + 3) + ' Q ' + cx + ' ' + (cy + 7) + ' ' + (cx + 4) + ' ' + (cy + 3) + '" fill="none" stroke="#36404D" stroke-width="1.6" stroke-linecap="round"/>'
+      : mood === 'sad'
+        ? '<path d="M ' + (cx - 4) + ' ' + (cy + 6) + ' Q ' + cx + ' ' + (cy + 2) + ' ' + (cx + 4) + ' ' + (cy + 6) + '" fill="none" stroke="#36404D" stroke-width="1.6" stroke-linecap="round"/>'
+        : '<line x1="' + (cx - 3.5) + '" y1="' + (cy + 4) + '" x2="' + (cx + 3.5) + '" y2="' + (cy + 4) + '" stroke="#36404D" stroke-width="1.6" stroke-linecap="round"/>';
+    const goggles = hasGoggles
+      ? '<g class="' + goggleAnim.trim() + '"><rect x="' + (cx - 9) + '" y="' + (cy - 5) + '" width="18" height="6" rx="2.5" fill="#DBEAFE" fill-opacity="0.88" stroke="#1D4ED8" stroke-width="1.4"/><line x1="' + cx + '" y1="' + (cy - 5) + '" x2="' + cx + '" y2="' + (cy + 1) + '" stroke="#1D4ED8" stroke-width="1"/></g>'
+      : '';
+
+    return (
+      '<g>' +
+        hairBack +
+        '<path d="M ' + (cx - 15) + ' ' + (cy + 28) + ' C ' + (cx - 15) + ' ' + (cy + 15) + ', ' + (cx + 15) + ' ' + (cy + 15) + ', ' + (cx + 15) + ' ' + (cy + 28) + ' Z" fill="' + shirtColor + '" stroke="#36404D" stroke-width="1.4"/>' +
+        staffDetail +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="' + skinColor + '" stroke="#36404D" stroke-width="1.4"/>' +
+        hairTop +
+        '<circle cx="' + (cx - 3.5) + '" cy="' + (cy - 1) + '" r="1.4" fill="#36404D"/>' +
+        '<circle cx="' + (cx + 3.5) + '" cy="' + (cy - 1) + '" r="1.4" fill="#36404D"/>' +
+        mouth +
+        goggles +
+      '</g>'
+    );
+  }
+
+  // Vloeiende balk- en SVG-meteranimatie ondanks volledige template-render
+  const prevBarStore = {};
+  function animateBars(root, prefix) {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.querySelectorAll('[data-anim-bar]').forEach(function (el) {
+      const key = prefix + ':' + el.getAttribute('data-anim-bar');
+      const target = el.getAttribute('data-target-w');
+      const prev = prevBarStore[key];
+      prevBarStore[key] = target;
+      if (reduce || prev === undefined || prev === target) return;
+      const isSvg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+      if (isSvg) {
+        el.setAttribute('width', prev);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            el.setAttribute('width', target);
+          });
+        });
+      } else {
+        el.style.transition = 'none';
+        el.style.width = prev;
+        void el.offsetWidth;
+        el.style.transition = '';
+        requestAnimationFrame(function () {
+          el.style.width = target;
+        });
+      }
+    });
   }
 
   function setupGlossaryModal() {
@@ -1342,7 +1769,7 @@ body.is-embedded .main-container {
     if (!btn) return;
     function updateLabel() {
       btn.setAttribute('aria-pressed', String(Sound.enabled));
-      btn.innerHTML = Sound.enabled ? '🔊 Geluid: Aan' : '🔇 Geluid: Uit';
+      btn.innerHTML = (Sound.enabled ? icon('soundOn') : icon('soundOff')) + '<span>Geluid: ' + (Sound.enabled ? 'Aan' : 'Uit') + '</span>';
     }
     updateLabel();
     btn.addEventListener('click', function () {
@@ -1352,7 +1779,6 @@ body.is-embedded .main-container {
     });
   }
 
-  // Hulpfunctie voor toetsenbord-activatie op klikbare SVG-groepen
   function bindSvgKeyHandlers(container) {
     container.querySelectorAll('.svg-interactive').forEach(function (el) {
       el.addEventListener('keydown', function (e) {
@@ -1364,18 +1790,33 @@ body.is-embedded .main-container {
     });
   }
 
-  // Gedeelde app-namespace
+  // Bewust focusbeheer na stapovergang of foutmelding (toegankelijkheid)
+  function focusAfterRender(root, selector) {
+    const el = root.querySelector(selector);
+    if (el) {
+      try { el.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
   window.KDGame = {
     Sound: Sound,
     detectEmbed: detectEmbed,
     esc: esc,
+    icon: icon,
+    termBtn: termBtn,
+    renderTermPopover: renderTermPopover,
+    bindTermHandlers: bindTermHandlers,
+    renderStepBanner: renderStepBanner,
     renderFeedback: renderFeedback,
     renderDocentNote: renderDocentNote,
     formatTime: formatTime,
     renderClassroomBaseDefs: renderClassroomBaseDefs,
+    svgAvatar: svgAvatar,
+    animateBars: animateBars,
     setupGlossaryModal: setupGlossaryModal,
     setupSoundToggle: setupSoundToggle,
     bindSvgKeyHandlers: bindSvgKeyHandlers,
+    focusAfterRender: focusAfterRender,
     ordered: function (arr, shift) {
       if (!arr || arr.length <= 1) return arr || [];
       const n = arr.length;
@@ -1404,7 +1845,7 @@ body.is-embedded .main-container {
     {
       phase: 'Fase 1 · Afstemmen & voorbereiden',
       kd: 'B1-K1-W1 (p. 7–8)',
-      zone: 'overleg',
+      scene: 'prep_team',
       prompt: 'Vóór de praktijkles hoor je van SLB’er Nadia dat Yasmin taalondersteuning nodig heeft en dat Daan extra uitdaging aankan. Wat doe je eerst?',
       options: [
         { id: 'ok', text: 'Stem leerdoel, taakverdeling en differentiatie vertrouwelijk af met docent Sander Bakker en SLB’er Nadia binnen het teamcurriculum.' },
@@ -1415,18 +1856,18 @@ body.is-embedded .main-container {
     {
       phase: 'Fase 1 · Afstemmen & voorbereiden',
       kd: 'B1-K1-W2/W3 (p. 8–9)',
-      zone: 'lokaal',
-      prompt: 'Tijdens de lokaalcheck zie je een beschadigde stekkerdoos bij Werkstation B én een materiaalkar vóór de nooduitgang. De les begint over 5 minuten.',
+      scene: 'prep_room',
+      prompt: 'Tijdens de lokaalcheck zie je een beschadigde stekkerdoos bij Werkbank B én een rolkar vóór de nooduitgang. De les begint over 5 minuten.',
       options: [
-        { id: 'ok', text: 'Verplaats direct de materiaalkar van de vluchtroute, schakel Station B uit met defectlabel, meld bij conciërge/facilitair en gebruik de reserveplek.' },
+        { id: 'ok', text: 'Verplaats direct de rolkar van de vluchtroute, schakel Werkbank B uit met defectlabel, meld bij conciërge/facilitair en gebruik de reserveplek.' },
         { id: 'err1', text: 'Plak de stekkerdoos af met tape en laat de kar staan zodat je precies op tijd kunt starten.', kind: 'Veiligheidsfout', consequence: 'Direct gevaar bij elektrocutie of calamiteit (ARBO / B1-K1-W3).', recovery: 'Herstel eerst beide fysieke veiligheidsgebreken voordat studenten het lokaal gebruiken.' },
-        { id: 'err2', text: 'Zeg tegen studenten dat ze er gewoon voorzichtig omheen moeten lopen.', kind: 'Veiligheidsfout', consequence: 'Een onveilige werkplek mag nooit worden vrijgegeven.', recovery: 'Maak de vluchtroute vrij en stel het defecte station buiten gebruik.' }
+        { id: 'err2', text: 'Zeg tegen studenten dat ze er gewoon voorzichtig omheen moeten lopen.', kind: 'Veiligheidsfout', consequence: 'Een onveilige werkplek mag nooit worden vrijgegeven.', recovery: 'Maak de vluchtroute vrij en stel de defecte werkbank buiten gebruik.' }
       ]
     },
     {
       phase: 'Fase 2 · Uitvoeren & instrueren',
       kd: 'B1-K1-W4 (p. 9)',
-      zone: 'stations',
+      scene: 'teach_yasmin',
       prompt: 'Tijdens het zelfstandig werken loopt Yasmin vast op twee vaktermen op de werkkaart. Hoe begeleid je haar?',
       options: [
         { id: 'ok', text: 'Leg de vaktermen kort in helder Nederlands uit, koppel ze aan een voorbeeld uit de beroepspraktijk en pak de visuele stappenkaart erbij.' },
@@ -1437,7 +1878,7 @@ body.is-embedded .main-container {
     {
       phase: 'Fase 2 · Uitvoeren & instrueren',
       kd: 'B1-K1-W4 (p. 9)',
-      zone: 'stations',
+      scene: 'teach_daan',
       prompt: 'Daan werkt razendsnel, maar slaat de verplichte tussenstap voor veiligheidscontrole over. Wat is jouw beste reactie?',
       options: [
         { id: 'ok', text: 'Stel een stimulerende controlevraag over het praktijkrisico, laat Daan de check herstellen en geef daarna een verdiepingsopdracht.' },
@@ -1448,7 +1889,7 @@ body.is-embedded .main-container {
     {
       phase: 'Fase 3 · Groepsveiligheid',
       kd: 'B1-K1-W5 (p. 9–10)',
-      zone: 'veiligheid',
+      scene: 'safe_group',
       prompt: 'Bram werkt zonder veiligheidsbril en klasgenoten lachen Samira uit wanneer zij een fout maakt. Hoe grijp je in?',
       options: [
         { id: 'ok', text: 'Zet Brams handeling rustig en stellig stil tot de bril op is, begrens het uitlachen direct ("fouten maken hoort bij leren") en geef Samira ruimte om het opnieuw te proberen.' },
@@ -1459,7 +1900,7 @@ body.is-embedded .main-container {
     {
       phase: 'Fase 3 · Groepsveiligheid',
       kd: 'B1-K1-W5 (p. 9–10)',
-      zone: 'veiligheid',
+      scene: 'safe_noah',
       prompt: 'Noah zondert zich af en vertelt zachtjes dat hij door problemen thuis nauwelijks slaapt. Wat doe je?',
       options: [
         { id: 'ok', text: 'Luister kort en empathisch buiten gehoorsafstand van de groep, bied rustige werkruimte en bespreek transparant dat je dit signaal deelt met SLB’er Nadia en docent Sander.' },
@@ -1470,7 +1911,7 @@ body.is-embedded .main-container {
     {
       phase: 'Fase 4 · Observeren & beoordelen',
       kd: 'B1-K1-W6 (p. 7, 10)',
-      zone: 'svs',
+      scene: 'obs_bench',
       prompt: 'Tijdens een praktijkbeoordeling noteer je een observatie over Noah bij criterium 2. Welke notitie is vakinhoudelijk juist?',
       options: [
         { id: 'ok', text: '"Voerde stap 1 en 2 zelfstandig uit volgens de werkkaart; herstelde de eindcontrole bij stap 3 na één gerichte vraag."' },
@@ -1481,7 +1922,7 @@ body.is-embedded .main-container {
     {
       phase: 'Fase 4 · Observeren & beoordelen',
       kd: 'B1-K1-W6 (p. 7, 10)',
-      zone: 'svs',
+      scene: 'obs_svs',
       prompt: 'Je hebt de observaties ingevuld in het fictieve SVS-Hilversum en loopt weg om met Samira te praten, die vraagt of ze officieel geslaagd is.',
       options: [
         { id: 'ok', text: 'Scherm eerst het SVS-scherm af en leg Samira uit dat je jouw bevindingen secuur overdraagt aan docent Sander, die het formele eindoordeel vaststelt.' },
@@ -1492,7 +1933,7 @@ body.is-embedded .main-container {
     {
       phase: 'Fase 5 · Evalueren & eigen leeractie',
       kd: 'B1-K1-W7 & B1-K2-W2 (p. 10–11, 13)',
-      zone: 'evaluatie',
+      scene: 'eval_board',
       prompt: 'Bij de nabespreking zegt docent Sander dat je demo 4 minuten te lang duurde en jullie merken opnieuw dat er te weinig veiligheidsbrillen in lokaal 1.14 zijn.',
       options: [
         { id: 'ok', text: 'Reflecteer open op je tijdsbewaking, vraag Sander om een tip voor korter instrueren én meld het structurele PBM-tekort bij facilitair/team met een verbetervoorstel.' },
@@ -1503,7 +1944,7 @@ body.is-embedded .main-container {
     {
       phase: 'Fase 5 · Evalueren & eigen leeractie',
       kd: 'B1-K2-W1 (p. 12–13)',
-      zone: 'evaluatie',
+      scene: 'eval_learn',
       prompt: 'Tot slot koppel je jouw reflectie aan een eigen leeractie voor deskundigheidsbevordering (B1-K2-W1). Wat leg je vast?',
       options: [
         { id: 'ok', text: 'Planmatig doel: vakartikel/workshop over taalbewust en kort instrueren volgen, toepassen in les 3, feedback ophalen en inzichten delen in het teamoverleg.' },
@@ -1513,14 +1954,17 @@ body.is-embedded .main-container {
     }
   ];
 
-  function mount(root, onComplete) {
+  function mount(root, onComplete, onOpenExercise) {
     G.clearTimer();
     const state = {
       idx: 0,
       errors: 0,
-      firstTryOk: [], // boolean per vraag (lengte 10)
+      firstTryOk: [],
       currentHadError: false,
+      lastWrongOpt: '',
+      banner: '',
       feedback: null,
+      activeTerm: null,
       finished: false,
       timerOn: false,
       timeLeft: 360,
@@ -1538,10 +1982,7 @@ body.is-embedded .main-container {
       G.clearTimer();
       if (state.timerOn && !state.finished) {
         G.activeTimerId = setInterval(function () {
-          if (state.finished) {
-            G.clearTimer();
-            return;
-          }
+          if (state.finished) { G.clearTimer(); return; }
           if (state.timeLeft > 0) {
             state.timeLeft -= 1;
             updateTimerUi();
@@ -1553,7 +1994,7 @@ body.is-embedded .main-container {
               body: 'Je kunt de praktijkopdracht gewoon afronden zonder blokkade, of via Opnieuw nog eens met timer oefenen.',
               recovery: ''
             };
-            render();
+            render('.feedback-box');
           }
         }, 1000);
       }
@@ -1566,7 +2007,6 @@ body.is-embedded .main-container {
     }
 
     function phaseStatus(phaseIndex) {
-      // 0..4, elke fase heeft 2 vragen: 2*i en 2*i+1
       const a = state.firstTryOk[phaseIndex * 2];
       const b = state.firstTryOk[phaseIndex * 2 + 1];
       if (a === undefined && b === undefined) return 'pending';
@@ -1575,39 +2015,164 @@ body.is-embedded .main-container {
       return 'recovered';
     }
 
+    // Geïllustreerde live scène die per fase meeverandert in het praktijklokaal
+    function renderPhaseScene(sceneId) {
+      if (sceneId === 'prep_team' || sceneId === 'prep_room') {
+        return (
+          '<g filter="url(#softShadow)">' +
+            '<rect x="34" y="138" width="250" height="196" rx="10" fill="url(#woodBench)" stroke="#B48A5A" stroke-width="2"/>' +
+            '<text x="159" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Werkbank B · Lokaalcheck</text>' +
+            '<rect x="64" y="178" width="70" height="22" rx="4" fill="#334155"/>' +
+            '<circle cx="78" cy="189" r="3" fill="#F8FAFC"/><circle cx="96" cy="189" r="3" fill="#F8FAFC"/><circle cx="114" cy="189" r="3" fill="#F8FAFC"/>' +
+            '<path d="M 134 189 C 160 176, 168 212, 198 198" fill="none" stroke="#1E293B" stroke-width="3.2"/>' +
+            '<path d="M 164 190 L 173 179 L 170 194 L 180 186" fill="none" stroke="#D97706" stroke-width="2.2" class="anim-spark"/>' +
+            '<rect x="54" y="236" width="210" height="76" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>' +
+            '<rect x="66" y="248" width="58" height="20" rx="3" fill="#15803D"/><text x="95" y="262" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">EXIT →</text>' +
+            '<rect x="136" y="248" width="62" height="34" rx="5" fill="#F59E0B" stroke="#78350F" stroke-width="1.6"/><text x="167" y="269" text-anchor="middle" font-size="9" font-weight="700" fill="#78350F">Rolkar</text>' +
+            '<text x="159" y="302" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350F">⚠ Vluchtroute geblokkeerd</text>' +
+          '</g>' +
+          '<g filter="url(#softShadow)">' +
+            '<rect x="314" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>' +
+            G.svgAvatar(372, 190, '#36404D', '#F2C6A0', 'neutral', false, { hairStyle: 'side', hair: '#475569', role: 'staff' }) +
+            G.svgAvatar(446, 190, '#2563EB', '#DFA884', 'happy', false, { hairStyle: 'bun', hair: '#1E293B', role: 'staff' }) +
+            '<text x="440" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Docent Sander &amp; SLB’er Nadia</text>' +
+            '<text x="440" y="268" text-anchor="middle" font-size="10" fill="#526071">Teamcurriculum + leerbehoeften</text>' +
+            '<text x="440" y="286" text-anchor="middle" font-size="10" fill="#526071">Yasmin (taalsteun) · Daan (verdieping)</text>' +
+            '<rect x="354" y="300" width="172" height="22" rx="11" fill="#EFF6FF"/><text x="440" y="315" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Vertrouwelijke afstemming</text>' +
+          '</g>'
+        );
+      }
+
+      if (sceneId === 'teach_yasmin' || sceneId === 'teach_daan') {
+        return (
+          '<g filter="url(#softShadow)">' +
+            '<rect x="34" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="' + (sceneId === 'teach_yasmin' ? '#2563EB' : '#94A3B8') + '" stroke-width="2.5"/>' +
+            '<rect x="48" y="220" width="224" height="24" rx="5" fill="url(#woodBench)" stroke="#B48A5A"/>' +
+            G.svgAvatar(100, 194, '#60A5FA', '#E9B993', sceneId === 'teach_yasmin' ? 'sad' : 'happy', true, { hairStyle: 'long', hair: '#1E293B' }) +
+            '<rect x="132" y="164" width="136" height="44" rx="8" fill="#EFF6FF" stroke="#2563EB"/>' +
+            '<text x="200" y="183" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">"Wat betekent</text>' +
+            '<text x="200" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">deze vakterm?"</text>' +
+            '<text x="160" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Station 1 · Yasmin</text>' +
+            '<text x="160" y="296" text-anchor="middle" font-size="10" fill="#526071">Visuele stappenkaart + praktijkvoorbeeld</text>' +
+          '</g>' +
+          '<g filter="url(#softShadow)">' +
+            '<rect x="314" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="' + (sceneId === 'teach_daan' ? '#2563EB' : '#94A3B8') + '" stroke-width="2.5"/>' +
+            '<rect x="328" y="220" width="224" height="24" rx="5" fill="url(#woodBench)" stroke="#B48A5A"/>' +
+            G.svgAvatar(380, 194, '#34D399', '#F4C9A8', 'neutral', true, { hairStyle: 'short', hair: '#92400E' }) +
+            '<rect x="412" y="164" width="136" height="44" rx="8" fill="#FEF3C7" stroke="#D97706"/>' +
+            '<text x="480" y="183" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350F">"Ik ben al klaar!"</text>' +
+            '<text x="480" y="198" text-anchor="middle" font-size="9" fill="#78350F">Check overgeslagen ⚠</text>' +
+            '<text x="440" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Station 2 · Daan</text>' +
+            '<text x="440" y="296" text-anchor="middle" font-size="10" fill="#526071">Controlevraag + verdiepingsopdracht</text>' +
+          '</g>'
+        );
+      }
+
+      if (sceneId === 'safe_group' || sceneId === 'safe_noah') {
+        return (
+          '<g filter="url(#softShadow)">' +
+            '<rect x="34" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="' + (sceneId === 'safe_group' ? '#D97706' : '#94A3B8') + '" stroke-width="2.5"/>' +
+            '<rect x="48" y="220" width="224" height="24" rx="5" fill="url(#woodBench)" stroke="#B48A5A"/>' +
+            G.svgAvatar(96, 194, '#A78BFA', '#F2C6A0', 'neutral', false, { hairStyle: 'side', hair: '#475569' }) +
+            G.svgAvatar(196, 194, '#F472B6', '#DFA884', 'sad', true, { hairStyle: 'bun', hair: '#1E293B' }) +
+            '<rect x="66" y="148" width="166" height="24" rx="6" fill="#FEF3C7" stroke="#D97706"/>' +
+            '<text x="149" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350F">⚠ Zonder bril &amp; uitlachen</text>' +
+            '<text x="160" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Bram &amp; Samira</text>' +
+            '<text x="160" y="296" text-anchor="middle" font-size="10" fill="#526071">Fysieke én sociale veiligheid (W5)</text>' +
+          '</g>' +
+          '<g filter="url(#softShadow)">' +
+            '<rect x="314" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="' + (sceneId === 'safe_noah' ? '#2563EB' : '#94A3B8') + '" stroke-width="2.5"/>' +
+            '<rect x="328" y="220" width="224" height="24" rx="5" fill="#E2E8F0" stroke="#94A3B8"/>' +
+            G.svgAvatar(388, 194, '#60A5FA', '#E5B896', 'sad', false, { hairStyle: 'short', hair: '#1E293B' }) +
+            '<rect x="424" y="166" width="124" height="44" rx="8" fill="#EFF6FF" stroke="#2563EB"/>' +
+            '<text x="486" y="185" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Zorgsignaal thuis</text>' +
+            '<text x="486" y="200" text-anchor="middle" font-size="9" fill="#1E3A8A">SLB’er &amp; docent</text>' +
+            '<text x="440" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Noah · Rustige hoek</text>' +
+            '<text x="440" y="296" text-anchor="middle" font-size="10" fill="#526071">Privé opvangen &amp; team overdracht</text>' +
+          '</g>'
+        );
+      }
+
+      if (sceneId === 'obs_bench' || sceneId === 'obs_svs') {
+        return (
+          '<g filter="url(#softShadow)">' +
+            '<rect x="34" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>' +
+            '<text x="160" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Fictief SVS-Hilversum</text>' +
+            '<rect x="60" y="178" width="200" height="84" rx="6" fill="#0F172A" stroke="#334155" stroke-width="2"/>' +
+            '<text x="160" y="208" text-anchor="middle" font-size="10" font-weight="700" fill="#FDE68A">SVS-SCHERM OPEN</text>' +
+            '<text x="160" y="228" text-anchor="middle" font-size="9" fill="#CBD5E1">Observaties Samira &amp; Noah</text>' +
+            '<text x="160" y="246" text-anchor="middle" font-size="8.5" fill="#93C5FD">Scherm altijd afschermen!</text>' +
+            '<path d="M 48 264 L 272 264 L 262 272 L 58 272 Z" fill="#CBD5E1" stroke="#64748B"/>' +
+            '<text x="160" y="304" text-anchor="middle" font-size="10" font-weight="700" fill="#78350F">Let op privacy &amp; objectiviteit</text>' +
+          '</g>' +
+          '<g filter="url(#softShadow)">' +
+            '<rect x="314" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>' +
+            G.svgAvatar(380, 194, '#36404D', '#F2C6A0', 'neutral', false, { hairStyle: 'side', hair: '#475569', role: 'staff' }) +
+            G.svgAvatar(488, 194, '#F472B6', '#DFA884', 'neutral', false, { hairStyle: 'bun', hair: '#1E293B' }) +
+            '<text x="440" y="252" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Docent Sander &amp; Samira</text>' +
+            '<text x="440" y="274" text-anchor="middle" font-size="10" fill="#526071">"Ben ik officieel geslaagd?"</text>' +
+            '<rect x="344" y="290" width="192" height="28" rx="6" fill="#EFF6FF"/><text x="440" y="308" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Docent stelt eindoordeel vast (p. 7)</text>' +
+          '</g>'
+        );
+      }
+
+      // Fase 5: Evaluatiebord + eigen leeractie (paars accent i.p.v. huisstijlrood)
+      return (
+        '<g filter="url(#softShadow)">' +
+          '<rect x="34" y="138" width="532" height="196" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="4"/>' +
+          '<rect x="52" y="156" width="154" height="118" rx="4" fill="#FEF9C3" stroke="#D97706"/>' +
+          '<text x="129" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Evaluatie (W7)</text>' +
+          '<text x="129" y="206" text-anchor="middle" font-size="9.5" fill="#526071">Demo 4 min korter</text>' +
+          '<text x="129" y="224" text-anchor="middle" font-size="9.5" fill="#526071">Teamfeedback ophalen</text>' +
+
+          '<rect x="223" y="156" width="154" height="118" rx="4" fill="#DCFCE7" stroke="#16A34A"/>' +
+          '<text x="300" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Kwaliteit (K2-W2)</text>' +
+          '<text x="300" y="206" text-anchor="middle" font-size="9.5" fill="#526071">PBM-tekort melden</text>' +
+          '<text x="300" y="224" text-anchor="middle" font-size="9.5" fill="#526071">Verbetervoorstel team</text>' +
+
+          '<rect x="394" y="156" width="154" height="118" rx="4" fill="#F3E8FF" stroke="#7C3AED"/>' +
+          '<text x="471" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Leeractie (K2-W1)</text>' +
+          '<text x="471" y="206" text-anchor="middle" font-size="9.5" fill="#526071">Bijscholing &amp; literatuur</text>' +
+          '<text x="471" y="224" text-anchor="middle" font-size="9.5" fill="#526071">Delen met collega’s</text>' +
+
+          '<text x="300" y="314" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Team-whiteboard · Afsluiting praktijklescyclus</text>' +
+        '</g>'
+      );
+    }
+
     function renderSvg() {
-      const zones = [
-        { i: 0, title: '1. Afstemmen & Lokaal', sub: 'B1-K1-W1/W2/W3', x: 30, y: 58, w: 256, h: 86 },
-        { i: 1, title: '2. Uitvoeren & Instrueren', sub: 'B1-K1-W4', x: 314, y: 58, w: 256, h: 86 },
-        { i: 2, title: '3. Groepsveiligheid', sub: 'B1-K1-W5', x: 30, y: 162, w: 256, h: 86 },
-        { i: 3, title: '4. Observeren & SVS', sub: 'B1-K1-W6 (fictief SVS)', x: 314, y: 162, w: 256, h: 86 },
-        { i: 4, title: '5. Evalueren & Leeractie', sub: 'B1-K1-W7 · B1-K2-W1/W2', x: 30, y: 266, w: 540, h: 78 }
+      const phases = [
+        { i: 0, lbl: '1. W1–W3' },
+        { i: 1, lbl: '2. W4' },
+        { i: 2, lbl: '3. W5' },
+        { i: 3, lbl: '4. W6/SVS' },
+        { i: 4, lbl: '5. W7/K2' }
       ];
       const activePhase = state.finished ? -1 : Math.floor(state.idx / 2);
 
-      const blocks = zones.map(function (z) {
-        const st = phaseStatus(z.i);
-        let bg = '#FFFFFF', stroke = '#94A3B8', tag = 'Wacht';
-        if (st === 'ok') { bg = '#DCFCE7'; stroke = '#15803D'; tag = '✓ Direct goed'; }
-        else if (st === 'recovered') { bg = '#FEF3C7'; stroke = '#D97706'; tag = '✓ Hersteld na fout'; }
-        else if (z.i === activePhase) { bg = '#EFF6FF'; stroke = '#2563EB'; tag = '● Nu actief'; }
-
+      const strip = phases.map(function (p) {
+        const st = phaseStatus(p.i);
+        let bg = '#FFFFFF', stroke = '#94A3B8', txt = '#526071', mark = '';
+        if (st === 'ok') { bg = '#DCFCE7'; stroke = '#16A34A'; txt = '#14532D'; mark = '✓ '; }
+        else if (st === 'recovered') { bg = '#FEF3C7'; stroke = '#D97706'; txt = '#78350F'; mark = '✓ '; }
+        else if (p.i === activePhase) { bg = '#EFF6FF'; stroke = '#2563EB'; txt = '#1E3A8A'; mark = '● '; }
+        const x = 30 + p.i * 110;
         return (
           '<g>' +
-            '<rect x="' + z.x + '" y="' + z.y + '" width="' + z.w + '" height="' + z.h + '" rx="8" fill="' + bg + '" stroke="' + stroke + '" stroke-width="2.5"/>' +
-            '<text x="' + (z.x + 14) + '" y="' + (z.y + 28) + '" font-size="12" font-weight="700" fill="#36404D">' + z.title + '</text>' +
-            '<text x="' + (z.x + 14) + '" y="' + (z.y + 47) + '" font-size="10.5" fill="#556272">' + z.sub + '</text>' +
-            '<text x="' + (z.x + 14) + '" y="' + (z.y + 68) + '" font-size="11" font-weight="700" fill="' + stroke + '">' + tag + '</text>' +
+            '<rect x="' + x + '" y="56" width="102" height="58" rx="8" fill="' + bg + '" stroke="' + stroke + '" stroke-width="2"/>' +
+            '<text x="' + (x + 51) + '" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + txt + '">' + mark + p.lbl + '</text>' +
+            '<text x="' + (x + 51) + '" y="100" text-anchor="middle" font-size="8.8" fill="#526071">' + (st === 'ok' ? 'Direct goed' : st === 'recovered' ? 'Hersteld' : p.i === activePhase ? 'Actief' : 'Wacht') + '</text>' +
           '</g>'
         );
       }).join('');
 
+      const curScene = state.finished ? 'eval_learn' : EXAM_QUESTIONS[state.idx].scene;
+
       return (
-        '<svg viewBox="0 0 600 366" role="img" aria-label="Overzicht van de volledige praktijklescyclus in Praktijklokaal 1.14">' +
-          '<rect x="0" y="0" width="600" height="366" fill="#F8FAFC"/>' +
-          '<rect x="16" y="16" width="568" height="334" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="3"/>' +
-          '<text x="30" y="40" font-size="13" font-weight="700" fill="#36404D">Praktijklescyclus · Praktijklokaal 1.14 (Klas MBO-2B · fictief)</text>' +
-          blocks +
+        '<svg viewBox="0 0 600 390" role="img" aria-label="Geïllustreerde scène en voortgang van de volledige praktijklescyclus">' +
+          G.renderClassroomBaseDefs('Praktijklescyclus · Praktijklokaal 1.14 (Klas MBO-2B · fictief)') +
+          strip +
+          renderPhaseScene(curScene) +
         '</svg>'
       );
     }
@@ -1634,7 +2199,7 @@ body.is-embedded .main-container {
       }).join('');
 
       return (
-        '<div class="certificate-wrap" id="certificate-area">' +
+        '<div class="certificate-wrap anim-pop" id="certificate-area">' +
           '<div class="certificate-header">' +
             '<div style="background:#FFFFFF;padding:4px 8px;border-radius:6px;">' +
               '<img src="' + logoSrc + '" alt="MBO College Hilversum" class="certificate-logo"/>' +
@@ -1642,7 +2207,7 @@ body.is-embedded .main-container {
             '<span class="badge badge-ok" style="font-size:0.9rem;padding:6px 12px;">✓ Oefencertificaat behaald (' + score + '%)</span>' +
           '</div>' +
           '<h3 class="certificate-title">Oefencertificaat · Instructeur mbo</h3>' +
-          '<p style="margin:0 0 12px;color:#556272;">Afsluitende praktijkopdracht: volledige praktijklescyclus in Praktijklokaal 1.14 (fictieve simulatie).</p>' +
+          '<p style="margin:0 0 12px;color:#526071;">Afsluitende praktijkopdracht: volledige praktijklescyclus in Praktijklokaal 1.14 (fictieve simulatie).</p>' +
           '<div class="certificate-meta">' +
             '<div>' +
               '<label for="cert-name" class="cert-field-label" style="display:block;">Naam student</label>' +
@@ -1665,16 +2230,18 @@ body.is-embedded .main-container {
             '<thead><tr><th>Onderdeel &amp; werkproces</th><th>Score</th><th>Status</th></tr></thead>' +
             '<tbody>' + rows + '</tbody>' +
           '</table>' +
-          '<p style="margin:14px 0 0;font-size:0.84rem;color:#556272;"><strong>Let op (Docentcontrole):</strong> Dit oefencertificaat bevestigt afronding van de digitale oefensimulatie met fictieve gegevens en is bedoeld voor inlevering in Canvas; het vervangt geen formeel mbo-examen.</p>' +
+          '<p style="margin:14px 0 0;font-size:0.84rem;color:#526071;"><strong>Let op (Docentcontrole):</strong> Dit oefencertificaat bevestigt afronding van de digitale oefensimulatie met fictieve gegevens en is bedoeld voor inlevering in Canvas; het vervangt geen formeel mbo-examen.</p>' +
           '<div class="action-row no-print">' +
-            '<button type="button" class="btn btn-primary" id="btn-print-cert">🖨 Printen / Opslaan als PDF</button>' +
-            '<button type="button" class="btn btn-secondary" id="btn-retry-exam">↻ Opnieuw oefenen</button>' +
+            '<button type="button" class="btn btn-primary" id="btn-print-cert">' + G.icon('print') + '<span>Printen / Opslaan als PDF</span></button>' +
+            '<button type="button" class="btn btn-secondary" id="btn-retry-exam">' + G.icon('reset') + '<span>Opnieuw oefenen</span></button>' +
           '</div>' +
         '</div>'
       );
     }
 
     function renderPanel() {
+      const bannerBox = G.renderStepBanner(state.banner);
+
       if (state.finished) {
         const score = computeScore();
         const passed = score >= 80;
@@ -1682,7 +2249,7 @@ body.is-embedded .main-container {
           return (
             '<div class="no-print">' +
               '<div class="step-header">' +
-                '<h3 class="step-title">Resultaat afsluitende praktijkopdracht: ' + score + '%</h3>' +
+                '<h3 class="step-title" tabindex="-1">Resultaat afsluitende praktijkopdracht: ' + score + '%</h3>' +
                 '<span class="badge badge-ok">✓ Geslaagd (≥ 80%)</span>' +
               '</div>' +
               G.renderFeedback(
@@ -1696,13 +2263,26 @@ body.is-embedded .main-container {
           );
         }
 
-        const weakList = EXAM_QUESTIONS.filter(function (q, i) { return !state.firstTryOk[i]; }).map(function (q) {
-          return '<li><strong>' + G.esc(q.phase) + '</strong> (' + G.esc(q.kd) + ')</li>';
+        const weakPhases = [];
+        EXAM_QUESTIONS.forEach(function (q, i) {
+          if (!state.firstTryOk[i]) {
+            const pIdx = Math.floor(i / 2);
+            const targetId = 'ex' + (pIdx + 1);
+            if (!weakPhases.some(function (w) { return w.targetId === targetId; })) {
+              weakPhases.push({ phase: q.phase, kd: q.kd, targetId: targetId, num: pIdx + 1 });
+            }
+          }
+        });
+        const weakList = weakPhases.map(function (w) {
+          const jumpBtn = typeof onOpenExercise === 'function'
+            ? ' <button type="button" class="btn btn-secondary btn-sm" data-jump-ex="' + w.targetId + '" style="margin-left:6px;min-height:36px;padding:4px 10px;">Oefening ' + w.num + ' opnieuw doen →</button>'
+            : '';
+          return '<li style="margin-bottom:8px;"><strong>' + G.esc(w.phase) + '</strong> (' + G.esc(w.kd) + ')' + jumpBtn + '</li>';
         }).join('');
 
         return (
           '<div class="step-header">' +
-            '<h3 class="step-title">Resultaat afsluitende praktijkopdracht: ' + score + '%</h3>' +
+            '<h3 class="step-title" tabindex="-1">Resultaat afsluitende praktijkopdracht: ' + score + '%</h3>' +
             '<span class="badge badge-warn">⚠ Onder 80%-grens</span>' +
           '</div>' +
           G.renderFeedback(
@@ -1711,18 +2291,19 @@ body.is-embedded .main-container {
             'Je hebt alle fouten tijdens de simulatie hersteld, maar scoorde ' + score + '% in één keer goed (minimaal 8 van 10 beslissingen direct juist = 80%).',
             'Oefen vooral de onderstaande aandachtspunten en start opnieuw met de knop hieronder.'
           ) +
-          '<p style="margin:8px 0 4px;"><strong>Onderdelen die aandacht vragen:</strong></p>' +
+          '<p style="margin:8px 0 6px;"><strong>Onderdelen die aandacht vragen:</strong></p>' +
           '<ul style="margin:0 0 14px;padding-left:20px;">' + weakList + '</ul>' +
           '<div class="action-row">' +
-            '<button type="button" class="btn btn-primary" id="btn-retry-exam">↻ Opnieuw proberen</button>' +
+            '<button type="button" class="btn btn-primary" id="btn-retry-exam">' + G.icon('reset') + '<span>Opnieuw proberen</span></button>' +
           '</div>'
         );
       }
 
       const q = EXAM_QUESTIONS[state.idx];
       return (
+        bannerBox +
         '<div class="step-header">' +
-          '<h3 class="step-title">Beslissing ' + (state.idx + 1) + ' van ' + EXAM_QUESTIONS.length + ' · ' + G.esc(q.phase) + '</h3>' +
+          '<h3 class="step-title" tabindex="-1">Beslissing ' + (state.idx + 1) + ' van ' + EXAM_QUESTIONS.length + ' · ' + G.esc(q.phase) + '</h3>' +
           '<span class="badge badge-kd">' + G.esc(q.kd) + '</span>' +
         '</div>' +
         '<div class="scenario-box">' +
@@ -1730,9 +2311,10 @@ body.is-embedded .main-container {
         '</div>' +
         '<div class="choice-list">' +
           G.ordered(q.options, state.idx + 1).map(function (o) {
+            const isWrong = state.lastWrongOpt === o.id;
             return (
-              '<button type="button" class="choice-btn" data-opt="' + o.id + '">' +
-                '<span class="choice-icon" aria-hidden="true">→</span>' +
+              '<button type="button" class="choice-btn' + (isWrong ? ' is-wrong anim-shake' : '') + '" data-opt="' + o.id + '">' +
+                '<span class="choice-icon" aria-hidden="true">' + (isWrong ? '✕' : '→') + '</span>' +
                 '<span>' + G.esc(o.text) + '</span>' +
               '</button>'
             );
@@ -1743,21 +2325,21 @@ body.is-embedded .main-container {
       );
     }
 
-    function render() {
+    function render(focusSel) {
       const pct = state.finished ? 100 : Math.round((state.idx / EXAM_QUESTIONS.length) * 100);
       root.innerHTML =
         '<div class="hud-bar">' +
           '<div class="hud-left">' +
             '<div class="hud-title-row">' +
               '<h2 class="hud-title">6. Afsluitende praktijkopdracht (certificaat ≥ 80%)</h2>' +
-              '<span class="badge badge-kd">B1-K1-W1 t/m W7 · B1-K2-W1/W2 · p. 7–13</span>' +
+              '<span class="badge badge-kd">Alle werkprocessen · p. 7–13</span>' +
             '</div>' +
-            '<div class="progress-track" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Voortgang afsluitende praktijkopdracht"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="progress-track" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Voortgang afsluitende praktijkopdracht"><div class="progress-fill" data-anim-bar="pct" data-target-w="' + pct + '%" style="width:' + pct + '%"></div></div>' +
           '</div>' +
           '<div class="hud-stats">' +
-            '<button type="button" class="btn btn-ghost btn-sm" id="btn-exam-timer" aria-pressed="' + state.timerOn + '">⏱ Tijdsdruk: ' + (state.timerOn ? 'Aan (<span id="exam-timer-val">' + G.formatTime(state.timeLeft) + '</span>)' : 'Uit (optioneel)') + '</button>' +
-            '<span class="stat-chip" aria-live="polite">Fouten: ' + state.errors + '</span>' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="btn-reset-ex">↻ Opnieuw</button>' +
+            '<button type="button" class="btn ' + (state.timerOn ? 'btn-toggle-active' : 'btn-ghost') + ' btn-sm" id="btn-exam-timer" aria-pressed="' + state.timerOn + '">' + G.icon('clock') + '<span>Tijdsdruk: ' + (state.timerOn ? 'Aan (<span id="exam-timer-val">' + G.formatTime(state.timeLeft) + '</span>)' : 'Uit (optioneel)') + '</span></button>' +
+            '<span class="stat-chip' + (state.errors > 0 ? ' has-err' : '') + '" aria-live="polite">Fouten: ' + state.errors + '</span>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="btn-reset-ex">' + G.icon('reset') + '<span>Opnieuw</span></button>' +
           '</div>' +
         '</div>' +
         '<div class="' + (state.finished && computeScore() >= 80 ? 'card' : 'workspace-grid') + '">' +
@@ -1774,16 +2356,24 @@ body.is-embedded .main-container {
         '</div>';
 
       root.querySelector('#btn-reset-ex').addEventListener('click', function () {
-        mount(root, onComplete);
+        mount(root, onComplete, onOpenExercise);
       });
       root.querySelector('#btn-exam-timer').addEventListener('click', toggleTimer);
 
       const retryBtn = root.querySelector('#btn-retry-exam');
       if (retryBtn) {
         retryBtn.addEventListener('click', function () {
-          mount(root, onComplete);
+          mount(root, onComplete, onOpenExercise);
         });
       }
+
+      root.querySelectorAll('[data-jump-ex]').forEach(function (jb) {
+        jb.addEventListener('click', function () {
+          if (typeof onOpenExercise === 'function') {
+            onOpenExercise(jb.getAttribute('data-jump-ex'));
+          }
+        });
+      });
 
       const certNameInput = root.querySelector('#cert-name');
       if (certNameInput) {
@@ -1806,8 +2396,10 @@ body.is-embedded .main-container {
           const chosen = q.options.find(function (x) { return x.id === optId; });
 
           if (optId === 'ok') {
-            state.firstTryOk.push(!state.currentHadError);
+            const wasDirect = !state.currentHadError;
+            state.firstTryOk.push(wasDirect);
             state.currentHadError = false;
+            state.lastWrongOpt = '';
             if (state.idx + 1 >= EXAM_QUESTIONS.length) {
               state.finished = true;
               state.completedDate = new Date().toLocaleDateString('nl-NL', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -1816,19 +2408,22 @@ body.is-embedded .main-container {
               G.Sound.play(sc >= 80 ? 'finish' : 'err');
               if (onComplete) onComplete({ id: 'ex6', score: sc, passed: sc >= 80, errors: state.errors });
               state.feedback = null;
+              state.banner = '';
+              render('.step-title');
             } else {
               state.idx += 1;
               G.Sound.play('ok');
-              state.feedback = {
-                type: 'ok',
-                title: 'Juiste beroepshandeling uitgevoerd',
-                body: 'Ga door naar beslissing ' + (state.idx + 1) + ' van ' + EXAM_QUESTIONS.length + '.',
-                recovery: ''
-              };
+              state.feedback = null;
+              state.banner = wasDirect
+                ? 'Beslissing ' + state.idx + ' direct juist uitgevoerd (+10%).'
+                : 'Beslissing ' + state.idx + ' veilig hersteld — door naar de volgende situatie.';
+              render('.step-title');
             }
           } else {
             state.errors += 1;
             state.currentHadError = true;
+            state.lastWrongOpt = optId;
+            state.banner = '';
             G.Sound.play('err');
             state.feedback = {
               type: 'err',
@@ -1836,10 +2431,13 @@ body.is-embedded .main-container {
               body: chosen.consequence,
               recovery: chosen.recovery + ' (Kies nu de juiste handeling om deze stap veilig te herstellen.)'
             };
+            render('.feedback-box');
           }
-          render();
         });
       });
+
+      G.animateBars(root, 'ex6');
+      if (focusSel) G.focusAfterRender(root, focusSel);
     }
 
     render();
@@ -1850,7 +2448,7 @@ body.is-embedded .main-container {
     num: 6,
     filename: 'oefening-6-praktijkopdracht.html',
     title: 'Afsluitende praktijkopdracht: volledige praktijklescyclus',
-    shortDesc: 'Doorloop alle fasen van voorbereiding tot eigen leeractie. Bij ≥ 80% ontvang je een printbaar oefencertificaat.',
+    shortDesc: 'Doorloop alle 5 geïllustreerde fasen van voorbereiding tot eigen leeractie. Bij ≥ 80% ontvang je een printbaar oefencertificaat.',
     kd: 'B1-K1-W1 t/m W7 · B1-K2-W1/W2',
     pages: 'p. 7–13',
     mount: mount
