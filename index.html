@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Onderwijsgames Portaal · ROC van Amsterdam en ROC van Flevoland</title>
-  <meta name="description" content="Centraal overzicht van alle interactieve onderwijsgames van ROC van Amsterdam en ROC van Flevoland. Direct voorbeeld spelen, speellink kopiëren voor het digibord of kant-en-klare embed-code kopiëren voor Canvas LMS.">
+  <meta name="description" content="Kies jouw MBO College en opleiding (kwalificatiedossier) of zoek direct op KD. Speel interactieve onderwijsgames van ROC van Amsterdam en ROC van Flevoland en kopieer met één klik de link of Canvas embed-code.">
   <meta name="theme-color" content="#ED1A3B">
 
   <!-- Open Graph / Delen in Microsoft Teams, Canvas & WhatsApp -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:title" content="Onderwijsgames Portaal · ROC van Amsterdam en ROC van Flevoland">
-  <meta property="og:description" content="Alle interactieve MBO-onderwijsgames op één plek: direct voorbeeld spelen, speellink kopiëren voor het digibord of 1-klik Canvas embed-code kopiëren.">
+  <meta property="og:description" content="Kies op MBO College of direct op kwalificatiedossier (KD): direct voorbeeld spelen, speellink kopiëren voor het digibord of 1-klik Canvas embed-code kopiëren.">
   <meta property="og:url" content="https://meuwsene-rocva.github.io/GamesDashboard/">
-  <meta property="og:image" content="https://meuwsene-rocva.github.io/GamesDashboard/assets/images/elektro-sim.webp">
+  <meta property="og:image" content="https://meuwsene-rocva.github.io/GamesDashboard/assets/images/colleges/college-westpoort.webp">
 
   <link rel="icon" href="assets/favicon-rocva.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="assets/logo-rocva.svg">
@@ -27,9 +27,9 @@
 </head>
 <body>
 
-  <a href="#games-grid" class="skip-link">Direct naar de onderwijsgames</a>
+  <a href="#games-grid" class="skip-link">Direct naar het overzicht</a>
 
-  <!-- Officiële ROC van Amsterdam Bovenbalk -->
+  <!-- Officiële ROC van Amsterdam & ROC van Flevoland Bovenbalk -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" id="brand-home-link">
@@ -41,6 +41,9 @@
       </a>
 
       <div class="header-actions">
+        <button type="button" class="btn-header-home" id="header-colleges-btn" hidden>
+          ← Alle colleges
+        </button>
         <button type="button" class="btn-canvas-guide" id="open-canvas-guide-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="16 18 22 12 16 6"></polyline>
@@ -54,18 +57,18 @@
 
   <main id="top">
     <!-- Introductie & Visuele 3-Stappenkaart voor Docenten -->
-    <section class="hero-section" aria-labelledby="hero-heading">
+    <section class="hero-section" id="hero-section" aria-labelledby="hero-heading">
       <div class="container">
         <div class="hero-card">
           <div class="hero-copy">
-            <h1 id="hero-heading">Alle onderwijsgames op één plek</h1>
+            <h1 id="hero-heading">Alle onderwijsgames per MBO College &amp; KD</h1>
             <p>
-              Kies een game voor je les, probeer hem direct uit en kopieer met één klik de speellink voor het digibord of de kant-en-klare embed-code voor Canvas.
+              Kies hieronder jouw MBO College en opleiding, of zoek direct op kwalificatiedossier (KD). Probeer elke game direct uit en kopieer met één klik de speellink voor het digibord of de embed-code voor Canvas.
             </p>
             <div class="hero-stats">
-              <span class="stat-chip"><strong id="stat-games-count">39</strong> vakgebied-tegels</span>
-              <span class="stat-chip"><strong id="stat-modules-count">297</strong> aanklikbare games &amp; oefeningen</span>
-              <span class="stat-chip">✓ Direct klaar voor Canvas &amp; Digibord</span>
+              <span class="stat-chip"><strong id="stat-colleges-count">12</strong> MBO Colleges</span>
+              <span class="stat-chip"><strong id="stat-kds-count">94</strong> opleidingen &amp; KD's</span>
+              <span class="stat-chip"><strong id="stat-games-count">39</strong> game-collecties (<strong id="stat-modules-count">297</strong> oefeningen)</span>
             </div>
           </div>
 
@@ -81,17 +84,17 @@
               <li class="step-item">
                 <div class="step-badge-row">
                   <span class="step-num">1</span>
-                  <span class="step-label">Klik een game aan</span>
+                  <span class="step-label">Kies college of KD</span>
                 </div>
-                <span class="step-sub">Elke tegel toont direct alle bijbehorende onderwijsgames om te spelen.</span>
+                <span class="step-sub">Klik op jouw MBO College of zoek hieronder direct op KD-nummer.</span>
               </li>
 
               <li class="step-item">
                 <div class="step-badge-row">
                   <span class="step-num">2</span>
-                  <span class="step-label">Kopieer link of code</span>
+                  <span class="step-label">Speel of kopieer</span>
                 </div>
-                <span class="step-sub">Klik achter de game op <strong>Link</strong> (digibord) of <strong>Canvas</strong>.</span>
+                <span class="step-sub">Klik een oefening aan of klik op <strong>Link</strong> (digibord) of <strong>Canvas</strong>.</span>
               </li>
 
               <li class="step-item">
@@ -107,55 +110,91 @@
       </div>
     </section>
 
-    <!-- Filtertabs & Zoekveld -->
-    <section class="controls-section" aria-label="Filter en zoek onderwijsgames">
+    <!-- Direct op KD zoeken & Hoofdnavigatie (Boven het college-overzicht) -->
+    <section class="controls-section" aria-label="Direct zoeken op kwalificatiedossier en navigatie">
       <div class="container">
-        <div class="controls-bar">
-          <div class="category-tabs" id="category-tabs" role="toolbar" aria-label="Filter op vakgebied">
-            <!-- Dynamisch gevuld vanuit js/games-data.js -->
+        <div class="kd-search-panel">
+          <div class="kd-search-top">
+            <div class="kd-search-heading-group">
+              <span class="kd-search-title">Direct naar een Kwalificatiedossier (KD) of Opleiding</span>
+              <span class="kd-search-hint">Zoek op 5-cijferig KD-nummer, opleidingsnaam of vakonderwerp — of kies een college hieronder</span>
+            </div>
+
+            <div class="view-mode-switch" role="toolbar" aria-label="Weergave kiezen">
+              <button type="button" class="mode-pill active" id="mode-btn-colleges" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true">
+                  <path d="M3 21h18"></path>
+                  <path d="M5 21V7l7-4 7 4v14"></path>
+                  <path d="M9 10a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11H9V10z"></path>
+                </svg>
+                <span>MBO Colleges (12)</span>
+              </button>
+              <button type="button" class="mode-pill" id="mode-btn-all-games" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span>Alle speelbare games (39)</span>
+              </button>
+            </div>
           </div>
 
-          <div class="search-box">
-            <label for="game-search-input" class="sr-only">Zoek een game of onderwerp</label>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input
-              type="search"
-              id="game-search-input"
-              class="search-input"
-              placeholder="Zoek op vak, game, KD of werkproces..."
-              autocomplete="off">
-            <button type="button" id="game-search-clear" class="search-clear" aria-label="Zoekopdracht wissen">×</button>
-          </div>
-        </div>
+          <form class="kd-search-form" id="kd-search-form" role="search" autocomplete="off">
+            <div class="kd-search-input-wrap">
+              <label for="game-search-input" class="sr-only">Zoek direct op KD-nummer, opleiding of game</label>
+              <svg class="kd-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="game-search-input"
+                class="kd-search-input"
+                placeholder="Typ een KD-nummer of opleiding (bijv. 23458, Patisserie, Luchtvracht, Verpleging)..."
+                autocomplete="off"
+                aria-autocomplete="list"
+                aria-controls="kd-autocomplete-list">
+              <button type="button" id="game-search-clear" class="search-clear" aria-label="Zoekopdracht wissen">×</button>
 
-        <div class="kd-filter-bar" role="region" aria-label="Filter op kwalificatiedossier">
-          <label for="kd-filter-select" class="kd-filter-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-            </svg>
-            <span>Filter op kwalificatiedossier (KD):</span>
-          </label>
-          <select id="kd-filter-select" class="kd-filter-select">
-            <option value="all">Alle kwalificatiedossiers</option>
-          </select>
+              <!-- Live KD-suggesties dropdown -->
+              <div class="kd-autocomplete" id="kd-autocomplete-list" role="listbox" aria-label="Kwalificatiedossier suggesties" hidden></div>
+            </div>
+
+            <button type="submit" class="btn-kd-search" id="kd-search-submit-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>Zoek KD</span>
+            </button>
+
+            <div class="kd-select-wrap">
+              <label for="kd-filter-select" class="sr-only">Of kies direct een kwalificatiedossier uit de lijst</label>
+              <select id="kd-filter-select" class="kd-filter-select">
+                <option value="all">Of kies direct een KD uit de lijst...</option>
+              </select>
+            </div>
+          </form>
+
+          <!-- Vakgebied-tabs (zichtbaar bij 'Alle speelbare games') -->
+          <div class="category-tabs-wrap" id="category-tabs-wrap" hidden>
+            <div class="category-tabs" id="category-tabs" role="toolbar" aria-label="Filter op vakgebied">
+            </div>
+          </div>
         </div>
 
         <div class="filter-status" id="filter-status" aria-live="polite" hidden>
           <span id="filter-status-text"></span>
-          <button type="button" class="filter-status-reset" id="filter-status-reset">Toon alles</button>
+          <button type="button" class="filter-status-reset" id="filter-status-reset">← Terug naar alle colleges</button>
         </div>
       </div>
     </section>
 
-    <!-- Tegeloverzicht met alle games -->
-    <section class="games-section" aria-label="Overzicht van onderwijsgames">
+    <!-- Dynamisch hoofdoverzicht: 12 Colleges / Opleidingen van College / Gekozen KD & Games -->
+    <section class="games-section" aria-label="Overzicht van MBO Colleges, opleidingen en onderwijsgames">
       <div class="container">
-        <div class="games-grid" id="games-grid">
-          <!-- Tegels worden dynamisch opgebouwd door js/app.js -->
+        <div id="view-context-header"></div>
+        <div id="games-grid">
+          <!-- Dynamisch opgebouwd door js/app.js -->
         </div>
       </div>
     </section>
@@ -386,6 +425,7 @@
 
   <script defer src="js/games-data.js"></script>
   <script defer src="js/college-games.js"></script>
+  <script defer src="js/colleges-data.js"></script>
   <script defer src="js/app.js"></script>
 </body>
 </html>

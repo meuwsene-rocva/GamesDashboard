@@ -234,12 +234,37 @@ button, select, input {
   flex-shrink: 0;
 }
 
+.btn-header-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--roc-border-strong);
+  background: var(--roc-surface-subtle);
+  color: var(--roc-charcoal);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-header-home:hover {
+  background: var(--roc-charcoal);
+  border-color: var(--roc-charcoal);
+  color: #ffffff;
+}
+
+.btn-header-home[hidden] {
+  display: none;
+}
+
 /* ==========================================================================
    Intro & Visuele 3-Stappen Hulpbalk voor Docenten
    ========================================================================== */
 
 .hero-section {
-  padding: 26px 0 16px;
+  padding: 24px 0 14px;
 }
 
 .hero-card {
@@ -253,17 +278,6 @@ button, select, input {
   gap: 26px;
   align-items: center;
   position: relative;
-  overflow: hidden;
-}
-
-.hero-card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 6px;
-  background: var(--roc-red);
 }
 
 .hero-copy h1 {
@@ -2192,15 +2206,1081 @@ button, select, input {
 
 /* De dossierkeuze en kopieerbevestiging passen ook op een telefoon. */
 .kd-filter-select { min-width: 0; max-width: min(100%, 520px); }
+@media (max-width: 720px) {
+  .btn-header-home { display: none !important; }
+}
 @media (max-width: 600px) {
   .toast { width: calc(100% - 32px); flex-wrap: wrap; border-radius: 16px; }
   .toast-action { max-width: 100%; white-space: normal; }
   .toast > span { min-width: 0; overflow-wrap: anywhere; }
   .brand { gap: 9px; }
   .brand-org { font-size: 10px; letter-spacing: .03em; }
-  .brand-name { white-space: normal; overflow-wrap: anywhere; font-size: 14px; }
+  .brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
 }
 @media (max-width: 380px) {
   .brand-logo { width: 65px; height: auto; }
-  .brand-name { font-size: 13px; }
+  .brand-name { font-size: 13.5px; }
+}
+
+.hero-section[hidden] {
+  display: none;
+}
+
+.kd-search-input::-webkit-search-cancel-button,
+.kd-search-input::-webkit-search-decoration,
+.college-local-filter::-webkit-search-cancel-button,
+.college-local-filter::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* ==========================================================================
+   Direct op KD Zoeken, Live Suggesties & Weergave-Schakelaar
+   ========================================================================== */
+
+.kd-search-panel {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius-xl);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kd-search-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kd-search-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kd-search-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--roc-charcoal);
+  letter-spacing: -0.01em;
+}
+
+.kd-search-hint {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--roc-muted);
+}
+
+.view-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--roc-bg);
+  border: 1px solid var(--roc-border);
+}
+
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--roc-slate);
+  font-size: 13.2px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.mode-pill:hover {
+  color: var(--roc-charcoal);
+}
+
+.mode-pill.active {
+  background: var(--roc-charcoal);
+  color: #ffffff;
+  box-shadow: var(--shadow-xs);
+}
+
+.mode-pill.active svg {
+  color: #ffffff;
+}
+
+.kd-search-form {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.45fr) auto minmax(240px, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.kd-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.kd-search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--roc-muted);
+  pointer-events: none;
+}
+
+.kd-search-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 38px 0 43px;
+  border-radius: 12px;
+  border: 1.5px solid var(--roc-border-strong);
+  background: var(--roc-surface-subtle);
+  color: var(--roc-charcoal);
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kd-search-input::placeholder {
+  color: var(--roc-muted);
+  font-weight: 500;
+}
+
+.kd-search-input:focus {
+  outline: none;
+  background: var(--roc-surface);
+  border-color: var(--roc-red);
+  box-shadow: 0 0 0 3px rgba(237, 26, 59, 0.14);
+}
+
+.btn-kd-search {
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: none;
+  background: var(--roc-red);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(237, 26, 59, 0.22);
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.btn-kd-search:hover {
+  background: var(--roc-red-hover);
+  box-shadow: 0 6px 16px rgba(237, 26, 59, 0.28);
+}
+
+.btn-kd-search:active {
+  transform: scale(0.98);
+}
+
+.kd-select-wrap {
+  display: flex;
+  min-width: 0;
+}
+
+.kd-search-form .kd-filter-select {
+  width: 100%;
+  max-width: none;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--roc-border-strong);
+  background: var(--roc-surface-subtle);
+  font-size: 13.8px;
+}
+
+.category-tabs-wrap {
+  border-top: 1px solid var(--roc-border);
+  padding-top: 12px;
+}
+
+.category-tabs-wrap[hidden] {
+  display: none;
+}
+
+/* Live KD Autocomplete Suggestielijst */
+.kd-autocomplete {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  max-height: 390px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.kd-autocomplete[hidden] {
+  display: none;
+}
+
+.kd-ac-header {
+  padding: 5px 10px 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--roc-muted);
+}
+
+.kd-ac-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.kd-ac-item:hover,
+.kd-ac-item:focus-visible {
+  background: var(--roc-surface-subtle);
+}
+
+.kd-ac-thumb {
+  width: 50px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--roc-border);
+  background: var(--roc-bg-alt);
+}
+
+.kd-ac-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.kd-ac-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--roc-charcoal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kd-ac-sub {
+  font-size: 11.8px;
+  font-weight: 600;
+  color: var(--roc-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kd-ac-pill {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.2px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.kd-ac-pill.is-playable {
+  background: var(--roc-success-bg);
+  color: var(--roc-success);
+  border: 1px solid var(--roc-success-border);
+}
+
+.kd-ac-pill.is-upcoming {
+  background: var(--roc-bg);
+  color: var(--roc-slate);
+  border: 1px solid var(--roc-border);
+}
+
+/* ==========================================================================
+   Context Header, Breadcrumbs & Sectie-Koppen
+   ========================================================================== */
+
+.section-heading-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.section-heading-copy h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--roc-charcoal);
+  letter-spacing: -0.015em;
+}
+
+.section-heading-copy p {
+  margin: 3px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--roc-slate);
+}
+
+.roc-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.breadcrumb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.breadcrumb-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--roc-muted);
+}
+
+.btn-back-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--roc-border-strong);
+  background: var(--roc-surface);
+  color: var(--roc-charcoal);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-back-nav:hover {
+  background: var(--roc-charcoal);
+  border-color: var(--roc-charcoal);
+  color: #ffffff;
+}
+
+.breadcrumb-sep {
+  color: var(--roc-border-strong);
+}
+
+.breadcrumb-current {
+  color: var(--roc-charcoal);
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   Beginscherm: 12 MBO College Tegels met Officiële Campusfoto
+   ========================================================================== */
+
+.colleges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.college-card {
+  background: var(--roc-surface);
+  border: 1.5px solid var(--roc-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.college-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--roc-border-strong);
+}
+
+.college-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9.2;
+  background: var(--roc-bg-alt);
+  overflow: hidden;
+  border-bottom: 1px solid var(--roc-border);
+}
+
+.college-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.college-card:hover .college-card-media img {
+  transform: scale(1.045);
+}
+
+.college-card-badges {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  right: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.roc-org-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.2px;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  backdrop-filter: blur(6px);
+}
+
+.roc-org-badge.is-rocva {
+  background: rgba(237, 26, 59, 0.94);
+  color: #ffffff;
+}
+
+.roc-org-badge.is-rocvf {
+  background: rgba(30, 37, 45, 0.90);
+  color: #ffffff;
+}
+
+.college-city-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--roc-charcoal);
+  border: 1px solid rgba(30, 37, 45, 0.12);
+  font-size: 11.5px;
+  font-weight: 800;
+  backdrop-filter: blur(6px);
+}
+
+.college-card-body {
+  padding: 16px 18px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.college-card-title {
+  margin: 0;
+  font-size: 19.5px;
+  font-weight: 900;
+  color: var(--roc-charcoal);
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+}
+
+.college-card-tagline {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--roc-slate);
+}
+
+.college-card-footer {
+  padding: 11px 18px 14px;
+  border-top: 1px solid var(--roc-border);
+  background: var(--roc-surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.college-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.college-pill-playable {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  background: var(--roc-success-bg);
+  border: 1px solid var(--roc-success-border);
+  color: var(--roc-success);
+  font-size: 11.8px;
+  font-weight: 800;
+}
+
+.college-pill-total {
+  display: inline-flex;
+  align-items: center;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  color: var(--roc-slate);
+  font-size: 11.8px;
+  font-weight: 800;
+}
+
+.college-card-cta {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--roc-red);
+  white-space: nowrap;
+  transition: transform 0.15s ease;
+}
+
+.college-card:hover .college-card-cta {
+  transform: translateX(3px);
+  color: var(--roc-red-hover);
+}
+
+/* ==========================================================================
+   Gekozen College Banner & Opleidingen / KD-Tegels met Foto
+   ========================================================================== */
+
+.college-banner {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius-xl);
+  padding: 15px 18px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.college-banner-top {
+  display: grid;
+  grid-template-columns: 188px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.college-banner-photo {
+  width: 100%;
+  height: 106px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--roc-border);
+  background: var(--roc-bg-alt);
+}
+
+.college-banner-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.college-banner-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--roc-muted);
+}
+
+.college-banner-info h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 27px);
+  font-weight: 900;
+  color: var(--roc-charcoal);
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+}
+
+.college-banner-info p {
+  margin: 0;
+  font-size: 14.2px;
+  color: var(--roc-slate);
+  line-height: 1.45;
+}
+
+.college-banner-toolbar {
+  border-top: 1px solid var(--roc-border);
+  padding-top: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.college-subfilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.college-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.college-local-filter {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--roc-border);
+  background: var(--roc-surface-subtle);
+  color: var(--roc-charcoal);
+  font-size: 13.2px;
+  font-weight: 700;
+  min-width: 215px;
+}
+
+.college-local-filter:focus {
+  outline: none;
+  border-color: var(--roc-red);
+  background: var(--roc-surface);
+}
+
+.btn-expand-games {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--roc-border-strong);
+  background: var(--roc-surface);
+  color: var(--roc-charcoal);
+  font-size: 12.8px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.btn-expand-games:hover {
+  border-color: var(--roc-red);
+  color: var(--roc-red-hover);
+  background: var(--roc-red-soft);
+}
+
+.btn-expand-games.active {
+  background: var(--roc-red);
+  border-color: var(--roc-red);
+  color: #ffffff;
+}
+
+/* Grid van Opleiding / KD Tegels met Foto */
+.kd-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.kd-card {
+  background: var(--roc-surface);
+  border: 1.5px solid var(--roc-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.kd-card.is-playable {
+  cursor: pointer;
+}
+
+.kd-card.is-playable:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--roc-border-strong);
+}
+
+.kd-card.is-upcoming {
+  background: var(--roc-surface);
+}
+
+.kd-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9.2;
+  background: var(--roc-bg-alt);
+  overflow: hidden;
+  border-bottom: 1px solid var(--roc-border);
+}
+
+.kd-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.kd-card.is-playable:hover .kd-card-media img {
+  transform: scale(1.04);
+}
+
+.kd-card.is-upcoming .kd-card-media img {
+  filter: saturate(0.88);
+}
+
+.kd-card-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  pointer-events: none;
+}
+
+.kd-code-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(30, 37, 45, 0.88);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  backdrop-filter: blur(6px);
+}
+
+.kd-status-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  backdrop-filter: blur(6px);
+}
+
+.kd-status-badge.is-playable {
+  background: rgba(13, 138, 82, 0.95);
+  color: #ffffff;
+}
+
+.kd-status-badge.is-upcoming {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--roc-slate);
+  border: 1px solid rgba(30, 37, 45, 0.14);
+}
+
+.kd-card-body {
+  padding: 15px 17px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.kd-card-meta {
+  font-size: 11.8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--roc-red);
+}
+
+.kd-card.is-upcoming .kd-card-meta {
+  color: var(--roc-muted);
+}
+
+.kd-card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--roc-charcoal);
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+}
+
+.kd-card-desc {
+  margin: 0;
+  font-size: 13.4px;
+  line-height: 1.44;
+  color: var(--roc-slate);
+}
+
+.kd-college-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.kd-college-chip {
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--roc-border);
+  background: var(--roc-surface-subtle);
+  color: var(--roc-ink);
+  font-size: 11.3px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.kd-college-chip:hover {
+  border-color: var(--roc-red);
+  background: var(--roc-red-soft);
+  color: var(--roc-red-hover);
+}
+
+.kd-card-footer {
+  padding: 11px 17px 14px;
+  border-top: 1px solid var(--roc-border);
+  background: var(--roc-surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.btn-kd-open {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8.5px 13px;
+  border-radius: 10px;
+  border: none;
+  background: var(--roc-red);
+  color: #ffffff;
+  font-size: 13.2px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.kd-card.is-playable:hover .btn-kd-open {
+  background: var(--roc-red-hover);
+}
+
+.kd-upcoming-note {
+  font-size: 12.4px;
+  font-weight: 700;
+  color: var(--roc-muted);
+}
+
+.btn-kd-related-hint {
+  border: 1px solid var(--roc-red-border);
+  background: var(--roc-red-soft);
+  color: var(--roc-red-hover);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11.8px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-kd-related-hint:hover {
+  background: var(--roc-red);
+  border-color: var(--roc-red);
+  color: #ffffff;
+}
+
+/* Detailkaart wanneer een docent direct een "Binnenkort beschikbaar" KD kiest */
+.kd-upcoming-detail {
+  grid-column: 1 / -1;
+  background: var(--roc-surface);
+  border: 1.5px solid var(--roc-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 380px 1fr;
+}
+
+.kd-upcoming-detail-media {
+  min-height: 240px;
+  background: var(--roc-bg-alt);
+  border-right: 1px solid var(--roc-border);
+}
+
+.kd-upcoming-detail-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kd-upcoming-detail-body {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.kd-upcoming-detail-body h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--roc-charcoal);
+}
+
+.kd-upcoming-detail-body p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--roc-slate);
+  max-width: 60ch;
+}
+
+.kd-upcoming-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Gecombineerde zoekresultaten (Speelbare games + Passende KD's) */
+.search-results-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.search-results-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.search-group-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--roc-charcoal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-group-count {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--roc-charcoal);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Responsief gedrag voor Colleges, KD-tegels en Zoekpaneel */
+@media (max-width: 1080px) {
+  .kd-search-form {
+    grid-template-columns: 1fr auto;
+  }
+
+  .kd-select-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .colleges-grid,
+  .kd-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kd-upcoming-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .kd-upcoming-detail-media {
+    aspect-ratio: 16 / 8.5;
+    border-right: none;
+    border-bottom: 1px solid var(--roc-border);
+  }
+}
+
+@media (max-width: 720px) {
+  .kd-search-panel {
+    padding: 15px 16px;
+  }
+
+  .view-mode-switch {
+    width: 100%;
+  }
+
+  .mode-pill {
+    flex: 1;
+    justify-content: center;
+    padding: 7px 9px;
+    font-size: 12.5px;
+  }
+
+  .kd-search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-kd-search {
+    width: 100%;
+  }
+
+  .colleges-grid,
+  .kd-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .college-banner-top {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .college-local-filter {
+    width: 100%;
+  }
+
+  .college-toolbar-right {
+    width: 100%;
+  }
+
+  .btn-expand-games {
+    width: 100%;
+  }
 }

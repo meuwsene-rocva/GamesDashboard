@@ -1,7 +1,7 @@
 /**
- * ROC van Amsterdam — Onderwijsgames Dashboard
- * Geoptimaliseerde logica voor filteren, zoeken, URL deep-linking,
- * direct aanklikbare game-tegels, ingebouwde speler en 1-klik kopiëren.
+ * ROC van Amsterdam & ROC van Flevoland — Onderwijsgames Dashboard
+ * Navigatie op MBO College -> Opleiding/KD én direct zoeken/kiezen op KD,
+ * inclusief live voorbeeldspeler, 1-klik kopieerknoppen en Canvas-uitleg.
  */
 
 (function () {
@@ -9,8 +9,36 @@
 
   const categories = window.GAME_CATEGORIES || [];
   const games = window.GAMES_CATALOG || [];
+  const colleges = window.MBO_COLLEGES || [];
+  const allKds = window.ALL_KDS_CATALOG || [];
+
+  // Indexeer games per KD-code
+  const gamesByKd = new Map();
+  games.forEach((g) => {
+    if (!g.kdCode) return;
+    if (!gamesByKd.has(g.kdCode)) {
+      gamesByKd.set(g.kdCode, []);
+    }
+    gamesByKd.get(g.kdCode).push(g);
+  });
+
+  const kdByCode = new Map();
+  allKds.forEach((kd) => {
+    kdByCode.set(kd.code, kd);
+  });
+
+  const collegeById = new Map();
+  colleges.forEach((c) => {
+    collegeById.set(c.id, c);
+  });
 
   const state = {
+    viewMode: "colleges",        // "colleges" | "all-games"
+    rocFilter: "all",            // "all" | "rocva" | "rocvf"
+    activeCollege: null,         // bijv. "airport", "westpoort"
+    collegeKdStatus: "all",      // "all" | "playable" | "upcoming"
+    collegeLocalQuery: "",       // filter binnen gekozen college
+    collegeExpandGames: false,   // toon binnen college alle games direct uitgeklapt
     activeCategory: "all",
     activeKd: "all",
     searchQuery: "",
@@ -29,15 +57,30 @@
 
   // DOM-referenties
   const els = {
+    brandHomeLink: document.getElementById("brand-home-link"),
+    headerCollegesBtn: document.getElementById("header-colleges-btn"),
+    heroSection: document.getElementById("hero-section"),
+    statCollegesCount: document.getElementById("stat-colleges-count"),
+    statKdsCount: document.getElementById("stat-kds-count"),
     statGamesCount: document.getElementById("stat-games-count"),
     statModulesCount: document.getElementById("stat-modules-count"),
-    categoryTabs: document.getElementById("category-tabs"),
-    kdFilterSelect: document.getElementById("kd-filter-select"),
+
+    modeBtnColleges: document.getElementById("mode-btn-colleges"),
+    modeBtnAllGames: document.getElementById("mode-btn-all-games"),
+    kdSearchForm: document.getElementById("kd-search-form"),
     searchInput: document.getElementById("game-search-input"),
     searchClear: document.getElementById("game-search-clear"),
+    searchSubmitBtn: document.getElementById("kd-search-submit-btn"),
+    autocompleteList: document.getElementById("kd-autocomplete-list"),
+    kdFilterSelect: document.getElementById("kd-filter-select"),
+    categoryTabsWrap: document.getElementById("category-tabs-wrap"),
+    categoryTabs: document.getElementById("category-tabs"),
+
     filterStatus: document.getElementById("filter-status"),
     filterStatusText: document.getElementById("filter-status-text"),
     filterStatusReset: document.getElementById("filter-status-reset"),
+
+    viewContextHeader: document.getElementById("view-context-header"),
     gamesGrid: document.getElementById("games-grid"),
 
     // Live Speler Modal
@@ -102,53 +145,146 @@
     return game.modules.find((m) => m.id === id) || game.modules[0];
   }
 
-  // URL-synchronisatie (zodat docenten/teams bijv. ?vak=retail of ?kd=23458 kunnen delen)
-  function syncUrlParams() {
-    if (!window.history || !window.history.replaceState) return;
+  function getGamesForKd(kdCode, preferredCollegeObj) {
+    const list = (gamesByKd.get(kdCode) || []).slice();
+    if (preferredCollegeObj && list.length > 1) {
+      const cName = preferredCollegeObj.name.toLowerCase();
+      list.sort((a, b) => {
+        const aOwn = (a.college || "").toLowerCase().includes(cName) ? 0 : 1;
+        const bOwn = (b.college || "").toLowerCase().includes(cName) ? 0 : 1;
+        return aOwn - bOwn;
+      });
+    }
+    return list;
+  }
+
+  function getCollegeStats(college) {
+    let playableKdCount = 0;
+    let totalModulesCount = 0;
+    const seenGameIds = new Set();
+
+    (college.kds || []).forEach((kd) => {
+      const kdGames = gamesByKd.get(kd.code) || [];
+      if (kdGames.length > 0) {
+        playableKdCount += 1;
+        kdGames.forEach((g) => {
+          if (!seenGameIds.has(g.id)) {
+            seenGameIds.add(g.id);
+            totalModulesCount += (g.modules && g.modules.length) || 0;
+          }
+        });
+      }
+    });
+
+    return {
+      totalKds: (college.kds || []).length,
+      playableKdCount,
+      upcomingKdCount: (college.kds || []).length - playableKdCount,
+      playableCollections: seenGameIds.size,
+      totalModulesCount
+    };
+  }
+
+  // ==========================================================================
+  // URL-synchronisatie & Browsergeschiedenis (Back / Forward)
+  // ==========================================================================
+
+  function buildUrlFromState() {
     const url = new URL(window.location.href);
-    if (state.activeCategory && state.activeCategory !== "all") {
-      url.searchParams.set("vak", state.activeCategory);
-    } else {
-      url.searchParams.delete("vak");
+    url.searchParams.delete("college");
+    url.searchParams.delete("kd");
+    url.searchParams.delete("weergave");
+    url.searchParams.delete("vak");
+    url.searchParams.delete("zoek");
+
+    if (state.activeCollege) {
+      url.searchParams.set("college", state.activeCollege);
     }
     if (state.activeKd && state.activeKd !== "all") {
       url.searchParams.set("kd", state.activeKd);
-    } else {
-      url.searchParams.delete("kd");
+    }
+    if (state.viewMode === "all-games" && !state.activeCollege && state.activeKd === "all") {
+      url.searchParams.set("weergave", "games");
+    }
+    if (state.activeCategory && state.activeCategory !== "all") {
+      url.searchParams.set("vak", state.activeCategory);
     }
     const q = state.searchQuery.trim();
     if (q) {
       url.searchParams.set("zoek", q);
-    } else {
-      url.searchParams.delete("zoek");
     }
-    window.history.replaceState(null, "", url.toString());
+    return url.toString();
   }
 
-  function applyInitialUrlParams() {
+  function syncUrlParams(pushHistory) {
+    if (!window.history) return;
+    const nextUrl = buildUrlFromState();
+    if (pushHistory && window.history.pushState && nextUrl !== window.location.href) {
+      window.history.pushState(null, "", nextUrl);
+    } else if (window.history.replaceState) {
+      window.history.replaceState(null, "", nextUrl);
+    }
+  }
+
+  function readStateFromUrl(openInitialPlayer) {
     const params = new URLSearchParams(window.location.search);
+
+    state.activeCollege = null;
+    state.activeKd = "all";
+    state.activeCategory = "all";
+    state.searchQuery = "";
+    state.viewMode = "colleges";
+    state.collegeKdStatus = "all";
+    state.collegeLocalQuery = "";
+    state.collegeExpandGames = false;
+
+    const colParam = params.get("college");
+    if (colParam && collegeById.has(colParam)) {
+      state.activeCollege = colParam;
+    }
+
+    const weergave = params.get("weergave");
     const vak = params.get("vak");
+    if (weergave === "games" || (vak && categories.some((c) => c.id === vak))) {
+      state.viewMode = "all-games";
+    }
     if (vak && categories.some((c) => c.id === vak)) {
       state.activeCategory = vak;
     }
+
     const kd = params.get("kd");
-    if (kd && games.some((g) => g.kdCode === kd)) {
+    if (kd && (kdByCode.has(kd) || gamesByKd.has(kd))) {
       state.activeKd = kd;
     }
+
     const zoek = params.get("zoek");
     if (zoek) {
       state.searchQuery = zoek;
-      if (els.searchInput) els.searchInput.value = zoek;
-      if (els.searchClear) els.searchClear.classList.add("visible");
     }
-    const openGame = params.get("game");
-    const openMod = params.get("module");
-    if (openGame && getGameById(openGame)) {
-      window.setTimeout(() => openPlayerModal(openGame, openMod), 100);
+
+    if (els.searchInput) els.searchInput.value = state.searchQuery;
+    if (els.searchClear) els.searchClear.classList.toggle("visible", state.searchQuery.length > 0);
+    if (els.kdFilterSelect) {
+      els.kdFilterSelect.value = kdByCode.has(state.activeKd) ? state.activeKd : "all";
+      els.kdFilterSelect.classList.toggle("is-filtered", state.activeKd !== "all");
+    }
+
+    if (openInitialPlayer) {
+      const openGame = params.get("game");
+      const openMod = params.get("module");
+      if (openGame && getGameById(openGame)) {
+        window.setTimeout(() => openPlayerModal(openGame, openMod), 100);
+      }
     }
   }
 
   function updateHeroStats() {
+    if (els.statCollegesCount) {
+      els.statCollegesCount.textContent = String(colleges.length);
+    }
+    if (els.statKdsCount) {
+      els.statKdsCount.textContent = String(allKds.length);
+    }
     if (els.statGamesCount) {
       els.statGamesCount.textContent = String(games.length);
     }
@@ -160,6 +296,10 @@
       els.statModulesCount.textContent = String(totalItems);
     }
   }
+
+  // ==========================================================================
+  // Klembord & Toast
+  // ==========================================================================
 
   async function copyToClipboard(text) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -226,6 +366,10 @@
     }, 4200);
   }
 
+  // ==========================================================================
+  // KD-Kiezer, Categorie-Tabs & Live KD-Autocomplete
+  // ==========================================================================
+
   function renderCategoryTabs() {
     if (!els.categoryTabs) return;
     els.categoryTabs.innerHTML = categories
@@ -250,48 +394,161 @@
       .join("");
   }
 
-  function getUniqueKds() {
-    const map = new Map();
-    games.forEach((g) => {
-      if (!g.kdCode || !g.kdLabel) return;
-      if (!map.has(g.kdCode)) {
-        map.set(g.kdCode, { code: g.kdCode, label: g.kdLabel, count: 0 });
-      }
-      map.get(g.kdCode).count += 1;
-    });
-    return Array.from(map.values()).sort((a, b) => {
-      const aNum = /^\d+$/.test(a.code);
-      const bNum = /^\d+$/.test(b.code);
-      if (aNum && bNum) return a.code.localeCompare(b.code, "nl");
-      if (aNum) return -1;
-      if (bNum) return 1;
-      return a.label.localeCompare(b.label, "nl");
-    });
-  }
-
   function renderKdSelect() {
     if (!els.kdFilterSelect) return;
-    const kds = getUniqueKds();
-    const options = [
-      `<option value="all">Alle kwalificatiedossiers (${games.length} tegels)</option>`,
-      ...kds.map(
-        (kd) =>
-          `<option value="${escapeHtml(kd.code)}">${escapeHtml(kd.label)} (${kd.count} ${
-            kd.count === 1 ? "tegel" : "tegels"
-          })</option>`
+
+    const playableList = [];
+    const upcomingList = [];
+
+    allKds.forEach((kd) => {
+      const kdGames = gamesByKd.get(kd.code) || [];
+      if (kdGames.length > 0) {
+        const modCount = kdGames.reduce(
+          (s, g) => s + ((g.modules && g.modules.length) || 0),
+          0
+        );
+        playableList.push({ kd, modCount });
+      } else {
+        upcomingList.push({ kd });
+      }
+    });
+
+    const playableOpts = playableList
+      .map(
+        ({ kd, modCount }) =>
+          `<option value="${escapeHtml(kd.code)}">${escapeHtml(kd.label)} (${modCount} games)</option>`
       )
-    ];
-    els.kdFilterSelect.innerHTML = options.join("");
-    els.kdFilterSelect.value = state.activeKd;
+      .join("");
+
+    const upcomingOpts = upcomingList
+      .map(
+        ({ kd }) =>
+          `<option value="${escapeHtml(kd.code)}">${escapeHtml(kd.label)} (binnenkort)</option>`
+      )
+      .join("");
+
+    els.kdFilterSelect.innerHTML = [
+      `<option value="all">Of kies direct een KD uit de lijst (${allKds.length} KD's)...</option>`,
+      `<optgroup label="Direct speelbaar (${playableList.length} KD's &amp; keuzedelen)">${playableOpts}</optgroup>`,
+      `<optgroup label="In ontwikkeling — Binnenkort beschikbaar (${upcomingList.length} KD's)">${upcomingOpts}</optgroup>`
+    ].join("");
+
+    els.kdFilterSelect.value = kdByCode.has(state.activeKd) ? state.activeKd : "all";
     els.kdFilterSelect.classList.toggle("is-filtered", state.activeKd !== "all");
   }
 
-  function matchesGame(game, query) {
-    if (state.activeCategory !== "all" && game.category !== state.activeCategory) {
-      return false;
+  function getKdAutocompleteSuggestions(rawQuery) {
+    const q = (rawQuery || "").trim().toLowerCase();
+
+    if (!q) {
+      // Toon een selectie populaire direct speelbare KD's wanneer het zoekveld leeg geopend wordt
+      const featuredCodes = ["23458", "23318", "23311", "23438", "23294", "23324", "23405", "23441"];
+      return featuredCodes
+        .map((c) => kdByCode.get(c))
+        .filter(Boolean);
     }
-    if (state.activeKd !== "all" && game.kdCode !== state.activeKd) {
-      return false;
+
+    const cleanCodeQuery = q.replace(/^kd[\s\-:]*/i, "").trim();
+    const terms = q.split(/\s+/).filter(Boolean);
+
+    const scored = [];
+    allKds.forEach((kd) => {
+      const kdGames = gamesByKd.get(kd.code) || [];
+      const isPlayable = kdGames.length > 0;
+      const codeLower = kd.code.toLowerCase();
+      const titleLower = kd.title.toLowerCase();
+      const labelLower = kd.label.toLowerCase();
+      const collegeNames = (kd.colleges || []).map((c) => c.name.toLowerCase()).join(" ");
+      const gameText = kdGames
+        .map((g) => `${g.title} ${g.keywords || ""} ${g.categoryLabel || ""}`)
+        .join(" ")
+        .toLowerCase();
+
+      const haystack = `${codeLower} ${titleLower} ${labelLower} ${collegeNames} ${gameText}`;
+      if (!terms.every((t) => haystack.includes(t))) return;
+
+      let score = isPlayable ? 40 : 0;
+      if (codeLower === cleanCodeQuery) score += 200;
+      else if (codeLower.startsWith(cleanCodeQuery)) score += 120;
+      if (titleLower.startsWith(q)) score += 90;
+      else if (titleLower.includes(q)) score += 50;
+
+      scored.push({ kd, score });
+    });
+
+    scored.sort((a, b) => b.score - a.score || a.kd.label.localeCompare(b.kd.label, "nl"));
+    return scored.slice(0, 9).map((item) => item.kd);
+  }
+
+  function renderAutocomplete(forceOpen) {
+    if (!els.autocompleteList || !els.searchInput) return;
+    const q = els.searchInput.value.trim();
+    if (!forceOpen && !q) {
+      els.autocompleteList.hidden = true;
+      return;
+    }
+
+    const suggestions = getKdAutocompleteSuggestions(q);
+    if (suggestions.length === 0) {
+      els.autocompleteList.hidden = true;
+      return;
+    }
+
+    const headerText = q
+      ? `Snel naar kwalificatiedossier (${suggestions.length})`
+      : "Direct speelbare kwalificatiedossiers (suggesties)";
+
+    const rowsHtml = suggestions
+      .map((kd) => {
+        const kdGames = gamesByKd.get(kd.code) || [];
+        const isPlayable = kdGames.length > 0;
+        const modCount = kdGames.reduce((s, g) => s + ((g.modules && g.modules.length) || 0), 0);
+        const collegesLabel = kd.isCollegeWide
+          ? "Alle 12 MBO Colleges"
+          : (kd.colleges || []).map((c) => c.shortName).join(", ");
+        const pillHtml = isPlayable
+          ? `<span class="kd-ac-pill is-playable">✓ ${modCount} games</span>`
+          : `<span class="kd-ac-pill is-upcoming">Binnenkort</span>`;
+
+        return `
+          <button
+            type="button"
+            role="option"
+            class="kd-ac-item"
+            data-ac-kd="${escapeHtml(kd.code)}">
+            <img src="${escapeHtml(kd.image)}" alt="" class="kd-ac-thumb" width="50" height="34" loading="lazy">
+            <span class="kd-ac-info">
+              <span class="kd-ac-title">${escapeHtml(kd.label)}</span>
+              <span class="kd-ac-sub">MBO College: ${escapeHtml(collegesLabel)}</span>
+            </span>
+            ${pillHtml}
+          </button>
+        `;
+      })
+      .join("");
+
+    els.autocompleteList.innerHTML = `<div class="kd-ac-header">${escapeHtml(headerText)}</div>${rowsHtml}`;
+    els.autocompleteList.hidden = false;
+  }
+
+  function closeAutocomplete() {
+    if (els.autocompleteList) {
+      els.autocompleteList.hidden = true;
+    }
+  }
+
+  // ==========================================================================
+  // Zoek- & Filterfuncties
+  // ==========================================================================
+
+  function matchesGame(game, query, ignoreCategoryAndKd) {
+    if (!ignoreCategoryAndKd) {
+      if (state.activeCategory !== "all" && game.category !== state.activeCategory) {
+        return false;
+      }
+      if (state.activeKd !== "all" && game.kdCode !== state.activeKd) {
+        return false;
+      }
     }
     if (!query) return true;
 
@@ -321,6 +578,14 @@
     return terms.every((t) => haystack.includes(t));
   }
 
+  function matchesKdItem(kd, query) {
+    if (!query) return true;
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const colNames = (kd.colleges || []).map((c) => `${c.name} ${c.shortName}`).join(" ");
+    const haystack = `${kd.code} kd ${kd.code} ${kd.title} ${kd.label} ${colNames}`.toLowerCase();
+    return terms.every((t) => haystack.includes(t));
+  }
+
   function moduleMatchesQuery(mod, query) {
     if (!query || query.length < 2) return false;
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -328,53 +593,98 @@
     return terms.every((t) => text.includes(t));
   }
 
-  function resetAllFilters() {
-    state.activeCategory = "all";
+  // ==========================================================================
+  // Navigatie-acties (College kiezen, KD kiezen, Terug naar Home)
+  // ==========================================================================
+
+  function goToCollegesHome(pushHistory) {
+    state.viewMode = "colleges";
+    state.activeCollege = null;
     state.activeKd = "all";
+    state.activeCategory = "all";
     state.searchQuery = "";
+    state.collegeKdStatus = "all";
+    state.collegeLocalQuery = "";
+    state.collegeExpandGames = false;
+
     if (els.searchInput) els.searchInput.value = "";
     if (els.searchClear) els.searchClear.classList.remove("visible");
     if (els.kdFilterSelect) {
       els.kdFilterSelect.value = "all";
       els.kdFilterSelect.classList.remove("is-filtered");
     }
-    syncUrlParams();
-    renderCategoryTabs();
-    renderGamesGrid();
+    closeAutocomplete();
+    syncUrlParams(pushHistory !== false);
+    renderDashboard();
   }
 
-  function updateFilterStatus(filtered) {
-    if (!els.filterStatus || !els.filterStatusText) return;
-    const isFiltered =
-      state.activeCategory !== "all" ||
-      state.activeKd !== "all" ||
-      state.searchQuery.trim().length > 0;
-    if (!isFiltered) {
-      els.filterStatus.hidden = true;
+  function openCollegeView(collegeId, pushHistory) {
+    if (!collegeById.has(collegeId)) return;
+    state.viewMode = "colleges";
+    state.activeCollege = collegeId;
+    state.activeKd = "all";
+    state.searchQuery = "";
+    state.collegeKdStatus = "all";
+    state.collegeLocalQuery = "";
+    state.collegeExpandGames = false;
+
+    if (els.searchInput) els.searchInput.value = "";
+    if (els.searchClear) els.searchClear.classList.remove("visible");
+    if (els.kdFilterSelect) {
+      els.kdFilterSelect.value = "all";
+      els.kdFilterSelect.classList.remove("is-filtered");
+    }
+    closeAutocomplete();
+    syncUrlParams(pushHistory !== false);
+    renderDashboard();
+    window.scrollTo(0, 0);
+  }
+
+  function openKdView(kdCode, keepCollegeContext, pushHistory) {
+    if (!kdCode || kdCode === "all") {
+      if (state.activeCollege) {
+        state.activeKd = "all";
+        syncUrlParams(pushHistory !== false);
+        renderDashboard();
+      } else {
+        goToCollegesHome(pushHistory);
+      }
       return;
     }
 
-    const totalVisibleModules = filtered.reduce(
-      (sum, g) => sum + ((g.modules && g.modules.length) || 0),
-      0
-    );
-    const catObj = categories.find((c) => c.id === state.activeCategory);
-    const kdObj = getUniqueKds().find((k) => k.code === state.activeKd);
-    const parts = [];
-    if (state.activeCategory !== "all" && catObj) {
-      parts.push(`Vakgebied: ${catObj.label}`);
+    if (!keepCollegeContext) {
+      state.activeCollege = null;
     }
-    if (state.activeKd !== "all" && kdObj) {
-      parts.push(kdObj.label);
+    state.activeKd = kdCode;
+    state.searchQuery = "";
+    if (els.searchInput) els.searchInput.value = "";
+    if (els.searchClear) els.searchClear.classList.remove("visible");
+    if (els.kdFilterSelect) {
+      els.kdFilterSelect.value = kdByCode.has(kdCode) ? kdCode : "all";
+      els.kdFilterSelect.classList.toggle("is-filtered", true);
     }
-    if (state.searchQuery.trim()) {
-      parts.push(`Zoekterm: "${state.searchQuery.trim()}"`);
-    }
-    els.filterStatusText.textContent = `${filtered.length} ${
-      filtered.length === 1 ? "tegel" : "tegels"
-    } · ${totalVisibleModules} aanklikbare games (${parts.join(" · ")})`;
-    els.filterStatus.hidden = false;
+    closeAutocomplete();
+    syncUrlParams(pushHistory !== false);
+    renderDashboard();
+    window.scrollTo(0, 0);
   }
+
+  function switchToAllGamesView(pushHistory) {
+    state.viewMode = "all-games";
+    state.activeCollege = null;
+    state.activeKd = "all";
+    if (els.kdFilterSelect) {
+      els.kdFilterSelect.value = "all";
+      els.kdFilterSelect.classList.remove("is-filtered");
+    }
+    closeAutocomplete();
+    syncUrlParams(pushHistory !== false);
+    renderDashboard();
+  }
+
+  // ==========================================================================
+  // HTML Builders voor Game-tegels, College-tegels & Opleiding/KD-tegels
+  // ==========================================================================
 
   function renderKdDetailsBox(game) {
     if (!game.kdKerntaken || game.kdKerntaken.length === 0) return "";
@@ -429,31 +739,11 @@
     `;
   }
 
-  function renderGamesGrid() {
-    if (!els.gamesGrid) return;
-    const query = state.searchQuery.trim();
-    const filtered = games.filter((g) => matchesGame(g, query));
-    updateFilterStatus(filtered);
+  function buildGameTilesHtml(gameList, highlightQuery) {
+    const nonWideCount = gameList.filter((g) => !g.wideTile).length;
+    const canUseWideTile = gameList.length === 1 || nonWideCount % 2 === 0;
 
-    if (filtered.length === 0) {
-      els.gamesGrid.innerHTML = `
-        <div class="empty-state">
-          <h3>Geen games gevonden voor deze filtercombinatie</h3>
-          <p>Probeer een ander kwalificatiedossier, vakgebied of zoekterm, of toon direct weer alle onderwijsgames.</p>
-          <button type="button" class="btn-reset-filter" id="reset-filters-btn">
-            Toon alle ${games.length} tegels
-          </button>
-        </div>
-      `;
-      const resetBtn = document.getElementById("reset-filters-btn");
-      if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
-      return;
-    }
-
-    const nonWideCount = filtered.filter((g) => !g.wideTile).length;
-    const canUseWideTile = filtered.length === 1 || nonWideCount % 2 === 0;
-
-    els.gamesGrid.innerHTML = filtered
+    return gameList
       .map((game, idx) => {
         const featuresHtml = (game.features || [])
           .map((f) => `<span class="feature-tag">${escapeHtml(f)}</span>`)
@@ -462,17 +752,16 @@
         const kdPillHtml = game.kdCode
           ? `<button type="button" class="tile-kd-pill" data-action="filter-kd" data-kd-code="${escapeHtml(
               game.kdCode
-            )}" title="Filter op ${escapeHtml(game.kdLabel || game.kdCode)}">${escapeHtml(
+            )}" title="Bekijk dossier ${escapeHtml(game.kdLabel || game.kdCode)}">${escapeHtml(
               game.kdLabel || `KD ${game.kdCode}`
             )}</button>`
           : "";
 
         const kdDetailsHtml = renderKdDetailsBox(game);
-
         const defaultMod = game.modules[0];
-        const isWide = filtered.length === 1 || Boolean(game.wideTile && canUseWideTile);
+        const isWide = gameList.length === 1 || Boolean(game.wideTile && canUseWideTile);
         const spanHubFull = isWide && game.modules.length % 2 === 1;
-        const fetchPriorityAttr = idx < 2 ? ' fetchpriority="high"' : "";
+        const fetchPriorityAttr = idx < 2 ? ' fetchpriority="high"' : ' loading="lazy"';
 
         const collegeLogoHtml = game.collegeLogo
           ? `<img src="${escapeHtml(game.collegeLogo)}" alt="" class="college-mini-logo" width="18" height="18" aria-hidden="true">`
@@ -480,7 +769,7 @@
 
         const gameRowsHtml = (game.modules || [])
           .map((mod, mIdx) => {
-            const isMatch = moduleMatchesQuery(mod, query);
+            const isMatch = moduleMatchesQuery(mod, highlightQuery);
             const hubClass = mod.isHub ? "is-hub" : "";
             const hubWideClass = spanHubFull && mIdx === 0 ? "is-hub-wide" : "";
             const matchClass = isMatch ? "is-match" : "";
@@ -557,7 +846,7 @@
                 data-module-id="${escapeHtml(defaultMod.id)}">
                 <img
                   src="${escapeHtml(game.image)}"
-                  alt="${escapeHtml(game.imageAlt)}"${fetchPriorityAttr}
+                  alt="${escapeHtml(game.imageAlt || game.title)}"${fetchPriorityAttr}
                   width="960"
                   height="540">
                 <div class="tile-badges-top">
@@ -581,7 +870,7 @@
 
                 <div class="tile-features" aria-label="Kenmerken">
                   ${featuresHtml}
-                  ${game.teacherUrl ? '<a class="tile-help-link" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(game.teacherUrl) + '">Alle links en embedcodes ↗</a>' : ''}
+                  ${game.teacherUrl ? '<a class="tile-help-link" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(game.teacherUrl) + '">Alle links en embedcodes ↗</a>' : ""}
                 </div>
               </div>
             </div>
@@ -613,6 +902,723 @@
         `;
       })
       .join("");
+  }
+
+  function buildKdPhotoCardHtml(kd, collegeObj, showCollegeChips) {
+    const kdGames = getGamesForKd(kd.code, collegeObj);
+    const isPlayable = kdGames.length > 0;
+    const totalModules = kdGames.reduce(
+      (sum, g) => sum + ((g.modules && g.modules.length) || 0),
+      0
+    );
+
+    const codeBadgeText = /^\d+$/.test(kd.code)
+      ? `KD ${kd.code}`
+      : kd.isKeuzedeel
+      ? "Keuzedeel"
+      : "Opleiding";
+
+    const statusBadgeHtml = isPlayable
+      ? `<span class="kd-status-badge is-playable">● Direct speelbaar</span>`
+      : `<span class="kd-status-badge is-upcoming">Binnenkort beschikbaar</span>`;
+
+    const metaLabel = collegeObj
+      ? `${codeBadgeText} · ${collegeObj.name}`
+      : `${codeBadgeText}`;
+
+    const descText = isPlayable
+      ? kdGames.length === 1
+        ? `${kdGames[0].description}`
+        : `${kdGames.length} game-collecties beschikbaar (${kdGames.map((g) => g.title).join(", ")}).`
+      : "Onderwijsgames voor dit kwalificatiedossier zijn momenteel in voorbereiding.";
+
+    let collegeChipsHtml = "";
+    if (showCollegeChips && kd.colleges && kd.colleges.length > 0) {
+      const chips = kd.isCollegeWide
+        ? `<span class="kd-upcoming-note">Inzetbaar op alle 12 MBO Colleges</span>`
+        : kd.colleges
+            .map(
+              (c) =>
+                `<button type="button" class="kd-college-chip" data-action="open-college" data-college-id="${escapeHtml(
+                  c.id
+                )}">${escapeHtml(c.name)}</button>`
+            )
+            .join("");
+      collegeChipsHtml = `<div class="kd-college-chips">${chips}</div>`;
+    }
+
+    let footerInnerHtml = "";
+    if (isPlayable) {
+      footerInnerHtml = `
+        <button
+          type="button"
+          class="btn-kd-open"
+          data-action="open-kd"
+          data-kd-code="${escapeHtml(kd.code)}"
+          data-keep-college="${collegeObj ? "true" : "false"}">
+          <span>Bekijk &amp; speel (${totalModules} ${totalModules === 1 ? "game" : "games"})</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      `;
+    } else if (kd.relatedKdCode && gamesByKd.has(kd.relatedKdCode)) {
+      const relKd = kdByCode.get(kd.relatedKdCode);
+      footerInnerHtml = `
+        <button
+          type="button"
+          class="btn-kd-related-hint"
+          data-action="open-kd"
+          data-kd-code="${escapeHtml(kd.relatedKdCode)}"
+          data-keep-college="${collegeObj ? "true" : "false"}">
+          Tip: bekijk alvast ${escapeHtml(relKd ? relKd.label : `KD ${kd.relatedKdCode}`)} →
+        </button>
+      `;
+    } else {
+      footerInnerHtml = `<span class="kd-upcoming-note">Binnenkort beschikbaar op dit dashboard</span>`;
+    }
+
+    const cardIdSuffix = collegeObj ? `${collegeObj.id}-${kd.code}` : kd.code;
+    const playableAttrs = isPlayable
+      ? `data-action="open-kd" data-kd-code="${escapeHtml(kd.code)}" data-keep-college="${
+          collegeObj ? "true" : "false"
+        }" tabindex="0" role="button" aria-label="Open onderwijsgames van ${escapeHtml(kd.label)}"`
+      : "";
+
+    return `
+      <article
+        class="kd-card ${isPlayable ? "is-playable" : "is-upcoming"}"
+        id="kd-card-${escapeHtml(cardIdSuffix)}"
+        ${playableAttrs}>
+        <div class="kd-card-media">
+          <img
+            src="${escapeHtml(kd.image)}"
+            alt="${escapeHtml(kd.imageAlt || kd.label)}"
+            width="720"
+            height="405"
+            loading="lazy">
+          <div class="kd-card-badges">
+            <span class="kd-code-badge">${escapeHtml(codeBadgeText)}</span>
+            ${statusBadgeHtml}
+          </div>
+        </div>
+
+        <div class="kd-card-body">
+          <span class="kd-card-meta">${escapeHtml(metaLabel)}</span>
+          <h3 class="kd-card-title">${escapeHtml(kd.title)}</h3>
+          <p class="kd-card-desc">${escapeHtml(descText)}</p>
+          ${collegeChipsHtml}
+        </div>
+
+        <div class="kd-card-footer">
+          ${footerInnerHtml}
+        </div>
+      </article>
+    `;
+  }
+
+  // ==========================================================================
+  // Hoofd-Weergave Router (renderDashboard)
+  // ==========================================================================
+
+  function updateTopModeControls(effectiveView) {
+    const isCollegesFlow =
+      effectiveView === "colleges-home" || effectiveView === "college-detail";
+    const isAllGamesFlow = effectiveView === "all-games";
+
+    if (els.modeBtnColleges) {
+      els.modeBtnColleges.classList.toggle("active", isCollegesFlow);
+      els.modeBtnColleges.setAttribute("aria-pressed", isCollegesFlow ? "true" : "false");
+    }
+    if (els.modeBtnAllGames) {
+      els.modeBtnAllGames.classList.toggle("active", isAllGamesFlow);
+      els.modeBtnAllGames.setAttribute("aria-pressed", isAllGamesFlow ? "true" : "false");
+    }
+    if (els.categoryTabsWrap) {
+      els.categoryTabsWrap.hidden = !isAllGamesFlow;
+    }
+    if (els.headerCollegesBtn) {
+      els.headerCollegesBtn.hidden = effectiveView === "colleges-home";
+    }
+    if (els.heroSection) {
+      els.heroSection.hidden = effectiveView !== "colleges-home";
+    }
+  }
+
+  function getEffectiveView() {
+    if (state.activeKd && state.activeKd !== "all") {
+      return "kd-detail";
+    }
+    if (state.searchQuery.trim().length > 0 && state.viewMode !== "all-games") {
+      return "global-search";
+    }
+    if (state.activeCollege && collegeById.has(state.activeCollege)) {
+      return "college-detail";
+    }
+    if (state.viewMode === "all-games") {
+      return "all-games";
+    }
+    return "colleges-home";
+  }
+
+  function renderCollegesHomeView() {
+    if (els.filterStatus) els.filterStatus.hidden = true;
+
+    const rocvaCount = colleges.filter((c) => c.rocId === "rocva").length;
+    const rocvfCount = colleges.filter((c) => c.rocId === "rocvf").length;
+
+    const visibleColleges =
+      state.rocFilter === "all"
+        ? colleges
+        : colleges.filter((c) => c.rocId === state.rocFilter);
+
+    els.viewContextHeader.innerHTML = `
+      <div class="section-heading-bar">
+        <div class="section-heading-copy">
+          <h2>Kies een MBO College</h2>
+          <p>Klik op een college om direct alle opleidingen en kwalificatiedossiers met foto te bekijken.</p>
+        </div>
+
+        <div class="roc-filter-pills" role="toolbar" aria-label="Filter op ROC">
+          <button
+            type="button"
+            class="cat-tab ${state.rocFilter === "all" ? "active" : ""}"
+            id="roc-filter-all"
+            data-action="filter-roc"
+            data-roc="all">
+            <span>Alle colleges</span>
+            <span class="cat-count">${colleges.length}</span>
+          </button>
+          <button
+            type="button"
+            class="cat-tab ${state.rocFilter === "rocva" ? "active" : ""}"
+            id="roc-filter-rocva"
+            data-action="filter-roc"
+            data-roc="rocva">
+            <span>ROC van Amsterdam</span>
+            <span class="cat-count">${rocvaCount}</span>
+          </button>
+          <button
+            type="button"
+            class="cat-tab ${state.rocFilter === "rocvf" ? "active" : ""}"
+            id="roc-filter-rocvf"
+            data-action="filter-roc"
+            data-roc="rocvf">
+            <span>ROC van Flevoland</span>
+            <span class="cat-count">${rocvfCount}</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    els.gamesGrid.className = "colleges-grid";
+    els.gamesGrid.innerHTML = visibleColleges
+      .map((college, idx) => {
+        const stats = getCollegeStats(college);
+        const fetchPriorityAttr = idx < 3 ? ' fetchpriority="high"' : ' loading="lazy"';
+        const rocBadgeClass = college.rocId === "rocvf" ? "is-rocvf" : "is-rocva";
+
+        return `
+          <button
+            type="button"
+            class="college-card"
+            id="college-card-${escapeHtml(college.id)}"
+            data-action="open-college"
+            data-college-id="${escapeHtml(college.id)}"
+            aria-label="Open ${escapeHtml(college.name)} (${stats.totalKds} opleidingen)">
+            <div class="college-card-media">
+              <img
+                src="${escapeHtml(college.image)}"
+                alt="${escapeHtml(college.imageAlt)}"${fetchPriorityAttr}
+                width="880"
+                height="495">
+              <div class="college-card-badges">
+                <span class="roc-org-badge ${rocBadgeClass}">${escapeHtml(college.roc)}</span>
+                <span class="college-city-badge">${escapeHtml(college.city)}</span>
+              </div>
+            </div>
+
+            <div class="college-card-body">
+              <h3 class="college-card-title">${escapeHtml(college.name)}</h3>
+              <p class="college-card-tagline">${escapeHtml(college.tagline)}</p>
+            </div>
+
+            <div class="college-card-footer">
+              <div class="college-card-stats">
+                <span class="college-pill-playable">✓ ${stats.playableKdCount} ${
+          stats.playableKdCount === 1 ? "KD speelbaar" : "KD's speelbaar"
+        }</span>
+                <span class="college-pill-total">${stats.totalKds} opleidingen</span>
+              </div>
+              <span class="college-card-cta">Opleidingen →</span>
+            </div>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  function renderCollegeDetailView() {
+    if (els.filterStatus) els.filterStatus.hidden = true;
+    const college = collegeById.get(state.activeCollege);
+    if (!college) {
+      goToCollegesHome(false);
+      return;
+    }
+
+    const stats = getCollegeStats(college);
+    const rocBadgeClass = college.rocId === "rocvf" ? "is-rocvf" : "is-rocva";
+
+    // Sorteer opleidingen: direct speelbaar eerst (eigen college voorop, college-breed achteraan speelbaar), daarna binnenkort op KD-nummer
+    const sortedKds = (college.kds || []).slice().sort((a, b) => {
+      const aPlay = gamesByKd.has(a.code);
+      const bPlay = gamesByKd.has(b.code);
+      if (aPlay !== bPlay) return aPlay ? -1 : 1;
+      if (aPlay && bPlay) {
+        const aWide = a.isCollegeWide ? 1 : 0;
+        const bWide = b.isCollegeWide ? 1 : 0;
+        if (aWide !== bWide) return aWide - bWide;
+      }
+      return a.code.localeCompare(b.code, "nl");
+    });
+
+    const localQ = state.collegeLocalQuery.trim().toLowerCase();
+    const filteredKds = sortedKds.filter((kd) => {
+      const isPlay = gamesByKd.has(kd.code);
+      if (state.collegeKdStatus === "playable" && !isPlay) return false;
+      if (state.collegeKdStatus === "upcoming" && isPlay) return false;
+      if (!localQ) return true;
+      const kdGames = gamesByKd.get(kd.code) || [];
+      const extraText = kdGames.map((g) => `${g.title} ${g.description} ${g.keywords || ""}`).join(" ");
+      return `${kd.code} ${kd.title} ${kd.label} ${extraText}`.toLowerCase().includes(localQ);
+    });
+
+    els.viewContextHeader.innerHTML = `
+      <div class="breadcrumb-bar">
+        <button type="button" class="btn-back-nav" id="back-to-colleges-btn" data-action="go-home">
+          ← Alle 12 MBO Colleges
+        </button>
+        <div class="breadcrumb-trail">
+          <span>${escapeHtml(college.roc)}</span>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">${escapeHtml(college.name)}</span>
+        </div>
+      </div>
+
+      <div class="college-banner">
+        <div class="college-banner-top">
+          <img
+            src="${escapeHtml(college.image)}"
+            alt="${escapeHtml(college.imageAlt)}"
+            class="college-banner-photo"
+            width="440"
+            height="248">
+          <div class="college-banner-info">
+            <div class="college-banner-eyebrow">
+              <span class="roc-org-badge ${rocBadgeClass}">${escapeHtml(college.roc)}</span>
+              <span>${escapeHtml(college.address)}</span>
+            </div>
+            <h2>${escapeHtml(college.name)}</h2>
+            <p>${escapeHtml(college.tagline)}</p>
+          </div>
+        </div>
+
+        <div class="college-banner-toolbar">
+          <div class="college-subfilters" role="toolbar" aria-label="Filter opleidingen binnen ${escapeHtml(college.name)}">
+            <button
+              type="button"
+              class="cat-tab ${state.collegeKdStatus === "all" ? "active" : ""}"
+              id="college-filter-all"
+              data-action="college-kd-status"
+              data-status="all">
+              <span>Alle opleidingen / KD's</span>
+              <span class="cat-count">${stats.totalKds}</span>
+            </button>
+            <button
+              type="button"
+              class="cat-tab ${state.collegeKdStatus === "playable" ? "active" : ""}"
+              id="college-filter-playable"
+              data-action="college-kd-status"
+              data-status="playable">
+              <span>Direct speelbaar</span>
+              <span class="cat-count">${stats.playableKdCount}</span>
+            </button>
+            <button
+              type="button"
+              class="cat-tab ${state.collegeKdStatus === "upcoming" ? "active" : ""}"
+              id="college-filter-upcoming"
+              data-action="college-kd-status"
+              data-status="upcoming">
+              <span>Binnenkort beschikbaar</span>
+              <span class="cat-count">${stats.upcomingKdCount}</span>
+            </button>
+          </div>
+
+          <div class="college-toolbar-right">
+            <input
+              type="search"
+              id="college-local-filter"
+              class="college-local-filter"
+              value="${escapeHtml(state.collegeLocalQuery)}"
+              placeholder="Filter binnen ${escapeHtml(college.shortName)}...">
+            <button
+              type="button"
+              class="btn-expand-games ${state.collegeExpandGames ? "active" : ""}"
+              id="college-expand-games-btn"
+              data-action="toggle-college-expand">
+              ${state.collegeExpandGames ? "Toon als opleiding-tegels" : `Toon alle speelbare games uitgeklapt (${stats.totalModulesCount})`}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    renderCollegeGridItems(college, filteredKds);
+
+    const localInput = document.getElementById("college-local-filter");
+    if (localInput) {
+      localInput.addEventListener("input", () => {
+        state.collegeLocalQuery = localInput.value;
+        const qNow = state.collegeLocalQuery.trim().toLowerCase();
+        const nextFiltered = sortedKds.filter((kd) => {
+          const isPlay = gamesByKd.has(kd.code);
+          if (state.collegeKdStatus === "playable" && !isPlay) return false;
+          if (state.collegeKdStatus === "upcoming" && isPlay) return false;
+          if (!qNow) return true;
+          const kdGames = gamesByKd.get(kd.code) || [];
+          const extraText = kdGames.map((g) => `${g.title} ${g.description} ${g.keywords || ""}`).join(" ");
+          return `${kd.code} ${kd.title} ${kd.label} ${extraText}`.toLowerCase().includes(qNow);
+        });
+        renderCollegeGridItems(college, nextFiltered);
+      });
+    }
+  }
+
+  function renderCollegeGridItems(college, filteredKds) {
+    if (state.collegeExpandGames) {
+      const seenIds = new Set();
+      const collegeGames = [];
+      filteredKds.forEach((kd) => {
+        getGamesForKd(kd.code, college).forEach((g) => {
+          if (!seenIds.has(g.id)) {
+            seenIds.add(g.id);
+            collegeGames.push(g);
+          }
+        });
+      });
+
+      els.gamesGrid.className = "games-grid";
+      if (collegeGames.length === 0) {
+        els.gamesGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>Geen speelbare games voor deze filterkeuze binnen ${escapeHtml(college.name)}</h3>
+            <p>Wis het filter of schakel terug naar de opleiding-tegels.</p>
+          </div>
+        `;
+      } else {
+        els.gamesGrid.innerHTML = buildGameTilesHtml(collegeGames, state.collegeLocalQuery.trim());
+      }
+      return;
+    }
+
+    els.gamesGrid.className = "kd-cards-grid";
+    if (filteredKds.length === 0) {
+      els.gamesGrid.innerHTML = `
+        <div class="empty-state">
+          <h3>Geen opleidingen gevonden binnen ${escapeHtml(college.name)}</h3>
+          <p>Pas de zoekterm of het filter hierboven aan om alle ${college.kds.length} opleidingen van dit college te zien.</p>
+        </div>
+      `;
+      return;
+    }
+
+    els.gamesGrid.innerHTML = filteredKds
+      .map((kd) => buildKdPhotoCardHtml(kd, college, false))
+      .join("");
+  }
+
+  function renderKdDetailView() {
+    if (els.filterStatus) els.filterStatus.hidden = true;
+    const kdCode = state.activeKd;
+    const kdObj = kdByCode.get(kdCode);
+    const activeCollegeObj = state.activeCollege ? collegeById.get(state.activeCollege) : null;
+    const kdGames = getGamesForKd(kdCode, activeCollegeObj);
+
+    const kdTitleText = kdObj
+      ? kdObj.label
+      : kdGames[0]
+      ? kdGames[0].kdLabel || `KD ${kdCode}`
+      : `KD ${kdCode}`;
+
+    const backBtnHtml = activeCollegeObj
+      ? `<button type="button" class="btn-back-nav" id="back-to-college-btn" data-action="back-to-college" data-college-id="${escapeHtml(
+          activeCollegeObj.id
+        )}">← Terug naar ${escapeHtml(activeCollegeObj.name)}</button>`
+      : `<button type="button" class="btn-back-nav" id="back-to-colleges-btn" data-action="go-home">← Alle 12 MBO Colleges</button>`;
+
+    const collegesChipsHtml =
+      kdObj && !kdObj.isCollegeWide && kdObj.colleges && kdObj.colleges.length > 0
+        ? `<div class="kd-college-chips">
+            ${kdObj.colleges
+              .map(
+                (c) =>
+                  `<button type="button" class="kd-college-chip" data-action="open-college" data-college-id="${escapeHtml(
+                    c.id
+                  )}">${escapeHtml(c.name)}</button>`
+              )
+              .join("")}
+          </div>`
+        : "";
+
+    els.viewContextHeader.innerHTML = `
+      <div class="breadcrumb-bar">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          ${backBtnHtml}
+          ${
+            activeCollegeObj
+              ? `<button type="button" class="btn-back-nav" id="breadcrumb-all-colleges-btn" data-action="go-home">Alle colleges</button>`
+              : ""
+          }
+        </div>
+        <div class="breadcrumb-trail">
+          ${
+            activeCollegeObj
+              ? `<span>${escapeHtml(activeCollegeObj.name)}</span><span class="breadcrumb-sep">/</span>`
+              : ""
+          }
+          <span class="breadcrumb-current">${escapeHtml(kdTitleText)}</span>
+        </div>
+      </div>
+
+      <div class="section-heading-bar">
+        <div class="section-heading-copy">
+          <h2>${escapeHtml(kdTitleText)}</h2>
+          <p>${
+            kdGames.length > 0
+              ? "Klik een oefening of het spelmenu aan om direct te spelen, of kopieer de speellink / Canvas-code."
+              : "Overzicht van dit kwalificatiedossier en de MBO Colleges waar deze opleiding wordt aangeboden."
+          }</p>
+        </div>
+        ${collegesChipsHtml}
+      </div>
+    `;
+
+    els.gamesGrid.className = "games-grid";
+
+    if (kdGames.length > 0) {
+      els.gamesGrid.innerHTML = buildGameTilesHtml(kdGames, "");
+      return;
+    }
+
+    // Geen speelbare game nog voor dit KD -> toon fraaie ROC KD-detailkaart met echte foto
+    const imgSrc = kdObj ? kdObj.image : "assets/images/colleges/college-westpoort.webp";
+    const relHintHtml =
+      kdObj && kdObj.relatedKdCode && gamesByKd.has(kdObj.relatedKdCode)
+        ? `<button type="button" class="btn-kd-search" data-action="open-kd" data-kd-code="${escapeHtml(
+            kdObj.relatedKdCode
+          )}">Bekijk speelbare games voor ${escapeHtml(
+            (kdByCode.get(kdObj.relatedKdCode) || {}).label || `KD ${kdObj.relatedKdCode}`
+          )} →</button>`
+        : "";
+
+    els.gamesGrid.innerHTML = `
+      <article class="kd-upcoming-detail" id="kd-upcoming-detail-${escapeHtml(kdCode)}">
+        <div class="kd-upcoming-detail-media">
+          <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(kdTitleText)}" width="720" height="405">
+        </div>
+        <div class="kd-upcoming-detail-body">
+          <div>
+            <span class="kd-status-badge is-upcoming">Binnenkort beschikbaar</span>
+          </div>
+          <h2>${escapeHtml(kdTitleText)}</h2>
+          <p>
+            Voor dit kwalificatiedossier zijn de interactieve onderwijsgames momenteel in ontwikkeling. Zodra de oefeningen gereed zijn, verschijnen hier direct de speellinks en Canvas embed-codes.
+          </p>
+          ${collegesChipsHtml}
+          <div class="kd-upcoming-actions">
+            ${relHintHtml}
+            ${
+              activeCollegeObj
+                ? `<button type="button" class="btn-back-nav" data-action="back-to-college" data-college-id="${escapeHtml(
+                    activeCollegeObj.id
+                  )}">← Terug naar ${escapeHtml(activeCollegeObj.name)}</button>`
+                : `<button type="button" class="btn-back-nav" data-action="go-home">← Terug naar alle 12 colleges</button>`
+            }
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderGlobalSearchView() {
+    const query = state.searchQuery.trim();
+    const matchedGames = games.filter((g) => matchesGame(g, query, true));
+    const matchedUpcomingKds = allKds.filter(
+      (kd) => !gamesByKd.has(kd.code) && matchesKdItem(kd, query)
+    );
+    const matchedColleges = colleges.filter((c) => {
+      const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+      const hay = `${c.name} ${c.shortName} ${c.city} ${c.roc} ${c.tagline}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+
+    const totalModules = matchedGames.reduce(
+      (s, g) => s + ((g.modules && g.modules.length) || 0),
+      0
+    );
+
+    if (els.filterStatus && els.filterStatusText) {
+      els.filterStatusText.textContent = `Zoekresultaten voor "${query}": ${matchedGames.length} speelbare ${
+        matchedGames.length === 1 ? "collectie" : "collecties"
+      } (${totalModules} games) en ${matchedUpcomingKds.length} overige KD's`;
+      els.filterStatus.hidden = false;
+    }
+
+    const collegeMatchesHtml =
+      matchedColleges.length > 0
+        ? `<div class="kd-college-chips" style="margin-bottom: 14px;">
+            ${matchedColleges
+              .map(
+                (c) =>
+                  `<button type="button" class="btn-back-nav" data-action="open-college" data-college-id="${escapeHtml(
+                    c.id
+                  )}">Open ${escapeHtml(c.name)} (${c.kds.length} opleidingen) →</button>`
+              )
+              .join("")}
+          </div>`
+        : "";
+
+    els.viewContextHeader.innerHTML = `
+      <div class="breadcrumb-bar">
+        <button type="button" class="btn-back-nav" data-action="go-home">
+          ← Terug naar alle 12 MBO Colleges
+        </button>
+      </div>
+      ${collegeMatchesHtml}
+    `;
+
+    if (matchedGames.length === 0 && matchedUpcomingKds.length === 0) {
+      els.gamesGrid.className = "games-grid";
+      els.gamesGrid.innerHTML = `
+        <div class="empty-state">
+          <h3>Geen kwalificatiedossiers of onderwijsgames gevonden voor "${escapeHtml(query)}"</h3>
+          <p>Controleer het 5-cijferige KD-nummer of probeer een korter trefwoord (bijv. 23458, Patisserie, Luchtvracht, Zorg of Bouw).</p>
+          <button type="button" class="btn-reset-filter" data-action="go-home">
+            Terug naar alle 12 MBO Colleges
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    els.gamesGrid.className = "search-results-stack";
+    const sections = [];
+
+    if (matchedGames.length > 0) {
+      sections.push(`
+        <div class="search-results-group">
+          <h2 class="search-group-title">
+            <span>Direct speelbare onderwijsgames</span>
+            <span class="search-group-count">${matchedGames.length}</span>
+          </h2>
+          <div class="games-grid">
+            ${buildGameTilesHtml(matchedGames, query)}
+          </div>
+        </div>
+      `);
+    }
+
+    if (matchedUpcomingKds.length > 0) {
+      sections.push(`
+        <div class="search-results-group">
+          <h2 class="search-group-title">
+            <span>Overige passende kwalificatiedossiers (binnenkort beschikbaar)</span>
+            <span class="search-group-count">${matchedUpcomingKds.length}</span>
+          </h2>
+          <div class="kd-cards-grid">
+            ${matchedUpcomingKds.map((kd) => buildKdPhotoCardHtml(kd, null, true)).join("")}
+          </div>
+        </div>
+      `);
+    }
+
+    els.gamesGrid.innerHTML = sections.join("");
+  }
+
+  function renderAllGamesView() {
+    renderCategoryTabs();
+    const query = state.searchQuery.trim();
+    const filtered = games.filter((g) => matchesGame(g, query, false));
+
+    const isFiltered = state.activeCategory !== "all" || query.length > 0;
+    if (els.filterStatus && els.filterStatusText) {
+      if (isFiltered) {
+        const totalMods = filtered.reduce(
+          (sum, g) => sum + ((g.modules && g.modules.length) || 0),
+          0
+        );
+        els.filterStatusText.textContent = `${filtered.length} speelbare ${
+          filtered.length === 1 ? "tegel" : "tegels"
+        } · ${totalMods} aanklikbare games`;
+        els.filterStatus.hidden = false;
+      } else {
+        els.filterStatus.hidden = true;
+      }
+    }
+
+    els.viewContextHeader.innerHTML = `
+      <div class="section-heading-bar">
+        <div class="section-heading-copy">
+          <h2>Alle direct speelbare onderwijsgames (${filtered.length})</h2>
+          <p>Filter hierboven op vakgebied of keer terug naar het overzicht van de 12 MBO Colleges.</p>
+        </div>
+        <button type="button" class="btn-back-nav" data-action="go-home">
+          ← Bekijk per MBO College (12)
+        </button>
+      </div>
+    `;
+
+    els.gamesGrid.className = "games-grid";
+    if (filtered.length === 0) {
+      els.gamesGrid.innerHTML = `
+        <div class="empty-state">
+          <h3>Geen games gevonden voor deze filtercombinatie</h3>
+          <p>Kies een ander vakgebied of bekijk weer alle ${games.length} speelbare collecties.</p>
+          <button type="button" class="btn-reset-filter" id="reset-all-games-filter-btn">
+            Toon alle ${games.length} collecties
+          </button>
+        </div>
+      `;
+      const resetBtn = document.getElementById("reset-all-games-filter-btn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          state.activeCategory = "all";
+          state.searchQuery = "";
+          if (els.searchInput) els.searchInput.value = "";
+          if (els.searchClear) els.searchClear.classList.remove("visible");
+          syncUrlParams(false);
+          renderDashboard();
+        });
+      }
+      return;
+    }
+
+    els.gamesGrid.innerHTML = buildGameTilesHtml(filtered, query);
+  }
+
+  function renderDashboard() {
+    const view = getEffectiveView();
+    updateTopModeControls(view);
+
+    if (view === "kd-detail") {
+      renderKdDetailView();
+    } else if (view === "global-search") {
+      renderGlobalSearchView();
+    } else if (view === "college-detail") {
+      renderCollegeDetailView();
+    } else if (view === "all-games") {
+      renderAllGamesView();
+    } else {
+      renderCollegesHomeView();
+    }
   }
 
   // ==========================================================================
@@ -792,89 +1798,263 @@
   }
 
   // ==========================================================================
-  // Event Listeners
+  // Gedelegeerde Actie-Handler & Event Listeners
   // ==========================================================================
 
-  function bindEvents() {
-    els.categoryTabs.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-category]");
-      if (!btn) return;
-      state.activeCategory = btn.dataset.category || "all";
-      syncUrlParams();
-      renderCategoryTabs();
-      renderGamesGrid();
-    });
+  function handleDelegatedAction(e) {
+    const actionEl = e.target.closest("[data-action]");
+    if (!actionEl) return;
+    const action = actionEl.dataset.action;
 
-    if (els.kdFilterSelect) {
-      els.kdFilterSelect.addEventListener("change", () => {
-        state.activeKd = els.kdFilterSelect.value || "all";
-        els.kdFilterSelect.classList.toggle("is-filtered", state.activeKd !== "all");
-        syncUrlParams();
-        renderGamesGrid();
+    if (action === "go-home") {
+      e.preventDefault();
+      goToCollegesHome(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (action === "filter-roc") {
+      state.rocFilter = actionEl.dataset.roc || "all";
+      renderCollegesHomeView();
+      return;
+    }
+
+    if (action === "open-college" || action === "back-to-college") {
+      e.stopPropagation();
+      const colId = actionEl.dataset.collegeId;
+      if (colId) openCollegeView(colId, true);
+      return;
+    }
+
+    if (action === "college-kd-status") {
+      state.collegeKdStatus = actionEl.dataset.status || "all";
+      renderCollegeDetailView();
+      return;
+    }
+
+    if (action === "toggle-college-expand") {
+      state.collegeExpandGames = !state.collegeExpandGames;
+      renderCollegeDetailView();
+      return;
+    }
+
+    if (action === "open-kd") {
+      // Voorkom dubbele afhandeling wanneer op een chip binnen een kaart wordt geklikt
+      if (e.target.closest("[data-action='open-college']")) return;
+      const kdCode = actionEl.dataset.kdCode;
+      const keepCol = actionEl.dataset.keepCollege === "true";
+      openKdView(kdCode, keepCol, true);
+      return;
+    }
+
+    if (action === "filter-kd") {
+      const kdCode = actionEl.dataset.kdCode || "all";
+      const nextKd = state.activeKd === kdCode ? "all" : kdCode;
+      openKdView(nextKd, Boolean(state.activeCollege), true);
+      return;
+    }
+
+    const gameId = actionEl.dataset.gameId;
+    const moduleId = actionEl.dataset.moduleId || null;
+    if (!gameId) return;
+
+    if (action === "play") {
+      openPlayerModal(gameId, moduleId, actionEl);
+    } else if (action === "copy-link") {
+      handleCopyLink(gameId, moduleId, actionEl, true);
+    } else if (action === "copy-embed") {
+      handleCopyEmbed(gameId, moduleId, actionEl, true);
+    } else if (action === "open-guide") {
+      openGuideModal(gameId, moduleId, actionEl);
+    }
+  }
+
+  function bindEvents() {
+    if (els.brandHomeLink) {
+      els.brandHomeLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        goToCollegesHome(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
 
-    els.searchInput.addEventListener("input", () => {
-      state.searchQuery = els.searchInput.value;
-      els.searchClear.classList.toggle("visible", state.searchQuery.length > 0);
-      syncUrlParams();
-      renderGamesGrid();
-    });
+    if (els.headerCollegesBtn) {
+      els.headerCollegesBtn.addEventListener("click", () => {
+        goToCollegesHome(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
 
-    els.searchClear.addEventListener("click", () => {
-      state.searchQuery = "";
-      els.searchInput.value = "";
-      els.searchClear.classList.remove("visible");
-      els.searchInput.focus();
-      syncUrlParams();
-      renderGamesGrid();
+    if (els.modeBtnColleges) {
+      els.modeBtnColleges.addEventListener("click", () => {
+        goToCollegesHome(true);
+      });
+    }
+
+    if (els.modeBtnAllGames) {
+      els.modeBtnAllGames.addEventListener("click", () => {
+        switchToAllGamesView(true);
+      });
+    }
+
+    if (els.categoryTabs) {
+      els.categoryTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-category]");
+        if (!btn) return;
+        state.viewMode = "all-games";
+        state.activeCategory = btn.dataset.category || "all";
+        syncUrlParams(false);
+        renderDashboard();
+      });
+    }
+
+    if (els.kdFilterSelect) {
+      els.kdFilterSelect.addEventListener("change", () => {
+        const chosen = els.kdFilterSelect.value || "all";
+        if (chosen === "all") {
+          if (state.activeCollege) {
+            state.activeKd = "all";
+            els.kdFilterSelect.classList.remove("is-filtered");
+            syncUrlParams(true);
+            renderDashboard();
+          } else {
+            goToCollegesHome(true);
+          }
+        } else {
+          openKdView(chosen, false, true);
+        }
+      });
+    }
+
+    // Direct KD Zoekveld + Live Autocomplete + "Zoek KD" knop
+    if (els.searchInput) {
+      els.searchInput.addEventListener("input", () => {
+        const val = els.searchInput.value;
+        state.searchQuery = val;
+        if (val.trim().length > 0 && state.activeKd !== "all") {
+          state.activeKd = "all";
+          if (els.kdFilterSelect) {
+            els.kdFilterSelect.value = "all";
+            els.kdFilterSelect.classList.remove("is-filtered");
+          }
+        }
+        if (els.searchClear) {
+          els.searchClear.classList.toggle("visible", val.length > 0);
+        }
+        renderAutocomplete(false);
+        syncUrlParams(false);
+        renderDashboard();
+      });
+
+      els.searchInput.addEventListener("focus", () => {
+        if (els.searchInput.value.trim().length > 0) {
+          renderAutocomplete(true);
+        }
+      });
+    }
+
+    if (els.autocompleteList) {
+      els.autocompleteList.addEventListener("click", (e) => {
+        const item = e.target.closest("[data-ac-kd]");
+        if (!item) return;
+        const kdCode = item.dataset.acKd;
+        if (kdCode) {
+          openKdView(kdCode, false, true);
+        }
+      });
+    }
+
+    if (els.kdSearchForm) {
+      els.kdSearchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = (els.searchInput && els.searchInput.value.trim()) || "";
+        if (!raw) {
+          if (els.searchInput) els.searchInput.focus();
+          renderAutocomplete(true);
+          return;
+        }
+
+        // Exacte KD-code match (bijv. "23458" of "KD 23318") -> spring direct naar dat KD
+        const cleanedCode = raw.replace(/^kd[\s\-:]*/i, "").trim();
+        const exactKd = allKds.find(
+          (k) => k.code.toLowerCase() === cleanedCode.toLowerCase()
+        );
+        if (exactKd) {
+          openKdView(exactKd.code, false, true);
+          return;
+        }
+
+        // Enkele unieke KD-match -> spring direct naar dat KD
+        const matchingKds = allKds.filter((k) => matchesKdItem(k, raw));
+        const matchingGames = games.filter((g) => matchesGame(g, raw, true));
+        if (matchingKds.length === 1 && matchingGames.length <= 1) {
+          openKdView(matchingKds[0].code, false, true);
+          return;
+        }
+
+        closeAutocomplete();
+        state.activeKd = "all";
+        state.searchQuery = raw;
+        syncUrlParams(true);
+        renderDashboard();
+        if (els.viewContextHeader) {
+          els.viewContextHeader.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
+    if (els.searchClear) {
+      els.searchClear.addEventListener("click", () => {
+        state.searchQuery = "";
+        if (els.searchInput) {
+          els.searchInput.value = "";
+          els.searchInput.focus();
+        }
+        els.searchClear.classList.remove("visible");
+        closeAutocomplete();
+        syncUrlParams(false);
+        renderDashboard();
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".kd-search-input-wrap") && !e.target.closest("#kd-search-submit-btn")) {
+        closeAutocomplete();
+      }
     });
 
     if (els.filterStatusReset) {
-      els.filterStatusReset.addEventListener("click", resetAllFilters);
+      els.filterStatusReset.addEventListener("click", () => goToCollegesHome(true));
     }
 
-    // Tegels & individuele onderwijsgame-rijen
-    els.gamesGrid.addEventListener("click", (e) => {
-      const actionEl = e.target.closest("[data-action]");
-      if (!actionEl) return;
-      const action = actionEl.dataset.action;
+    if (els.viewContextHeader) {
+      els.viewContextHeader.addEventListener("click", handleDelegatedAction);
+    }
+    if (els.gamesGrid) {
+      els.gamesGrid.addEventListener("click", handleDelegatedAction);
 
-      if (action === "filter-kd") {
-        const kdCode = actionEl.dataset.kdCode || "all";
-        state.activeCategory = "all";
-        state.activeKd = state.activeKd === kdCode ? "all" : kdCode;
-        syncUrlParams();
-        renderCategoryTabs();
-        renderKdSelect();
-        renderGamesGrid();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
+      els.gamesGrid.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const playMedia = e.target.closest(".tile-media[data-action='play']");
+        if (playMedia) {
+          e.preventDefault();
+          openPlayerModal(playMedia.dataset.gameId, playMedia.dataset.moduleId, playMedia);
+          return;
+        }
+        const kdCard = e.target.closest(".kd-card.is-playable[data-action='open-kd']");
+        if (kdCard && e.target === kdCard) {
+          e.preventDefault();
+          openKdView(kdCard.dataset.kdCode, kdCard.dataset.keepCollege === "true", true);
+        }
+      });
+    }
 
-      const gameId = actionEl.dataset.gameId;
-      const moduleId = actionEl.dataset.moduleId || null;
-      if (!gameId) return;
-
-      if (action === "play") {
-        openPlayerModal(gameId, moduleId, actionEl);
-      } else if (action === "copy-link") {
-        handleCopyLink(gameId, moduleId, actionEl, true);
-      } else if (action === "copy-embed") {
-        handleCopyEmbed(gameId, moduleId, actionEl, true);
-      } else if (action === "open-guide") {
-        openGuideModal(gameId, moduleId, actionEl);
-      }
+    window.addEventListener("popstate", () => {
+      readStateFromUrl(false);
+      renderDashboard();
     });
 
-    els.gamesGrid.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter" && e.key !== " ") return;
-      const mediaEl = e.target.closest(".tile-media[data-action='play']");
-      if (!mediaEl) return;
-      e.preventDefault();
-      openPlayerModal(mediaEl.dataset.gameId, mediaEl.dataset.moduleId, mediaEl);
-    });
-
+    // Live Speler Modal events
     function bindIframeLoad(iframeEl) {
       iframeEl.addEventListener("load", () => {
         if (state.playerGameId) {
@@ -1005,13 +2185,15 @@
       });
     }
 
-    // Sneltoetsen (Escape sluit modal, '/' focust zoekveld)
+    // Sneltoetsen (Escape sluit modal of suggestielijst, '/' focust KD-zoekveld)
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (els.guideBackdrop.classList.contains("open")) {
           closeGuideModal();
         } else if (els.playerBackdrop.classList.contains("open")) {
           closePlayerModal();
+        } else if (els.autocompleteList && !els.autocompleteList.hidden) {
+          closeAutocomplete();
         }
         return;
       }
@@ -1034,9 +2216,9 @@
   }
 
   updateHeroStats();
-  applyInitialUrlParams();
-  renderCategoryTabs();
   renderKdSelect();
-  renderGamesGrid();
+  renderCategoryTabs();
+  readStateFromUrl(true);
+  renderDashboard();
   bindEvents();
 })();

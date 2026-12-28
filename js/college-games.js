@@ -32,8 +32,8 @@ window.GAMES_CATALOG.unshift(...[
     "teacherTip": "Deel het spelmenu voor de hele reeks of kies één oefening. Controleer vóór de les de aansluiting op het cohort.",
     "keywords": "Patissier 25797 KD-ronde-1 ROC van Amsterdam",
     "teacherUrl": "https://meuwsene-rocva.github.io/games-centrum-23318/embedcodes.html",
-    "image": "assets/images/games-centrum-23318.svg",
-    "imageAlt": "",
+    "image": "assets/images/opleidingen/kd-23318.webp",
+    "imageAlt": "Student patisserie werkt aan gebak en chocolade bij MBO College Centrum",
     "modules": [
       {
         "id": "all",
@@ -111,8 +111,8 @@ window.GAMES_CATALOG.unshift(...[
     "teacherTip": "Deel het spelmenu voor de hele reeks of kies één oefening. Controleer vóór de les de aansluiting op het cohort.",
     "keywords": "Air cargo specialist 25778 KD-ronde-1 ROC van Amsterdam",
     "teacherUrl": "https://meuwsene-rocva.github.io/games-airport-23311/embedcodes.html",
-    "image": "assets/images/games-airport-23311.svg",
-    "imageAlt": "",
+    "image": "assets/images/opleidingen/kd-23311.webp",
+    "imageAlt": "Luchtvrachtafhandeling en belading op het platform bij MBO College Airport",
     "modules": [
       {
         "id": "all",
@@ -182,8 +182,8 @@ window.GAMES_CATALOG.unshift(...[
     "teacherTip": "Deel het spelmenu voor de hele reeks of kies één oefening. Controleer vóór de les de aansluiting op het cohort.",
     "keywords": "Allround mediamaker 27109 KD-ronde-1 ROC van Amsterdam",
     "teacherUrl": "https://meuwsene-rocva.github.io/games-noord-23438/embedcodes.html",
-    "image": "assets/images/games-noord-23438.svg",
-    "imageAlt": "",
+    "image": "assets/images/opleidingen/kd-23438.webp",
+    "imageAlt": "Studenten mediamaken werken aan vormgeving en opmaak bij MBO College Noord",
     "modules": [
       {
         "id": "all",
@@ -261,8 +261,8 @@ window.GAMES_CATALOG.unshift(...[
     "teacherTip": "Deel het spelmenu voor de hele reeks of kies één oefening. Controleer vóór de les de aansluiting op het cohort.",
     "keywords": "AV-specialist 25717 KD-ronde-1 ROC van Amsterdam",
     "teacherUrl": "https://meuwsene-rocva.github.io/games-hilversum-23294/embedcodes.html",
-    "image": "assets/images/games-hilversum-23294.svg",
-    "imageAlt": "",
+    "image": "assets/images/opleidingen/kd-23294.webp",
+    "imageAlt": "Studenten AV-productie werken met camera, licht en montage bij MBO College Hilversum",
     "modules": [
       {
         "id": "all",
@@ -340,8 +340,8 @@ window.GAMES_CATALOG.unshift(...[
     "teacherTip": "Deel het spelmenu voor de hele reeks of kies één oefening. Controleer vóór de les de aansluiting op het cohort.",
     "keywords": "Interieuradviseur 25771 KD-ronde-1 ROC van Amsterdam",
     "teacherUrl": "https://meuwsene-rocva.github.io/games-zuid-23307/embedcodes.html",
-    "image": "assets/images/games-zuid-23307.svg",
-    "imageAlt": "",
+    "image": "assets/images/opleidingen/kd-23307.webp",
+    "imageAlt": "Studenten interieuradvies werken aan ontwerp en materialen bij MBO College Zuid",
     "modules": [
       {
         "id": "all",
@@ -419,8 +419,8 @@ window.GAMES_CATALOG.unshift(...[
     "teacherTip": "Deel het spelmenu voor de hele reeks of kies één oefening. Controleer vóór de les de aansluiting op het cohort.",
     "keywords": "Servicemedewerker gebouwen 25792 en Allround vakkracht onderhoud- en klussenbedrijf 25791 KD-ronde-1 ROC van Amsterdam",
     "teacherUrl": "https://meuwsene-rocva.github.io/games-westpoort-23315/embedcodes.html",
-    "image": "assets/images/games-westpoort-23315.svg",
-    "imageAlt": "",
+    "image": "assets/images/opleidingen/kd-23315.webp",
+    "imageAlt": "Praktijkwerkplaats onderhoud- en verbouwbedrijf bij MBO College Westpoort",
     "modules": [
       {
         "id": "all",
@@ -498,8 +498,8 @@ window.GAMES_CATALOG.unshift(...[
     "teacherTip": "Deel het spelmenu voor de hele reeks of kies één oefening. Controleer vóór de les de aansluiting op het cohort.",
     "keywords": "Voeding- en leefstijladviseur 25995 KD-ronde-1 ROC van Amsterdam",
     "teacherUrl": "https://meuwsene-rocva.github.io/games-amstelland-23396/embedcodes.html",
-    "image": "assets/images/games-amstelland-23396.svg",
-    "imageAlt": "",
+    "image": "assets/images/opleidingen/kd-23396.webp",
+    "imageAlt": "Studenten voeding- en leefstijladvies in gesprek bij MBO College Amstelland",
     "modules": [
       {
         "id": "all",
@@ -577,8 +577,8 @@ window.GAMES_CATALOG.unshift(...[
     "teacherTip": "Deel het spelmenu voor de hele reeks of kies één oefening. Controleer vóór de les de aansluiting op het cohort.",
     "keywords": "Leidinggevende van een team, afdeling of project 27047 KD-ronde-1 ROC van Amsterdam",
     "teacherUrl": "https://meuwsene-rocva.github.io/games-zuidoost-23422/embedcodes.html",
-    "image": "assets/images/games-zuidoost-23422.svg",
-    "imageAlt": "",
+    "image": "assets/images/opleidingen/kd-23422.webp",
+    "imageAlt": "Praktijksituatie leidinggeven op basis van vakmanschap bij MBO College Zuidoost",
     "modules": [
       {
         "id": "all",
@@ -656,8 +656,8 @@ window.GAMES_CATALOG.unshift(...[
     "teacherTip": "Deel het spelmenu voor de hele reeks of kies één oefening. Controleer vóór de les de aansluiting op het cohort.",
     "keywords": "Praktijkopleider 25801 KD-ronde-1 ROC van Amsterdam",
     "teacherUrl": "https://meuwsene-rocva.github.io/games-west-23320/embedcodes.html",
-    "image": "assets/images/games-west-23320.svg",
-    "imageAlt": "",
+    "image": "assets/images/opleidingen/kd-23320.webp",
+    "imageAlt": "Praktijkopleider begeleidt studenten in de lesruimte bij MBO College West",
     "modules": [
       {
         "id": "all",
@@ -727,8 +727,8 @@ window.GAMES_CATALOG.unshift(...[
     "teacherTip": "Deel het spelmenu voor de hele reeks of kies één oefening. Controleer vóór de les de aansluiting op het cohort.",
     "keywords": "Medewerker Operationele techniek 25334 KD-ronde-1 ROC van Flevoland",
     "teacherUrl": "https://meuwsene-rocva.github.io/games-almere-23128/embedcodes.html",
-    "image": "assets/images/games-almere-23128.svg",
-    "imageAlt": "",
+    "image": "assets/images/opleidingen/kd-23128.webp",
+    "imageAlt": "Student industrieel onderhoud werkt aan een technische installatie bij MBO College Almere",
     "modules": [
       {
         "id": "all",
@@ -798,8 +798,8 @@ window.GAMES_CATALOG.unshift(...[
     "teacherTip": "Deel het spelmenu voor de hele reeks of kies één oefening. Controleer vóór de les de aansluiting op het cohort.",
     "keywords": "Instructeur mbo 25575 KD-ronde-1 ROC van Amsterdam",
     "teacherUrl": "https://meuwsene-rocva.github.io/GamesDashboard/reeksen/games-hilversum-23232/embedcodes.html",
-    "image": "assets/images/games-hilversum-23232.svg",
-    "imageAlt": "",
+    "image": "assets/images/opleidingen/kd-23232.webp",
+    "imageAlt": "Instructeur mbo begeleidt studenten tijdens een praktijkles bij MBO College Hilversum",
     "modules": [
       {
         "id": "all",
@@ -877,8 +877,8 @@ window.GAMES_CATALOG.unshift(...[
     "teacherTip": "Deel het spelmenu voor de hele reeks of kies één oefening. Controleer vóór de les de aansluiting op het cohort.",
     "keywords": "Monteur 25737, Eerste monteur industrie 25735 en Eerste monteur gebouwde omgeving 25736 KD-ronde-1 ROC van Amsterdam",
     "teacherUrl": "https://meuwsene-rocva.github.io/GamesDashboard/reeksen/games-westpoort-23299/embedcodes.html",
-    "image": "assets/images/games-westpoort-23299.svg",
-    "imageAlt": "",
+    "image": "assets/images/opleidingen/kd-23299.webp",
+    "imageAlt": "Student elektrotechnische installaties werkt aan een schakelkast bij MBO College Westpoort",
     "modules": [
       {
         "id": "all",
