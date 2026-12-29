@@ -1,6 +1,18 @@
 // ROC van Amsterdam en ROC van Flevoland · spelmenu’s en afzonderlijke oefeningen
 window.GAME_CATEGORIES.push(...[
   {
+    "id": "logistiek",
+    "label": "Logistiek"
+  },
+  {
+    "id": "organisatie",
+    "label": "Organisatie & zakelijke diensten"
+  },
+  {
+    "id": "zorg",
+    "label": "Zorg & welzijn"
+  },
+  {
     "id": "voeding",
     "label": "Voeding & leefstijl"
   },
@@ -14,6 +26,748 @@ window.GAME_CATEGORIES.push(...[
   }
 ]);
 window.GAMES_CATALOG.unshift(...[
+  {
+    "id": "games-zuidoost-23285",
+    "title": "Pedagogisch werk",
+    "category": "begeleiding",
+    "categoryLabel": "Pedagogisch werk",
+    "college": "MBO College Zuidoost",
+    "level": "MBO 3",
+    "kdCode": "23285",
+    "kdLabel": "KD 23285 — Pedagogisch werk",
+    "description": "Observeer kinderen, maak de groepsruimte veilig en stem de dag en overdracht af op wat je gezien hebt.",
+    "features": [
+      "Observeren",
+      "Dagprogramma",
+      "Oefenversie"
+    ],
+    "teacherTip": "Deel het menu of kies één oefening. Controleer vooraf het profiel, de inhoud en de aansluiting op het cohort.",
+    "keywords": "25696 KD-ronde-1 KD-reeks-13-22 ROC van Amsterdam",
+    "teacherUrl": "https://meuwsene-rocva.github.io/games-zuidoost-23285/embedcodes.html",
+    "image": "assets/images/opleidingen/kd-23285.webp",
+    "imageAlt": "Opleiding Pedagogisch werk (KD 23285 — Pedagogisch werk)",
+    "modules": [
+      {
+        "id": "all",
+        "isHub": true,
+        "badge": "Hele reeks",
+        "label": "Spelmenu met alle oefeningen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-zuidoost-23285/",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-zuidoost-23285/index.html?embed=true\" title=\"Pedagogisch werk · Spelmenu · MBO College Zuidoost\" width=\"100%\" height=\"1080\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-1",
+        "isHub": false,
+        "badge": "Oefening 1",
+        "label": "Observeren op de groep",
+        "playUrl": "https://meuwsene-rocva.github.io/games-zuidoost-23285/oefening-1-observeren.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-zuidoost-23285/oefening-1-observeren.html?embed=true\" title=\"Pedagogisch werk · Oefening 1 · Observeren op de groep · MBO College Zuidoost\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-2",
+        "isHub": false,
+        "badge": "Oefening 2",
+        "label": "De groepsruimte veilig maken",
+        "playUrl": "https://meuwsene-rocva.github.io/games-zuidoost-23285/oefening-2-ruimte.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-zuidoost-23285/oefening-2-ruimte.html?embed=true\" title=\"Pedagogisch werk · Oefening 2 · De groepsruimte veilig maken · MBO College Zuidoost\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-3",
+        "isHub": false,
+        "badge": "Oefening 3",
+        "label": "Een activiteitenprogramma samenstellen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-zuidoost-23285/oefening-3-programma.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-zuidoost-23285/oefening-3-programma.html?embed=true\" title=\"Pedagogisch werk · Oefening 3 · Een activiteitenprogramma samenstellen · MBO College Zuidoost\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-4",
+        "isHub": false,
+        "badge": "Oefening 4",
+        "label": "Overdracht aan ouders en collega’s",
+        "playUrl": "https://meuwsene-rocva.github.io/games-zuidoost-23285/oefening-4-overdracht.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-zuidoost-23285/oefening-4-overdracht.html?embed=true\" title=\"Pedagogisch werk · Oefening 4 · Overdracht aan ouders en collega’s · MBO College Zuidoost\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-5",
+        "isHub": false,
+        "badge": "Oefening 5",
+        "label": "Praktijkproef kinderopvang",
+        "playUrl": "https://meuwsene-rocva.github.io/games-zuidoost-23285/oefening-5-praktijkproef.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-zuidoost-23285/oefening-5-praktijkproef.html?embed=true\" title=\"Pedagogisch werk · Oefening 5 · Praktijkproef kinderopvang · MBO College Zuidoost\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      }
+    ]
+  },
+  {
+    "id": "games-lelystad-23309",
+    "title": "Logistiek",
+    "category": "logistiek",
+    "categoryLabel": "Logistiek",
+    "college": "MBO College Lelystad",
+    "level": "MBO 2–3",
+    "kdCode": "23309",
+    "kdLabel": "KD 23309 — Logistiek",
+    "description": "Controleer een levering, verwerk voorraadverschillen en bereid de uitgaande vracht voor. Verdeel als teamleider het werk.",
+    "features": [
+      "Voorraad",
+      "Transport",
+      "Oefenversie"
+    ],
+    "teacherTip": "Deel het menu of kies één oefening. Controleer vooraf het profiel, de inhoud en de aansluiting op het cohort.",
+    "keywords": "25774, 25775 KD-ronde-1 KD-reeks-13-22 ROC van Flevoland",
+    "teacherUrl": "https://meuwsene-rocva.github.io/games-lelystad-23309/embedcodes.html",
+    "image": "assets/images/opleidingen/kd-23309.webp",
+    "imageAlt": "Opleiding Logistiek (KD 23309 — Logistiek)",
+    "modules": [
+      {
+        "id": "all",
+        "isHub": true,
+        "badge": "Hele reeks",
+        "label": "Spelmenu met alle oefeningen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-lelystad-23309/",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-lelystad-23309/index.html?embed=true\" title=\"Logistiek · Spelmenu · MBO College Lelystad\" width=\"100%\" height=\"1080\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-1",
+        "isHub": false,
+        "badge": "Oefening 1",
+        "label": "Ontvangst en ingangscontrole",
+        "playUrl": "https://meuwsene-rocva.github.io/games-lelystad-23309/01-dock-in-ingangscontrole.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-lelystad-23309/01-dock-in-ingangscontrole.html?embed=true\" title=\"Logistiek · Oefening 1 · Ontvangst en ingangscontrole · MBO College Lelystad\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-2",
+        "isHub": false,
+        "badge": "Oefening 2",
+        "label": "Inslag en stellingbeheer",
+        "playUrl": "https://meuwsene-rocva.github.io/games-lelystad-23309/02-wms-inslag-stellingbeheer.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-lelystad-23309/02-wms-inslag-stellingbeheer.html?embed=true\" title=\"Logistiek · Oefening 2 · Inslag en stellingbeheer · MBO College Lelystad\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-3",
+        "isHub": false,
+        "badge": "Oefening 3",
+        "label": "Orderpicken en voorraad controleren",
+        "playUrl": "https://meuwsene-rocva.github.io/games-lelystad-23309/03-orderpicken-val-voorraadcheck.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-lelystad-23309/03-orderpicken-val-voorraadcheck.html?embed=true\" title=\"Logistiek · Oefening 3 · Orderpicken en voorraad controleren · MBO College Lelystad\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-4",
+        "isHub": false,
+        "badge": "Oefening 4",
+        "label": "Een laadplan maken en lading zekeren",
+        "playUrl": "https://meuwsene-rocva.github.io/games-lelystad-23309/04-expeditie-laadplan-zekeren.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-lelystad-23309/04-expeditie-laadplan-zekeren.html?embed=true\" title=\"Logistiek · Oefening 4 · Een laadplan maken en lading zekeren · MBO College Lelystad\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-5",
+        "isHub": false,
+        "badge": "Oefening 5",
+        "label": "Rooster en wachtrij van de teamleider",
+        "playUrl": "https://meuwsene-rocva.github.io/games-lelystad-23309/05-teamleider-rooster-wachtrij.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-lelystad-23309/05-teamleider-rooster-wachtrij.html?embed=true\" title=\"Logistiek · Oefening 5 · Rooster en wachtrij van de teamleider · MBO College Lelystad\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-6",
+        "isHub": false,
+        "badge": "Oefening 6",
+        "label": "Praktijkproef magazijndienst",
+        "playUrl": "https://meuwsene-rocva.github.io/games-lelystad-23309/06-praktijkproef-magazijndienst.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-lelystad-23309/06-praktijkproef-magazijndienst.html?embed=true\" title=\"Logistiek · Oefening 6 · Praktijkproef magazijndienst · MBO College Lelystad\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      }
+    ]
+  },
+  {
+    "id": "games-hilversum-23279",
+    "title": "Fashion",
+    "category": "creatief",
+    "categoryLabel": "Fashion",
+    "college": "MBO College Hilversum",
+    "level": "MBO 3–4",
+    "kdCode": "23279",
+    "kdLabel": "KD 23279 — Fashion",
+    "description": "Werk vanuit een collectieopdracht. Ontwerp, pas en plan kleding of adviseer een klant met een eigen budget.",
+    "features": [
+      "Ontwerpen",
+      "Verkoop",
+      "Oefenversie"
+    ],
+    "teacherTip": "Deel het menu of kies één oefening. Controleer vooraf het profiel, de inhoud en de aansluiting op het cohort.",
+    "keywords": "25685, 25686, 25687, 25688 KD-ronde-1 KD-reeks-13-22 ROC van Amsterdam",
+    "teacherUrl": "https://meuwsene-rocva.github.io/games-hilversum-23279/embedcodes.html",
+    "image": "assets/images/opleidingen/kd-23279.webp",
+    "imageAlt": "Opleiding Fashion (KD 23279 — Fashion)",
+    "modules": [
+      {
+        "id": "all",
+        "isHub": true,
+        "badge": "Hele reeks",
+        "label": "Spelmenu met alle oefeningen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23279/",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23279/index.html?embed=true\" title=\"Fashion · Spelmenu · MBO College Hilversum\" width=\"100%\" height=\"1080\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-1",
+        "isHub": false,
+        "badge": "Oefening 1",
+        "label": "Trends, schets en stoflegging",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23279/game1-basis-capsule.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23279/game1-basis-capsule.html?embed=true\" title=\"Fashion · Oefening 1 · Trends, schets en stoflegging · MBO College Hilversum\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-2",
+        "isHub": false,
+        "badge": "Oefening 2",
+        "label": "Technisch dossier en samplecontrole",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23279/game2-p4-designer.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23279/game2-p4-designer.html?embed=true\" title=\"Fashion · Oefening 2 · Technisch dossier en samplecontrole · MBO College Hilversum\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-3",
+        "isHub": false,
+        "badge": "Oefening 3",
+        "label": "Doorpassen, patroon en machine",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23279/game3-p3-tailor.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23279/game3-p3-tailor.html?embed=true\" title=\"Fashion · Oefening 3 · Doorpassen, patroon en machine · MBO College Hilversum\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-4",
+        "isHub": false,
+        "badge": "Oefening 4",
+        "label": "Kostprijs, inkooporder en planning",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23279/game4-p5-coordinator.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23279/game4-p5-coordinator.html?embed=true\" title=\"Fashion · Oefening 4 · Kostprijs, inkooporder en planning · MBO College Hilversum\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-5",
+        "isHub": false,
+        "badge": "Oefening 5",
+        "label": "Etalage en klantadvies",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23279/game5-p2-retailer.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23279/game5-p2-retailer.html?embed=true\" title=\"Fashion · Oefening 5 · Etalage en klantadvies · MBO College Hilversum\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-6",
+        "isHub": false,
+        "badge": "Oefening 6",
+        "label": "Praktijkproef per Fashion-profiel",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23279/game6-praktijkproef.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23279/game6-praktijkproef.html?embed=true\" title=\"Fashion · Oefening 6 · Praktijkproef per Fashion-profiel · MBO College Hilversum\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      }
+    ]
+  },
+  {
+    "id": "games-airport-23301",
+    "title": "Entree",
+    "category": "logistiek",
+    "categoryLabel": "Entree",
+    "college": "MBO College Airport",
+    "level": "MBO 1",
+    "kdCode": "23301",
+    "kdLabel": "KD 23301 — Entree",
+    "description": "Kies je uitrusting, controleer vracht en maak een bestelling verzendklaar op de luchthaven.",
+    "features": [
+      "Goederen",
+      "Verzending",
+      "Oefenversie"
+    ],
+    "teacherTip": "Deel het menu of kies één oefening. Controleer vooraf het profiel, de inhoud en de aansluiting op het cohort.",
+    "keywords": "25743 KD-ronde-1 KD-reeks-13-22 ROC van Amsterdam",
+    "teacherUrl": "https://meuwsene-rocva.github.io/games-airport-23301/embedcodes.html",
+    "image": "assets/images/opleidingen/kd-23301.webp",
+    "imageAlt": "Opleiding Entree (KD 23301 — Entree)",
+    "modules": [
+      {
+        "id": "all",
+        "isHub": true,
+        "badge": "Hele reeks",
+        "label": "Spelmenu met alle oefeningen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-airport-23301/",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-airport-23301/index.html?embed=true\" title=\"Entree · Spelmenu · MBO College Airport\" width=\"100%\" height=\"1080\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-1",
+        "isHub": false,
+        "badge": "Oefening 1",
+        "label": "Dagstart en werkplek",
+        "playUrl": "https://meuwsene-rocva.github.io/games-airport-23301/game1-dagstart.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-airport-23301/game1-dagstart.html?embed=true\" title=\"Entree · Oefening 1 · Dagstart en werkplek · MBO College Airport\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-2",
+        "isHub": false,
+        "badge": "Oefening 2",
+        "label": "Lossen en goederen controleren",
+        "playUrl": "https://meuwsene-rocva.github.io/games-airport-23301/game2-lossen-controleren.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-airport-23301/game2-lossen-controleren.html?embed=true\" title=\"Entree · Oefening 2 · Lossen en goederen controleren · MBO College Airport\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-3",
+        "isHub": false,
+        "badge": "Oefening 3",
+        "label": "Opslaan en tellen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-airport-23301/game3-opslaan-tellen.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-airport-23301/game3-opslaan-tellen.html?embed=true\" title=\"Entree · Oefening 3 · Opslaan en tellen · MBO College Airport\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-4",
+        "isHub": false,
+        "badge": "Oefening 4",
+        "label": "Verzendklaar maken en afmelden",
+        "playUrl": "https://meuwsene-rocva.github.io/games-airport-23301/game4-verzendklaar-afmelden.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-airport-23301/game4-verzendklaar-afmelden.html?embed=true\" title=\"Entree · Oefening 4 · Verzendklaar maken en afmelden · MBO College Airport\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-5",
+        "isHub": false,
+        "badge": "Oefening 5",
+        "label": "Praktijkproef luchthavenlogistiek",
+        "playUrl": "https://meuwsene-rocva.github.io/games-airport-23301/game5-praktijkproef.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-airport-23301/game5-praktijkproef.html?embed=true\" title=\"Entree · Oefening 5 · Praktijkproef luchthavenlogistiek · MBO College Airport\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      }
+    ]
+  },
+  {
+    "id": "games-zuid-23280",
+    "title": "Fashionatelier",
+    "category": "creatief",
+    "categoryLabel": "Fashionatelier",
+    "college": "MBO College Zuid",
+    "level": "MBO 2",
+    "kdCode": "23280",
+    "kdLabel": "KD 23280 — Fashionatelier",
+    "description": "Meet een kledingstuk, pas het patroon aan, zet onderdelen in elkaar en controleer de afwerking op de paspop.",
+    "features": [
+      "Mode",
+      "Maatvoering",
+      "Oefenversie"
+    ],
+    "teacherTip": "Deel het menu of kies één oefening. Controleer vooraf het profiel, de inhoud en de aansluiting op het cohort.",
+    "keywords": "25689 KD-ronde-1 KD-reeks-13-22 ROC van Amsterdam",
+    "teacherUrl": "https://meuwsene-rocva.github.io/games-zuid-23280/embedcodes.html",
+    "image": "assets/images/opleidingen/kd-23280.webp",
+    "imageAlt": "Opleiding Fashionatelier (KD 23280 — Fashionatelier)",
+    "modules": [
+      {
+        "id": "all",
+        "isHub": true,
+        "badge": "Hele reeks",
+        "label": "Spelmenu met alle oefeningen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-zuid-23280/",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-zuid-23280/index.html?embed=true\" title=\"Fashionatelier · Spelmenu · MBO College Zuid\" width=\"100%\" height=\"1080\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-1",
+        "isHub": false,
+        "badge": "Oefening 1",
+        "label": "Maten en materiaal bij de werkorder",
+        "playUrl": "https://meuwsene-rocva.github.io/games-zuid-23280/game-1-werkorder-materiaal.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-zuid-23280/game-1-werkorder-materiaal.html?embed=true\" title=\"Fashionatelier · Oefening 1 · Maten en materiaal bij de werkorder · MBO College Zuid\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-2",
+        "isHub": false,
+        "badge": "Oefening 2",
+        "label": "Patroon, stoflegging en machine",
+        "playUrl": "https://meuwsene-rocva.github.io/games-zuid-23280/game-2-patroon-machine.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-zuid-23280/game-2-patroon-machine.html?embed=true\" title=\"Fashionatelier · Oefening 2 · Patroon, stoflegging en machine · MBO College Zuid\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-3",
+        "isHub": false,
+        "badge": "Oefening 3",
+        "label": "Onderdelen samenstellen en stikken",
+        "playUrl": "https://meuwsene-rocva.github.io/games-zuid-23280/game-3-samenstellen-stikwerk.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-zuid-23280/game-3-samenstellen-stikwerk.html?embed=true\" title=\"Fashionatelier · Oefening 3 · Onderdelen samenstellen en stikken · MBO College Zuid\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-4",
+        "isHub": false,
+        "badge": "Oefening 4",
+        "label": "Doorpassen en eindcontrole",
+        "playUrl": "https://meuwsene-rocva.github.io/games-zuid-23280/game-4-eindcontrole-doorpas.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-zuid-23280/game-4-eindcontrole-doorpas.html?embed=true\" title=\"Fashionatelier · Oefening 4 · Doorpassen en eindcontrole · MBO College Zuid\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-5",
+        "isHub": false,
+        "badge": "Oefening 5",
+        "label": "Praktijkproef atelierorder",
+        "playUrl": "https://meuwsene-rocva.github.io/games-zuid-23280/game-5-praktijkproef.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-zuid-23280/game-5-praktijkproef.html?embed=true\" title=\"Fashionatelier · Oefening 5 · Praktijkproef atelierorder · MBO College Zuid\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      }
+    ]
+  },
+  {
+    "id": "games-poort-23302",
+    "title": "Evenementenorganisatie",
+    "category": "organisatie",
+    "categoryLabel": "Evenementenorganisatie",
+    "college": "MBO College Poort",
+    "level": "MBO 4",
+    "kdCode": "23302",
+    "kdLabel": "KD 23302 — Evenementenorganisatie",
+    "description": "Richt een zaal in, pas de begroting aan en herstel het draaiboek als er tijdens het evenement iets misgaat.",
+    "features": [
+      "Zaalplan",
+      "Budget",
+      "Oefenversie"
+    ],
+    "teacherTip": "Deel het menu of kies één oefening. Controleer vooraf het profiel, de inhoud en de aansluiting op het cohort.",
+    "keywords": "25749 KD-ronde-1 KD-reeks-13-22 ROC van Flevoland",
+    "teacherUrl": "https://meuwsene-rocva.github.io/games-poort-23302/embedcodes.html",
+    "image": "assets/images/opleidingen/kd-23302.webp",
+    "imageAlt": "Opleiding Evenementenorganisatie (KD 23302 — Evenementenorganisatie)",
+    "modules": [
+      {
+        "id": "all",
+        "isHub": true,
+        "badge": "Hele reeks",
+        "label": "Spelmenu met alle oefeningen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-poort-23302/",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-poort-23302/index.html?embed=true\" title=\"Evenementenorganisatie · Spelmenu · MBO College Poort\" width=\"100%\" height=\"1080\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-1",
+        "isHub": false,
+        "badge": "Oefening 1",
+        "label": "Een veilige zaalindeling maken",
+        "playUrl": "https://meuwsene-rocva.github.io/games-poort-23302/spel1-locatie.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-poort-23302/spel1-locatie.html?embed=true\" title=\"Evenementenorganisatie · Oefening 1 · Een veilige zaalindeling maken · MBO College Poort\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-2",
+        "isHub": false,
+        "badge": "Oefening 2",
+        "label": "Budget en offerte",
+        "playUrl": "https://meuwsene-rocva.github.io/games-poort-23302/spel2-budget.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-poort-23302/spel2-budget.html?embed=true\" title=\"Evenementenorganisatie · Oefening 2 · Budget en offerte · MBO College Poort\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-3",
+        "isHub": false,
+        "badge": "Oefening 3",
+        "label": "Draaiboek en oproeptijden",
+        "playUrl": "https://meuwsene-rocva.github.io/games-poort-23302/spel3-draaiboek.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-poort-23302/spel3-draaiboek.html?embed=true\" title=\"Evenementenorganisatie · Oefening 3 · Draaiboek en oproeptijden · MBO College Poort\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-4",
+        "isHub": false,
+        "badge": "Oefening 4",
+        "label": "Een verstoring afhandelen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-poort-23302/spel4-verstoring.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-poort-23302/spel4-verstoring.html?embed=true\" title=\"Evenementenorganisatie · Oefening 4 · Een verstoring afhandelen · MBO College Poort\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-5",
+        "isHub": false,
+        "badge": "Oefening 5",
+        "label": "Praktijkproef evenement",
+        "playUrl": "https://meuwsene-rocva.github.io/games-poort-23302/spel5-praktijkproef.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-poort-23302/spel5-praktijkproef.html?embed=true\" title=\"Evenementenorganisatie · Oefening 5 · Praktijkproef evenement · MBO College Poort\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      }
+    ]
+  },
+  {
+    "id": "games-hilversum-23296",
+    "title": "Business Services",
+    "category": "organisatie",
+    "categoryLabel": "Business Services",
+    "college": "MBO College Hilversum",
+    "level": "MBO 2 en 4",
+    "kdCode": "23296",
+    "kdLabel": "KD 23296 — Business Services",
+    "description": "Verwerk een klantdossier en pas de gegevens toe bij de zaalopstelling, administratie, personeelszaken of campagne.",
+    "features": [
+      "Frontoffice",
+      "Dossier",
+      "Oefenversie"
+    ],
+    "teacherTip": "Deel het menu of kies één oefening. Controleer vooraf het profiel, de inhoud en de aansluiting op het cohort.",
+    "keywords": "25724, 25725, 25726, 25727 KD-ronde-1 KD-reeks-13-22 ROC van Amsterdam",
+    "teacherUrl": "https://meuwsene-rocva.github.io/games-hilversum-23296/embedcodes.html",
+    "image": "assets/images/opleidingen/kd-23296.webp",
+    "imageAlt": "Opleiding Business Services (KD 23296 — Business Services)",
+    "modules": [
+      {
+        "id": "all",
+        "isHub": true,
+        "badge": "Hele reeks",
+        "label": "Spelmenu met alle oefeningen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23296/",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23296/index.html?embed=true\" title=\"Business Services · Spelmenu · MBO College Hilversum\" width=\"100%\" height=\"1080\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-1",
+        "isHub": false,
+        "badge": "Oefening 1",
+        "label": "Bezoekers ontvangen en dossier bijwerken",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23296/game1-frontoffice.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23296/game1-frontoffice.html?embed=true\" title=\"Business Services · Oefening 1 · Bezoekers ontvangen en dossier bijwerken · MBO College Hilversum\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-2",
+        "isHub": false,
+        "badge": "Oefening 2",
+        "label": "Zaal en faciliteiten regelen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23296/game2-p1-facilitair.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23296/game2-p1-facilitair.html?embed=true\" title=\"Business Services · Oefening 2 · Zaal en faciliteiten regelen · MBO College Hilversum\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-3",
+        "isHub": false,
+        "badge": "Oefening 3",
+        "label": "Inkoopfactuur en btw",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23296/game3-p4-financieel.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23296/game3-p4-financieel.html?embed=true\" title=\"Business Services · Oefening 3 · Inkoopfactuur en btw · MBO College Hilversum\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-4",
+        "isHub": false,
+        "badge": "Oefening 4",
+        "label": "Personeelszaken en juridisch advies",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23296/game4-p5-juridisch-hr.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23296/game4-p5-juridisch-hr.html?embed=true\" title=\"Business Services · Oefening 4 · Personeelszaken en juridisch advies · MBO College Hilversum\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-5",
+        "isHub": false,
+        "badge": "Oefening 5",
+        "label": "Campagne en doelgroep",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23296/game5-p6-marketing.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23296/game5-p6-marketing.html?embed=true\" title=\"Business Services · Oefening 5 · Campagne en doelgroep · MBO College Hilversum\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-6",
+        "isHub": false,
+        "badge": "Oefening 6",
+        "label": "Praktijkproef per bedrijfsprofiel",
+        "playUrl": "https://meuwsene-rocva.github.io/games-hilversum-23296/game6-praktijkproef.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-hilversum-23296/game6-praktijkproef.html?embed=true\" title=\"Business Services · Oefening 6 · Praktijkproef per bedrijfsprofiel · MBO College Hilversum\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      }
+    ]
+  },
+  {
+    "id": "games-noord-23312",
+    "title": "Maatschappelijke Zorg",
+    "category": "zorg",
+    "categoryLabel": "Maatschappelijke Zorg",
+    "college": "MBO College Noord",
+    "level": "MBO 3–4",
+    "kdCode": "23312",
+    "kdLabel": "KD 23312 — Maatschappelijke Zorg",
+    "description": "Herken signalen, plan passende ondersteuning en leg feitelijke waarnemingen vast in een fictief cliëntdossier.",
+    "features": [
+      "Begeleiding",
+      "Rapportage",
+      "Oefenversie"
+    ],
+    "teacherTip": "Deel het menu of kies één oefening. Controleer vooraf het profiel, de inhoud en de aansluiting op het cohort.",
+    "keywords": "25780, 25779 KD-ronde-1 KD-reeks-13-22 ROC van Amsterdam",
+    "teacherUrl": "https://meuwsene-rocva.github.io/games-noord-23312/embedcodes.html",
+    "image": "assets/images/opleidingen/kd-23312.webp",
+    "imageAlt": "Opleiding Maatschappelijke Zorg (KD 23312 — Maatschappelijke Zorg)",
+    "modules": [
+      {
+        "id": "all",
+        "isHub": true,
+        "badge": "Hele reeks",
+        "label": "Spelmenu met alle oefeningen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-noord-23312/",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-noord-23312/index.html?embed=true\" title=\"Maatschappelijke Zorg · Spelmenu · MBO College Noord\" width=\"100%\" height=\"1080\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-1",
+        "isHub": false,
+        "badge": "Oefening 1",
+        "label": "Feitelijk observeren",
+        "playUrl": "https://meuwsene-rocva.github.io/games-noord-23312/game1-observatiestudio.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-noord-23312/game1-observatiestudio.html?embed=true\" title=\"Maatschappelijke Zorg · Oefening 1 · Feitelijk observeren · MBO College Noord\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-2",
+        "isHub": false,
+        "badge": "Oefening 2",
+        "label": "Een weekplanning aanpassen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-noord-23312/game2-weekplanbord.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-noord-23312/game2-weekplanbord.html?embed=true\" title=\"Maatschappelijke Zorg · Oefening 2 · Een weekplanning aanpassen · MBO College Noord\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-3",
+        "isHub": false,
+        "badge": "Oefening 3",
+        "label": "Rapporteren in een cliëntdossier",
+        "playUrl": "https://meuwsene-rocva.github.io/games-noord-23312/game3-dossier-rapportage.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-noord-23312/game3-dossier-rapportage.html?embed=true\" title=\"Maatschappelijke Zorg · Oefening 3 · Rapporteren in een cliëntdossier · MBO College Noord\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-4",
+        "isHub": false,
+        "badge": "Oefening 4",
+        "label": "Regie in de huiskamer en het netwerk",
+        "playUrl": "https://meuwsene-rocva.github.io/games-noord-23312/game4-huiskamer-regie.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-noord-23312/game4-huiskamer-regie.html?embed=true\" title=\"Maatschappelijke Zorg · Oefening 4 · Regie in de huiskamer en het netwerk · MBO College Noord\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-5",
+        "isHub": false,
+        "badge": "Oefening 5",
+        "label": "Praktijkproef maatschappelijke zorg",
+        "playUrl": "https://meuwsene-rocva.github.io/games-noord-23312/game5-praktijkproef.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-noord-23312/game5-praktijkproef.html?embed=true\" title=\"Maatschappelijke Zorg · Oefening 5 · Praktijkproef maatschappelijke zorg · MBO College Noord\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      }
+    ]
+  },
+  {
+    "id": "games-almere-23132",
+    "title": "Operationele Techniek",
+    "category": "engineering",
+    "categoryLabel": "Operationele Techniek",
+    "college": "MBO College Almere",
+    "level": "MBO 3–4",
+    "kdCode": "23132",
+    "kdLabel": "KD 23132 — Operationele Techniek",
+    "description": "Bedien een virtuele installatie, interpreteer trends en onderbouw de vrijgave in een dienstrapport.",
+    "features": [
+      "Simulatie",
+      "Storingen",
+      "Oefenversie"
+    ],
+    "teacherTip": "Deel het menu of kies één oefening. Controleer vooraf het profiel, de inhoud en de aansluiting op het cohort.",
+    "keywords": "25346, 25345 KD-ronde-1 KD-reeks-13-22 ROC van Flevoland",
+    "teacherUrl": "https://meuwsene-rocva.github.io/games-almere-23132/embedcodes.html",
+    "image": "assets/images/opleidingen/kd-23132.webp",
+    "imageAlt": "Opleiding Operationele Techniek (KD 23132 — Operationele Techniek)",
+    "modules": [
+      {
+        "id": "all",
+        "isHub": true,
+        "badge": "Hele reeks",
+        "label": "Spelmenu met alle oefeningen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-almere-23132/",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-almere-23132/index.html?embed=true\" title=\"Operationele Techniek · Spelmenu · MBO College Almere\" width=\"100%\" height=\"1080\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-1",
+        "isHub": false,
+        "badge": "Oefening 1",
+        "label": "Overdracht en opstart",
+        "playUrl": "https://meuwsene-rocva.github.io/games-almere-23132/spel-1-overdracht-opstart.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-almere-23132/spel-1-overdracht-opstart.html?embed=true\" title=\"Operationele Techniek · Oefening 1 · Overdracht en opstart · MBO College Almere\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-2",
+        "isHub": false,
+        "badge": "Oefening 2",
+        "label": "Trends en monstername",
+        "playUrl": "https://meuwsene-rocva.github.io/games-almere-23132/spel-2-trend-monstername.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-almere-23132/spel-2-trend-monstername.html?embed=true\" title=\"Operationele Techniek · Oefening 2 · Trends en monstername · MBO College Almere\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-3",
+        "isHub": false,
+        "badge": "Oefening 3",
+        "label": "Een storing lokaliseren",
+        "playUrl": "https://meuwsene-rocva.github.io/games-almere-23132/spel-3-storing-logics.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-almere-23132/spel-3-storing-logics.html?embed=true\" title=\"Operationele Techniek · Oefening 3 · Een storing lokaliseren · MBO College Almere\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-4",
+        "isHub": false,
+        "badge": "Oefening 4",
+        "label": "Vrijgave en rapportage",
+        "playUrl": "https://meuwsene-rocva.github.io/games-almere-23132/spel-4-vrijgave-onderhoud-rapport.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-almere-23132/spel-4-vrijgave-onderhoud-rapport.html?embed=true\" title=\"Operationele Techniek · Oefening 4 · Vrijgave en rapportage · MBO College Almere\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-5",
+        "isHub": false,
+        "badge": "Oefening 5",
+        "label": "Werk verdelen en begeleiden",
+        "playUrl": "https://meuwsene-rocva.github.io/games-almere-23132/spel-5-p2-regie-begeleiding.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-almere-23132/spel-5-p2-regie-begeleiding.html?embed=true\" title=\"Operationele Techniek · Oefening 5 · Werk verdelen en begeleiden · MBO College Almere\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-6",
+        "isHub": false,
+        "badge": "Oefening 6",
+        "label": "Praktijkproef procesinstallatie",
+        "playUrl": "https://meuwsene-rocva.github.io/games-almere-23132/spel-6-praktijkproef-ft100.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-almere-23132/spel-6-praktijkproef-ft100.html?embed=true\" title=\"Operationele Techniek · Oefening 6 · Praktijkproef procesinstallatie · MBO College Almere\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      }
+    ]
+  },
+  {
+    "id": "games-westpoort-23300",
+    "title": "Elektrotechnische systemen en installaties",
+    "category": "techniek-elektro",
+    "categoryLabel": "Elektrotechnische systemen en installaties",
+    "college": "MBO College Westpoort",
+    "level": "MBO 4",
+    "kdCode": "23300",
+    "kdLabel": "KD 23300 — Elektrotechnische systemen en installaties",
+    "description": "Controleer een tekening en meetrapport, onderzoek afwijkingen en besluit of de gesimuleerde installatie mag worden opgeleverd.",
+    "features": [
+      "Meetrapport",
+      "Oplevering",
+      "Oefenversie"
+    ],
+    "teacherTip": "Deel het menu of kies één oefening. Controleer vooraf het profiel, de inhoud en de aansluiting op het cohort.",
+    "keywords": "25739 KD-ronde-1 KD-reeks-13-22 ROC van Amsterdam",
+    "teacherUrl": "https://meuwsene-rocva.github.io/games-westpoort-23300/embedcodes.html",
+    "image": "assets/images/opleidingen/kd-23300.webp",
+    "imageAlt": "Opleiding Elektrotechnische systemen en installaties (KD 23300 — Elektrotechnische systemen en installaties)",
+    "modules": [
+      {
+        "id": "all",
+        "isHub": true,
+        "badge": "Hele reeks",
+        "label": "Spelmenu met alle oefeningen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-westpoort-23300/",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-westpoort-23300/index.html?embed=true\" title=\"Elektrotechnische systemen en installaties · Spelmenu · MBO College Westpoort\" width=\"100%\" height=\"1080\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-1",
+        "isHub": false,
+        "badge": "Oefening 1",
+        "label": "Bouwtekening en werkplek controleren",
+        "playUrl": "https://meuwsene-rocva.github.io/games-westpoort-23300/game1-tekeningcheck.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-westpoort-23300/game1-tekeningcheck.html?embed=true\" title=\"Elektrotechnische systemen en installaties · Oefening 1 · Bouwtekening en werkplek controleren · MBO College Westpoort\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-2",
+        "isHub": false,
+        "badge": "Oefening 2",
+        "label": "Werk verdelen bij wijzigingen",
+        "playUrl": "https://meuwsene-rocva.github.io/games-westpoort-23300/game2-werkverdeling.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-westpoort-23300/game2-werkverdeling.html?embed=true\" title=\"Elektrotechnische systemen en installaties · Oefening 2 · Werk verdelen bij wijzigingen · MBO College Westpoort\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-3",
+        "isHub": false,
+        "badge": "Oefening 3",
+        "label": "Meetrapport controleren",
+        "playUrl": "https://meuwsene-rocva.github.io/games-westpoort-23300/game3-meetrapport.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-westpoort-23300/game3-meetrapport.html?embed=true\" title=\"Elektrotechnische systemen en installaties · Oefening 3 · Meetrapport controleren · MBO College Westpoort\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-4",
+        "isHub": false,
+        "badge": "Oefening 4",
+        "label": "Een storing onderzoeken",
+        "playUrl": "https://meuwsene-rocva.github.io/games-westpoort-23300/game4-storingsanalyse.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-westpoort-23300/game4-storingsanalyse.html?embed=true\" title=\"Elektrotechnische systemen en installaties · Oefening 4 · Een storing onderzoeken · MBO College Westpoort\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      },
+      {
+        "id": "oef-5",
+        "isHub": false,
+        "badge": "Oefening 5",
+        "label": "Praktijkproef oplevering",
+        "playUrl": "https://meuwsene-rocva.github.io/games-westpoort-23300/game5-praktijkproef.html",
+        "embedCode": "<iframe src=\"https://meuwsene-rocva.github.io/games-westpoort-23300/game5-praktijkproef.html?embed=true\" title=\"Elektrotechnische systemen en installaties · Oefening 5 · Praktijkproef oplevering · MBO College Westpoort\" width=\"100%\" height=\"1040\" style=\"border: 0; max-width: 100%;\" loading=\"lazy\" allow=\"fullscreen\" allowfullscreen=\"allowfullscreen\"></iframe>"
+      }
+    ]
+  },
   {
     "id": "games-centrum-23318",
     "title": "Patisserie",
