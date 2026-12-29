@@ -3651,3 +3651,40 @@ button, select, input {
     width: 100%;
   }
 }
+
+#guide-copy-embed-btn svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+/* De kopieerknop bevestigt de actie zelf. Houd de download en sluitknop vrij. */
+#guide-modal-backdrop.open ~ #copy-toast {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+/* De stappenkaart blijft bereikbaar terwijl de docent door de stappen bladert. */
+.guide-print-link {
+  color: #054b75;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.guide-print-link:focus-visible {
+  outline: 3px solid #054b75;
+  outline-offset: 3px;
+}
+.zoom-img[src$="/invoegen.png"] { width: min(100%, 735px, 85vh); }
+.zoom-img[src$="/bewerken.png"] { width: min(100%, 585px); }
+.zoom-img[src$="/student.png"],
+.zoom-img[src$="/opslaan.png"] { width: min(100%, 410px); }
+.zoom-img[src$="/plakken.png"] { width: min(100%, 1070px); }
+@media (max-width: 720px) {
+  .guide-print-link { font-size: .88rem; text-align: center; }
+}
+@media (max-width: 420px) {
+  .view-mode-switch { flex-wrap: wrap; }
+  .view-mode-switch .mode-pill { flex: 1 1 100%; }
+  .zoom-stage { padding: 6px; min-height: 0; }
+}
