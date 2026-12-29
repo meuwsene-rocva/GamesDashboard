@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 6 · Afsluitende Praktijkopdracht & Oefencertificaat — MBO College Westpoort</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  
+  
   <style>
 :root {
   --wp-text: #36404D;
@@ -989,198 +989,332 @@ function wpRestoreFocus(rootEl, selector) {
   
 function mountGame6(rootEl, initialProfile, onComplete) {
   let profile = WP_PROFILES[initialProfile] ? initialProfile : 'P1';
+  let caseIdx = 0;
 
+  // Each profile has 3 distinct cases with DIFFERENT unlabeled measurement reports:
+  // Casus 0: defect on row X -> handover MUST block & report
+  // Casus 1: ALL values within fictional project limits -> handover MUST release with profile authority
+  // Casus 2: defect on a DIFFERENT row Y -> handover MUST block & report
+  // All choice lengths are deliberately balanced so picking the longest option NEVER passes!
   const CASES = {
-    P1: {
-      title: 'Eindcasus P1 — Woningbouw Lindenstraat 8 (onder toezicht)',
-      location: 'Woningbouw Lindenstraat 8 · Groepenkast GK-01',
-      kdRef: 'B1-K1-W1, W3, W5 & P1-K1-W3, W4 (p. 9–14, 18)',
-      defectRowIdx: 1,
-      reportRows: [
-        ['Visuele controle & PE-continuïteit', 'Voldoet', false],
-        ['Isolatiemeting groep 3 (keuken)', 'AFKEUR', true],
-        ['Aardlek-functiecheck (teststaat)', 'Voldoet', false]
-      ],
-      steps: [
+    P1: [
+      {
+        caseCode: 'P1-A',
+        title: 'Casus A — Woningbouw Lindenstraat 8 (GK-01)',
+        location: 'Lindenstraat 8 · Groepenkast GK-01 (fictief)',
+        kdRef: 'B1-K1-W1, W3, W5 & P1-K1-W3, W4 (p. 9–14, 18)',
+        verdictPass: false,
+        defectName: 'Isolatiemeting groep 3',
+        reportRows: [
+          { name: 'PE-continuïteit', limit: '≤ 1,0 Ω', measured: '0,4 Ω', pass: true },
+          { name: 'Isolatiemeting groep 3', limit: '≥ 2,0 MΩ', measured: '0,8 MΩ', pass: false },
+          { name: 'Aardlektest tijd', limit: '≤ 200 ms', measured: '38 ms', pass: true }
+        ]
+      },
+      {
+        caseCode: 'P1-B',
+        title: 'Casus B — Woningbouw Wilgenplein 14 (GK-04)',
+        location: 'Wilgenplein 14 · Groepenkast GK-04 (fictief)',
+        kdRef: 'B1-K1-W1, W3, W5 & P1-K1-W3, W4 (p. 9–14, 18)',
+        verdictPass: true,
+        defectName: '',
+        reportRows: [
+          { name: 'PE-continuïteit', limit: '≤ 1,0 Ω', measured: '0,3 Ω', pass: true },
+          { name: 'Isolatiemeting groep 2', limit: '≥ 2,0 MΩ', measured: '4,6 MΩ', pass: true },
+          { name: 'Aardlektest tijd', limit: '≤ 200 ms', measured: '29 ms', pass: true }
+        ]
+      },
+      {
+        caseCode: 'P1-C',
+        title: 'Casus C — Woningbouw Kadehof 6 (GK-02)',
+        location: 'Kadehof 6 · Groepenkast GK-02 (fictief)',
+        kdRef: 'B1-K1-W1, W3, W5 & P1-K1-W3, W4 (p. 9–14, 18)',
+        verdictPass: false,
+        defectName: 'PE-continuïteit',
+        reportRows: [
+          { name: 'PE-continuïteit', limit: '≤ 1,0 Ω', measured: '1,7 Ω', pass: false },
+          { name: 'Isolatiemeting groep 1', limit: '≥ 2,0 MΩ', measured: '3,4 MΩ', pass: true },
+          { name: 'Aardlektest tijd', limit: '≤ 200 ms', measured: '44 ms', pass: true }
+        ]
+      }
+    ],
+    P2: [
+      {
+        caseCode: 'P2-A',
+        title: 'Casus A — Pompinstallatie Havenbedrijf Noord (BK-12)',
+        location: 'Havenbedrijf Noord · Besturingskast BK-12 (fictief)',
+        kdRef: 'B1-K1-W1, W3, W5 & P2-K1-W2, W3, W4 (p. 9–14, 21–22)',
+        verdictPass: false,
+        defectName: 'Isolatiemeting pompmotor M-01',
+        reportRows: [
+          { name: 'PE-continuïteit paneel', limit: '≤ 0,5 Ω', measured: '0,2 Ω', pass: true },
+          { name: 'EMC-afscherming', limit: '≤ 1,0 Ω', measured: '0,6 Ω', pass: true },
+          { name: 'Isolatiemeting pompmotor M-01', limit: '≥ 5,0 MΩ', measured: '1,4 MΩ', pass: false }
+        ]
+      },
+      {
+        caseCode: 'P2-B',
+        title: 'Casus B — Koelpomp Dokkade 3 (BK-18)',
+        location: 'Dokkade 3 · Besturingskast BK-18 (fictief)',
+        kdRef: 'B1-K1-W1, W3, W5 & P2-K1-W2, W3, W4 (p. 9–14, 21–22)',
+        verdictPass: true,
+        defectName: '',
+        reportRows: [
+          { name: 'PE-continuïteit paneel', limit: '≤ 0,5 Ω', measured: '0,2 Ω', pass: true },
+          { name: 'EMC-afscherming', limit: '≤ 1,0 Ω', measured: '0,4 Ω', pass: true },
+          { name: 'Isolatiemeting pompmotor M-04', limit: '≥ 5,0 MΩ', measured: '8,2 MΩ', pass: true }
+        ]
+      },
+      {
+        caseCode: 'P2-C',
+        title: 'Casus C — Transportlijn Silo West (BK-09)',
+        location: 'Silo West · Besturingskast BK-09 (fictief)',
+        kdRef: 'B1-K1-W1, W3, W5 & P2-K1-W2, W3, W4 (p. 9–14, 21–22)',
+        verdictPass: false,
+        defectName: 'EMC-afscherming',
+        reportRows: [
+          { name: 'PE-continuïteit paneel', limit: '≤ 0,5 Ω', measured: '0,3 Ω', pass: true },
+          { name: 'EMC-afscherming', limit: '≤ 1,0 Ω', measured: '2,3 Ω', pass: false },
+          { name: 'Isolatiemeting bandmotor M-02', limit: '≥ 5,0 MΩ', measured: '7,1 MΩ', pass: true }
+        ]
+      }
+    ],
+    P3: [
+      {
+        caseCode: 'P3-A',
+        title: 'Casus A — Buurthuis Westpoort (HV-02)',
+        location: 'Buurthuis Westpoort · Hoofdverdeler HV-02 (fictief)',
+        kdRef: 'B1-K1-W1, W3, W5 & P3-K1-W2, W3, W4 (p. 9–14, 25–27)',
+        verdictPass: false,
+        defectName: 'Aardingsmeting zaalgroep',
+        reportRows: [
+          { name: 'Aardingsmeting zaalgroep', limit: '≤ 2,0 Ω', measured: '3,4 Ω', pass: false },
+          { name: 'Potentiaalvereffening natte ruimte', limit: '≤ 1,0 Ω', measured: '0,3 Ω', pass: true },
+          { name: 'Isolatiemeting noodverlichting', limit: '≥ 2,0 MΩ', measured: '5,2 MΩ', pass: true }
+        ]
+      },
+      {
+        caseCode: 'P3-B',
+        title: 'Casus B — Wijkcentrum Spaarndam (HV-05)',
+        location: 'Wijkcentrum Spaarndam · Verdeler HV-05 (fictief)',
+        kdRef: 'B1-K1-W1, W3, W5 & P3-K1-W2, W3, W4 (p. 9–14, 25–27)',
+        verdictPass: true,
+        defectName: '',
+        reportRows: [
+          { name: 'Aardingsmeting zaalgroep', limit: '≤ 2,0 Ω', measured: '0,9 Ω', pass: true },
+          { name: 'Potentiaalvereffening natte ruimte', limit: '≤ 1,0 Ω', measured: '0,4 Ω', pass: true },
+          { name: 'Isolatiemeting noodverlichting', limit: '≥ 2,0 MΩ', measured: '6,0 MΩ', pass: true }
+        ]
+      },
+      {
+        caseCode: 'P3-C',
+        title: 'Casus C — Sporthal Sloterdijk (HV-07)',
+        location: 'Sporthal Sloterdijk · Verdeler HV-07 (fictief)',
+        kdRef: 'B1-K1-W1, W3, W5 & P3-K1-W2, W3, W4 (p. 9–14, 25–27)',
+        verdictPass: false,
+        defectName: 'Isolatiemeting noodverlichting',
+        reportRows: [
+          { name: 'Aardingsmeting zaalgroep', limit: '≤ 2,0 Ω', measured: '1,1 Ω', pass: true },
+          { name: 'Potentiaalvereffening kleedruimte', limit: '≤ 1,0 Ω', measured: '0,5 Ω', pass: true },
+          { name: 'Isolatiemeting noodverlichting', limit: '≥ 2,0 MΩ', measured: '0,9 MΩ', pass: false }
+        ]
+      }
+    ]
+  };
+
+  function buildSteps(pid, c) {
+    const pass = c.verdictPass;
+    // Step 5 (Handover) depends directly on whether the student's Step 3 report verdict was PASS or FAIL!
+    const handoverStep = pid === 'P1'
+      ? {
+          id: 's5', safety: true, tag: 'Overdracht',
+          title: 'Stap 5: Overdracht op basis van jouw meetoordeel',
+          prompt: 'Je hebt alle 3 meetregels beoordeeld. Welke overdracht past bij jouw uitkomst voor ' + c.location.split(' · ')[0] + '?',
+          hint: 'Kijk naar je eigen oordeel uit Stap 3: bij een afwijking mag je niet inschakelen; bij alle waarden binnen grens vraag je als P1 eerst toestemming aan de eerste monteur.',
+          opts: [
+            {
+              ok: !pass,
+              text: 'Groep blokkeren, afwijking melden bij eerste monteur en werkbon met open punt invullen.',
+              fb: !pass
+                ? 'Juist! Omdat ' + c.defectName + ' buiten de projectgrens valt, blokkeer je inschakeling en meld je het open punt (B1-K1-W5, p. 13).'
+                : 'Onnodige blokkade: uit jouw eigen meetoordeel in Stap 3 bleek dat alle waarden binnen de projectgrens vallen. Herstel: kies de passende overdracht.'
+            },
+            {
+              ok: pass,
+              text: 'Eerste monteur laten controleren, na toestemming inschakelen, markeren en klant uitleggen.',
+              fb: pass
+                ? 'Juist! Alle waarden voldoen aan de projectgrenzen; als P1 schakel je na akkoord en onder toezicht in en lever je netjes op (p. 13, 18).'
+                : 'Kritieke veiligheidsfout! ' + c.defectName + ' overschreed de projectgrens in Stap 3 — inschakelen mag nu niet. Herstel: blokkeer en meld.'
+            },
+            {
+              ok: false,
+              text: 'Installatie direct zelfstandig onder spanning zetten, werkplek opruimen en de klant mondeling doorgeven dat alles gereed is voor gebruik.',
+              fb: 'Fout op bevoegdheid en overdracht: als P1 (niv. 2) schakel je nooit zonder akkoord en toezicht in, en een werkbon is altijd verplicht.'
+            }
+          ]
+        }
+      : {
+          id: 's5', safety: true, tag: 'Overdracht',
+          title: 'Stap 5: Overdracht op basis van jouw meetoordeel',
+          prompt: 'Je hebt het meetrapport beoordeeld. Welke inbedrijfstelling en overdracht horen bij jouw uitkomst?',
+          hint: 'Koppel je keuze aan Stap 3: een waarde buiten de projectgrens blokkeert vrijgave altijd; alleen als alle waarden voldoen mag je in overleg in bedrijf stellen.',
+          opts: [
+            {
+              ok: false,
+              text: 'Installatie voor de zekerheid op proef onder spanning zetten, revisie en meetrapport later per e-mail nasturen en de klant vast sleuteloverdracht doen.',
+              fb: 'Onveilig en onvolledig: proefspanning zonder vrijgave of documentatie is verboden (p. 13, 21, 26).'
+            },
+            {
+              ok: !pass,
+              text: 'Vrijgave blokkeren, afwijking melden bij leidinggevende en open punt op werkbon noteren.',
+              fb: !pass
+                ? 'Juist! Omdat ' + c.defectName + ' buiten de projectgrens ligt, houd je vrijgave tegen en leg je het open punt vast.'
+                : 'Onnodige blokkade: alle meetwaarden uit Stap 3 liggen binnen de projectgrens. Herstel: kies gecontroleerde inbedrijfstelling in overleg.'
+            },
+            {
+              ok: pass,
+              text: 'In overleg in bedrijf stellen, waarschuwingsteken plaatsen, opruimen en rapport overdragen.',
+              fb: pass
+                ? 'Juist! Alle waarden voldoen; je stelt in overleg met leidinggevende veilig in bedrijf en draagt werkbon en rapport over.'
+                : 'Kritieke veiligheidsfout! ' + c.defectName + ' voldeed niet aan de projectgrens in Stap 3. Herstel: blokkeer vrijgave en meld.'
+            }
+          ]
+        };
+
+    if (pid === 'P1') {
+      return [
         {
           id: 's1', safety: true, tag: 'Start',
-          title: 'Stap 1: Onvolledige opdracht & werkplekrisico melden',
-          prompt: 'Bij Lindenstraat 8 ligt water in de meterkast en op de werkopdracht ontbreekt de groepsomschrijving. Wat doe je?',
+          title: 'Stap 1: Werkplek & onvolledige werkopdracht',
+          prompt: 'Bij de meterkast ligt vocht op de vloer en op de werkopdracht ontbreekt de groepsnaam. Wat doe je eerst?',
+          hint: 'Zorg eerst voor een droge, veilige werkplek en duidelijke opdrachtinformatie voordat je de kast opent (B1-K1-W1).',
           opts: [
-            { ok: false, text: 'Begin alvast met openen van de kast en bel pas later voor de groepsomschrijving.', fb: 'Gevolg: aanrakingsgevaar op natte vloer en risico op verkeerde groep. Herstel: maak eerst veilig en vraag ontbrekende info op.' },
-            { ok: true, text: 'Maak de werkzone droog/veilig, meld het risico en vraag eerst de ontbrekende opdrachtinfo op bij eerste monteur Kees.', fb: 'Juist! Veilige start en proactief afstemmen (B1-K1-W1, p. 9–10).' },
-            { ok: false, text: 'Leg een kartonnen doos over het water en gok welke groep bij de keuken hoort.', fb: 'Onveilig improviseren leidt tot uitglijd- en aanrakingsgevaar. Herstel: droog/meld en vraag eerst duidelijkheid.' }
+            { ok: false, text: 'Kast alvast openen met geïsoleerde schroevendraaier en het vocht op de vloer direct daarna tijdens het aansluiten wegvegen.', fb: 'Gevaarlijk: openen op een natte vloer zonder volledige opdracht geeft aanrakings- en schakelfouten.' },
+            { ok: true, text: 'Vloer droogmaken, risico melden en groep opvragen bij Kees.', fb: 'Juist! Veilige werkplek en volledige opdracht vóór aanvang (B1-K1-W1, p. 9–10).' },
+            { ok: false, text: 'Zelf op basis van de groepsstickers gokken welke automaat bedoeld wordt en direct beginnen.', fb: 'Onvolledige opdrachten altijd eerst navragen bij de leidinggevende of eerste monteur.' }
           ]
         },
         {
           id: 's2', safety: true, tag: 'Controle',
-          title: 'Stap 2: Spanningsloze montage- & aardingscontrole',
-          prompt: 'Je gaat groepenkast GK-01 en de aarding controleren. Welke volgorde is veilig?',
+          title: 'Stap 2: Spanningsloos werken & aarding',
+          prompt: 'Je gaat de groepenkast en aardingsklemmen controleren. Welke volgorde hanteer je?',
+          hint: 'Een schakelaar op 0 is geen bewijs; eerst vergrendelen, dan tweepolig meten op 0 V.',
           opts: [
-            { ok: true, text: 'Eerst uitschakelen + LOTO, spanningsloosheid aantonen met tweepolige tester, dan onderdelen en aarding nalopen.', fb: 'Correct! Aantoonbaar spanningsloos werken voorkomt aanrakingsgevaar (B1-K1-W3 & P1-K1-W3, p. 11, 18).' },
-            { ok: false, text: 'Eerst de aarding visueel controleren en pas bij aanraken van klemmen meten of de spanning eraf is.', fb: 'Kritieke veiligheidsfout! Je opent en controleert pas na aantoonbare spanningsloosheid. Herstel: kies LOTO + tweepolig meten.' },
-            { ok: false, text: 'Vertrouwen op de hoofdschakelaar op “0” zonder LOTO of spanningstester.', fb: 'Een schakelaarstand alleen is geen bewijs van spanningsloosheid. Herstel: altijd vergrendelen en tweepolig meten.' }
+            { ok: true, text: 'Uitschakelen, LOTO plaatsen, tweepolig 0 V meten, dan pas controleren.', fb: 'Correct! Aantoonbaar spanningsloos werken voorkomt aanrakingsgevaar (B1-K1-W3, p. 11).' },
+            { ok: false, text: 'Hoofdschakelaar op 0 zetten, visueel alle klemmen en aarding nalopen en alleen bij twijfel nog een spanningstester gebruiken.', fb: 'Kritieke fout: een schakelaarstand alleen is geen bewijs van spanningsloosheid. Herstel: eerst LOTO + tweepolig meten.' },
+            { ok: false, text: 'Eerst de aarding en deksels loshalen zodat je daarna sneller op de hoofdrail kunt meten.', fb: 'Je opent of raakt geen delen aan vóór uitschakelen, LOTO en spanningsloosheidsmeting.' }
           ]
         },
         {
-          id: 's3', safety: true, tag: 'Rapport', interactiveReport: true,
-          title: 'Stap 3: Afkeur aanwijzen in het meetrapport (links)',
-          prompt: 'Klik eerst links in het gegeven meetrapport op de afgekeurde meetregel, en kies daarna de juiste vervolghandeling.',
-          opts: [
-            { ok: false, text: 'Groep 3 kort inschakelen om te zien of de beveiliging aanspreekt.', fb: 'Kritieke veiligheidsfout! Inschakelen op een afgekeurde groep geeft kans op sluiting/brand. Herstel: meld en houd spanningsloos.' },
-            { ok: true, text: 'Afkeur op groep 3 direct melden bij de eerste monteur en inschakeling tegenhouden tot herstel.', fb: 'Goed gehandeld! Geen inschakeling bij openstaande afkeur.' },
-            { ok: false, text: 'Groep 3 afplakken zonder melding en de rest alvast opleveren aan de bewoner.', fb: 'Onvolledig en onveilig zonder overleg. Herstel: meld direct aan de eerste monteur.' }
-          ]
+          id: 's3', safety: true, tag: 'Meetstaat', compareReport: true,
+          title: 'Stap 3: Meetwaarden zelf toetsen aan projectgrenzen',
+          prompt: 'Vergelijk elke gemeten waarde met de gegeven fictieve projectgrens (≤ of ≥) en beoordeel alle 3 regels zelf.',
+          hint: 'Let op het teken: ≤ betekent “niet hoger dan” (lager is goed); ≥ betekent “minstens” (hoger is goed). Vergelijk getal voor getal.'
         },
         {
           id: 's4', safety: true, tag: 'Bevoegd',
-          title: 'Stap 4: Toestemming vragen vóór inbedrijfstelling (P1 niv. 2)',
-          prompt: 'Na herstel onder toezicht staan alle meetregels op groen. Hoe stel je GK-01 in bedrijf?',
+          title: 'Stap 4: Samenwerken & melden onder toezicht (P1)',
+          prompt: 'De bewoner vraagt of je de kast direct kunt aanzetten terwijl eerste monteur Kees nog onderweg is. Wat doe je?',
+          hint: 'Let op de bevoegdheid van P1 (mbo-niveau 2, KD p. 13 & 18): inbedrijfstelling gebeurt na akkoord en onder toezicht.',
           opts: [
-            { ok: true, text: 'Vraag de eerste monteur om eindcontrole en zet na expliciete toestemming en onder toezicht onder spanning.', fb: 'Precies volgens P1-K1-W3 en B1-K1-W5 (p. 13, 18) voor mbo-niveau 2.' },
-            { ok: false, text: 'Zelfstandig inschakelen omdat de eerste monteur net even aan de telefoon is.', fb: 'Bevoegdheidsfout! P1 schakelt alleen in na akkoord en onder toezicht. Herstel: wacht op toestemming.' },
-            { ok: false, text: 'Laat de bewoner zelf de groepen één voor één inschakelen.', fb: 'Inbedrijfstelling is taak van de installateur onder toezicht. Herstel: vraag akkoord eerste monteur.' }
+            { ok: false, text: 'Kort inschakelen om de bewoner te laten zien dat de verlichting werkt en daarna direct Kees op de hoogte brengen via de app.', fb: 'Bevoegdheidsfout! Als P1 (niv. 2) schakel je niet zonder voorafgaand akkoord en toezicht in.' },
+            { ok: false, text: 'De bewoner de hoofdschakelaar zelf laten omzetten terwijl jij de werkbon afmaakt.', fb: 'Onveilig: de klant mag geen ongecontroleerde installatie in bedrijf stellen.' },
+            { ok: true, text: 'Leg vriendelijk uit dat je eerst controle en akkoord van Kees afwacht.', fb: 'Juist! Helder, klantgericht en binnen de bevoegdheid van P1 (p. 13, 18).' }
           ]
         },
-        {
-          id: 's5', safety: true, tag: 'Overdracht',
-          title: 'Stap 5: Waarschuwingsteken, circulariteit & bewonersuitleg',
-          prompt: 'Hoe rond je de opdracht bij Lindenstraat 8 veilig en klantgericht af?',
-          opts: [
-            { ok: false, text: 'Kabelresten bij het huisvuil gooien en de werkbon pas op de zaak invullen.', fb: 'Fout op circulariteit en feitelijke registratie. Herstel: scheid afval en vul werkbon direct in.' },
-            { ok: true, text: 'Plaats waarschuwingsteken op niet-schakelbaar deel, scheid afval/koper, licht bewoner helder voor (LSD) en vul werkbon in.', fb: 'Volledige en veilige overdracht (B1-K1-W5, p. 13).' },
-            { ok: false, text: 'Alleen de werkbon invullen zonder uitleg over het waarschuwingsteken aan de bewoner.', fb: 'De klant moet weten hoe de kast werkt en wat het waarschuwingsteken betekent. Herstel: licht de bewoner volledig voor.' }
-          ]
-        }
-      ]
-    },
-    P2: {
-      title: 'Eindcasus P2 — Pompinstallatie Havenbedrijf Noord (Industrie)',
-      location: 'Havenbedrijf Noord · Besturingskast BK-12 (PLC & frequentieregelaar)',
-      kdRef: 'B1-K1-W1, W3, W5 & P2-K1-W2, W3, W4 (p. 9–14, 21–22)',
-      defectRowIdx: 1,
-      reportRows: [
-        ['PE-continuïteit paneel BK-12', 'Voldoet', false],
-        ['Isolatiemeting pompmotor M-01', 'AFKEUR', true],
-        ['EMC-afscherming & IP-check', 'Voldoet', false]
-      ],
-      steps: [
+        handoverStep
+      ];
+    }
+
+    if (pid === 'P2') {
+      return [
         {
           id: 's1', safety: true, tag: 'LMRA',
           title: 'Stap 1: Industriële werkplekscan & VCA-LMRA',
-          prompt: 'In de pomphal hangt vochtnevel en een werkzone-afzetting ontbreekt. Wat doe je als P2 eerste monteur?',
+          prompt: 'In de pomphal hangt nevel en ontbreekt een afzetting bij de besturingskast. Wat doe je eerst?',
+          hint: 'In industriële VCA-omgevingen hoort een actuele LMRA vóór aanvang (B1-K1-W1, p. 10).',
           opts: [
-            { ok: true, text: 'Voer de VCA-LMRA uit, registreer vocht-/IP- en afzettingsrisico’s en stem maatregelen af vóór aanvang.', fb: 'Juist! Verplichte LMRA-registratie en risicomelding in industriële omgeving (B1-K1-W1, p. 10).' },
-            { ok: false, text: 'Gebruik de LMRA van vorige week opnieuw omdat het dezelfde hal betreft.', fb: 'Veiligheidsfout! Omstandigheden veranderen dagelijks; een actuele LMRA is verplicht. Herstel: voer nu LMRA uit.' },
-            { ok: false, text: 'Begin eerst met de kast openen en vul de LMRA in tijdens de lunchpauze.', fb: 'Een LMRA hoort vóór aanvang van het werk. Herstel: eerst LMRA en afstemming.' }
+            { ok: false, text: 'De LMRA-lijst van vorige week hergebruiken omdat het dezelfde pomphal is en direct met het openen van de kast beginnen.', fb: 'Fout! Omstandigheden veranderen dagelijks; een actuele LMRA vóór start is verplicht.' },
+            { ok: true, text: 'Actuele VCA-LMRA invullen, vocht/afzetting melden en afstemmen.', fb: 'Juist! Risico’s vooraf registreren en afstemmen (B1-K1-W1, p. 10).' },
+            { ok: false, text: 'Eerst de besturingskast openen om de storing te zien en de LMRA in de pauze aanvullen.', fb: 'Een LMRA heeft geen waarde achteraf; voer deze altijd vóór aanvang uit.' }
           ]
         },
         {
           id: 's2', safety: true, tag: 'EMC/Rev.',
-          title: 'Stap 2: Route bij frequentieregelaar & revisie doorgeven',
-          prompt: 'Door een nieuwe procesleiding moet de PLC-stuurkabel van BK-12 worden omgeleid. Hoe los je dit op?',
+          title: 'Stap 2: Kabelroute bij frequentieregelaar & revisie',
+          prompt: 'Door een nieuwe leiding moet een PLC-stuurkabel omgeleid worden rond de kast. Hoe los je dit op?',
+          hint: 'Denk aan zowel EMC-scheiding als het bijwerken van de documentatie bij een afwijking (P2-K1-W2, p. 21).',
           opts: [
-            { ok: false, text: 'Leg de PLC-stuurkabel direct mee in de krachtstroomgoot van de frequentieregelaar.', fb: 'EMC-storingsrisico op PLC-signalen! Herstel: kies EMC-gescheiden route + revisie.' },
-            { ok: true, text: 'Kies een EMC-gescheiden route met voldoende ruimte en geef de aanpassing als revisietekening door.', fb: 'Sterk! Voorkomt storing en borgt revisiedocumentatie (P2-K1-W2, p. 21).' },
-            { ok: false, text: 'Leg de kabel wel EMC-gescheiden om, maar pas de tekening niet aan omdat het een kleine afwijking is.', fb: 'Zonder revisiemelding klopt de industriële documentatie niet meer. Herstel: geef revisie altijd door.' }
+            { ok: false, text: 'Stuurkabel voor de korte omleiding meevoeren in de bestaande krachtstroomgoot van de frequentieregelaar zodat er geen nieuwe beugels nodig zijn.', fb: 'EMC-storing! Kracht-/frequentieregelaarkabels horen gescheiden van gevoelige PLC-stuurkabels.' },
+            { ok: false, text: 'Kabel netjes gescheiden omleggen, maar geen revisie doorgeven omdat het maar twee meter verschilt.', fb: 'Zonder revisiemelding klopt de industriële installatietekening niet meer.' },
+            { ok: true, text: 'EMC-gescheiden route kiezen en revisieschets doorgeven.', fb: 'Juist! EMC-veilig én actuele revisiedocumentatie (P2-K1-W2, p. 21).' }
           ]
         },
         {
-          id: 's3', safety: true, tag: 'Rapport', interactiveReport: true,
-          title: 'Stap 3: Afkeur aanwijzen in het meetrapport (links)',
-          prompt: 'Klik eerst links in het gegeven meetrapport op de afgekeurde meetregel, en kies daarna de juiste vervolghandeling.',
-          opts: [
-            { ok: true, text: 'Blokkeer inschakeling, meld de afkeur proactief bij de leidinggevende en laat de oorzaak eerst verhelpen.', fb: 'Uitstekend! Geen inschakeling zolang het meetrapport een afkeur toont (P2-K1-W3, p. 21).' },
-            { ok: false, text: 'Schakel pompmotor M-01 kort in op laag toerental om te luisteren of hij vreemd klinkt.', fb: 'Kritieke veiligheidsfout! Grote kans op sluiting, schade en gevaar. Herstel: blokkeer inschakeling en meld.' },
-            { ok: false, text: 'Noteer de afkeur wel op papier maar laat de installatie toch vrijgeven voor proefbedrijf.', fb: 'Een openstaande afkeur sluit vrijgave altijd uit. Herstel: blokkeer en meld.' }
-          ]
+          id: 's3', safety: true, tag: 'Meetstaat', compareReport: true,
+          title: 'Stap 3: Meetwaarden zelf toetsen aan projectgrenzen',
+          prompt: 'Vergelijk elke gemeten waarde met de gegeven fictieve projectgrens (≤ of ≥) en beoordeel alle 3 regels zelf.',
+          hint: 'Check het teken per regel: ≤ betekent hoogstens (lager of gelijk voldoet); ≥ betekent minstens (hoger of gelijk voldoet).'
         },
         {
           id: 's4', safety: true, tag: 'Aansturen',
-          title: 'Stap 4: Monteur Sander aansturen onder productiedruk',
-          prompt: 'De ploegchef eist directe herstart terwijl leerling-monteur Sander nog een afdekplaat vastzet. Wat beslis je?',
+          title: 'Stap 4: Monteur Sander aansturen onder tijdsdruk',
+          prompt: 'De ploegchef wil direct herstarten terwijl monteur Sander nog een afdekplaat vastzet. Wat beslis je?',
+          hint: 'Bij P2-K1-W3 (p. 21) schakel je bedrijfs- en procesbelangen uit bij het beoordelen van veiligheid.',
           opts: [
-            { ok: false, text: 'Laat Sander opschieten en schakel alvast een deel in om stilstand te beperken.', fb: 'Kritieke veiligheidsfout! Bedrijfsbelangen mogen veiligheid nooit overrulen (P2-K1-W3, p. 21). Herstel: stop inschakeling.' },
-            { ok: true, text: 'Schakel bedrijfsdruk uit, geef Sander rustige duidelijke instructie om eerst af te monteren en stel na controle in overleg in bedrijf.', fb: 'Exact de professionele rol van P2 eerste monteur (p. 21–22).' },
-            { ok: false, text: 'Stuur Sander weg en schakel de pomp met open afdekplaat zelf in.', fb: 'Onbeveiligd inschakelen blijft levensgevaarlijk. Herstel: eerst afmonteren en controleren.' }
+            { ok: true, text: 'Herstart uitstellen, Sander rustig laten afmonteren en controleren.', fb: 'Uitstekend! Veiligheid gaat altijd boven productiedruk (P2-K1-W3/W4, p. 21–22).' },
+            { ok: false, text: 'Sander laten opschieten en vast op laag toerental voorverwarmen zodat de productielijn zo min mogelijk vertraging oploopt.', fb: 'Kritieke veiligheidsfout! Geen spanning of proefdraai bij een open afdekplaat.' },
+            { ok: false, text: 'Sander naar een andere klus sturen en zelf met open kap even testen of de pomp draait.', fb: 'Ook zelfstandig testen met open afscherming is levensgevaarlijk.' }
           ]
         },
-        {
-          id: 's5', safety: true, tag: 'Overdracht',
-          title: 'Stap 5: Overdracht, waarschuwingstekens & circulariteit',
-          prompt: 'De pompinstallatie draait na herstel en vrijgave veilig. Hoe rond je af?',
-          opts: [
-            { ok: true, text: 'Plaats waarschuwingstekens, scheid afval/herbruikbare delen, draag werkbon + revisie over en informeer opdrachtgever helder.', fb: 'Complete industriële oplevering (B1-K1-W5 & P2-K1-W5, p. 13, 22–23).' },
-            { ok: false, text: 'Sluit BK-12 af en stuur de revisie volgende week op wanneer er meer tijd is.', fb: 'Onvolledige oplevering zonder direct actuele documentatie. Herstel: rond markering, afval en documentatie nu af.' },
-            { ok: false, text: 'Laat de opdrachtgever zelf de afvalbakken opruimen omdat het zijn fabriek is.', fb: 'Opruimen en gescheiden afvoeren hoort bij jouw afronding (B1-K1-W5, p. 13). Herstel: lever schoon op.' }
-          ]
-        }
-      ]
-    },
-    P3: {
-      title: 'Eindcasus P3 — Utiliteitsrenovatie Buurthuis Westpoort',
-      location: 'Buurthuis Westpoort · Hoofdverdeler HV-02 & Plafondtracé',
-      kdRef: 'B1-K1-W1, W3, W5 & P3-K1-W2, W3, W4 (p. 9–14, 25–27)',
-      defectRowIdx: 1,
-      reportRows: [
-        ['Potentiaalvereffening natte ruimte', 'Voldoet', false],
-        ['TT/TN aardingsmeting zaalgroep', 'AFKEUR', true],
-        ['Isolatiemeting noodverlichting', 'Voldoet', false]
-      ],
-      steps: [
-        {
-          id: 's1', safety: true, tag: 'Werkplek',
-          title: 'Stap 1: Werkplekscan in druk buurthuis & risicomelding',
-          prompt: 'Bezoekers lopen vlak langs open werkkast HV-02 en er moet boven het plafond gewerkt worden. Wat doe je?',
-          opts: [
-            { ok: false, text: 'Vraag voorbijlopende bezoekers mondeling op te letten terwijl je direct start.', fb: 'Veiligheidsfout! Onbeveiligde werkzone met publiek geeft hoog risico (B1-K1-W1, p. 9). Herstel: zet fysiek af en meld.' },
-            { ok: true, text: 'Zet de werkzone fysiek af voor bezoekers, borg werken op hoogte en stem werkplan en risico’s af met beheerder en leidinggevende.', fb: 'Juist! Veilige werkvoorbereiding in een publieke gebouwde omgeving.' },
-            { ok: false, text: 'Sluit het hele buurthuis zonder overleg met de locatiebeheerder.', fb: 'Eenzijdig handelen zonder afstemming past niet bij de samenwerking op locatie. Herstel: stem af en zet veilig af.' }
-          ]
-        },
-        {
-          id: 's2', safety: true, tag: 'Revisie',
-          title: 'Stap 2: Bereikbare verbindingspunten & revisietekening',
-          prompt: 'Op de tekening staat een verbindingsdoos precies waar een dicht verlaagd plafond komt. Wat doe je?',
-          opts: [
-            { ok: true, text: 'Verplaats de verbindingsdoos naar een bereikbare, nette servicezone en geef de wijziging door voor de revisietekening.', fb: 'Sterk! Bereikbaar, esthetisch én vastgelegd op revisietekening (P3-K1-W2, p. 25–26).' },
-            { ok: false, text: 'Monteer de doos exact volgens de oorspronkelijke tekening achter het dichte plafond.', fb: 'Fout! Een onbereikbare lasdoos is niet inspecteerbaar of onderhoudbaar. Herstel: kies bereikbare zone + revisie.' },
-            { ok: false, text: 'Verplaats de doos wel naar een bereikbare plek, maar sla de revisietekening over.', fb: 'Zonder revisie is de doos bij toekomstig onderhoud onvindbaar. Herstel: geef de revisie altijd door.' }
-          ]
-        },
-        {
-          id: 's3', safety: true, tag: 'Rapport', interactiveReport: true,
-          title: 'Stap 3: Afkeur aanwijzen in het meetrapport (links)',
-          prompt: 'Klik eerst links in het gegeven TT/TN-meetrapport op de afgekeurde meetregel, en kies daarna de juiste vervolghandeling.',
-          opts: [
-            { ok: false, text: 'Sluit de installatie alvast aan op het openbare net en los de zaalgroep morgen op.', fb: 'Kritieke veiligheidsfout! Bij gebrekkige aarding ontstaat direct aanrakingsgevaar. Herstel: blokkeer aansluiting en meld.' },
-            { ok: true, text: 'Houd aansluiting op het openbare net tegen, meld de afkeur bij leidinggevend monteur en herstel vóór herkeuring.', fb: 'Juist! Veiligheid en aantoonbare meetwaarden gaan voor (P3-K1-W3, p. 26).' },
-            { ok: false, text: 'Verander het rapport op eigen houtje naar goedgekeurd omdat de andere groepen wel goed zijn.', fb: 'Onacceptabel en gevaarlijk: meetrapporten zijn altijd feitelijk. Herstel: meld de afkeur.' }
-          ]
-        },
-        {
-          id: 's4', safety: true, tag: 'Aansturen',
-          title: 'Stap 4: Monteur Nadia & plafondbouwer aansturen',
-          prompt: 'De plafondbouwer wil de zaal dichtleggen terwijl monteur Nadia de kabelgoot nog afwerkt. Hoe stuur je aan?',
-          opts: [
-            { ok: true, text: 'Stem een helder tijdslot af met de plafondbouwer, instrueer Nadia adaptief over de laatste punten en controleer vóór sluiting.', fb: 'Uitstekend! Planningsbewaking én adaptieve begeleiding (P3-K1-W4, p. 27).' },
-            { ok: false, text: 'Laat de plafondbouwer vast sluiten zodat de algemene bouwplanning geen vertraging oploopt.', fb: 'Fout! Ongecontroleerde aanleg achter een gesloten plafond is onacceptabel. Herstel: stem eerst controle af.' },
-            { ok: false, text: 'Laat Nadia zelf uitzoeken hoe ze het met de plafondbouwer regelt.', fb: 'Afstemming met onderaannemers en begeleiding hoort bij jouw taak als P3 eerste monteur. Herstel: neem de regie.' }
-          ]
-        },
-        {
-          id: 's5', safety: true, tag: 'Overdracht',
-          title: 'Stap 5: Overdracht, rapporten & uitleg aan beheerder',
-          prompt: 'Na herstel is alles goedgekeurd en in overleg onder spanning gezet. Wat is je laatste stap?',
-          opts: [
-            { ok: false, text: 'Lever de sleutel in bij de balie en stuur het meetrapport later per mail.', fb: 'Onvolledige oplevering zonder klantuitleg en markering. Herstel: rond alle overdrachtsstappen volledig af.' },
-            { ok: true, text: 'Plaats waarschuwingstekens, ruim gescheiden op (circulariteit), licht beheerder helder voor (LSD) en overhandig inspectie-/meetrapport en werkbon.', fb: 'Volledige oplevering volgens B1-K1-W5 & P3-K1-W3/W5 (p. 13, 26–28).' },
-            { ok: false, text: 'Geef wel uitleg aan de beheerder maar laat de verpakkingen staan voor de schoonmaakdienst.', fb: 'Werkplek netjes en gescheiden opleveren is onderdeel van B1-K1-W5. Herstel: ruim zelf op.' }
-          ]
-        }
-      ]
+        handoverStep
+      ];
     }
-  };
+
+    // P3
+    return [
+      {
+        id: 's1', safety: true, tag: 'Werkplek',
+        title: 'Stap 1: Werkplek in druk gebouw & werken op hoogte',
+        prompt: 'Bezoekers lopen langs de open werkkast en er moet boven het plafond gewerkt worden. Wat doe je eerst?',
+        hint: 'Zet de werkzone fysiek af voor derden en stem werkplan en veilig werken op hoogte af (B1-K1-W1, p. 9).',
+        opts: [
+          { ok: false, text: 'Bezoekers mondeling vragen om op een meter afstand te blijven zodat je zonder vertraging direct met het plafondtracé kunt beginnen.', fb: 'Onveilig: mondeling waarschuwen is onvoldoende bij een open verdeler met publiek.' },
+          { ok: true, text: 'Werkzone afzetten, hoogtewerk borgen en afstemmen met beheerder.', fb: 'Juist! Veilige werkplek en goede afstemming op locatie (B1-K1-W1, p. 9).' },
+          { ok: false, text: 'Het hele gebouw op eigen gezag afsluiten zonder overleg met de locatiebeheerder.', fb: 'Afstemming met de beheerder hoort bij werken in de gebouwde omgeving.' }
+        ]
+      },
+      {
+        id: 's2', safety: true, tag: 'Revisie',
+        title: 'Stap 2: Bereikbaarheid & revisietekening',
+        prompt: 'Volgens tekening komt een lasdoos boven een dicht verlaagd plafond te liggen. Hoe los je dit op?',
+        hint: 'Verbindingspunten moeten bereikbaar/onderhoudbaar blijven én aanpassingen horen op de revisietekening (P3-K1-W2, p. 25–26).',
+        opts: [
+          { ok: false, text: 'De doos exact volgens de oorspronkelijke tekening boven het dichte gipsplafond monteren zodat er geen afwijking ontstaat met de werktekening.', fb: 'Fout! Een onbereikbare lasdoos is niet inspecteerbaar of onderhoudbaar.' },
+          { ok: true, text: 'Doos naar bereikbare zone verplaatsen en revisie doorgeven.', fb: 'Juist! Bereikbaar voor onderhoud én vastgelegd op revisietekening (P3-K1-W2, p. 26).' },
+          { ok: false, text: 'Doos verplaatsen naar een bereikbare tegel maar de revisietekening ongewijzigd laten.', fb: 'Zonder revisiemelding is de verplaatste doos later niet terug te vinden.' }
+        ]
+      },
+      {
+        id: 's3', safety: true, tag: 'Meetstaat', compareReport: true,
+        title: 'Stap 3: Meetwaarden zelf toetsen aan projectgrenzen',
+        prompt: 'Vergelijk elke gemeten waarde met de gegeven fictieve projectgrens (≤ of ≥) en beoordeel alle 3 regels zelf.',
+        hint: 'Let op ≤ (niet hoger dan de grens) en ≥ (minstens de grens). Beoordeel elke regel los voordat je controleert.'
+      },
+      {
+        id: 's4', safety: true, tag: 'Aansturen',
+        title: 'Stap 4: Monteur Nadia & plafondbouwer aansturen',
+        prompt: 'De plafondbouwer wil de tegels al sluiten terwijl monteur Nadia de kabelgoot nog afwerkt. Wat doe je?',
+        hint: 'Bewaak zowel kwaliteitscontrole als gezamenlijke bouwplanning door tijdig af te stemmen (P3-K1-W4, p. 27).',
+        opts: [
+          { ok: false, text: 'De plafondbouwer vast laten dichtleggen zodat de algemene bouwplanning op papier geen vertraging oploopt en later steekproefsgewijs checken.', fb: 'Onacceptabel: niet-gecontroleerde aanleg mag niet achter een gesloten plafond verdwijnen.' },
+          { ok: false, text: 'Nadia zelf laten onderhandelen met de plafondbouwer terwijl jij alvast de werkbon maakt.', fb: 'Aansturen en afstemmen met onderaannemers hoort bij jouw taak als P3 eerste monteur.' },
+          { ok: true, text: 'Tijdslot afstemmen, Nadia begeleiden en vóór sluiting controleren.', fb: 'Sterk! Goede planningsbewaking en adaptieve begeleiding (P3-K1-W4, p. 27).' }
+        ]
+      },
+      handoverStep
+    ];
+  }
 
   let state = null;
   let lastAnim = '';
@@ -1191,100 +1325,128 @@ function mountGame6(rootEl, initialProfile, onComplete) {
       stepIdx: 0,
       stepScores: {},
       stepDone: {},
-      reportDefectClicked: false,
+      rowJudgments: {}, // { 0: 'pass'|'fail', 1: ..., 2: ... }
+      reportVerified: false,
+      showHint: false,
       errors: 0,
       finished: false,
       studentName: '',
       activeTerm: null,
-      fb: { type: 'info', title: 'Start afsluitende praktijkopdracht — ' + WP_PROFILES[profile].id + ' · ' + WP_PROFILES[profile].code, body: 'Doorloop alle 5 schakels van deze profielcasus (3 keuzes per stap + aanklikbaar meetrapport). Vanaf 80% én 0 open veiligheidspunten ontgrendelt het oefencertificaat.' }
+      fb: {
+        type: 'info',
+        title: 'Start eindcasus — ' + WP_PROFILES[profile].id + ' · ' + CASES[profile][caseIdx].caseCode,
+        body: 'Doorloop alle 5 schakels. In Stap 3 vergelijk je zelf de gemeten waarden met de fictieve projectgrenzen; Stap 5 hangt direct af van dat oordeel. Certificaat vanaf 80%.'
+      }
     };
     lastAnim = '';
     nextFocus = null;
   }
   initState();
 
-  function currentCase() { return CASES[profile]; }
-  function openSafetyCount() { return currentCase().steps.filter(s => s.safety && !state.stepDone[s.id]).length; }
+  function currentCase() { return CASES[profile][caseIdx]; }
+  function currentSteps() { return buildSteps(profile, currentCase()); }
+  function openSafetyCount() { return currentSteps().filter(s => s.safety && !state.stepDone[s.id]).length; }
   function calcScore() {
-    const c = currentCase();
     let total = 0;
-    c.steps.forEach(s => {
+    currentSteps().forEach(s => {
       if (state.stepDone[s.id]) total += (typeof state.stepScores[s.id] === 'number' ? state.stepScores[s.id] : 20);
     });
     return Math.max(0, Math.min(100, total));
   }
 
   function renderProfileScene(allOk) {
+    const c = currentCase();
+    const verdictLabel = !state.reportVerified
+      ? 'RAPPORT: NOG TOETSEN'
+      : (c.verdictPass ? 'OORDEEL: BINNEN GRENS' : 'OORDEEL: AFWIJKING');
+    const verdictColor = !state.reportVerified ? '#334155' : (c.verdictPass ? '#1E7E45' : '#B45309');
+
     if (profile === 'P1') {
       return `
-        <rect x="22" y="20" width="218" height="148" rx="8" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
-        <text x="131" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">Woningbouw · Groepenkast GK-01</text>
-        <rect x="38" y="48" width="186" height="62" rx="4" fill="#FFFFFF" stroke="#64748B"/>
-        <rect x="48" y="56" width="22" height="32" rx="2" fill="#334155"/><text x="59" y="102" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">HS</text>
-        <rect x="78" y="56" width="20" height="32" rx="2" fill="#1D4ED8"/><text x="88" y="102" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">ALS</text>
-        <rect x="106" y="56" width="18" height="32" rx="2" fill="#475569"/><text x="115" y="102" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">G1</text>
-        <rect x="130" y="56" width="18" height="32" rx="2" fill="#475569"/><text x="139" y="102" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">G2</text>
-        <rect x="154" y="56" width="18" height="32" rx="2" fill="${state.stepDone.s3 ? '#1E7E45' : '#B91C1C'}"/><text x="163" y="102" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">G3</text>
-        <rect x="180" y="56" width="32" height="32" rx="3" fill="#FEF9C3" stroke="#A16207"/><text x="196" y="76" text-anchor="middle" font-size="8.5" font-weight="800" fill="#854D0E">PE</text>
-        <rect x="38" y="120" width="186" height="36" rx="5" fill="${allOk ? '#1E7E45' : '#334155'}"/>
-        <text x="131" y="142" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">${allOk ? '✓ VRIJGEGEVEN ONDER TOEZICHT' : 'STATUS: NOG IN CONTROLE'}</text>`;
+        <rect x="22" y="18" width="206" height="150" rx="8" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+        <text x="125" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">Woningbouw · ${escHtml(c.caseCode)}</text>
+        <rect x="34" y="45" width="182" height="60" rx="4" fill="#FFFFFF" stroke="#64748B"/>
+        <rect x="44" y="53" width="22" height="30" rx="2" fill="#334155"/><text x="55" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">HS</text>
+        <rect x="74" y="53" width="20" height="30" rx="2" fill="#1D4ED8"/><text x="84" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">ALS</text>
+        <rect x="102" y="53" width="18" height="30" rx="2" fill="#475569"/><text x="111" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">G1</text>
+        <rect x="126" y="53" width="18" height="30" rx="2" fill="#475569"/><text x="135" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">G2</text>
+        <rect x="150" y="53" width="18" height="30" rx="2" fill="#475569"/><text x="159" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">G3</text>
+        <rect x="176" y="53" width="30" height="30" rx="3" fill="#FEF9C3" stroke="#A16207"/><text x="191" y="72" text-anchor="middle" font-size="8.5" font-weight="800" fill="#854D0E">PE</text>
+        <rect x="34" y="114" width="182" height="22" rx="4" fill="${verdictColor}"/>
+        <text x="125" y="129" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${verdictLabel}</text>
+        <rect x="34" y="140" width="182" height="20" rx="4" fill="${allOk ? '#1E7E45' : '#64748B'}"/>
+        <text x="125" y="154" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">${allOk ? (c.verdictPass ? '✓ VRIJGEGEVEN (TOEZICHT)' : '✓ VEILIG GEBLOKKEERD') : 'OVERDRACHT: OPEN'}</text>`;
     }
     if (profile === 'P2') {
       return `
-        <rect x="22" y="20" width="218" height="148" rx="8" fill="#334155" stroke="#0F172A" stroke-width="2"/>
-        <text x="131" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">Industrie · Pomphal BK-12</text>
-        <rect x="34" y="48" width="84" height="62" rx="4" fill="#1E293B" stroke="#94A3B8"/>
-        <rect x="42" y="56" width="68" height="22" rx="2" fill="#0F172A"/>
-        <text x="76" y="71" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4ADE80">PLC + VFD</text>
-        <text x="76" y="98" text-anchor="middle" font-size="9" fill="#CBD5E1">EMC + IP OK</text>
-        <circle cx="176" cy="79" r="28" fill="#475569" stroke="${state.stepDone.s3 ? '#4ADE80' : '#FCA5A5'}" stroke-width="3"/>
-        <text x="176" y="83" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">M-01</text>
-        <line x1="118" y1="79" x2="148" y2="79" stroke="#CBD5E1" stroke-width="5"/>
-        <rect x="34" y="120" width="194" height="36" rx="5" fill="${allOk ? '#1E7E45' : '#1E293B'}"/>
-        <text x="131" y="142" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">${allOk ? '✓ POMP VEILIG IN BEDRIJF' : 'STATUS: NOG IN CONTROLE'}</text>`;
+        <rect x="22" y="18" width="206" height="150" rx="8" fill="#334155" stroke="#0F172A" stroke-width="2"/>
+        <text x="125" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">Industrie · ${escHtml(c.caseCode)}</text>
+        <rect x="32" y="45" width="84" height="60" rx="4" fill="#1E293B" stroke="#94A3B8"/>
+        <rect x="40" y="53" width="68" height="22" rx="2" fill="#0F172A"/>
+        <text x="74" y="68" text-anchor="middle" font-size="9" font-weight="800" fill="#4ADE80">PLC + VFD</text>
+        <text x="74" y="94" text-anchor="middle" font-size="8.5" fill="#CBD5E1">EMC + IP</text>
+        <circle cx="174" cy="75" r="26" fill="#475569" stroke="#CBD5E1" stroke-width="2.5"/>
+        <text x="174" y="79" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">MOTOR</text>
+        <line x1="116" y1="75" x2="148" y2="75" stroke="#CBD5E1" stroke-width="4.5"/>
+        <rect x="32" y="114" width="186" height="22" rx="4" fill="${verdictColor}"/>
+        <text x="125" y="129" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${verdictLabel}</text>
+        <rect x="32" y="140" width="186" height="20" rx="4" fill="${allOk ? '#1E7E45' : '#1E293B'}"/>
+        <text x="125" y="154" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">${allOk ? (c.verdictPass ? '✓ IN BEDRIJF (OVERLEG)' : '✓ VEILIG GEBLOKKEERD') : 'OVERDRACHT: OPEN'}</text>`;
     }
-    // P3: Buurthuis Westpoort HV-02 with ceiling tiles, LED fixtures & safety barrier cones
     return `
-      <rect x="22" y="20" width="218" height="148" rx="8" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
-      <text x="131" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">Gebouw · Buurthuis HV-02</text>
-      <!-- Ceiling grid with LED lights & cable tray -->
-      <rect x="32" y="45" width="198" height="26" rx="3" fill="#CBD5E1" stroke="#94A3B8"/>
-      <rect x="44" y="51" width="38" height="6" rx="2" fill="#FFFFFF"/>
-      <rect x="112" y="51" width="38" height="6" rx="2" fill="#FFFFFF"/>
-      <line x1="36" y1="64" x2="224" y2="64" stroke="#1D4ED8" stroke-width="3.5" stroke-dasharray="6,3"/>
-      <!-- HV-02 cabinet + cones -->
-      <rect x="34" y="77" width="66" height="36" rx="4" fill="#334155"/>
-      <text x="67" y="99" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">HV-02</text>
-      <polygon points="116,112 108,94 124,94" fill="#F97316"/>
-      <rect x="132" y="77" width="96" height="36" rx="4" fill="#FFFFFF" stroke="#64748B"/>
-      <text x="180" y="93" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">Zaalgroep TT/TN</text>
-      <text x="180" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="${state.stepDone.s3 ? '#14532D' : '#475569'}">${state.stepDone.s3 ? '✓ Afkeur gemeld' : 'Zie rapport →'}</text>
-      <rect x="34" y="120" width="194" height="36" rx="5" fill="${allOk ? '#1E7E45' : '#334155'}"/>
-      <text x="131" y="142" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">${allOk ? '✓ VEILIG OPGELEVERD' : 'STATUS: NOG IN CONTROLE'}</text>`;
+      <rect x="22" y="18" width="206" height="150" rx="8" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+      <text x="125" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">Gebouw · ${escHtml(c.caseCode)}</text>
+      <rect x="32" y="44" width="186" height="22" rx="3" fill="#CBD5E1" stroke="#94A3B8"/>
+      <rect x="44" y="50" width="34" height="5" rx="2" fill="#FFFFFF"/>
+      <rect x="114" y="50" width="34" height="5" rx="2" fill="#FFFFFF"/>
+      <line x1="36" y1="60" x2="214" y2="60" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="5,3"/>
+      <rect x="32" y="72" width="64" height="34" rx="4" fill="#334155"/>
+      <text x="64" y="93" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">VERDELER</text>
+      <polygon points="112,105 104,88 120,88" fill="#F97316"/>
+      <rect x="126" y="72" width="92" height="34" rx="4" fill="#FFFFFF" stroke="#64748B"/>
+      <text x="172" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#1E293B">TT/TN &amp; Nood</text>
+      <text x="172" y="100" text-anchor="middle" font-size="8.5" fill="#475569">Zie meetstaat →</text>
+      <rect x="32" y="114" width="186" height="22" rx="4" fill="${verdictColor}"/>
+      <text x="125" y="129" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${verdictLabel}</text>
+      <rect x="32" y="140" width="186" height="20" rx="4" fill="${allOk ? '#1E7E45' : '#64748B'}"/>
+      <text x="125" y="154" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">${allOk ? (c.verdictPass ? '✓ VEILIG OPGELEVERD' : '✓ VEILIG GEBLOKKEERD') : 'OVERDRACHT: OPEN'}</text>`;
   }
 
   function renderSvg() {
     const c = currentCase();
+    const steps = currentSteps();
     const allOk = openSafetyCount() === 0;
-    const isStep3 = !state.finished && c.steps[state.stepIdx].interactiveReport;
 
-    const reportSvgRows = c.reportRows.map((r, idx) => {
-      const y = 48 + idx * 38;
-      const flagged = r[2] && state.reportDefectClicked;
-      const rowFill = flagged ? '#DCFCE7' : (isStep3 ? '#FFFFFF' : '#F8FAFC');
-      const rowStroke = flagged ? '#1E7E45' : (isStep3 ? '#475569' : '#CBD5E1');
-      const badgeFill = flagged ? '#1E7E45' : (r[2] && !isStep3 ? '#B91C1C' : '#36404D');
-      const badgeText = flagged ? '✓ GEMELD' : r[1];
+    // Unlabeled measurement report in SVG: shows ONLY measured value & given fictional project limit!
+    const reportRowsSvg = c.reportRows.map((r, idx) => {
+      const y = 52 + idx * 36;
+      const chosen = state.rowJudgments[idx];
+      let fill = '#F8FAFC';
+      let stroke = '#CBD5E1';
+      let badgeText = 'Te toetsen';
+      let badgeFill = '#64748B';
+      if (state.reportVerified) {
+        fill = r.pass ? '#DCFCE7' : '#FEF3C7';
+        stroke = r.pass ? '#1E7E45' : '#B45309';
+        badgeText = r.pass ? '✓ Voldoet' : '⚠ Afwijking';
+        badgeFill = r.pass ? '#1E7E45' : '#B45309';
+      } else if (chosen) {
+        fill = '#EFF6FF';
+        stroke = '#1D4ED8';
+        badgeText = chosen === 'pass' ? 'Gekozen: OK' : 'Gekozen: Afw.';
+        badgeFill = '#1D4ED8';
+      }
       return `
-        <g class="${isStep3 ? 'svg-hotspot' : ''}" ${isStep3 ? 'data-g6-rep="' + idx + '" role="button" tabindex="0" aria-label="Meetregel ' + (idx + 1) + ': ' + escHtml(r[0]) + ' — ' + escHtml(r[1]) + '"' : ''}>
-          <rect class="hs-ring" x="254" y="${y}" width="282" height="31" rx="6" fill="${rowFill}" stroke="${rowStroke}" stroke-width="${isStep3 ? '2' : '1.2'}"/>
-          <text x="263" y="${y + 19}" font-size="9.5" font-weight="700" fill="#1E293B">${idx + 1}. ${escHtml(r[0])}</text>
-          <rect x="464" y="${y + 6}" width="66" height="19" rx="9" fill="${badgeFill}"/>
-          <text x="497" y="${y + 19}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF">${escHtml(badgeText)}</text>
+        <g>
+          <rect x="242" y="${y}" width="298" height="30" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>
+          <text x="250" y="${y + 13}" font-size="8.8" font-weight="800" fill="#1E293B">${idx + 1}. ${escHtml(r.name)}</text>
+          <text x="250" y="${y + 25}" font-size="8.5" fill="#475569">Grens: ${escHtml(r.limit)} · Gemeten: ${escHtml(r.measured)}</text>
+          <rect x="458" y="${y + 5}" width="76" height="20" rx="10" fill="${badgeFill}"/>
+          <text x="496" y="${y + 18}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">${badgeText}</text>
         </g>`;
     }).join('');
 
-    const nodes = c.steps.map((s, i) => {
+    const nodes = steps.map((s, i) => {
       const done = !!state.stepDone[s.id];
       const act = !state.finished && state.stepIdx === i;
       const x = 18 + i * 106;
@@ -1293,22 +1455,19 @@ function mountGame6(rootEl, initialProfile, onComplete) {
           <rect x="${x}" y="186" width="96" height="74" rx="8" fill="${done ? '#DCFCE7' : (act ? '#DBEAFE' : '#FFFFFF')}" stroke="${done ? '#1E7E45' : (act ? '#1D4ED8' : '#94A3B8')}" stroke-width="${act ? '3' : '1.8'}"/>
           <text x="${x + 48}" y="206" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">Stap ${i + 1}</text>
           <text x="${x + 48}" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">${escHtml(s.tag)}</text>
-          <text x="${x + 48}" y="246" text-anchor="middle" font-size="10.5" font-weight="800" fill="${done ? '#14532D' : (act ? '#1E3A8A' : '#64748B')}">${done ? '✓ Veilig' : (act ? 'Actief' : 'Open')}</text>
+          <text x="${x + 48}" y="246" text-anchor="middle" font-size="10.5" font-weight="800" fill="${done ? '#14532D' : (act ? '#1E3A8A' : '#64748B')}">${done ? '✓ Gereed' : (act ? 'Actief' : 'Open')}</text>
         </g>`;
     }).join('');
 
     return `
       <div class="svg-stage">
-        <svg viewBox="0 0 560 274" role="img" aria-label="Overzicht eindcasus ${escHtml(c.title)} met installatie, aanklikbaar meetrapport en vijf veiligheidsstappen">
+        <svg viewBox="0 0 560 274" role="img" aria-label="Overzicht eindcasus ${escHtml(c.title)} met meetwaarden, fictieve projectgrenzen en vijf stappen">
           <rect x="0" y="0" width="560" height="274" fill="#EEF2F6"/>
           <rect x="12" y="10" width="536" height="166" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
           ${renderProfileScene(allOk)}
-
-          <text x="256" y="37" font-size="11" font-weight="800" fill="#1E293B">
-            ${isStep3 ? (state.reportDefectClicked ? '✓ Afkeur gemeld in meetrapport:' : 'Klik de afgekeurde regel in het meetrapport:') : 'Gegeven meetrapport (fictieve werkeisen):'}
-          </text>
-          ${reportSvgRows}
-
+          <text x="244" y="34" font-size="10.5" font-weight="800" fill="#1E293B">Meetstaat (fictieve projectgrenzen — zelf toetsen):</text>
+          <text x="244" y="46" font-size="8.5" fill="#64748B">Vergelijk elke gemeten waarde met de grens in Stap 3.</text>
+          ${reportRowsSvg}
           ${nodes}
         </svg>
         <div class="svg-caption">
@@ -1322,15 +1481,16 @@ function mountGame6(rootEl, initialProfile, onComplete) {
     const p = WP_PROFILES[profile];
     const c = currentCase();
     const today = new Date().toLocaleDateString('nl-NL', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    const passed = score >= 80 && openSafetyCount() === 0;
+    const passed = score >= 80 && openSafetyCount() === 0 && state.reportVerified;
 
     if (!passed) {
       return `
         <div class="card anim-pop" id="g6-result-panel">
           ${renderFeedbackHtml('warn', 'Eindcasus afgerond — certificaat nog vergrendeld (' + score + '%)',
-            'Je hebt alle veiligheidspunten veilig hersteld, maar je eindscore is <strong>' + score + '%</strong> (fouten: ' + state.errors + '). Voor het oefencertificaat is minimaal <strong>80%</strong> vereist. Klik op <em>Opnieuw proberen</em>.')}
+            'Je hebt alle stappen hersteld, maar je eindscore is <strong>' + score + '%</strong> (fouten: ' + state.errors + '). Voor het oefencertificaat is minimaal <strong>80%</strong> vereist. Probeer opnieuw of kies een andere casus.')}
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" id="g6-retry-btn">${WP_ICONS.reset}<span>Opnieuw proberen voor ≥ 80%</span></button>
+            <button type="button" class="btn btn-secondary" id="g6-next-case-res">Andere casus (${p.id}) →</button>
           </div>
         </div>`;
     }
@@ -1339,10 +1499,11 @@ function mountGame6(rootEl, initialProfile, onComplete) {
       <div class="card anim-pop" id="g6-result-panel">
         <div class="no-print">
           ${renderFeedbackHtml('ok', 'Geslaagd voor de afsluitende praktijkopdracht! (' + score + '%)',
-            'Uitstekend: <strong>' + score + '%</strong> behaald met <strong>0 open veiligheidspunten</strong>. Vul je naam in en gebruik <em>Printen / Opslaan als PDF</em> voor inlevering in Canvas.')}
+            'Uitstekend: <strong>' + score + '%</strong> behaald met eigen meetbeoordeling en <strong>0 open veiligheidspunten</strong>. Vul je naam in en gebruik <em>Printen / Opslaan als PDF</em> voor Canvas.')}
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
             <button type="button" class="btn btn-primary" id="g6-print-btn">${WP_ICONS.print}<span>Printen / Opslaan als PDF</span></button>
             <button type="button" class="btn btn-secondary" id="g6-retry-btn">${WP_ICONS.reset}<span>Opnieuw spelen</span></button>
+            <button type="button" class="btn btn-secondary" id="g6-next-case-res">Andere casus (${p.id}) →</button>
           </div>
         </div>
 
@@ -1352,7 +1513,7 @@ function mountGame6(rootEl, initialProfile, onComplete) {
               <img class="cert-logo" src="${WP_LOGO_DATA_URL}" alt="MBO College Westpoort">
             </div>
             <div style="text-align:right;">
-              <div style="margin-bottom:6px;"><span class="cert-stamp anim-stamp">✓ Veilig vrijgegeven · ≥ 80%</span></div>
+              <div><span class="cert-stamp anim-stamp">✓ Veilig vrijgegeven · ≥ 80%</span></div>
               <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--wp-text-muted);">Oefencertificaat (veilige simulatie)</div>
               <h2 style="margin:2px 0 0 0;font-size:23px;font-weight:800;color:var(--wp-text);">Elektrotechnische installaties</h2>
               <div style="font-size:13px;color:var(--wp-text-muted);">KD 23299 · Versie Gewijzigd 2022</div>
@@ -1383,7 +1544,7 @@ function mountGame6(rootEl, initialProfile, onComplete) {
           </div>
 
           <p style="font-size:12px;color:var(--wp-text-muted);margin:12px 0 0 0;border-top:1px solid var(--wp-border);padding-top:10px;">
-            Dit oefencertificaat bevestigt het succesvol doorlopen van de fictieve simulatie op het gekozen profiel bij MBO College Westpoort (ROC van Amsterdam). Gebruikte meetrapporten en werkeisen zijn fictief; bevoegdheden en geldende normen worden getoetst door de vakdocent.
+            Dit oefencertificaat bevestigt het succesvol doorlopen van de fictieve simulatie op het gekozen profiel bij MBO College Westpoort (ROC van Amsterdam). Gebruikte meetwaarden en projectgrenzen zijn fictief; geldende normen en bevoegdheden worden getoetst door de vakdocent.
           </p>
         </section>
       </div>`;
@@ -1392,39 +1553,69 @@ function mountGame6(rootEl, initialProfile, onComplete) {
   function render() {
     const p = WP_PROFILES[profile];
     const c = currentCase();
+    const steps = currentSteps();
     const doneCount = Object.keys(state.stepDone).length;
-    const pct = Math.round((doneCount / c.steps.length) * 100);
+    const pct = Math.round((doneCount / steps.length) * 100);
     const openSafety = openSafetyCount();
     const curScore = calcScore();
     const savedScores = WPStore.load().examScores || {};
 
     let rightPanel = '';
     if (!state.finished) {
-      const step = c.steps[state.stepIdx];
+      const step = steps[state.stepIdx];
       const stepIsDone = !!state.stepDone[step.id];
-      const reportHint = step.interactiveReport
-        ? `<div class="badge ${state.reportDefectClicked ? 'badge-ok' : 'badge-warn'}" style="align-self:flex-start;margin-bottom:4px;">${state.reportDefectClicked ? '✓ Afkeurregel in meetrapport links gemeld' : '1. Klik eerst links op de afgekeurde meetregel'}</div>`
-        : '';
-      rightPanel = `
-        <h3 style="margin:0 0 4px 0;font-size:16.5px;">${escHtml(step.title)}</h3>
-        <p style="margin:0 0 8px 0;font-size:14px;">${escHtml(step.prompt)}</p>
-        ${reportHint}
-        <div class="choice-list">
-          ${step.opts.map((o, idx) => `
-            <button type="button" class="choice-btn ${stepIsDone && o.ok ? 'correct' : ''}" data-g6-opt="${idx}">
-              <span class="choice-left"><span class="num-pill">${stepIsDone && o.ok ? '✓' : idx + 1}</span><span>${escHtml(o.text)}</span></span>
-            </button>`).join('')}
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-          ${state.stepIdx > 0 ? '<button type="button" class="btn btn-secondary" id="g6-prev">← Vorige stap</button>' : ''}
-          ${state.stepIdx < c.steps.length - 1
-            ? '<button type="button" class="btn btn-primary" id="g6-next">Volgende stap →</button>'
-            : '<button type="button" class="btn btn-primary" id="g6-finish">Praktijkopdracht afronden ✓</button>'}
-        </div>`;
+
+      if (step.compareReport) {
+        const rowsHtml = c.reportRows.map((r, rIdx) => {
+          const j = state.rowJudgments[rIdx];
+          return `
+            <div class="card" style="padding:10px;margin:0;background:#F8FAFC;">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <strong style="font-size:13.5px;">${rIdx + 1}. ${escHtml(r.name)}</strong>
+                <span style="font-size:13px;">Grens: <strong>${escHtml(r.limit)}</strong> · Gemeten: <strong>${escHtml(r.measured)}</strong></span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button type="button" class="btn btn-sm ${j === 'pass' ? 'btn-slate' : 'btn-secondary'}" data-g6-judge="${rIdx}" data-g6-val="pass" ${stepIsDone ? 'disabled' : ''}>${j === 'pass' ? '✓ ' : ''}Voldoet</button>
+                <button type="button" class="btn btn-sm ${j === 'fail' ? 'btn-slate' : 'btn-secondary'}" data-g6-judge="${rIdx}" data-g6-val="fail" ${stepIsDone ? 'disabled' : ''}>${j === 'fail' ? '✓ ' : ''}Afwijking</button>
+              </div>
+            </div>`;
+        }).join('');
+
+        rightPanel = `
+          <h3 style="margin:0 0 4px 0;font-size:16.5px;">${escHtml(step.title)}</h3>
+          <p style="margin:0 0 8px 0;font-size:13.5px;">${escHtml(step.prompt)}</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">${rowsHtml}</div>
+          ${state.showHint ? '<div class="term-explain anim-pop"><strong>Hint:</strong> ' + escHtml(step.hint) + '</div>' : ''}
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button type="button" class="btn btn-secondary" id="g6-prev">← Vorige</button>
+            <button type="button" class="btn btn-ghost" id="g6-hint-btn">Hint</button>
+            ${!stepIsDone
+              ? '<button type="button" class="btn btn-primary" id="g6-check-report">Beoordeling controleren</button>'
+              : '<button type="button" class="btn btn-primary" id="g6-next">Volgende stap →</button>'}
+          </div>`;
+      } else {
+        rightPanel = `
+          <h3 style="margin:0 0 4px 0;font-size:16.5px;">${escHtml(step.title)}</h3>
+          <p style="margin:0 0 8px 0;font-size:14px;">${escHtml(step.prompt)}</p>
+          <div class="choice-list">
+            ${step.opts.map((o, idx) => `
+              <button type="button" class="choice-btn ${stepIsDone && o.ok ? 'correct' : ''}" data-g6-opt="${idx}">
+                <span class="choice-left"><span class="num-pill">${stepIsDone && o.ok ? '✓' : idx + 1}</span><span>${escHtml(o.text)}</span></span>
+              </button>`).join('')}
+          </div>
+          ${state.showHint ? '<div class="term-explain anim-pop"><strong>Hint:</strong> ' + escHtml(step.hint) + '</div>' : ''}
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            ${state.stepIdx > 0 ? '<button type="button" class="btn btn-secondary" id="g6-prev">← Vorige</button>' : ''}
+            <button type="button" class="btn btn-ghost" id="g6-hint-btn">Hint</button>
+            ${state.stepIdx < steps.length - 1
+              ? '<button type="button" class="btn btn-primary" id="g6-next">Volgende stap →</button>'
+              : '<button type="button" class="btn btn-primary" id="g6-finish">Praktijkopdracht afronden ✓</button>'}
+          </div>`;
+      }
     } else {
       rightPanel = `
-        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Eindresultaat (${p.id} · ${p.code})</h3>
-        <p style="margin:0 0 10px 0;font-size:14px;">Alle 5 stappen zijn veilig hersteld en afgerond. Bekijk hieronder je score en ${curScore >= 80 ? 'het ontgrendelde oefencertificaat' : 'de herkansingsoptie'}.</p>
+        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Eindresultaat (${p.id} · ${escHtml(c.caseCode)})</h3>
+        <p style="margin:0 0 10px 0;font-size:14px;">Alle 5 stappen zijn veilig afgerond op basis van jouw eigen meetoordeel.</p>
         <div class="badge ${curScore >= 80 ? 'badge-ok' : 'badge-warn'}">Eindscore ${p.id}: ${curScore}%</div>`;
     }
 
@@ -1443,7 +1634,7 @@ function mountGame6(rootEl, initialProfile, onComplete) {
         <div class="status-bar">
           <div class="status-item">
             <span class="status-label">Voortgang (${p.id})</span>
-            <span class="status-value">${doneCount} / ${c.steps.length} (${pct}%)</span>
+            <span class="status-value">${doneCount} / ${steps.length} (${pct}%)</span>
             <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
           </div>
           <div class="status-item">
@@ -1461,9 +1652,12 @@ function mountGame6(rootEl, initialProfile, onComplete) {
         </div>
 
         <div class="card">
-          <div class="badge-row">
-            <span class="badge badge-info">${escHtml(c.title)}</span>
-            <span class="badge">${escHtml(p.level)} · Code ${escHtml(p.code)}</span>
+          <div class="phase-row">
+            <div class="badge-row" style="margin-bottom:0;">
+              <span class="badge badge-info">${escHtml(c.title)}</span>
+              <span class="badge">${escHtml(p.level)} · Code ${escHtml(p.code)}</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="g6-switch-case">Andere casus (${caseIdx + 1}/3) ↻</button>
           </div>
           ${renderFeedbackHtml(state.fb.type, state.fb.title, state.fb.body, lastAnim)}
           <div class="workplace-grid">
@@ -1474,7 +1668,7 @@ function mountGame6(rootEl, initialProfile, onComplete) {
             <div class="control-panel">${rightPanel}</div>
           </div>
           <div class="sim-notice">
-            <strong>Afsluitende praktijkopdracht (KD 23299):</strong> Elk profiel heeft een <strong>eigen eindcasus en eigen score</strong>. Gebruik het gegeven meetrapport; afronden blijft geblokkeerd bij open veiligheidsstappen. Oefencertificaat vanaf <strong>80%</strong>.
+            <strong>Afsluitende praktijkopdracht (KD 23299):</strong> Fictieve projectgrenzen en meetwaarden; toets elke meetwaarde zelf. De overdracht in Stap 5 hangt direct af van jouw oordeel in Stap 3. Certificaat vanaf <strong>80%</strong>.
           </div>
         </div>
       </div>
@@ -1485,10 +1679,10 @@ function mountGame6(rootEl, initialProfile, onComplete) {
   }
 
   function bindEvents() {
-    bindHotspotKeys(rootEl);
     rootEl.querySelectorAll('[data-g6-prof]').forEach(btn => {
       btn.addEventListener('click', () => {
         profile = btn.getAttribute('data-g6-prof');
+        caseIdx = 0;
         WPStore.setProfile(profile);
         initState();
         WPSound.play('info');
@@ -1496,71 +1690,129 @@ function mountGame6(rootEl, initialProfile, onComplete) {
       });
     });
 
-    rootEl.querySelectorAll('[data-g6-rep]').forEach(row => {
-      row.addEventListener('click', () => {
-        const idx = Number(row.getAttribute('data-g6-rep'));
-        const c = currentCase();
-        nextFocus = '[data-wp-feedback]';
-        if (idx === c.defectRowIdx) {
-          state.reportDefectClicked = true; lastAnim = 'anim-pop'; WPSound.play('ok');
-          state.fb = { type: 'ok', title: 'Afkeurregel op meetrapport aangewezen', body: 'Goed gezien: deze meetregel staat op AFKEUR. Kies nu rechts de juiste veiligheidsactie.' };
-        } else {
-          state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-          const step = c.steps[state.stepIdx];
-          if (typeof state.stepScores[step.id] !== 'number') state.stepScores[step.id] = 20;
-          state.stepScores[step.id] = Math.max(0, state.stepScores[step.id] - 10);
-          state.fb = { type: 'warn', title: 'Die meetregel voldoet aan de werkeis', body: 'Kijk nog eens goed naar het meetrapport links en klik de regel met AFKEUR aan.' };
-        }
+    const sw = rootEl.querySelector('#g6-switch-case');
+    if (sw) sw.addEventListener('click', () => {
+      caseIdx = (caseIdx + 1) % CASES[profile].length;
+      initState();
+      WPSound.play('info');
+      render();
+    });
+    const swRes = rootEl.querySelector('#g6-next-case-res');
+    if (swRes) swRes.addEventListener('click', () => {
+      caseIdx = (caseIdx + 1) % CASES[profile].length;
+      initState();
+      WPSound.play('info');
+      render();
+    });
+
+    const hintBtn = rootEl.querySelector('#g6-hint-btn');
+    if (hintBtn) hintBtn.addEventListener('click', () => {
+      state.showHint = !state.showHint;
+      lastAnim = '';
+      render();
+    });
+
+    rootEl.querySelectorAll('[data-g6-judge]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rIdx = Number(btn.getAttribute('data-g6-judge'));
+        state.rowJudgments[rIdx] = btn.getAttribute('data-g6-val');
+        lastAnim = '';
         render();
       });
     });
 
+    const chkRep = rootEl.querySelector('#g6-check-report');
+    if (chkRep) chkRep.addEventListener('click', () => {
+      const c = currentCase();
+      const step = currentSteps()[state.stepIdx];
+      nextFocus = '[data-wp-feedback]';
+      if (typeof state.stepScores[step.id] !== 'number') state.stepScores[step.id] = 20;
+
+      const missing = c.reportRows.filter((_, i) => !state.rowJudgments[i]).length;
+      if (missing > 0) {
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'warn', title: 'Nog ' + missing + ' meetregels niet beoordeeld', body: 'Kies bij alle 3 meetregels eerst <em>Voldoet</em> of <em>Afwijking</em>.' };
+        render();
+        return;
+      }
+
+      const wrongIndices = [];
+      c.reportRows.forEach((r, i) => {
+        const expected = r.pass ? 'pass' : 'fail';
+        if (state.rowJudgments[i] !== expected) wrongIndices.push(i + 1);
+      });
+
+      if (wrongIndices.length > 0) {
+        state.errors++;
+        state.stepScores[step.id] = Math.max(0, state.stepScores[step.id] - 10);
+        lastAnim = 'anim-shake';
+        WPSound.play('err');
+        state.fb = {
+          type: 'err',
+          title: 'Beoordeling klopt niet bij regel ' + wrongIndices.join(' en ') + ' (-10%)',
+          body: 'Vergelijk het gemeten getal nog eens met het teken (≤ of ≥) van de projectgrens en pas je oordeel aan.'
+        };
+      } else {
+        state.reportVerified = true;
+        state.stepDone[step.id] = true;
+        state.showHint = false;
+        lastAnim = 'anim-pop';
+        WPSound.play('ok');
+        state.fb = {
+          type: 'ok',
+          title: 'Meetstaat correct beoordeeld!',
+          body: c.verdictPass
+            ? 'Alle 3 gemeten waarden liggen binnen de gegeven projectgrenzen. Neem dit oordeel mee naar de overdracht in Stap 5.'
+            : 'Je hebt de afwijking op <strong>' + escHtml(c.defectName) + '</strong> zelf aangetoond. Neem dit oordeel mee naar de overdracht in Stap 5.'
+        };
+      }
+      render();
+    });
+
     rootEl.querySelectorAll('[data-g6-opt]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const c = currentCase();
-        const step = c.steps[state.stepIdx];
+        const step = currentSteps()[state.stepIdx];
         if (state.stepDone[step.id]) return;
-        nextFocus = '[data-wp-feedback]';
-        if (step.interactiveReport && !state.reportDefectClicked) {
-          state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-          if (typeof state.stepScores[step.id] !== 'number') state.stepScores[step.id] = 20;
-          state.stepScores[step.id] = Math.max(0, state.stepScores[step.id] - 10);
-          state.fb = { type: 'warn', title: 'Wijs eerst de afkeur aan in het meetrapport links', body: 'Klik eerst de afgekeurde regel in het voorbeeldrapport links aan voordat je een vervolgactie kiest.' };
-          render();
-          return;
-        }
         const idx = Number(btn.getAttribute('data-g6-opt'));
         const opt = step.opts[idx];
+        nextFocus = '[data-wp-feedback]';
         if (typeof state.stepScores[step.id] !== 'number') state.stepScores[step.id] = 20;
 
         if (opt.ok) {
-          state.stepDone[step.id] = true; lastAnim = 'anim-pop'; WPSound.play('ok');
+          state.stepDone[step.id] = true;
+          state.showHint = false;
+          lastAnim = 'anim-pop';
+          WPSound.play('ok');
           state.fb = { type: 'ok', title: 'Veilige stap afgerond (' + step.tag + ')', body: opt.fb };
         } else {
-          state.errors++; lastAnim = 'anim-shake';
+          state.errors++;
           state.stepScores[step.id] = Math.max(0, state.stepScores[step.id] - 10);
+          lastAnim = 'anim-shake';
           WPSound.play('err');
-          state.fb = { type: 'err', title: 'Veiligheids- of handelsfout (-10%)', body: opt.fb };
+          state.fb = { type: 'err', title: 'Onjuiste keuze (-10%)', body: opt.fb };
         }
         render();
       });
     });
 
     const prev = rootEl.querySelector('#g6-prev');
-    if (prev) prev.addEventListener('click', () => { if (state.stepIdx > 0) { state.stepIdx--; lastAnim = ''; render(); } });
+    if (prev) prev.addEventListener('click', () => { if (state.stepIdx > 0) { state.stepIdx--; state.showHint = false; lastAnim = ''; render(); } });
+
     const next = rootEl.querySelector('#g6-next');
     if (next) next.addEventListener('click', () => {
-      const step = currentCase().steps[state.stepIdx];
+      const steps = currentSteps();
+      const step = steps[state.stepIdx];
       nextFocus = '[data-wp-feedback]';
       if (!state.stepDone[step.id]) {
         state.errors++; lastAnim = 'anim-shake';
         if (typeof state.stepScores[step.id] !== 'number') state.stepScores[step.id] = 20;
         state.stepScores[step.id] = Math.max(0, state.stepScores[step.id] - 10);
         WPSound.play('err');
-        state.fb = { type: 'err', title: 'Stap nog open (geblokkeerd)', body: 'Los eerst deze veiligheidsstap op voordat je doorgaat.' };
+        state.fb = { type: 'err', title: 'Stap nog open (geblokkeerd)', body: 'Rond eerst deze stap veilig af voordat je doorgaat.' };
       } else {
-        state.stepIdx++; lastAnim = 'anim-pop'; WPSound.play('info');
-        state.fb = { type: 'info', title: currentCase().steps[state.stepIdx].title, body: currentCase().steps[state.stepIdx].interactiveReport ? 'Klik links in het meetrapport op de afgekeurde regel en kies dan je actie.' : 'Kies de veilige beroepshandeling.' };
+        state.stepIdx++; state.showHint = false; lastAnim = 'anim-pop'; WPSound.play('info');
+        const nextStep = steps[state.stepIdx];
+        state.fb = { type: 'info', title: nextStep.title, body: nextStep.prompt };
       }
       render();
     });
@@ -1569,9 +1821,9 @@ function mountGame6(rootEl, initialProfile, onComplete) {
     if (fin) fin.addEventListener('click', () => {
       const open = openSafetyCount();
       nextFocus = '[data-wp-feedback]';
-      if (open > 0) {
+      if (open > 0 || !state.reportVerified) {
         state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Afronden geblokkeerd (' + open + ' open veiligheidspunten)', body: 'Los eerst de openstaande veiligheidsstap op.' };
+        state.fb = { type: 'err', title: 'Afronden geblokkeerd (' + open + ' open veiligheidspunten)', body: 'Rond eerst alle stappen en je eigen meetbeoordeling af.' };
       } else {
         state.finished = true; lastAnim = 'anim-pop';
         const finalScore = calcScore();

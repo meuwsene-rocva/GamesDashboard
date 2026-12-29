@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 3 · Industrie: Route, EMC/IP & Aansturing (P2) — MBO College Westpoort</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  
+  
   <style>
 :root {
   --wp-text: #36404D;
@@ -988,39 +988,119 @@ function wpRestoreFocus(rootEl, selector) {
 
   
 function mountGame3(rootEl, _ignoredProfile, onComplete) {
+  const FLOORPLANS = [
+    {
+      id: 'A',
+      name: 'Plattegrond A — Hal West',
+      laneX: 196, laneW: 112,
+      pillar: { x: 234, y: 114 },
+      validRoute: 3,
+      routes: {
+        1: {
+          num: 1, title: 'Route 1',
+          tray: '1 gezamenlijke goot (kracht + PLC)',
+          crossing: 'Boven rijpad op 2,8 m',
+          deviation: 'Volgens oorspronkelijke schets',
+          path: 'M 152 168 L 358 168',
+          labelPos: { x: 253, y: 162 },
+          issue: 'emc'
+        },
+        2: {
+          num: 2, title: 'Route 2',
+          tray: 'Gescheiden goten (kracht / PLC)',
+          crossing: 'Laag over heftruckpad (vloerzone)',
+          deviation: 'Volgens oorspronkelijke schets',
+          path: 'M 152 224 L 358 224',
+          labelPos: { x: 253, y: 242 },
+          issue: 'forklift'
+        },
+        3: {
+          num: 3, title: 'Route 3',
+          tray: 'Gescheiden goten (kracht / PLC)',
+          crossing: 'Hoog langs noordwand (buiten rijpad)',
+          deviation: 'Wijkt af rond steunpilaar',
+          path: 'M 152 84 L 210 84 L 210 56 L 336 56 L 336 154 L 358 154',
+          labelPos: { x: 265, y: 48 },
+          issue: null
+        }
+      }
+    },
+    {
+      id: 'B',
+      name: 'Plattegrond B — Hal Oost (gewijzigd)',
+      laneX: 252, laneW: 92,
+      pillar: { x: 184, y: 112 },
+      validRoute: 1,
+      routes: {
+        1: {
+          num: 1, title: 'Route 1',
+          tray: 'Gescheiden goten (kracht / PLC)',
+          crossing: 'Hoog langs noordwand (buiten rijpad)',
+          deviation: 'Wijkt af rond nieuw obstakel',
+          path: 'M 152 82 L 204 82 L 204 54 L 348 54 L 348 152 L 358 152',
+          labelPos: { x: 274, y: 46 },
+          issue: null
+        },
+        2: {
+          num: 2, title: 'Route 2',
+          tray: '1 gezamenlijke goot (kracht + PLC)',
+          crossing: 'Hoog langs middenbalk',
+          deviation: 'Volgens oorspronkelijke schets',
+          path: 'M 152 164 L 358 164',
+          labelPos: { x: 255, y: 158 },
+          issue: 'emc'
+        },
+        3: {
+          num: 3, title: 'Route 3',
+          tray: 'Gescheiden goten (kracht / PLC)',
+          crossing: 'Laag dwars over verplaatst heftruckpad',
+          deviation: 'Volgens oorspronkelijke schets',
+          path: 'M 152 224 L 358 224',
+          labelPos: { x: 255, y: 242 },
+          issue: 'forklift'
+        }
+      }
+    }
+  ];
+
+  // Balanced option lengths — longest option is NOT systematically correct!
   const DECISIONS = [
     {
       id: 'd1',
-      title: '1. Adaptieve instructie aan leerling-monteur Sander (niv. 2)',
-      prompt: 'Sander monteert voor het eerst kabelgootbeugels in een industriële productiehal. Hoe stuur je hem aan?',
+      title: '1. Instructie aan leerling-monteur Sander (niv. 2)',
+      prompt: 'Sander monteert voor het eerst kabelgootbeugels in deze productiehal. Hoe begeleid je hem?',
+      hint: 'Sluit aan op Sanders ervaring en bouw een duidelijk controlemoment in (P2-K1-W4, p. 22).',
       options: [
-        { ok: false, text: 'Geef hem de hele werktekening mee en spreek af dat je aan het eind van de middag controleert.', fb: 'Te weinig tussentijdse begeleiding vergroot de kans op fouten en vertraging. Herstel: instrueer stapsgewijs met tussenmoment.' },
-        { ok: true, text: 'Leg stap voor stap route, veiligheidsregels en EMC-scheiding uit, stel een controlevraag en plan een tussenmoment.', fb: 'Sterk! Je sluit aan bij Sanders ervaring en borgt kwaliteit en voortgang (P2-K1-W4, p. 22).' },
-        { ok: false, text: 'Monteer de beugels zelf zodat het sneller gaat en laat Sander alleen materiaal aangeven.', fb: 'Zo ontwikkelt Sander geen zelfstandigheid en raakt de taakverdeling scheef. Herstel: begeleid actief.' }
+        { ok: false, text: 'Geef hem de volledige werktekening en materiaallijst mee zodat hij zelfstandig leert plannen en spreek af om aan het einde van de werkdag alles samen te bekijken.', fb: 'Te weinig tussentijdse begeleiding verhoogt foutkansen in een industriële omgeving. Herstel: geef adaptieve instructie.' },
+        { ok: true, text: 'Leg stap voor stap route en veiligheid uit en plan een tussenmeting.', fb: 'Sterk! Je sluit aan bij Sanders niveau en bewaakt de kwaliteit (P2-K1-W4, p. 22).' },
+        { ok: false, text: 'Monteer de beugels zelf zodat de hal sneller vrij is en laat Sander alleen materiaal aangeven.', fb: 'Zo leert Sander de beroepshandeling niet en raakt je eigen planning overbelast.' }
       ]
     },
     {
       id: 'd2',
       title: '2. Planning afstemmen met machineleverancier',
-      prompt: 'De leverancier van transportband M-03 vraagt of hij een uur eerder kan testen in verband met zijn eigen planning.',
+      prompt: 'De leverancier van M-03 wil een uur eerder testen. Hoe stem je dit af?',
+      hint: 'Overleg constructief met derden zonder eigen veiligheids- of revisiecontroles te schrappen (p. 22).',
       options: [
-        { ok: false, text: 'Laat de revisiecheck achterwege zodat de leverancier direct kan starten.', fb: 'Overslaan van controles verhoogt het afbreukrisico in de industrie. Herstel: houd veiligheid en revisie intact.' },
-        { ok: true, text: 'Overleg met leverancier en leidinggevende, stem een nieuw tijdslot af en houd je veiligheidscontrole overeind.', fb: 'Juist! Je stemt professioneel af zonder eigen veiligheid en planning los te laten (p. 22).' },
-        { ok: false, text: 'Wijs elk overleg af zonder alternatief voor te stellen.', fb: 'Samenwerken met derden en leveranciers hoort bij de rol van eerste monteur. Herstel: zoek samen een veilig tijdslot.' }
+        { ok: false, text: 'Sla de revisiecheck tijdelijk over zodat de leverancier direct zijn proefdraai kan uitvoeren en de hele lijn vandaag eerder opgeleverd kan worden.', fb: 'Overslaan van controles verhoogt het afbreukrisico. Herstel: houd veiligheid en revisie intact.' },
+        { ok: false, text: 'Wijs het verzoek zonder overleg af en zeg dat hij morgen terug moet komen.', fb: 'Afstemmen met leveranciers hoort bij P2-K1-W4; zoek samen een veilig tijdslot.' },
+        { ok: true, text: 'Overleg een nieuw tijdslot met behoud van veiligheids- en revisiecheck.', fb: 'Juist! Professionele afstemming zonder op veiligheid in te leveren (p. 22).' }
       ]
     },
     {
       id: 'd3',
       title: '3. Tijdsdruk vóór inschakelen (P2-K1-W3, p. 21)',
-      prompt: 'De productieleider dringt aan: “De lijn staat stil — laat Sander M-03 alvast testen, die open afschermkap monteren we na de proefdraai.”',
+      prompt: 'De productieleider dringt aan: “Laat Sander M-03 alvast testen, die open afschermkap monteren we na de proefdraai.”',
+      hint: 'Bij P2-K1-W3 schakel je proces- en bedrijfsbelangen uit bij het beoordelen van veiligheid.',
       options: [
-        { ok: false, text: 'Laat Sander kort proefdraaien op laag toerental om de productiestilstand te beperken.', fb: 'LEVENSGEVAARLIJK! Schakel proces- en bedrijfsbelangen uit bij het beoordelen van veiligheid (KD p. 21). Herstel: weiger inschakeling.' },
-        { ok: true, text: 'Weiger inschakeling, meld het risico bij de leidinggevende en laat eerst de afschermkap volledig monteren.', fb: 'Uitstekend! Veiligheid gaat altijd boven productiedruk en Sander mag niet onveilig inschakelen.' },
-        { ok: false, text: 'Schakel zelf kort in terwijl Sander op afstand kijkt, met de kap nog open.', fb: 'Ook een eerste monteur schakelt geen onbeveiligde machine in. Herstel: eerst kap borgen en risico melden.' }
+        { ok: true, text: 'Weiger inschakeling, meld het risico en laat eerst de kap monteren.', fb: 'Uitstekend! Veiligheid gaat altijd boven productiedruk (KD p. 21).' },
+        { ok: false, text: 'Laat Sander kort op laag toerental proefdraaien terwijl jij op veilige afstand toekijkt zodat de productiestilstand voor de fabriek beperkt blijft.', fb: 'LEVENSGEVAARLIJK! Schakel bedrijfsbelangen uit bij veiligheidsbeoordeling (p. 21). Herstel: weiger inschakeling.' },
+        { ok: false, text: 'Schakel zelf kort in met de kap open omdat jij als eerste monteur bevoegd bent.', fb: 'Ook een eerste monteur schakelt geen onbeveiligde machine in. Herstel: eerst kap borgen.' }
       ]
     }
   ];
 
+  let planIdx = 0;
   let state = null;
   let lastAnim = '';
   let nextFocus = null;
@@ -1028,26 +1108,36 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
   function initState() {
     state = {
       phase: 1,
-      routeOk: false,
+      compared: [], // up to 2 route numbers compared side-by-side
+      chosenRoute: null,
+      routeVerified: false,
       emcWarn: false,
       forkliftWarn: false,
       dustReported: false,
       ipSelected: false,
       revisionSent: false,
+      hintLevel: 0, // 0 = hidden, 1 = criteria hint (NO route number!), 2 = route hint
+      phase2Hint: false,
       decisions: {},
       errors: 0,
       done: false,
       activeTerm: null,
-      fb: { type: 'info', title: 'Start P2 Industrie (25735, niv. 3 — P2-K1-W2/W3/W4)', body: 'Werkplaats: Meelfabriek Zaanstroom (transportband M-03 met PLC en frequentieregelaar). Beoordeel routes 1–3, de stofzone bij punt 4, de behuizing en de revisieschets.' }
+      fb: {
+        type: 'info',
+        title: 'Start P2 Industrie — ' + FLOORPLANS[planIdx].name,
+        body: 'Vergelijk eerst twee routes op de plattegrond, kies daarna de uitvoerbare route en handel de omgevings- en documentatie-eisen af.'
+      }
     };
     lastAnim = '';
     nextFocus = null;
   }
   initState();
 
+  function curPlan() { return FLOORPLANS[planIdx]; }
+
   function openSafetyCount() {
     let n = 0;
-    if (!state.routeOk) n++;
+    if (!state.routeVerified) n++;
     if (!state.ipSelected) n++;
     if (!state.dustReported) n++;
     if (!state.decisions.d3) n++;
@@ -1055,13 +1145,13 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
   }
 
   function calcProgress() {
-    const p1 = (state.routeOk ? 1 : 0) + (state.ipSelected ? 1 : 0) + (state.dustReported ? 1 : 0) + (state.revisionSent ? 1 : 0);
+    const p1 = (state.compared.length >= 2 ? 1 : 0) + (state.routeVerified ? 1 : 0) + (state.ipSelected ? 1 : 0) + (state.dustReported ? 1 : 0) + (state.revisionSent ? 1 : 0);
     const p2 = Object.keys(state.decisions).length;
-    return { current: p1 + p2, total: 7 };
+    return { current: p1 + p2, total: 8 };
   }
 
   function rBadge(num, x, y, status) {
-    const fill = status === 'ok' ? '#1E7E45' : (status === 'err' ? '#B91C1C' : '#36404D');
+    const fill = status === 'ok' ? '#1E7E45' : (status === 'err' ? '#B91C1C' : (status === 'cmp' ? '#1D4ED8' : '#36404D'));
     return `<g>
       <circle cx="${x}" cy="${y}" r="11" fill="${fill}" stroke="#FFFFFF" stroke-width="2"/>
       <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">${status === 'ok' ? '✓' : num}</text>
@@ -1069,15 +1159,33 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
   }
 
   function renderSvg() {
+    const fp = curPlan();
+    const routesSvg = [1, 2, 3].map(n => {
+      const r = fp.routes[n];
+      const isCmp = state.compared.indexOf(n) >= 0;
+      const isChosen = state.chosenRoute === n;
+      const isOk = state.routeVerified && isChosen;
+      const isErr = isChosen && ((state.emcWarn && r.issue === 'emc') || (state.forkliftWarn && r.issue === 'forklift'));
+      const stroke = isOk ? '#1E7E45' : (isErr ? '#B91C1C' : (isCmp ? '#1D4ED8' : '#64748B'));
+      const dash = r.issue === 'emc' ? '6,3' : 'none';
+      const badgeSt = isOk ? 'ok' : (isErr ? 'err' : (isCmp ? 'cmp' : ''));
+      return `
+        <g class="svg-hotspot" data-g3-cmp="${n}" role="button" tabindex="0" aria-label="Route ${n} selecteren voor vergelijking">
+          <path class="hs-ring" d="${r.path}" fill="none" stroke="${stroke}" stroke-width="${isCmp || isChosen ? '8.5' : '6.5'}" stroke-dasharray="${dash}"/>
+          <rect x="${r.labelPos.x - 42}" y="${r.labelPos.y - 10}" width="84" height="20" rx="4" fill="${isOk ? '#DCFCE7' : (isCmp ? '#DBEAFE' : '#FFFFFF')}" stroke="${stroke}" stroke-width="1.4"/>
+          <text x="${r.labelPos.x}" y="${r.labelPos.y + 4}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">Route ${n}${isCmp ? ' · Vgl.' : ''}</text>
+          ${rBadge(n, r.labelPos.x - 48, r.labelPos.y, badgeSt)}
+        </g>`;
+    }).join('');
+
     return `
       <div class="svg-stage">
-        <svg viewBox="0 0 560 314" role="img" aria-label="Industriële productiehal Meelfabriek Zaanstroom met besturingskast, transportband M-03, meelstorttrechter en drie genummerde kabelroutes">
+        <svg viewBox="0 0 560 314" role="img" aria-label="Productiehal ${escHtml(fp.name)} met PLC-kast, transportband M-03, heftruckpad, storttrechter en drie routes">
           <rect x="0" y="0" width="560" height="314" fill="#EEF2F6"/>
-          <!-- Forklift lane with subtle chevron stripes -->
-          <rect x="196" y="10" width="114" height="252" fill="#FEFCE8" stroke="#CA8A04" stroke-dasharray="6,4" stroke-width="1.5"/>
-          <text x="253" y="27" text-anchor="middle" font-size="10" font-weight="800" fill="#854D0E">HEFTRUCKPAD</text>
-          <!-- Mini forklift icon -->
-          <g opacity="0.55" transform="translate(232,196)">
+          <!-- Forklift lane (shifts between Plan A & B!) -->
+          <rect x="${fp.laneX}" y="10" width="${fp.laneW}" height="252" fill="#FEFCE8" stroke="#CA8A04" stroke-dasharray="6,4" stroke-width="1.5"/>
+          <text x="${fp.laneX + fp.laneW / 2}" y="26" text-anchor="middle" font-size="9.5" font-weight="800" fill="#854D0E">HEFTRUCKPAD</text>
+          <g opacity="0.55" transform="translate(${fp.laneX + fp.laneW / 2 - 20},192)">
             <rect x="4" y="8" width="22" height="14" rx="2" fill="#CA8A04"/>
             <rect x="26" y="4" width="3" height="20" fill="#475569"/>
             <line x1="29" y1="22" x2="40" y2="22" stroke="#475569" stroke-width="2.5"/>
@@ -1085,129 +1193,140 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
           </g>
 
           <!-- Besturingskast PLC + Frequentieregelaar -->
-          <rect x="20" y="54" width="132" height="184" rx="6" fill="#334155" stroke="#0F172A" stroke-width="2.5"/>
-          <text x="86" y="75" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Besturingskast</text>
-          <text x="86" y="90" text-anchor="middle" font-size="10" fill="#CBD5E1">PLC + Freq.regelaar</text>
-          <!-- Oscilloscope / PLC status screen with animated EMC wave on error -->
-          <rect x="34" y="100" width="104" height="48" rx="4" fill="#0F172A" stroke="${state.emcWarn ? '#EF4444' : '#475569'}" stroke-width="2"/>
+          <rect x="18" y="54" width="134" height="184" rx="6" fill="#334155" stroke="#0F172A" stroke-width="2.5"/>
+          <text x="85" y="75" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Besturingskast</text>
+          <text x="85" y="90" text-anchor="middle" font-size="10" fill="#CBD5E1">PLC + Freq.regelaar</text>
+          <rect x="32" y="100" width="106" height="48" rx="4" fill="#0F172A" stroke="${state.emcWarn ? '#EF4444' : '#475569'}" stroke-width="2"/>
           ${state.emcWarn ? `
-            <path class="anim-emc" d="M 40 122 Q 48 106, 56 122 T 72 122 T 88 122 T 104 122 T 120 122 T 132 122" fill="none" stroke="#EF4444" stroke-width="2.5"/>
-            <text x="86" y="142" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FCA5A5">EMC-STORING!</text>
+            <path class="anim-emc" d="M 38 122 Q 46 106, 54 122 T 70 122 T 86 122 T 102 122 T 118 122 T 132 122" fill="none" stroke="#EF4444" stroke-width="2.5"/>
+            <text x="85" y="142" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FCA5A5">EMC-STORING!</text>
           ` : `
-            <line x1="40" y1="122" x2="132" y2="122" stroke="#4ADE80" stroke-width="2"/>
-            <text x="86" y="142" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4ADE80">PLC SIGNAAL OK</text>
+            <line x1="38" y1="122" x2="132" y2="122" stroke="#4ADE80" stroke-width="2"/>
+            <text x="85" y="142" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4ADE80">PLC SIGNAAL OK</text>
           `}
-          <!-- IP enclosure status -->
-          <rect x="34" y="158" width="104" height="40" rx="4" fill="${state.ipSelected ? '#DCFCE7' : '#F8FAFC'}"/>
-          <text x="86" y="175" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">Behuizing</text>
-          <text x="86" y="190" text-anchor="middle" font-size="9.5" font-weight="800" fill="${state.ipSelected ? '#14532D' : '#64748B'}">${state.ipSelected ? '✓ Stofdicht (IP)' : 'Nog kiezen'}</text>
-          <!-- Cabinet ventilation louvres -->
-          <line x1="42" y1="212" x2="130" y2="212" stroke="#64748B" stroke-width="2"/>
-          <line x1="42" y1="220" x2="130" y2="220" stroke="#64748B" stroke-width="2"/>
+          <rect x="32" y="158" width="106" height="40" rx="4" fill="${state.ipSelected ? '#DCFCE7' : '#F8FAFC'}"/>
+          <text x="85" y="175" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">Behuizing</text>
+          <text x="85" y="190" text-anchor="middle" font-size="9.5" font-weight="800" fill="${state.ipSelected ? '#14532D' : '#64748B'}">${state.ipSelected ? '✓ Stofdicht (IP)' : 'Nog kiezen'}</text>
 
-          <!-- Steunpilaar obstakel -->
-          <rect x="235" y="114" width="36" height="34" rx="2" fill="#64748B" stroke="#1E293B" stroke-width="2"/>
-          <text x="253" y="135" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">Pilaar</text>
+          <!-- Steunpilaar (shifts between Plan A & B!) -->
+          <rect x="${fp.pillar.x}" y="${fp.pillar.y}" width="34" height="32" rx="2" fill="#64748B" stroke="#1E293B" stroke-width="2"/>
+          <text x="${fp.pillar.x + 17}" y="${fp.pillar.y + 20}" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">Pilaar</text>
 
-          <!-- Punt 4: Storttrechter met meelstofwolk -->
-          <g class="svg-hotspot" data-g3-act="dust" role="button" tabindex="0" aria-label="Punt 4: Storttrechter met meelstof inspecteren">
-            <polygon points="410,20 494,20 468,62 436,62" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
-            <ellipse class="hs-ring" cx="452" cy="84" rx="76" ry="30" fill="${state.dustReported ? '#DCFCE7' : '#FEF3C7'}" stroke="${state.dustReported ? '#1E7E45' : '#94A3B8'}" stroke-width="2"/>
-            <circle cx="408" cy="76" r="10" fill="#FDE68A" opacity="0.7"/>
-            <circle cx="496" cy="78" r="12" fill="#FDE68A" opacity="0.7"/>
-            <text x="452" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">Meelstorttrechter</text>
-            <text x="452" y="98" text-anchor="middle" font-size="9.5" font-weight="700" fill="${state.dustReported ? '#14532D' : '#78350F'}">${state.dustReported ? '✓ Stofrisico gemeld' : 'Stofwolk in zone'}</text>
-            ${rBadge(4, 384, 70, state.dustReported ? 'ok' : '')}
+          <!-- Storttrechter met meelstof -->
+          <g class="svg-hotspot" data-g3-act="dust" role="button" tabindex="0" aria-label="Storttrechter met stofontwikkeling melden">
+            <polygon points="412,18 496,18 470,60 438,60" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+            <ellipse class="hs-ring" cx="454" cy="82" rx="76" ry="29" fill="${state.dustReported ? '#DCFCE7' : '#FEF3C7'}" stroke="${state.dustReported ? '#1E7E45' : '#94A3B8'}" stroke-width="2"/>
+            <text x="454" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">Meelstorttrechter</text>
+            <text x="454" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="${state.dustReported ? '#14532D' : '#78350F'}">${state.dustReported ? '✓ Stofrisico gemeld' : 'Stofzone'}</text>
           </g>
 
-          <!-- Transportband M-03 met rollen en motor -->
+          <!-- Transportband M-03 -->
           <rect x="358" y="134" width="184" height="102" rx="8" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
           <rect x="372" y="146" width="124" height="36" rx="16" fill="#334155" stroke="#94A3B8" stroke-width="2"/>
           <circle cx="390" cy="164" r="10" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.5"/>
           <circle cx="434" cy="164" r="10" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.5"/>
           <circle cx="478" cy="164" r="10" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.5"/>
-          <!-- Motor unit -->
           <rect x="502" y="148" width="28" height="32" rx="4" fill="#1E293B"/>
           <text x="516" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#F8FAFC">M</text>
           <text x="450" y="201" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">Transportband M-03</text>
           <rect x="382" y="209" width="136" height="19" rx="4" fill="${state.decisions.d3 ? '#1E7E45' : '#B91C1C'}"/>
           <text x="450" y="222" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${state.decisions.d3 ? '✓ Afschermkap geborgd' : 'Afschermkap open'}</text>
 
-          <!-- Route 1 (A: 1 goot samen — neutraal tot klik) -->
-          <g class="svg-hotspot" data-g3-route="A" role="button" tabindex="0" aria-label="Route 1: kracht- en PLC-kabel samen in één goot">
-            <path class="hs-ring" d="M 152 168 L 358 168" fill="none" stroke="${state.emcWarn ? '#B91C1C' : '#64748B'}" stroke-width="8" stroke-dasharray="6,3"/>
-            <rect x="180" y="152" width="146" height="20" rx="4" fill="#FFFFFF" stroke="#64748B"/>
-            <text x="253" y="166" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">Route 1: 1 goot (samen)</text>
-            ${rBadge(1, 174, 162, state.emcWarn ? 'err' : '')}
-          </g>
+          ${routesSvg}
 
-          <!-- Route 2 (B: laag over heftruckpad) -->
-          <g class="svg-hotspot" data-g3-route="B" role="button" tabindex="0" aria-label="Route 2: laag over het vloerpad">
-            <path class="hs-ring" d="M 152 224 L 358 224" fill="none" stroke="${state.forkliftWarn ? '#B91C1C' : '#64748B'}" stroke-width="8"/>
-            <rect x="180" y="232" width="146" height="20" rx="4" fill="#FFFFFF" stroke="#64748B"/>
-            <text x="253" y="246" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">Route 2: over vloerpad</text>
-            ${rBadge(2, 174, 242, state.forkliftWarn ? 'err' : '')}
-          </g>
-
-          <!-- Route 3 (C: hoge gescheiden goten om pilaar — neutraal tot klik!) -->
-          <g class="svg-hotspot" data-g3-route="C" role="button" tabindex="0" aria-label="Route 3: hoge gescheiden kabelgoten om pilaar">
-            <path class="hs-ring" d="M 152 84 L 210 84 L 210 56 L 336 56 L 336 154 L 358 154" fill="none" stroke="${state.routeOk ? '#1E7E45' : '#64748B'}" stroke-width="7"/>
-            <rect x="182" y="38" width="166" height="20" rx="4" fill="${state.routeOk ? '#DCFCE7' : '#FFFFFF'}" stroke="${state.routeOk ? '#1E7E45' : '#64748B'}" stroke-width="1.5"/>
-            <text x="265" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#1E293B">${state.routeOk ? '✓ Route 3: Gescheiden goten' : 'Route 3: Gescheiden goten'}</text>
-            ${rBadge(3, 176, 48, state.routeOk ? 'ok' : '')}
-          </g>
-
-          <!-- Revisiebalk -->
-          <rect x="20" y="270" width="522" height="32" rx="6" fill="${state.revisionSent ? '#DCFCE7' : '#FFFFFF'}" stroke="${state.revisionSent ? '#1E7E45' : '#94A3B8'}" stroke-width="1.5"/>
-          <text x="281" y="290" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">
-            ${state.revisionSent ? '✓ Revisieschets Route 3 doorgegeven aan werkvoorbereiding/ontwerpafdeling' : 'Revisiestatus: bij afwijking van de tekening (pilaar) eerst revisie doorgeven'}
+          <rect x="18" y="270" width="524" height="32" rx="6" fill="${state.revisionSent ? '#DCFCE7' : '#FFFFFF'}" stroke="${state.revisionSent ? '#1E7E45' : '#94A3B8'}" stroke-width="1.5"/>
+          <text x="280" y="290" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">
+            ${state.revisionSent ? '✓ Revisieschets doorgegeven aan werkvoorbereiding/ontwerpafdeling' : 'Documentatie: controleer of jouw gekozen route afwijkt van de oorspronkelijke schets'}
           </text>
         </svg>
         <div class="svg-caption">
-          <span><strong>Locatie:</strong> Meelfabriek Zaanstroom · Industrie (fictief)</span>
-          <span>Profiel P2 · Code 25735 · mbo-niveau 3</span>
+          <span><strong>Locatie:</strong> Meelfabriek Zaanstroom · ${escHtml(fp.name)} (fictief)</span>
+          <span>Klik op 2 routes om te vergelijken.</span>
         </div>
       </div>`;
   }
 
+  function renderComparisonTable() {
+    const fp = curPlan();
+    if (state.compared.length < 2) {
+      return `<div class="card" style="padding:10px;margin:0;background:#F8FAFC;font-size:13.5px;">
+        <strong>Stap A — Vergelijk twee routes (${state.compared.length}/2 gekozen):</strong>
+        Klik op 2 routes in de tekening of via de knoppen hierboven om hun kenmerken naast elkaar te zien.
+      </div>`;
+    }
+    const rA = fp.routes[state.compared[0]];
+    const rB = fp.routes[state.compared[1]];
+    return `
+      <div class="card" style="padding:10px;margin:0;background:#F8FAFC;">
+        <div style="font-size:13px;font-weight:800;margin-bottom:6px;">Vergelijking op ${escHtml(fp.name)}:</div>
+        <table class="data-table" aria-label="Route-vergelijking">
+          <thead><tr><th>Kenmerk</th><th>${rA.title}</th><th>${rB.title}</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Gootopbouw</strong></td><td>${escHtml(rA.tray)}</td><td>${escHtml(rB.tray)}</td></tr>
+            <tr><td><strong>Rijpad / hoogte</strong></td><td>${escHtml(rA.crossing)}</td><td>${escHtml(rB.crossing)}</td></tr>
+            <tr><td><strong>Tekening</strong></td><td>${escHtml(rA.deviation)}</td><td>${escHtml(rB.deviation)}</td></tr>
+          </tbody>
+        </table>
+      </div>`;
+  }
+
   function render() {
+    const fp = curPlan();
     const prog = calcProgress();
     const pct = Math.round((prog.current / prog.total) * 100);
     const openSafety = openSafetyCount();
 
     let phaseHtml = '';
     if (state.phase === 1) {
+      const hintBox = state.hintLevel === 1
+        ? '<div class="term-explain anim-pop"><strong>Hint 1 (eisen):</strong> Controleer in de vergelijkingstabel twee eisen tegelijk: gescheiden goten voor EMC én een ligging buiten het gele heftruckpad. Klik nogmaals op <em>Hint</em> voor een gerichte route-aanwijzing.</div>'
+        : (state.hintLevel >= 2
+          ? '<div class="term-explain anim-pop"><strong>Hint 2 (route-aanwijzing):</strong> Op ' + escHtml(fp.name) + ' voldoet <strong>Route ' + fp.validRoute + '</strong> aan zowel EMC-scheiding als vrije doorrijhoogte buiten het heftruckpad.</div>'
+          : '');
+
       phaseHtml = `
-        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 1: Route (1–3), stofzone (4), IP &amp; revisie</h3>
-        <div class="choice-list">
-          <button type="button" class="choice-btn ${state.emcWarn ? 'wrong' : ''}" data-g3-route="A"><span class="choice-left"><span class="num-pill">1</span><span>Route 1: Kracht- en PLC-kabel samen in één goot</span></span></button>
-          <button type="button" class="choice-btn ${state.forkliftWarn ? 'wrong' : ''}" data-g3-route="B"><span class="choice-left"><span class="num-pill">2</span><span>Route 2: Kabels laag over het heftruckpad leiden</span></span></button>
-          <button type="button" class="choice-btn ${state.routeOk ? 'correct' : ''}" data-g3-route="C"><span class="choice-left"><span class="num-pill">${state.routeOk ? '✓' : '3'}</span><span>Route 3: Hoge gescheiden goten om steunpilaar</span></span></button>
+        <h3 style="margin:0 0 4px 0;font-size:16px;">Fase 1: Routes vergelijken, kiezen &amp; eisen afhandelen</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          ${[1, 2, 3].map(n => {
+            const isCmp = state.compared.indexOf(n) >= 0;
+            return `<button type="button" class="btn btn-sm ${isCmp ? 'btn-slate' : 'btn-secondary'}" data-g3-cmp="${n}">
+              ${isCmp ? '✓ ' : ''}Vergelijk Route ${n}
+            </button>`;
+          }).join('')}
         </div>
-        <hr style="border:none;border-top:1px solid var(--wp-border);margin:6px 0;">
+        ${renderComparisonTable()}
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <span style="font-size:13px;font-weight:700;">Kies uitvoeringsroute:</span>
+          ${[1, 2, 3].map(n => {
+            const sel = state.chosenRoute === n;
+            const ok = state.routeVerified && sel;
+            return `<button type="button" class="btn btn-sm ${ok ? 'btn-slate' : (sel ? 'btn-slate' : 'btn-secondary')}" data-g3-choose="${n}">
+              ${ok ? '✓ ' : ''}Kies Route ${n}
+            </button>`;
+          }).join('')}
+        </div>
         <div class="choice-list">
           <button type="button" class="choice-btn ${state.dustReported ? 'correct' : ''}" data-g3-act="dust">
-            <span class="choice-left"><span class="num-pill">${state.dustReported ? '✓' : '4'}</span><span>Stofophoping (mogelijk ATEX-risico) melden bij leidinggevende</span></span>
-            <span class="badge ${state.dustReported ? 'badge-ok' : 'badge-warn'}">${state.dustReported ? 'Gemeld' : 'Meld risico'}</span>
+            <span class="choice-left"><span class="num-pill">${state.dustReported ? '✓' : 'A'}</span><span>Stofontwikkeling bij storttrechter melden (ATEX-aandachtspunt)</span></span>
           </button>
           <button type="button" class="choice-btn ${state.ipSelected ? 'correct' : ''}" id="g3-ip">
-            <span class="choice-left"><span class="num-pill">${state.ipSelected ? '✓' : '5'}</span><span>Stofdichte behuizing kiezen volgens fictieve IP-projecteis</span></span>
-            <span class="badge ${state.ipSelected ? 'badge-ok' : 'badge-warn'}">${state.ipSelected ? 'Gekozen' : 'Vereist'}</span>
+            <span class="choice-left"><span class="num-pill">${state.ipSelected ? '✓' : 'B'}</span><span>Stofdichte behuizing selecteren passend bij fictieve IP-eis</span></span>
           </button>
           <button type="button" class="choice-btn ${state.revisionSent ? 'correct' : ''}" id="g3-rev">
-            <span class="choice-left"><span class="num-pill">${state.revisionSent ? '✓' : '6'}</span><span>Routewijziging op revisieschets vastleggen en doorgeven</span></span>
-            <span class="badge ${state.revisionSent ? 'badge-ok' : ''}">${state.revisionSent ? 'Verzonden' : 'Revisie'}</span>
+            <span class="choice-left"><span class="num-pill">${state.revisionSent ? '✓' : 'C'}</span><span>Tekeningafwijking als revisieschets doorgeven</span></span>
           </button>
         </div>
-        <div style="margin-top:8px;">
-          <button type="button" class="btn btn-primary" id="g3-to-p2">Naar Fase 2: Aansturing Sander &amp; planning →</button>
+        ${hintBox}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <button type="button" class="btn btn-ghost" id="g3-hint-btn">${state.hintLevel === 0 ? 'Hint (1/2)' : (state.hintLevel === 1 ? 'Tweede hint (route)' : 'Hint verbergen')}</button>
+          <button type="button" class="btn btn-primary" id="g3-to-p2">Naar Fase 2: Aansturing Sander →</button>
         </div>`;
     } else {
       const decHtml = DECISIONS.map(d => {
         const done = !!state.decisions[d.id];
-        return `<div class="card" style="padding:11px;margin:0;background:#F8FAFC;">
-          <div style="font-weight:800;font-size:14px;margin-bottom:3px;">${done ? '✓ ' : ''}${escHtml(d.title)}</div>
-          <p style="margin:0 0 7px 0;font-size:13.5px;color:var(--wp-text-muted);">${escHtml(d.prompt)}</p>
+        return `<div class="card" style="padding:10px;margin:0;background:#F8FAFC;">
+          <div style="font-weight:800;font-size:13.5px;margin-bottom:3px;">${done ? '✓ ' : ''}${escHtml(d.title)}</div>
+          <p style="margin:0 0 6px 0;font-size:13px;color:var(--wp-text-muted);">${escHtml(d.prompt)}</p>
           <div class="choice-list">
             ${d.options.map((opt, idx) => `
               <button type="button" class="choice-btn ${done && opt.ok ? 'correct' : ''}" data-g3-dec="${d.id}" data-g3-idx="${idx}">
@@ -1217,10 +1336,12 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
         </div>`;
       }).join('');
       phaseHtml = `
-        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 2: Aansturen monteur Sander &amp; veilig inschakelen</h3>
+        <h3 style="margin:0 0 4px 0;font-size:16px;">Fase 2: Aansturen monteur Sander &amp; veilig inschakelen</h3>
         ${decHtml}
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        ${state.phase2Hint ? '<div class="term-explain anim-pop"><strong>Hint Fase 2:</strong> Begeleid een niv. 2-monteur adaptief met een controlemoment, stem planning met leveranciers af zonder controles te schrappen, en zet veiligheid altijd boven productiedruk.</div>' : ''}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
           <button type="button" class="btn btn-secondary" id="g3-back-p1">← Terug</button>
+          <button type="button" class="btn btn-ghost" id="g3-p2-hint">Hint</button>
           <button type="button" class="btn btn-primary" id="g3-finish">Oefening 3 afronden ✓</button>
         </div>`;
     }
@@ -1249,10 +1370,13 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
       <div class="card">
         <div class="phase-row">
           <div class="phase-pills">
-            <span class="phase-pill ${state.phase === 1 ? 'active' : 'done'}">1. Route, EMC/IP &amp; Revisie</span>
+            <span class="phase-pill ${state.phase === 1 ? 'active' : 'done'}">1. Routes vergelijken &amp; eisen</span>
             <span class="phase-pill ${state.phase === 2 ? 'active' : (state.done ? 'done' : '')}">2. Aansturing Sander &amp; Planning</span>
           </div>
-          <span class="badge">P2-K1-W2/W3/W4 · p. 21–22</span>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="badge">P2-K1-W2/W3/W4 · p. 21–22</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="g3-switch-plan">Andere plattegrond (${planIdx + 1}/2) ↻</button>
+          </div>
         </div>
         ${renderFeedbackHtml(state.fb.type, state.fb.title, state.fb.body, lastAnim)}
         <div class="workplace-grid">
@@ -1263,7 +1387,7 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
           <div class="control-panel">${phaseHtml}</div>
         </div>
         <div class="sim-notice">
-          <strong>Alleen voor P2 — Industrie (code 25735, niv. 3):</strong> Fictieve casus met projecteisen voor EMC/IP en stof-/ATEX-melding. Vakdocent controleert geldende industriële normen.
+          <strong>Alleen voor P2 — Industrie (code 25735, niv. 3):</strong> Fictieve plattegronden met EMC/IP-projecteisen en stofrisicomelding. Vakdocent controleert geldende industriële normen.
         </div>
       </div>`;
 
@@ -1273,62 +1397,121 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
 
   function bindEvents() {
     bindHotspotKeys(rootEl);
-    rootEl.querySelectorAll('[data-g3-route]').forEach(el => {
+
+    const sw = rootEl.querySelector('#g3-switch-plan');
+    if (sw) sw.addEventListener('click', () => {
+      planIdx = (planIdx + 1) % FLOORPLANS.length;
+      initState();
+      WPSound.play('info');
+      render();
+    });
+
+    rootEl.querySelectorAll('[data-g3-cmp]').forEach(el => {
       el.addEventListener('click', () => {
-        const r = el.getAttribute('data-g3-route');
-        nextFocus = '[data-wp-feedback]';
-        if (r === 'A') {
-          state.emcWarn = true; state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-          state.fb = { type: 'err', title: 'EMC-storing op PLC-signaal!', body: '<strong>Gevolg:</strong> Krachtstroom/frequentieregelaar stoort stuurkabels in dezelfde goot (zie rode storingsgolf op PLC). <strong>Herstel:</strong> Kies Route 3.' };
-        } else if (r === 'B') {
-          state.forkliftWarn = true; state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-          state.fb = { type: 'err', title: 'Aanrijd- en beschadigingsgevaar!', body: '<strong>Gevolg:</strong> Kabels over het heftruckpad worden beschadigd. <strong>Herstel:</strong> Kies Route 3 hoog boven het rijpad.' };
+        const n = Number(el.getAttribute('data-g3-cmp'));
+        const idx = state.compared.indexOf(n);
+        if (idx >= 0) {
+          state.compared.splice(idx, 1);
         } else {
-          state.routeOk = true; state.emcWarn = false; state.forkliftWarn = false; lastAnim = 'anim-pop'; WPSound.play('ok');
-          state.fb = { type: 'ok', title: 'Route 3 gekozen (EMC-gescheiden)', body: 'Kracht- en stuurstroom liggen gescheiden en veilig boven het heftruckpad. Geef de afwijking rond de pilaar door als revisie.' };
+          if (state.compared.length >= 2) state.compared.shift();
+          state.compared.push(n);
+        }
+        lastAnim = '';
+        render();
+      });
+    });
+
+    // Choosing a route — NEVER reveals the winning route number in error feedback!
+    rootEl.querySelectorAll('[data-g3-choose]').forEach(el => {
+      el.addEventListener('click', () => {
+        const n = Number(el.getAttribute('data-g3-choose'));
+        const fp = curPlan();
+        const r = fp.routes[n];
+        state.chosenRoute = n;
+        nextFocus = '[data-wp-feedback]';
+        if (state.compared.length < 2) {
+          state.errors++; state.routeVerified = false; lastAnim = 'anim-shake'; WPSound.play('err');
+          state.fb = { type: 'warn', title: 'Eis routevergelijking staat nog open', body: 'Vergelijk eerst twee routes op de plattegrond voordat je een definitieve route kiest.' };
+          render();
+          return;
+        }
+        if (r.issue === 'emc') {
+          state.emcWarn = true; state.forkliftWarn = false; state.routeVerified = false; state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+          state.fb = { type: 'err', title: 'Eis EMC-scheiding staat nog open', body: '<strong>Gevolg:</strong> Kracht- en stuurstroom in dezelfde goot veroorzaken PLC-storing (zie signaalvenster). <strong>Herstel:</strong> Vergelijk en kies een route met gescheiden goten.' };
+        } else if (r.issue === 'forklift') {
+          state.forkliftWarn = true; state.emcWarn = false; state.routeVerified = false; state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+          state.fb = { type: 'err', title: 'Eis mechanische bescherming staat nog open', body: '<strong>Gevolg:</strong> Bekabeling door de vloerzone van het heftruckpad raakt beschadigd. <strong>Herstel:</strong> Vergelijk en kies een route buiten het rijpad.' };
+        } else {
+          state.routeVerified = true; state.emcWarn = false; state.forkliftWarn = false; lastAnim = 'anim-pop'; WPSound.play('ok');
+          state.fb = { type: 'ok', title: 'Uitvoerbare route vastgelegd', body: 'Deze route voldoet op deze plattegrond aan zowel EMC-scheiding als vrije doorrijhoogte. Controleer of er nog andere eisen openstaan.' };
         }
         render();
       });
     });
+
     const ipBtn = rootEl.querySelector('#g3-ip');
     if (ipBtn) ipBtn.addEventListener('click', () => {
       state.ipSelected = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'Stofdichte behuizing gekozen', body: 'De behuizing sluit aan op de fictieve IP-projecteis voor de meelhal.' };
+      state.fb = { type: 'ok', title: 'Eis behuizing afgerond', body: 'De stofdichte behuizing sluit aan op de fictieve IP-projecteis voor de meelhal.' };
       render();
     });
     rootEl.querySelectorAll('[data-g3-act="dust"]').forEach(el => {
       el.addEventListener('click', () => {
         state.dustReported = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
-        state.fb = { type: 'ok', title: 'Stof-/ATEX-aandachtspunt gemeld', body: 'Je meldt de stofontwikkeling bij leidinggevende en opdrachtgever vóór aanleg (KD p. 21).' };
+        state.fb = { type: 'ok', title: 'Eis omgevingsveiligheid afgerond', body: 'De stofontwikkeling bij de storttrechter is gemeld bij leidinggevende en opdrachtgever (KD p. 21).' };
         render();
       });
     });
     const revBtn = rootEl.querySelector('#g3-rev');
     if (revBtn) revBtn.addEventListener('click', () => {
       nextFocus = '[data-wp-feedback]';
-      if (!state.routeOk) {
+      if (!state.routeVerified) {
         state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'warn', title: 'Kies eerst de veilige route', body: 'Selecteer eerst Route 3 voordat je de revisieschets verzendt.' };
+        state.fb = { type: 'warn', title: 'Eis route-keuze staat nog open', body: 'Leg eerst een uitvoerbare route vast voordat je de revisieschets doorgeeft.' };
       } else {
         state.revisionSent = true; lastAnim = 'anim-pop'; WPSound.play('ok');
-        state.fb = { type: 'ok', title: 'Revisietekening doorgegeven', body: 'Werkvoorbereiding/ontwerpafdeling ontvangt de gewijzigde route rond de pilaar.' };
+        state.fb = { type: 'ok', title: 'Eis revisiedocumentatie afgerond', body: 'De afwijking rond het obstakel is als revisieschets doorgegeven aan werkvoorbereiding.' };
       }
       render();
     });
+
+    const hintBtn = rootEl.querySelector('#g3-hint-btn');
+    if (hintBtn) hintBtn.addEventListener('click', () => {
+      state.hintLevel = (state.hintLevel + 1) % 3;
+      lastAnim = '';
+      render();
+    });
+
+    // Advancing to Phase 2: shows ONLY WHICH single requirement is still open — NEVER leaks a route number!
     const toP2 = rootEl.querySelector('#g3-to-p2');
     if (toP2) toP2.addEventListener('click', () => {
       nextFocus = '[data-wp-feedback]';
-      if (!state.routeOk || !state.ipSelected || !state.dustReported || !state.revisionSent) {
+      if (state.compared.length < 2) {
         state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Fase 1 nog niet compleet', body: 'Rond eerst Route 3, stofrisicomelding (punt 4), IP-behuizing én revisie af.' };
+        state.fb = { type: 'err', title: 'Eis routevergelijking staat nog open', body: 'Vergelijk eerst twee routes op de plattegrond om de verschillen te beoordelen.' };
+      } else if (!state.routeVerified) {
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'err', title: 'Eis veilige kabelroute staat nog open', body: 'Kies eerst een route die voldoet aan EMC-scheiding en vrije doorrijhoogte. Gebruik eventueel de optionele hint.' };
+      } else if (!state.dustReported) {
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'err', title: 'Eis omgevingsveiligheid staat nog open', body: 'Beoordeel en meld eerst het omgevingsrisico bij de storttrechter in de hal.' };
+      } else if (!state.ipSelected) {
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'err', title: 'Eis behuizing (IP) staat nog open', body: 'Stem eerst de behuizing af op de stofrijke werkomgeving.' };
+      } else if (!state.revisionSent) {
+        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+        state.fb = { type: 'err', title: 'Eis revisiedocumentatie staat nog open', body: 'De gekozen route wijkt af van de oorspronkelijke tekening; leg dit eerst vast.' };
       } else {
         state.phase = 2; lastAnim = 'anim-pop'; WPSound.play('ok');
-        state.fb = { type: 'info', title: 'Fase 2: Aansturing Sander & veilige planning', body: 'Neem 3 keuzes als eerste monteur (P2) bij begeleiding, planning en tijdsdruk.' };
+        state.fb = { type: 'info', title: 'Fase 2: Aansturing Sander & veilige planning', body: 'Neem 3 beslissingen als eerste monteur (P2) bij begeleiding, planning en tijdsdruk.' };
       }
       render();
     });
+
     const b1 = rootEl.querySelector('#g3-back-p1');
     if (b1) b1.addEventListener('click', () => { state.phase = 1; lastAnim = ''; render(); });
+    const p2h = rootEl.querySelector('#g3-p2-hint');
+    if (p2h) p2h.addEventListener('click', () => { state.phase2Hint = !state.phase2Hint; lastAnim = ''; render(); });
 
     rootEl.querySelectorAll('[data-g3-dec]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1358,13 +1541,13 @@ function mountGame3(rootEl, _ignoredProfile, onComplete) {
       nextFocus = '[data-wp-feedback]';
       if (open > 0 || Object.keys(state.decisions).length < 3) {
         state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Afronden geblokkeerd', body: 'Rond eerst alle veiligheids- en aansturingsstappen af (open veiligheidsfouten: ' + open + ').' };
+        state.fb = { type: 'err', title: 'Afronden geblokkeerd', body: 'Rond eerst alle veiligheids- en aansturingsstappen af (open veiligheidspunten: ' + open + ').' };
       } else {
         state.done = true; lastAnim = 'anim-pop';
         const score = Math.max(60, 100 - state.errors * 10);
         WPStore.markDone(3, 'P2', score);
         WPSound.play('win');
-        state.fb = { type: 'ok', title: 'Oefening 3 (P2 Industrie) voltooid! (' + score + '%)', body: 'Industriële route, EMC/IP-borging, revisie en aansturing van Sander zijn veilig afgerond.' };
+        state.fb = { type: 'ok', title: 'Oefening 3 (P2 Industrie) voltooid! (' + score + '%)', body: 'Route-analyse, omgevingsborging, revisie en aansturing van Sander zijn veilig afgerond.' };
         if (onComplete) onComplete(score);
       }
       render();

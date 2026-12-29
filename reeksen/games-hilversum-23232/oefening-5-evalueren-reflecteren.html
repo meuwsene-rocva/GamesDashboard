@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 5 · Evalueren, reflecteren & eigen leeractie · MBO College Hilversum</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  
+  
+  
   <style>
 :root {
   --brand-primary: #E4002B;
@@ -1113,6 +1113,107 @@ html, body {
   max-width: 380px;
 }
 
+.obs-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  background: #FFFFFF;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.hint-box {
+  background: #F8FAFC;
+  border: 1.5px dashed #64748B;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tray-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tray-item {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+}
+
+.tray-item:hover:not(:disabled) {
+  border-color: var(--text-main);
+  background: #F8FAFC;
+}
+
+.tray-item.is-held {
+  border-color: #2563EB;
+  background: #EFF6FF;
+  color: #1E3A8A;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.tray-item.is-placed {
+  border-color: var(--sem-ok-border);
+  background: var(--sem-ok-bg);
+  color: var(--sem-ok-text);
+}
+
+.tray-item.is-wrong {
+  border-color: var(--sem-err-border);
+  background: var(--sem-err-bg);
+  color: var(--sem-err-text);
+}
+
+.case-pill-group {
+  display: inline-flex;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.case-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  min-height: 38px;
+  cursor: pointer;
+}
+
+.case-pill.is-active {
+  background: #36404D;
+  color: #FFFFFF;
+}
+
 .action-row {
   display: flex;
   flex-wrap: wrap;
@@ -1466,7 +1567,8 @@ body.is-embedded .main-container {
     check: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
     warn: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
     stop: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
-    back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+    back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+    bulb: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>'
   };
 
   const Sound = {
@@ -1841,14 +1943,156 @@ body.is-embedded .main-container {
 (function (G) {
   'use strict';
 
+  // Twee verschillende lesobservaties (Casus A & B) waarbij de verbeteractie uit A NIET past bij B!
+  // Alle keuzeteksten zijn bewust evenwichtig in lengte; de langste keuze is nooit systematisch juist.
+  const CASES = {
+    A: {
+      id: 'A',
+      label: 'Casus A · Uitloop demonstratie',
+      observation: 'Lesobservatie: "De demonstratie duurde 16 i.p.v. 10 minuten; vier studenten haalden stap 3 niet binnen de lestijd."',
+      causes: [
+        { id: 'err_groep', text: 'De studenten werkten vandaag ongewoon traag waardoor de planning uitliep.' },
+        { id: 'ok', text: 'De demonstratie nam te veel lestijd in waardoor oefentijd voor stap 3 wegviel.' },
+        { id: 'err_lokaal', text: 'De indeling van de drie werkbanken in het lokaal leverde onnodig veel loopverlies op.' }
+      ],
+      adjustments: [
+        { id: 'other_case', text: 'Start elke stationwissel met een 30-seconden brillencheck op het digibord.' },
+        { id: 'ok', text: 'Begrens de demo op max. 10 minuten met timer; start oefentijd op minuut 10.' },
+        { id: 'vague', text: 'Let volgende week scherper op het tempo en houd de klas actiever bij de les.' },
+        { id: 'err_cut', text: 'Schrap stap 3 voortaan uit het lesprogramma zodat de hele groep op tijd klaar is.' }
+      ],
+      otherCaseReason: 'Een brillencheck bij stationwissels lost een 6 minuten te lange demonstratie niet op; koppel je aanpassing direct aan de waargenomen tijdsoverschrijding.',
+      boardNote1: ['Oorzaak: demo 16 i.p.v. 10 min', 'Aanpassing: max 10 min + timer'],
+      feedbackPrompt: 'Docent Sander: "Je begrenzing bij Bram was rustig. Tijdens de demonstratie gebruikte je veel vaktermen achter elkaar, waardoor de uitleg uitliep."',
+      reflections: [
+        { id: 'err_def', text: 'Leg uit dat de groep vandaag onrustiger was en dat je de vaktermen daarom twee keer noemde.' },
+        { id: 'ok', text: 'Benoem je sterke punt én uitloop, en vraag Sander één tip om korter uit te leggen.' },
+        { id: 'err_nod', text: 'Bedank Sander vriendelijk voor zijn opmerking en sluit het overleg af om op te ruimen.' }
+      ],
+      boardNote2: ['Sterk: rustige begrenzing', 'Vraag aan Sander: korter uitleggen'],
+      qualityPrompt: 'Al drie weken ontbreken er veiligheidsbrillen in lokaal 1.14 en staan er verouderde vaktermen op de standaard werkkaart.',
+      qualityOpts: [
+        { id: 'err_move', text: 'Haal vóór elke les tijdelijk zes brillen uit het naastgelegen lokaal en leg ze na afloop terug.' },
+        { id: 'err_solo', text: 'Herschrijf zelfstandig de officiële toetswerkkaart van het team zodat hij volgende week klaarligt.' },
+        { id: 'ok', text: 'Meld het brillentekort bij facilitair en dien een voorstel voor de werkkaart in bij het team.' }
+      ],
+      boardNote3: ['PBM-tekort bij facilitair gemeld', 'Werkkaartvoorstel naar team'],
+      learnGroups: [
+        {
+          key: 'learnFocus',
+          title: '1. Ontwikkeldoel gekoppeld aan deze lesobservatie',
+          opts: [
+            { v: 'other', t: 'Binnen 4 weken vaste PBM-controles bij elke stationwissel consequent uitvoeren.' },
+            { v: 'ok', t: 'Binnen 4 weken korter (max. 10 min) en taalbewust instrueren met visuele kaart.' },
+            { v: 'vague', t: 'De komende periode in het algemeen beter opletten dat de praktijkles soepeler verloopt.' }
+          ]
+        },
+        {
+          key: 'learnActivity',
+          title: '2. Planmatige leeractiviteit (B1-K2-W1)',
+          opts: [
+            { v: 'ok', t: 'Vakartikel over taalbewuste instructie lezen, workshop volgen en meekijken.' },
+            { v: 'bad', t: 'Zonder vakliteratuur of scholing per les op eigen ervaring en gevoel wat bijsturen.' }
+          ]
+        },
+        {
+          key: 'learnShare',
+          title: '3. Toepassen & expertise delen met collega’s',
+          opts: [
+            { v: 'bad', t: 'De opgedane aantekeningen uitsluitend voor je eigen lesvoorbereiding bewaren.' },
+            { v: 'ok', t: 'Aanpak testen in les 3, feedback vragen en delen tijdens het teamoverleg.' }
+          ]
+        }
+      ],
+      boardNote4: ['Workshop taalbewust & kort instrueren', 'Testen in les 3 + delen met team'],
+      hints: {
+        1: 'Verbind de tijdsoverschrijding van de demo aan een concreet meetbare tijdsgrens (minuten + timer).',
+        2: 'Professioneel reflecteren betekent eigen aandeel erkennen én gericht doorvragen naar feedback.',
+        3: 'Meld facilitair tekort op de juiste plek en stel lesmateriaal-aanpassingen samen met het team voor.',
+        4: 'Kies het ontwikkeldoel dat past bij kort/taalbewust instrueren (niet bij stationwissels) en deel je opbrengst met collega’s.'
+      }
+    },
+    B: {
+      id: 'B',
+      label: 'Casus B · Vergeten brillen bij wissel',
+      observation: 'Lesobservatie: "Bij het wisselen van werkstation vergaten vijf studenten hun veiligheidsbril op te zetten na de korte uitleg."',
+      causes: [
+        { id: 'err_tijd', text: 'De openingsdemonstratie duurde te lang waardoor studenten gehaast aan het werk gingen.' },
+        { id: 'ok', text: 'Er was geen zichtbare veiligheidsroutine vastgelegd op het moment van stationwissel.' },
+        { id: 'err_groep', text: 'De studenten namen de veiligheidsafspraken vandaag niet serieus tijdens het oefenen.' }
+      ],
+      adjustments: [
+        { id: 'vague', text: 'Herinner studenten tussendoor wat vaker aan veilig werken in het praktijklokaal.' },
+        { id: 'other_case', text: 'Begrens de demo op max. 10 minuten met timer; start oefentijd op minuut 10.' },
+        { id: 'ok', text: 'Start elke stationwissel met een 30-seconden brillencheck op het digibord.' },
+        { id: 'err_cut', text: 'Laat studenten de hele les op één station blijven zodat wisselen niet meer nodig is.' }
+      ],
+      otherCaseReason: 'De demo inkorten tot 10 minuten lost het vergeten van veiligheidsbrillen tijdens stationwissels niet op; kies een meetbare aanpassing op het wisselmoment zelf.',
+      boardNote1: ['Oorzaak: geen PBM-routine bij wissel', 'Aanpassing: 30s brillencheck op bord'],
+      feedbackPrompt: 'Docent Sander: "Je demo bleef keurig binnen 10 minuten. Wel zag ik dat je bij de wissel direct individuele vragen ging beantwoorden, zonder eerst het lokaal te scannen."',
+      reflections: [
+        { id: 'err_def', text: 'Geef aan dat studenten direct naar je toe liepen en dat je eerst hun vragen moest oplossen.' },
+        { id: 'err_nod', text: 'Noteer de opmerking kort op je kladblok zonder door te vragen naar een aanpak.' },
+        { id: 'ok', text: 'Erken dat je het overzicht verloor bij de wissel en vraag Sander hoe hij scant.' }
+      ],
+      boardNote2: ['Sterk: demo binnen 10 min', 'Vraag aan Sander: overzichtsscan'],
+      qualityPrompt: 'Op de wisselstations ontbreekt een standaard PBM-pictogram, terwijl meerdere klassen dit lokaal dagelijks gebruiken.',
+      qualityOpts: [
+        { id: 'err_solo', text: 'Plak zelf een handgeschreven briefje op station 1 en meld het niet in het team.' },
+        { id: 'ok', text: 'Breng ontbrekende PBM-pictogrammen in bij het team- en veiligheidsoverleg met voorstel.' },
+        { id: 'err_wait', text: 'Wacht de jaarlijkse ARBO-ronde af zodat facilitair het vanzelf in dit lokaal opmerkt en oplost.' }
+      ],
+      boardNote3: ['PBM-pictogrammen voorgesteld', 'Ingebracht in team-/veiligheidsoverleg'],
+      learnGroups: [
+        {
+          key: 'learnFocus',
+          title: '1. Ontwikkeldoel gekoppeld aan deze lesobservatie',
+          opts: [
+            { v: 'other', t: 'Binnen 4 weken korter (max. 10 min) en taalbewuster instrueren met visuele kaart.' },
+            { v: 'ok', t: 'Binnen 4 weken vaste PBM-controles bij elke stationwissel consequent uitvoeren.' },
+            { v: 'vague', t: 'In volgende lessen algemeen beter letten op rust en orde tijdens het werk.' }
+          ]
+        },
+        {
+          key: 'learnActivity',
+          title: '2. Planmatige leeractiviteit (B1-K2-W1)',
+          opts: [
+            { v: 'bad', t: 'Geen literatuur of collega-observatie inzetten en het per les op eigen gevoel aankijken.' },
+            { v: 'ok', t: 'ARBO-richtlijn herlezen, meelopen met ervaren praktijkinstructeur en check testen.' }
+          ]
+        },
+        {
+          key: 'learnShare',
+          title: '3. Toepassen & expertise delen met collega’s',
+          opts: [
+            { v: 'ok', t: 'Wisselroutine testen in les 3, feedback ophalen en checklijst delen in team.' },
+            { v: 'bad', t: 'De nieuwe wisselcheck uitsluitend in je eigen lessen gebruiken zonder teamdeling.' }
+          ]
+        }
+      ],
+      boardNote4: ['ARBO-richtlijn + meelopen collega', 'Wisselcheck testen & delen in team'],
+      hints: {
+        1: 'Welke meetbare actie voorkomt vergeten brillen precies op het moment van stationwissel?',
+        2: 'Koppel Sanders observatie aan jouw eigen handelen tijdens de wissel en vraag om een praktische tip.',
+        3: 'Kwaliteitszorg (B1-K2-W2) betekent structurele knelpunten tijdig op de juiste plek met een voorstel melden.',
+        4: 'Let op dat je ontwikkeldoel aansluit bij Casus B (PBM-routine bij wissel, niet de demo-duur uit Casus A).'
+      }
+    }
+  };
+
   function mount(root, onComplete) {
     G.clearTimer();
     const state = {
-      step: 1, // 1: Les evalueren (W7), 2: Reflectie (W7), 3: Kwaliteitszorg (K2-W2), 4: Eigen leeractie (K2-W1), 5: Klaar
+      caseId: 'A',
+      step: 1, // 1: Observatie verbinden aan meetbare aanpassing, 2: Reflectie, 3: Kwaliteitszorg, 4: Eigen leeractie, 5: Klaar
       errors: 0,
       banner: '',
       feedback: null,
       activeTerm: null,
+      showHint: false,
+      pickedCause: '',
+      pickedAdj: '',
+      s1WrongKeys: [],
       lastWrong: '',
       evalDone: false,
       reflDone: false,
@@ -1861,13 +2105,39 @@ body.is-embedded .main-container {
       learnWrongKeys: []
     };
 
+    function curCase() { return CASES[state.caseId]; }
+
+    function resetForCase(cid) {
+      state.caseId = cid;
+      state.step = 1;
+      state.errors = 0;
+      state.banner = '';
+      state.feedback = null;
+      state.showHint = false;
+      state.pickedCause = '';
+      state.pickedAdj = '';
+      state.s1WrongKeys = [];
+      state.lastWrong = '';
+      state.evalDone = false;
+      state.reflDone = false;
+      state.qualDone = false;
+      state.learnDone = false;
+      state.justPinned = 0;
+      state.learnFocus = '';
+      state.learnActivity = '';
+      state.learnShare = '';
+      state.learnWrongKeys = [];
+      render('.step-title');
+    }
+
     function renderSvg() {
-      function stickyNote(num, x, y, bg, pinColor, title, line1, line2, visible) {
+      const c = curCase();
+      function stickyNote(num, x, y, bg, pinColor, title, lines, visible) {
         if (!visible) {
           return (
             '<rect x="' + x + '" y="' + y + '" width="234" height="106" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="5 4" stroke-width="1.5"/>' +
             '<text x="' + (x + 117) + '" y="' + (y + 48) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#94A3B8">' + title + '</text>' +
-            '<text x="' + (x + 117) + '" y="' + (y + 66) + '" text-anchor="middle" font-size="9.5" fill="#94A3B8">Nog op het bord te pinnen</text>'
+            '<text x="' + (x + 117) + '" y="' + (y + 66) + '" text-anchor="middle" font-size="9.5" fill="#94A3B8">Nog op het bord te verbinden</text>'
           );
         }
         const cls = state.justPinned === num ? ' class="anim-pin"' : '';
@@ -1876,27 +2146,27 @@ body.is-embedded .main-container {
             '<rect x="' + x + '" y="' + y + '" width="234" height="106" rx="4" fill="' + bg + '" stroke="#94A3B8" stroke-width="1"/>' +
             '<circle cx="' + (x + 117) + '" cy="' + (y + 10) + '" r="5" fill="' + pinColor + '" stroke="#36404D" stroke-width="1"/>' +
             '<text x="' + (x + 14) + '" y="' + (y + 34) + '" font-size="11" font-weight="700" fill="#36404D">' + title + '</text>' +
-            '<text x="' + (x + 14) + '" y="' + (y + 56) + '" font-size="9.8" fill="#36404D">' + line1 + '</text>' +
-            '<text x="' + (x + 14) + '" y="' + (y + 74) + '" font-size="9.8" fill="#526071">' + line2 + '</text>' +
+            '<text x="' + (x + 14) + '" y="' + (y + 56) + '" font-size="9.6" fill="#36404D">' + G.esc(lines[0]) + '</text>' +
+            '<text x="' + (x + 14) + '" y="' + (y + 74) + '" font-size="9.6" fill="#526071">' + G.esc(lines[1]) + '</text>' +
             '<text x="' + (x + 14) + '" y="' + (y + 95) + '" font-size="9.5" font-weight="700" fill="#14532D">✓ Vastgepind op teambord</text>' +
           '</g>'
         );
       }
 
       return (
-        '<svg viewBox="0 0 600 390" role="img" aria-label="Geïllustreerd team-whiteboard met vier notitiekaarten voor evaluatie, reflectie, kwaliteitszorg en eigen leeractie">' +
+        '<svg viewBox="0 0 600 390" role="img" aria-label="Team-whiteboard met vier notitiekaarten voor observatie, reflectie, kwaliteitszorg en eigen leeractie">' +
           '<rect x="0" y="0" width="600" height="390" fill="#EDF2F7"/>' +
           '<rect x="16" y="16" width="568" height="332" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="6"/>' +
           '<rect x="20" y="20" width="560" height="30" rx="4" fill="#36404D"/>' +
-          '<text x="34" y="39" font-size="11.5" font-weight="700" fill="#FFFFFF">Team-whiteboard · Nabespreking met docent Sander Bakker</text>' +
+          '<text x="34" y="39" font-size="11.2" font-weight="700" fill="#FFFFFF">Team-whiteboard · ' + G.esc(c.label) + '</text>' +
 
           '<line x1="300" y1="58" x2="300" y2="338" stroke="#E2E8F0" stroke-width="2"/>' +
           '<line x1="28" y1="196" x2="572" y2="196" stroke="#E2E8F0" stroke-width="2"/>' +
 
-          stickyNote(1, 42, 72, '#FEF9C3', '#D97706', '1. Lesevaluatie (B1-K1-W7)', 'Alle lesonderdelen met Sander bekeken', 'Bijstelling: demo naar 10 min + timer', state.evalDone) +
-          stickyNote(2, 322, 72, '#DBEAFE', '#2563EB', '2. Reflectie (B1-K1-W7)', 'Sterk: rustig begrenzen bij Bram', 'Groeipunt: korter & taalbewust uitleggen', state.reflDone) +
-          stickyNote(3, 42, 214, '#DCFCE7', '#16A34A', '3. Kwaliteitszorg (B1-K2-W2)', 'PBM-tekort gemeld bij facilitair/conciërge', 'Werkkaart-verbetervoorstel naar team', state.qualDone) +
-          stickyNote(4, 322, 214, '#F3E8FF', '#7C3AED', '4. Eigen leeractie (B1-K2-W1)', 'Artikel + workshop taalbewust instrueren', 'Toepassen in les 3 & delen met collega’s', state.learnDone) +
+          stickyNote(1, 42, 72, '#FEF9C3', '#D97706', '1. Observatie → Aanpassing', c.boardNote1, state.evalDone) +
+          stickyNote(2, 322, 72, '#DBEAFE', '#2563EB', '2. Reflectie (B1-K1-W7)', c.boardNote2, state.reflDone) +
+          stickyNote(3, 42, 214, '#DCFCE7', '#16A34A', '3. Kwaliteitszorg (B1-K2-W2)', c.boardNote3, state.qualDone) +
+          stickyNote(4, 322, 214, '#F3E8FF', '#7C3AED', '4. Eigen leeractie (B1-K2-W1)', c.boardNote4, state.learnDone) +
 
           '<rect x="170" y="346" width="260" height="14" rx="4" fill="#94A3B8" stroke="#475569" stroke-width="1.5"/>' +
           '<rect x="194" y="341" width="44" height="7" rx="3" fill="#2563EB"/>' +
@@ -1907,47 +2177,66 @@ body.is-embedded .main-container {
       );
     }
 
+    function renderHintBlock() {
+      const h = curCase().hints[state.step];
+      if (!state.showHint || !h) return '';
+      return '<div class="hint-box anim-pop" role="note">' + G.icon('bulb') + '<div><strong>Hint:</strong> ' + G.esc(h) + '</div></div>';
+    }
+
     function renderStepContent() {
+      const c = curCase();
       const termBox = G.renderTermPopover(state.activeTerm);
       const bannerBox = G.renderStepBanner(state.banner);
+      const hintBox = renderHintBlock();
 
       if (state.step === 1) {
-        const opts = [
-          { id: 'bad1', text: 'Zeg dat het helemaal aan de langzame studenten lag en dat er niets aan de les aangepast hoeft te worden.' },
-          { id: 'ok', text: 'Loop samen met Sander alle onderdelen door (voorbereiding, werkvormen, veiligheid, beoordelingssteun) en spreek af de demo volgende week in te korten naar 10 min met een timer op het digibord.' },
-          { id: 'bad2', text: 'Sla de nabespreking over omdat er geen ernstige ongelukken zijn gebeurd.' }
-        ];
         return (
-          bannerBox + termBox +
-          '<div class="step-header"><h3 class="step-title" tabindex="-1">Stap 1 van 4 · Praktijkles evalueren &amp; bijstellen</h3></div>' +
+          bannerBox + termBox + hintBox +
+          '<div class="step-header">' +
+            '<h3 class="step-title" tabindex="-1">Stap 1 van 4 · Verbind observatie aan meetbare aanpassing</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>' +
+          '</div>' +
           '<div class="scenario-box">' +
-            '<p><strong>Situatie:</strong> Na de les evalueer je met docent <strong>Sander Bakker</strong>. De veiligheidsbegrenzing werkte sterk, maar je demo duurde 14 minuten i.p.v. 10 minuten waardoor de laatste groep krap zat in oefentijd.</p>' +
-            '<p><strong>Opdracht:</strong> Kies de aanpak om kaart 1 op het teambord vast te pinnen.</p>' +
+            '<p><strong>' + G.esc(c.observation) + '</strong></p>' +
+            '<p><strong>Handeling:</strong> Koppel eerst de juiste kernoorzaak en daarna een bijpassende <strong>meetbare aanpassing</strong> op het teambord.</p>' +
           '</div>' +
-          '<div class="choice-list">' +
-            opts.map(function (o) {
-              const bad = state.lastWrong === o.id;
-              return '<button type="button" class="choice-btn' + (bad ? ' is-wrong anim-shake' : '') + '" data-s1="' + o.id + '"><span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : '→') + '</span><span>' + G.esc(o.text) + '</span></button>';
-            }).join('') +
+          '<div class="card-group">' +
+            '<p class="card-group-title">1. Welke kernoorzaak hoort bij deze lesobservatie?</p>' +
+            '<div class="mini-choice-row">' +
+              c.causes.map(function (o) {
+                const sel = state.pickedCause === o.id;
+                const bad = sel && state.s1WrongKeys.indexOf('cause') !== -1;
+                return '<button type="button" class="mini-choice-btn' + (bad ? ' is-wrong anim-shake' : (sel ? ' is-selected' : '')) + '" data-cause="' + o.id + '" aria-pressed="' + sel + '"><span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : (sel ? '✓' : '•')) + '</span><span>' + G.esc(o.text) + '</span></button>';
+              }).join('') +
+            '</div>' +
           '</div>' +
-          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
+          '<div class="card-group">' +
+            '<p class="card-group-title">2. Welke meetbare aanpassing pin je op het bord?</p>' +
+            '<div class="mini-choice-row">' +
+              c.adjustments.map(function (o) {
+                const sel = state.pickedAdj === o.id;
+                const bad = sel && state.s1WrongKeys.indexOf('adj') !== -1;
+                return '<button type="button" class="mini-choice-btn' + (bad ? ' is-wrong anim-shake' : (sel ? ' is-selected' : '')) + '" data-adj="' + o.id + '" aria-pressed="' + sel + '"><span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : (sel ? '✓' : '•')) + '</span><span>' + G.esc(o.text) + '</span></button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
+          '<div class="action-row">' +
+            '<button type="button" class="btn btn-primary" id="btn-pin-s1">Koppeling op bord vastpinnen</button>' +
+          '</div>'
         );
       }
 
       if (state.step === 2) {
-        const opts = [
-          { id: 'bad1', text: 'Schiet in de verdediging: "Studenten op niveau 4 moeten dat jargon gewoon zelf al kennen."' },
-          { id: 'bad2', text: 'Knik kort "oké" zonder door te vragen of een concreet verbeterpunt te noteren.' },
-          { id: 'ok', text: 'Erken zowel je sterke punt (rustig begrenzen) als je ontwikkelpunt (taalbewuster en korter uitleggen) en vraag Sander gericht naar één concrete tip voor taalsteun.' }
-        ];
         return (
-          bannerBox + termBox +
-          '<div class="step-header"><h3 class="step-title" tabindex="-1">Stap 2 van 4 · Teamfeedback ophalen &amp; reflecteren</h3></div>' +
-          '<div class="scenario-box">' +
-            '<p><strong>Feedback van docent Sander:</strong> "Je begrenzing bij Bram was rustig en overtuigend. Wel zag ik dat je tijdens de demo veel vakjargon achter elkaar gebruikte, waardoor Yasmin afhaakte."</p>' +
+          bannerBox + termBox + hintBox +
+          '<div class="step-header">' +
+            '<h3 class="step-title" tabindex="-1">Stap 2 van 4 · Teamfeedback ophalen &amp; reflecteren</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>' +
           '</div>' +
+          '<div class="scenario-box"><p>' + G.esc(c.feedbackPrompt) + '</p></div>' +
           '<div class="choice-list">' +
-            opts.map(function (o) {
+            c.reflections.map(function (o) {
               const bad = state.lastWrong === o.id;
               return '<button type="button" class="choice-btn' + (bad ? ' is-wrong anim-shake' : '') + '" data-s2="' + o.id + '"><span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : '→') + '</span><span>' + G.esc(o.text) + '</span></button>';
             }).join('') +
@@ -1957,63 +2246,35 @@ body.is-embedded .main-container {
       }
 
       if (state.step === 3) {
-        const opts = [
-          { id: 'bad1', text: 'Meld het nergens en los het elke week stilletjes zelf op door brillen uit een ander lokaal weg te pakken.' },
-          { id: 'ok', text: 'Meld het PBM-tekort structureel bij facilitair beheer/conciërge én breng een onderbouwd verbetervoorstel voor de werkkaart in bij het onderwijsteam.' },
-          { id: 'bad2', text: 'Verander de officiële toetswerkkaart op eigen houtje zonder akkoord van het onderwijsteam.' }
-        ];
         return (
-          bannerBox + termBox +
-          '<div class="step-header"><h3 class="step-title" tabindex="-1">Stap 3 van 4 · Kwaliteitsknelpunt melden</h3></div>' +
-          '<div class="scenario-box">' +
-            '<p><strong>Situatie:</strong> Het is al drie weken op rij dat er te weinig veiligheidsbrillen in lokaal 1.14 liggen en dat de standaard werkkaart onduidelijke vaktermen bevat. Hoe draag je bij aan ' + G.termBtn('kwaliteitszorg', 'kwaliteitszorg') + '?</p>' +
+          bannerBox + termBox + hintBox +
+          '<div class="step-header">' +
+            '<h3 class="step-title" tabindex="-1">Stap 3 van 4 · Kwaliteitsknelpunt melden</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>' +
           '</div>' +
+          '<div class="scenario-box"><p>' + G.esc(c.qualityPrompt) + ' (' + G.termBtn('kwaliteitszorg', 'kwaliteitszorg') + ')</p></div>' +
           '<div class="choice-list">' +
-            opts.map(function (o) {
+            c.qualityOpts.map(function (o) {
               const bad = state.lastWrong === o.id;
               return '<button type="button" class="choice-btn' + (bad ? ' is-wrong anim-shake' : '') + '" data-s3="' + o.id + '"><span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : '→') + '</span><span>' + G.esc(o.text) + '</span></button>';
             }).join('') +
           '</div>' +
           (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
-          G.renderDocentNote('Controleer via welke interne route kwaliteitsknelpunten en lesmateriaal-voorstellen op MBO College Hilversum worden ingediend.')
+          G.renderDocentNote('Controleer via welke interne route kwaliteitsvoorstellen op MBO College Hilversum worden ingediend.')
         );
       }
 
       if (state.step === 4) {
-        const groups = [
-          {
-            key: 'learnFocus',
-            title: '1. Concreet ontwikkeldoel',
-            opts: [
-              { v: 'bad', t: 'Volgende keer gewoon wat beter mijn best doen.' },
-              { v: 'ok', t: 'Binnen 4 weken korter (max. 10 min) en taalbewuster instrueren met visuele ondersteuning.' }
-            ]
-          },
-          {
-            key: 'learnActivity',
-            title: '2. Planmatige leeractiviteit (B1-K2-W1)',
-            opts: [
-              { v: 'ok', t: 'Vakartikel over taalbewust praktijkonderwijs lezen, 1 bijscholing volgen en bij een collega meekijken.' },
-              { v: 'bad', t: 'Geen scholing of vakliteratuur benutten; alleen op gevoel doorgaan.' }
-            ]
-          },
-          {
-            key: 'learnShare',
-            title: '3. Toepassen & expertise delen met collega’s',
-            opts: [
-              { v: 'bad', t: 'Inzichten alleen voor mezelf houden zodat niemand meekijkt.' },
-              { v: 'ok', t: 'Nieuwe aanpak testen in les 3, feedback vragen aan docent Sander en delen in het teamoverleg.' }
-            ]
-          }
-        ];
-
         return (
-          bannerBox + termBox +
-          '<div class="step-header"><h3 class="step-title" tabindex="-1">Stap 4 van 4 · Eigen leeractie opstellen</h3></div>' +
-          '<div class="scenario-box">' +
-            '<p><strong>Opdracht:</strong> Stel jouw eigen leeractie voor ' + G.termBtn('deskundigheid', 'deskundigheidsbevordering') + ' (B1-K2-W1, p. 12) samen met drie kaarten en pin deze op het whiteboard.</p>' +
+          bannerBox + termBox + hintBox +
+          '<div class="step-header">' +
+            '<h3 class="step-title" tabindex="-1">Stap 4 van 4 · Eigen leeractie koppelen aan observatie</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>' +
           '</div>' +
-          groups.map(function (g) {
+          '<div class="scenario-box">' +
+            '<p><strong>Opdracht:</strong> Koppel een passende eigen leeractie voor ' + G.termBtn('deskundigheid', 'deskundigheidsbevordering') + ' (B1-K2-W1, p. 12) aan <strong>' + G.esc(c.label) + '</strong>.</p>' +
+          '</div>' +
+          c.learnGroups.map(function (g) {
             return (
               '<div class="card-group">' +
                 '<p class="card-group-title">' + G.esc(g.title) + '</p>' +
@@ -2034,23 +2295,27 @@ body.is-embedded .main-container {
         );
       }
 
+      const other = state.caseId === 'A' ? 'B' : 'A';
       return (
         '<div class="step-header">' +
-          '<h3 class="step-title" tabindex="-1">Oefening 5 afgerond</h3>' +
-          '<span class="badge badge-ok">✓ Succescriterium behaald</span>' +
+          '<h3 class="step-title" tabindex="-1">Oefening 5 afgerond (' + G.esc(c.label) + ')</h3>' +
+          '<span class="badge badge-ok">✓ Teambord compleet</span>' +
         '</div>' +
         G.renderFeedback(
           'ok',
-          'Alle 4 kaarten op het teambord vastgepind',
-          'Je hebt de praktijkles geëvalueerd met het team (B1-K1-W7), kwaliteitsknelpunten gemeld (B1-K2-W2) en een planmatige eigen leeractie inclusief kennisdeling opgesteld (B1-K2-W1).',
+          'Observatie verbonden aan meetbare aanpassing, kwaliteit & leeractie',
+          'Alle 4 kaarten op het whiteboard sluiten inhoudelijk aan op ' + c.label + ' (B1-K1-W7, B1-K2-W1/W2).',
           ''
         ) +
-        '<p><strong>Aantal herstelde fouten:</strong> ' + state.errors + '</p>'
+        '<p><strong>Aantal herstelde fouten:</strong> ' + state.errors + '</p>' +
+        '<div class="action-row">' +
+          '<button type="button" class="btn btn-primary" id="btn-other-case">Oefen andere lesobservatie (Casus ' + other + ') →</button>' +
+        '</div>'
       );
     }
 
     function render(focusSel) {
-      const pct = state.step === 1 ? 15 : state.step === 2 ? 40 : state.step === 3 ? 65 : state.step === 4 ? 85 : 100;
+      const pct = state.step === 1 ? 15 : state.step === 2 ? 42 : state.step === 3 ? 66 : state.step === 4 ? 86 : 100;
       root.innerHTML =
         '<div class="hud-bar">' +
           '<div class="hud-left">' +
@@ -2061,6 +2326,10 @@ body.is-embedded .main-container {
             '<div class="progress-track" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Voortgang oefening 5"><div class="progress-fill" data-anim-bar="pct" data-target-w="' + pct + '%" style="width:' + pct + '%"></div></div>' +
           '</div>' +
           '<div class="hud-stats">' +
+            '<div class="case-pill-group" role="group" aria-label="Lesobservatie kiezen">' +
+              '<button type="button" class="case-pill' + (state.caseId === 'A' ? ' is-active' : '') + '" data-switch-case="A" aria-pressed="' + (state.caseId === 'A') + '">Casus A</button>' +
+              '<button type="button" class="case-pill' + (state.caseId === 'B' ? ' is-active' : '') + '" data-switch-case="B" aria-pressed="' + (state.caseId === 'B') + '">Casus B</button>' +
+            '</div>' +
             '<span class="stat-chip' + (state.errors > 0 ? ' has-err' : '') + '" aria-live="polite">Fouten: ' + state.errors + '</span>' +
             '<button type="button" class="btn btn-secondary btn-sm" id="btn-reset-ex">' + G.icon('reset') + '<span>Opnieuw</span></button>' +
           '</div>' +
@@ -2069,7 +2338,7 @@ body.is-embedded .main-container {
           '<div class="svg-stage-card">' +
             '<div class="svg-stage-header">' +
               '<p class="svg-stage-title">Werkplek · Team-whiteboard</p>' +
-              '<span class="badge badge-info">Onderwijsteam (fictief)</span>' +
+              '<span class="badge badge-info">' + G.esc(curCase().label) + '</span>' +
             '</div>' +
             '<div class="svg-frame">' + renderSvg() + '</div>' +
           '</div>' +
@@ -2077,31 +2346,71 @@ body.is-embedded .main-container {
         '</div>';
 
       root.querySelector('#btn-reset-ex').addEventListener('click', function () {
-        mount(root, onComplete);
+        resetForCase(state.caseId);
       });
+      root.querySelectorAll('[data-switch-case]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const cid = b.getAttribute('data-switch-case');
+          if (cid !== state.caseId) resetForCase(cid);
+        });
+      });
+      const hintBtn = root.querySelector('#btn-hint');
+      if (hintBtn) {
+        hintBtn.addEventListener('click', function () {
+          state.showHint = !state.showHint;
+          render();
+        });
+      }
+      const otherBtn = root.querySelector('#btn-other-case');
+      if (otherBtn) {
+        otherBtn.addEventListener('click', function () {
+          resetForCase(state.caseId === 'A' ? 'B' : 'A');
+        });
+      }
       G.bindTermHandlers(root, function (t) { state.activeTerm = t; render(); });
 
       if (state.step === 1) {
-        root.querySelectorAll('[data-s1]').forEach(function (b) {
+        root.querySelectorAll('[data-cause]').forEach(function (b) {
           b.addEventListener('click', function () {
-            const v = b.getAttribute('data-s1');
-            state.banner = '';
-            if (v === 'ok') {
-              state.evalDone = true; state.justPinned = 1; state.step = 2; state.lastWrong = ''; state.feedback = null;
-              state.banner = 'Kaart 1 vastgepind: lesevaluatie en bijstelling met docent Sander (B1-K1-W7).';
-              G.Sound.play('ok');
-              render('.step-title');
-            } else {
-              state.errors += 1; state.lastWrong = v; G.Sound.play('err');
-              state.feedback = {
-                type: 'err',
-                title: v === 'bad1' ? 'Geen zelfreflectie' : 'Evaluatie overgeslagen',
-                body: 'Zonder eerlijke nabespreking van eigen handelen blijft de tijdsdruk in volgende lessen terugkeren (B1-K1-W7, p. 10–11).',
-                recovery: 'Evalueer alle lesonderdelen in overleg met docent Sander en kies een concrete bijstelling.'
-              };
-              render('.feedback-box');
-            }
+            state.pickedCause = b.getAttribute('data-cause');
+            state.s1WrongKeys = state.s1WrongKeys.filter(function (k) { return k !== 'cause'; });
+            state.feedback = null;
+            render();
           });
+        });
+        root.querySelectorAll('[data-adj]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.pickedAdj = b.getAttribute('data-adj');
+            state.s1WrongKeys = state.s1WrongKeys.filter(function (k) { return k !== 'adj'; });
+            state.feedback = null;
+            render();
+          });
+        });
+        root.querySelector('#btn-pin-s1').addEventListener('click', function () {
+          const c = curCase();
+          if (!state.pickedCause || !state.pickedAdj) {
+            state.errors += 1; G.Sound.play('err');
+            state.feedback = { type: 'warn', title: 'Koppeling onvolledig', body: 'Kies zowel een kernoorzaak als een meetbare aanpassing voor het bord.', recovery: 'Selecteer beide kaarten.' };
+            render('.feedback-box');
+            return;
+          }
+          const wrong = [];
+          if (state.pickedCause !== 'ok') wrong.push('cause');
+          if (state.pickedAdj !== 'ok') wrong.push('adj');
+          if (wrong.length > 0) {
+            state.errors += 1; state.s1WrongKeys = wrong; G.Sound.play('err');
+            let body = 'De gekozen oorzaak of aanpassing sluit niet meetbaar aan op deze lesobservatie (B1-K1-W7).';
+            if (state.pickedAdj === 'other_case') body = c.otherCaseReason;
+            else if (state.pickedAdj === 'vague') body = 'Deze formulering is te algemeen en niet meetbaar te controleren in de volgende les.';
+            else if (state.pickedAdj === 'err_cut') body = 'Onderdelen eenzijdig schrappen lost de onderliggende aanpak niet op en wijkt af van het curriculum.';
+            state.feedback = { type: 'err', title: 'Aanpassing past niet bij deze observatie', body: body, recovery: 'Herstel de gemarkeerde kaart(en) zodat oorzaak en meetbare aanpassing direct op elkaar aansluiten.' };
+            render('.feedback-box');
+            return;
+          }
+          state.evalDone = true; state.justPinned = 1; state.step = 2; state.s1WrongKeys = []; state.showHint = false; state.feedback = null;
+          state.banner = 'Kaart 1 vastgepind: lesobservatie verbonden aan een meetbare borden-aanpassing.';
+          G.Sound.play('ok');
+          render('.step-title');
         });
       }
 
@@ -2111,17 +2420,17 @@ body.is-embedded .main-container {
             const v = b.getAttribute('data-s2');
             state.banner = '';
             if (v === 'ok') {
-              state.reflDone = true; state.justPinned = 2; state.step = 3; state.lastWrong = ''; state.feedback = null;
-              state.banner = 'Kaart 2 vastgepind: sterke en zwakke kanten benoemd en tip gevraagd.';
+              state.reflDone = true; state.justPinned = 2; state.step = 3; state.lastWrong = ''; state.showHint = false; state.feedback = null;
+              state.banner = 'Kaart 2 vastgepind: constructief gereflecteerd en gericht feedback gevraagd.';
               G.Sound.play('ok');
               render('.step-title');
             } else {
               state.errors += 1; state.lastWrong = v; G.Sound.play('err');
               state.feedback = {
                 type: 'err',
-                title: v === 'bad1' ? 'Defensieve reactie op feedback' : 'Feedback niet actief benut',
-                body: 'De instructeur gaat actief op zoek naar feedback en gebruikt die om effectiviteit te vergroten (KD p. 11).',
-                recovery: 'Erken het ontwikkelpunt rond taalbewust uitleggen en vraag Sander om een gerichte tip.'
+                title: v === 'err_def' ? 'Oorzaak extern gelegd' : 'Feedback onbenut gelaten',
+                body: 'De instructeur reflecteert op eigen handelen en vraagt actief door naar verbeterideeën (B1-K1-W7, p. 11).',
+                recovery: 'Erken je eigen aandeel en vraag Sander om één concrete tip.'
               };
               render('.feedback-box');
             }
@@ -2135,19 +2444,17 @@ body.is-embedded .main-container {
             const v = b.getAttribute('data-s3');
             state.banner = '';
             if (v === 'ok') {
-              state.qualDone = true; state.justPinned = 3; state.step = 4; state.lastWrong = ''; state.feedback = null;
-              state.banner = 'Kaart 3 vastgepind: PBM-knelpunt en werkkaartvoorstel juist gemeld (B1-K2-W2).';
+              state.qualDone = true; state.justPinned = 3; state.step = 4; state.lastWrong = ''; state.showHint = false; state.feedback = null;
+              state.banner = 'Kaart 3 vastgepind: kwaliteitsknelpunt op de juiste plek met voorstel gemeld.';
               G.Sound.play('ok');
               render('.step-title');
             } else {
               state.errors += 1; state.lastWrong = v; G.Sound.play('err');
               state.feedback = {
                 type: 'err',
-                title: v === 'bad2' ? 'Rolfout: toetsmateriaal zonder teamoverleg gewijzigd' : 'Knelpunt verschoven i.p.v. gemeld',
-                body: v === 'bad2'
-                  ? 'Aanpassingen aan toets- en lesmateriaal stem je af met het onderwijsteam (B1-K2-W2, p. 13).'
-                  : 'Brillen uit een ander lokaal pakken verplaatst het tekort naar een collega.',
-                recovery: 'Meld het PBM-tekort bij facilitair/conciërge en breng het werkkaartvoorstel in bij het team.'
+                title: v === 'err_solo' ? 'Rolfout: zonder teamoverleg gehandeld' : 'Structureel knelpunt niet gemeld',
+                body: 'Bij kwaliteitszorg meld je terugkerende tekortkomingen actief bij de juiste persoon met een voorstel (B1-K2-W2, p. 13).',
+                recovery: 'Kies de route waarbij facilitair en/of onderwijsteam structureel kunnen verbeteren.'
               };
               render('.feedback-box');
             }
@@ -2169,7 +2476,7 @@ body.is-embedded .main-container {
         root.querySelector('#btn-save-learn').addEventListener('click', function () {
           if (!state.learnFocus || !state.learnActivity || !state.learnShare) {
             state.errors += 1; G.Sound.play('err');
-            state.feedback = { type: 'warn', title: 'Leeractie nog niet compleet', body: 'Kies bij alle drie onderdelen een kaart.', recovery: 'Selecteer doel, leeractiviteit en kennisdeling.' };
+            state.feedback = { type: 'warn', title: 'Eigen leeractie nog incompleet', body: 'Selecteer doel, leeractiviteit en teamdeling.', recovery: 'Kies bij alle drie onderdelen een kaart.' };
             render('.feedback-box');
             return;
           }
@@ -2179,22 +2486,16 @@ body.is-embedded .main-container {
           if (state.learnShare !== 'ok') bads.push('learnShare');
           if (bads.length > 0) {
             state.errors += 1; state.learnWrongKeys = bads; G.Sound.play('err');
-            state.feedback = {
-              type: 'err',
-              title: 'Eigen leeractie nog te vrijblijvend (B1-K2-W1)',
-              body: 'Deskundigheidsbevordering vraagt om planmatig werken, vakliteratuur/bijscholing benutten en expertise delen met collega’s (KD p. 12–13).',
-              recovery: 'Vervang de gemarkeerde kaart(en) door een concreet doel, gerichte scholing/literatuur en teamdeling.'
-            };
+            const body = state.learnFocus === 'other'
+              ? 'Dit ontwikkeldoel hoort bij een andere lesobservatie en sluit niet aan op ' + curCase().label + '.'
+              : 'Deskundigheidsbevordering vraagt om een concreet doel bij deze lesobservatie, planmatige scholing/literatuur en delen met collega’s (B1-K2-W1, p. 12).';
+            state.feedback = { type: 'err', title: 'Eigen leeractie sluit nog niet aan', body: body, recovery: 'Corrigeer de gemarkeerde kaart(en) en pin opnieuw.' };
             render('.feedback-box');
             return;
           }
-          state.learnDone = true;
-          state.justPinned = 4;
-          state.step = 5;
-          state.learnWrongKeys = [];
-          state.feedback = null;
+          state.learnDone = true; state.justPinned = 4; state.step = 5; state.learnWrongKeys = []; state.showHint = false; state.feedback = null;
           G.Sound.play('finish');
-          if (onComplete) onComplete({ id: 'ex5', errors: state.errors });
+          if (onComplete) onComplete({ id: 'ex5', caseId: state.caseId, errors: state.errors });
           render('.step-title');
         });
       }
@@ -2211,7 +2512,7 @@ body.is-embedded .main-container {
     num: 5,
     filename: 'oefening-5-evalueren-reflecteren.html',
     title: 'Evalueren, reflecteren & eigen leeractie',
-    shortDesc: 'Evalueer de praktijkles met het team, pin verbeterpunten op het whiteboard en stel een concrete eigen leeractie op.',
+    shortDesc: 'Verbind een lesobservatie aan een meetbare borden-aanpassing, meld knelpunten en stel een eigen leeractie op (2 casussen).',
     kd: 'B1-K1-W7, B1-K2-W1/W2',
     pages: 'p. 10–13',
     mount: mount

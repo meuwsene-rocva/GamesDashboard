@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 1 · Afstemmen, voorbereiden & lokaalcheck · MBO College Hilversum</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  
+  
+  
   <style>
 :root {
   --brand-primary: #E4002B;
@@ -1113,6 +1113,107 @@ html, body {
   max-width: 380px;
 }
 
+.obs-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  background: #FFFFFF;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.hint-box {
+  background: #F8FAFC;
+  border: 1.5px dashed #64748B;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tray-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tray-item {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+}
+
+.tray-item:hover:not(:disabled) {
+  border-color: var(--text-main);
+  background: #F8FAFC;
+}
+
+.tray-item.is-held {
+  border-color: #2563EB;
+  background: #EFF6FF;
+  color: #1E3A8A;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.tray-item.is-placed {
+  border-color: var(--sem-ok-border);
+  background: var(--sem-ok-bg);
+  color: var(--sem-ok-text);
+}
+
+.tray-item.is-wrong {
+  border-color: var(--sem-err-border);
+  background: var(--sem-err-bg);
+  color: var(--sem-err-text);
+}
+
+.case-pill-group {
+  display: inline-flex;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.case-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  min-height: 38px;
+  cursor: pointer;
+}
+
+.case-pill.is-active {
+  background: #36404D;
+  color: #FFFFFF;
+}
+
 .action-row {
   display: flex;
   flex-wrap: wrap;
@@ -1466,7 +1567,8 @@ body.is-embedded .main-container {
     check: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
     warn: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
     stop: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
-    back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+    back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+    bulb: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>'
   };
 
   const Sound = {
@@ -1841,98 +1943,180 @@ body.is-embedded .main-container {
 (function (G) {
   'use strict';
 
+  // Twee volledige casussen met een andere teamafspraak -> vereist daadwerkelijk andere lokaalinrichting!
+  const CASES = {
+    A: {
+      id: 'A',
+      label: 'Casus A · Klas 2B (12 stud.)',
+      shortTitle: 'Taalsteun + verdieping (12 studenten)',
+      briefing: 'Docent Sander Bakker bevestigt een 45-minuten praktijkles voor 12 studenten (klas 2B). SLB’er Nadia El Amrani geeft aan dat Yasmin op Werkbank C taalsteun nodig heeft en Daan op Werkbank A extra verdieping aankan.',
+      agreements: [
+        { id: 'agree_c', text: 'Yasmin krijgt op Werkbank C een visuele stappenkaart naast haar reguliere werkblad voor de praktijkles.', ok: true },
+        { id: 'agree_priv', text: 'Zet het leerprofiel van Yasmin en Daan vooraf op het centrale digibord voor de klas.', ok: false, kind: 'Privacyfout', body: 'Studentgegevens openbaar op het digibord tonen schendt de vertrouwelijkheid (KD p. 6).', rec: 'Deselecteer deze kaart en bereid ondersteuning discreet per werkplek voor.' },
+        { id: 'agree_a', text: 'Daan krijgt op Werkbank A een verdiepingskaart voor na zijn basiscontrole.', ok: true },
+        { id: 'agree_rol', text: 'Vervang het vastgestelde lesdoel uit het teamcurriculum zelfstandig door een andere toetsopdracht.', ok: false, kind: 'Rolfout', body: 'Het curriculum wordt door het onderwijsteam vastgesteld; de docent is eindverantwoordelijk (KD p. 7).', rec: 'Deselecteer deze kaart en werk binnen het afgestemde lesdoel.' }
+      ],
+      agreementSummary: 'Afspraak A: Bank C = Visuele stappenkaart (Yasmin) · Bank A = Verdiepingskaart (Daan) · PBM-kast = +6 brillen (totaal 12).',
+      required: {
+        stationC: 'stappenkaart',
+        stationA: 'verdieping',
+        pbm: 'brillen6'
+      },
+      pbmBase: 6,
+      pbmTarget: 12,
+      defectB: {
+        title: 'Werkbank B (stekkerdoos)',
+        visual: 'cable',
+        desc: 'Beschadigde stekkerdoos met open isolatie op Werkbank B (elektrisch risico).',
+        fixedDesc: 'Werkbank B is uitgeschakeld, voorzien van label "DEFECT" en gemeld bij conciërge/facilitair.',
+        actions: [
+          { id: 'bad', text: 'Kabel tijdelijk vastzetten met isolatietape en studenten alleen met toezicht laten aansluiten.' },
+          { id: 'fix', text: 'Direct uitschakelen, label "DEFECT" plaatsen, melden bij facilitair en reserveplek openen.' }
+        ]
+      },
+      defectExit: {
+        title: 'Nooduitgang (rolkar)',
+        visual: 'cart',
+        desc: 'Een volle gele rolkar blokkeert de groene vluchtroute bij de nooduitgang.',
+        fixedDesc: 'De rolkar staat nu veilig in het opslagvak; de groene vluchtroute is volledig vrij.',
+        actions: [
+          { id: 'fix', text: 'Rolkar direct verplaatsen naar het opslagvak zodat de vluchtroute volledig vrij is.' },
+          { id: 'bad', text: 'Rolkar aan de zijkant van de deuropening duwen zodat er nog een smalle doorgang blijft.' }
+        ]
+      },
+      hints: {
+        1: 'Let op privacy (geen zorginfo op het digibord) en rolverdeling (blijf binnen het teamcurriculum).',
+        2: 'Lees de teamafspraak bovenaan: koppel elk gevraagd hulpmiddel aan de juiste bank en tel hoeveel brillen er voor 12 studenten ontbreken (er liggen er 6).',
+        3: 'Controleer zowel Werkbank B als de groene nooduitgang (klik direct op het gebrek in de plattegrond).'
+      }
+    },
+    B: {
+      id: 'B',
+      label: 'Casus B · Klas 1A (8 stud.)',
+      shortTitle: 'Prikkelarme plek + duo-taak (8 studenten)',
+      briefing: 'Gewijzigde afspraak met docent Sander en SLB’er Nadia: praktijkles voor een kleine groep van 8 studenten (klas 1A). Noah werkt prikkelarm op Werkbank A met gehoorbescherming; op Werkbank C werkt een duo samen met een duo-opdrachtblad.',
+      agreements: [
+        { id: 'agree_rol', text: 'Pas het officiële beoordelingscriterium eigenhandig aan omdat deze groep kleiner is dan gebruikelijk.', ok: false, kind: 'Rolfout', body: 'Beoordelingscriteria worden door het team en de docent vastgesteld, niet eenzijdig aangepast (KD p. 7).', rec: 'Deselecteer deze optie en stem af binnen de vastgestelde kaders.' },
+        { id: 'agree_a', text: 'Noah krijgt op Werkbank A een geluiddempende koptelefoon om prikkelarm te kunnen werken in de les.', ok: true },
+        { id: 'agree_priv', text: 'Licht de prikkelgevoeligheid van Noah kort klassikaal toe voordat de groep begint.', ok: false, kind: 'Privacyfout', body: 'Persoonlijke leerbehoeften deel je nooit klassikaal zonder vertrouwelijke afstemming (KD p. 6).', rec: 'Deselecteer deze optie en regel de werkplek rustig en discreet.' },
+        { id: 'agree_c', text: 'Op Werkbank C ligt een duo-opdrachtblad klaar voor gestructureerd samenwerken.', ok: true }
+      ],
+      agreementSummary: 'Afspraak B: Bank A = Koptelefoon (Noah) · Bank C = Duo-opdrachtblad · PBM-kast = +2 brillen (totaal 8).',
+      required: {
+        stationA: 'koptelefoon',
+        stationC: 'duoblad',
+        pbm: 'brillen2'
+      },
+      pbmBase: 6,
+      pbmTarget: 8,
+      defectB: {
+        title: 'Werkbank B (losse klem)',
+        visual: 'clamp',
+        desc: 'De werkbankklem op Werkbank B zit los en schuift weg bij lichte druk (beknellingsrisico).',
+        fixedDesc: 'Werkbank B is geblokkeerd met label "DEFECT", gemeld bij facilitair en vervangen door de reserveplek.',
+        actions: [
+          { id: 'fix', text: 'Werkbank B buiten gebruik stellen, labelen, melden bij facilitair en reserveplek inzetten.' },
+          { id: 'bad', text: 'Studenten vragen de klem met één hand tegen te houden tijdens de korte praktijkoefening.' }
+        ]
+      },
+      defectExit: {
+        title: 'Nooduitgang (vloeistofplas)',
+        visual: 'spill',
+        desc: 'Er ligt een gladde vloeistofplas direct voor de nooduitgang (uitglij- en vluchtrouterisico).',
+        fixedDesc: 'De vloer bij de nooduitgang is drooggemaakt en gecontroleerd; de vluchtroute is weer stroef en vrij.',
+        actions: [
+          { id: 'bad', text: 'Een waarschuwingskegel naast de plas zetten en pas na afloop van de les schoonmaken.' },
+          { id: 'fix', text: 'Vloeistof direct opnemen, vloer droogmaken en natte plek melden als lekkage bij conciërge.' }
+        ]
+      },
+      hints: {
+        1: 'Kies de twee discrete werkplekafspraken die passen bij Noah (Bank A) en het duo (Bank C).',
+        2: 'Let op het groepsaantal in Casus B (8 studenten, 6 brillen aanwezig): welke materialen uit de voorraad passen exact bij Afspraak B?',
+        3: 'Inspecteer Werkbank B en het looppad voor de nooduitgang en los beide veiligheidsrisico’s op.'
+      }
+    }
+  };
+
+  // Gedeelde materiaallade met 6 items: elke casus gebruikt precies 3 andere items!
+  const MATERIALS = [
+    { id: 'stappenkaart', label: 'Visuele stappenkaart', short: 'Stappenkaart' },
+    { id: 'koptelefoon',  label: 'Geluiddempende koptelefoon', short: 'Koptelefoon' },
+    { id: 'verdieping',   label: 'Verdiepingskaart', short: 'Verdieping' },
+    { id: 'duoblad',      label: 'Duo-opdrachtblad', short: 'Duo-blad' },
+    { id: 'brillen6',     label: '6 extra veiligheidsbrillen', short: '+6 brillen' },
+    { id: 'brillen2',     label: '2 extra veiligheidsbrillen', short: '+2 brillen' }
+  ];
+
   function mount(root, onComplete) {
     G.clearTimer();
     const state = {
-      step: 1, // 1: Afstemmen (W1), 2: Lesplan (W2), 3: Lokaalinspectie (W3), 4: Klaar
+      caseId: 'A',
+      step: 1, // 1: Afstemmen (W1), 2: Materiaal klaarzetten o.b.v. afspraak (W2/W3), 3: Veiligheidsinspectie (W3), 4: Klaar
       errors: 0,
       banner: '',
       feedback: null,
       activeTerm: null,
+      showHint: false,
       lastWrongIds: [],
       w1Selected: [],
       w1Done: false,
-      goal: '',
-      method: '',
-      timing: '',
-      w2Done: false,
+      // Stap 2: materiaal selecteren en op doelwerkplek plaatsen
+      heldItem: null,
+      placed: { stationA: null, stationC: null, pbm: null },
+      wrongTrayItem: '',
+      // Stap 3: 2 lokaalgebreken opsporen en herstellen
       activeSpot: null,
       spots: {
-        stationA: { label: 'Werkbank A', defect: false, inspected: false, fixed: false },
-        stationB: { label: 'Werkbank B', defect: true, inspected: false, fixed: false },
-        pbm:      { label: 'PBM-kast', defect: true, inspected: false, fixed: false },
-        exit:     { label: 'Nooduitgang', defect: true, inspected: false, fixed: false },
-        board:    { label: 'Digibord', defect: false, inspected: false, fixed: false }
+        stationB: { inspected: false, fixed: false },
+        exit:     { inspected: false, fixed: false }
       },
       lastSpotWrong: ''
     };
 
-    const W1_OPTIONS = [
-      { id: 'docent', label: 'Leerdoel en taakverdeling vooraf afstemmen met docent Sander Bakker binnen het vastgestelde curriculum.', ok: true },
-      { id: 'slb', label: 'Met SLB’er Nadia El Amrani overleggen over taalondersteuning voor Yasmin en extra uitdaging voor Daan.', ok: true },
-      { id: 'werkveld', label: 'Een actueel praktijkvoorbeeld uit het eigen werkveldnetwerk koppelen aan de praktijkopdracht.', ok: true },
-      {
-        id: 'privacy_fout',
-        label: 'De persoonlijke zorgnotitie over Yasmin vooraf op het digibord zetten zodat de hele klas rekening houdt.',
-        ok: false,
-        kind: 'Privacyfout',
-        consequence: 'Vertrouwelijke studentgegevens delen met de klas schendt de privacy (KD p. 6).',
-        recovery: 'Deselecteer deze optie en stem leerbehoeften vertrouwelijk af met SLB’er en docent.'
-      },
-      {
-        id: 'rol_fout',
-        label: 'Zelfstandig het leerdoel uit het teamcurriculum schrappen omdat je een andere opdracht leuker vindt.',
-        ok: false,
-        kind: 'Rolfout',
-        consequence: 'Je werkt buiten het vastgestelde onderwijsprogramma; de docent is eindverantwoordelijk (KD p. 7–8).',
-        recovery: 'Deselecteer deze optie en stem elke wijziging vooraf af met docent Sander Bakker.'
-      }
-    ];
+    function curCase() { return CASES[state.caseId]; }
 
-    function fixedDefectsCount() {
-      return ['stationB', 'pbm', 'exit'].filter(function (k) { return state.spots[k].fixed; }).length;
+    function resetForCase(newCaseId) {
+      state.caseId = newCaseId;
+      state.step = 1;
+      state.errors = 0;
+      state.banner = '';
+      state.feedback = null;
+      state.showHint = false;
+      state.lastWrongIds = [];
+      state.w1Selected = [];
+      state.w1Done = false;
+      state.heldItem = null;
+      state.placed = { stationA: null, stationC: null, pbm: null };
+      state.wrongTrayItem = '';
+      state.activeSpot = null;
+      state.spots = {
+        stationB: { inspected: false, fixed: false },
+        exit:     { inspected: false, fixed: false }
+      };
+      state.lastSpotWrong = '';
+      render('.step-title');
     }
 
-    function nextOpenDefect() {
-      return ['stationB', 'pbm', 'exit'].find(function (k) { return !state.spots[k].fixed; }) || null;
+    function placedCount() {
+      return ['stationA', 'stationC', 'pbm'].filter(function (k) { return Boolean(state.placed[k]); }).length;
+    }
+
+    function fixedDefectsCount() {
+      return ['stationB', 'exit'].filter(function (k) { return state.spots[k].fixed; }).length;
     }
 
     function renderSvg() {
+      const c = curCase();
       const sB = state.spots.stationB;
-      const pbm = state.spots.pbm;
       const ext = state.spots.exit;
-      const sA = state.spots.stationA;
-      const brd = state.spots.board;
+      const goggleCount = state.placed.pbm === 'brillen6' ? 12 : (state.placed.pbm === 'brillen2' ? 8 : c.pbmBase);
+      const totalSlots = c.pbmTarget;
 
-      function ringStroke(key, sp) {
-        if (state.step === 3 && state.activeSpot === key) return '#2563EB';
-        if (sp.fixed || (!sp.defect && sp.inspected)) return '#16A34A';
-        if (sp.inspected && sp.defect) return '#D97706';
-        return '#64748B';
-      }
-
-      // Digibord live tijdbalk (ruim uitgelijnd zonder randknelling)
-      let boardContent = '<text x="300" y="92" text-anchor="middle" font-size="10.5" fill="#64748B">Lesplan 45 min · Vul stap 2 in</text>';
-      if (state.timing === 'ok') {
-        boardContent =
-          '<rect x="198" y="75" width="46" height="14" rx="3" fill="#2563EB"/>' +
-          '<rect x="246" y="75" width="110" height="14" rx="3" fill="#16A34A"/>' +
-          '<rect x="358" y="75" width="44" height="14" rx="3" fill="#64748B"/>' +
-          '<text x="300" y="103" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532D">10m demo · 25m oefenen · 10m evaluatie ✓</text>';
-      } else if (state.timing === 'bad') {
-        boardContent =
-          '<rect x="198" y="75" width="156" height="14" rx="3" fill="#D97706"/>' +
-          '<rect x="356" y="75" width="46" height="14" rx="3" fill="#9F1239"/>' +
-          '<text x="300" y="103" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350F">35m uitleg · 10m oefenen (te krap!)</text>';
-      }
-
-      // Teken 6 of 12 kleine veiligheidsbrillen in glazen PBM-kast
-      const goggleCount = pbm.fixed ? 12 : 6;
       let gogglesSvg = '';
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < totalSlots; i++) {
         const col = i % 6;
         const row = Math.floor(i / 6);
-        const gx = 454 + col * 18;
+        const gx = 452 + col * 18;
         const gy = 78 + row * 15;
         if (i < goggleCount) {
           gogglesSvg += '<rect x="' + gx + '" y="' + gy + '" width="13" height="6" rx="2.5" fill="#93C5FD" stroke="#1D4ED8" stroke-width="1"/>';
@@ -1941,339 +2125,343 @@ body.is-embedded .main-container {
         }
       }
 
-      // Rolkar: wanneer hij blokkeert zit hij BINNEN data-spot="exit" zodat klikken op de kar direct de nooduitgang opent!
-      const blockingCartSvg = !ext.fixed
-        ? '<g data-cart-blocking="true" transform="translate(116, 300)" filter="url(#softShadow)">' +
-            '<rect x="0" y="0" width="66" height="30" rx="5" fill="#F59E0B" stroke="#78350F" stroke-width="1.8"/>' +
-            '<rect x="8" y="5" width="50" height="9" rx="2" fill="#FEF3C7"/>' +
-            '<circle cx="13" cy="32" r="3.8" fill="#334155"/><circle cx="53" cy="32" r="3.8" fill="#334155"/>' +
-            '<text x="33" y="25" text-anchor="middle" font-size="8.5" font-weight="700" fill="#78350F">Rolkar</text>' +
-          '</g>'
-        : '';
-
-      const parkedCartSvg = ext.fixed
-        ? '<g class="anim-cart-slide" transform="translate(268, 294)" filter="url(#softShadow)">' +
-            '<rect x="0" y="0" width="46" height="30" rx="5" fill="#94A3B8" stroke="#334155" stroke-width="1.5"/>' +
-            '<rect x="6" y="5" width="34" height="10" rx="2" fill="#E2E8F0"/>' +
-            '<circle cx="10" cy="32" r="3.5" fill="#334155"/><circle cx="36" cy="32" r="3.5" fill="#334155"/>' +
-            '<text x="23" y="25" text-anchor="middle" font-size="8" font-weight="700" fill="#1E293B">Opslag</text>' +
-          '</g>'
-        : '';
-
-      // Pulserende zoek-indicator in stap 3; verdwijnt zodra alle 3 gebreken hersteld zijn
-      const allDefectsFixed = fixedDefectsCount() === 3;
-      function pulseDot(x, y, sp) {
-        if (state.step !== 3 || allDefectsFixed) return '';
-        if (sp.fixed || (!sp.defect && sp.inspected)) return '';
-        return '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + (sp.inspected ? '#D97706' : '#2563EB') + '" class="anim-pulse"/>';
+      function targetStroke(zoneKey) {
+        if (state.placed[zoneKey]) return '#16A34A';
+        if (state.step === 2 && state.heldItem) return '#2563EB';
+        return '#64748B';
       }
 
-      return (
-        '<svg viewBox="0 0 600 390" role="img" aria-label="Geïllustreerde plattegrond van Praktijklokaal 1.14">' +
-          G.renderClassroomBaseDefs() +
+      function zonePulse(x, y, zoneKey) {
+        if (state.step === 2 && state.heldItem && !state.placed[zoneKey]) {
+          return '<circle cx="' + x + '" cy="' + y + '" r="6" fill="#2563EB" class="anim-pulse"/>';
+        }
+        return '';
+      }
 
-          // Overlegtafel linksboven (B1-K1-W1)
+      function defectPulse(x, y, sp) {
+        if (state.step === 3 && !sp.fixed) {
+          return '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + (sp.inspected ? '#D97706' : '#2563EB') + '" class="anim-pulse"/>';
+        }
+        return '';
+      }
+
+      // Visueel materiaal op Werkbank A
+      let bankAVisual = '<text x="114" y="182" text-anchor="middle" font-size="9" fill="#64748B">Lege voorbereidingszone</text>';
+      if (state.placed.stationA === 'verdieping') {
+        bankAVisual = '<rect x="52" y="162" width="124" height="32" rx="4" fill="#DCFCE7" stroke="#16A34A" class="anim-pop"/><text x="114" y="182" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532D">✓ Verdiepingskaart</text>';
+      } else if (state.placed.stationA === 'koptelefoon') {
+        bankAVisual = '<rect x="52" y="162" width="124" height="32" rx="4" fill="#DCFCE7" stroke="#16A34A" class="anim-pop"/><text x="114" y="182" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532D">✓ Koptelefoon (Noah)</text>';
+      }
+
+      // Visueel materiaal op Werkbank C
+      let bankCVisual = '<text x="486" y="182" text-anchor="middle" font-size="9" fill="#64748B">Lege voorbereidingszone</text>';
+      if (state.placed.stationC === 'stappenkaart') {
+        bankCVisual = '<rect x="424" y="162" width="124" height="32" rx="4" fill="#DCFCE7" stroke="#16A34A" class="anim-pop"/><text x="486" y="182" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532D">✓ Stappenkaart (Yasmin)</text>';
+      } else if (state.placed.stationC === 'duoblad') {
+        bankCVisual = '<rect x="424" y="162" width="124" height="32" rx="4" fill="#DCFCE7" stroke="#16A34A" class="anim-pop"/><text x="486" y="182" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532D">✓ Duo-opdrachtblad</text>';
+      }
+
+      // Visueel defect op Werkbank B (verschilt per casus!)
+      const bankBVisual = sB.fixed
+        ? '<rect x="258" y="162" width="84" height="26" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" class="anim-pop"/><text x="300" y="179" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350F">DEFECT</text>'
+        : (c.defectB.visual === 'cable'
+            ? '<rect x="234" y="162" width="58" height="18" rx="3" fill="#334155"/><circle cx="246" cy="171" r="3" fill="#F8FAFC"/><circle cx="260" cy="171" r="3" fill="#F8FAFC"/><circle cx="274" cy="171" r="3" fill="#F8FAFC"/><path d="M 292 171 C 312 162, 318 190, 344 182" fill="none" stroke="#1E293B" stroke-width="3"/><path d="M 320 174 L 327 166 L 324 176 L 333 171" fill="none" stroke="#D97706" stroke-width="2" class="anim-spark"/>'
+            : '<rect x="242" y="164" width="66" height="16" rx="3" fill="#64748B" stroke="#1E293B" stroke-width="1.5"/><rect x="308" y="160" width="24" height="26" rx="3" fill="#F59E0B" stroke="#78350F" stroke-width="1.5" transform="rotate(14 320 173)"/><text x="352" y="177" font-size="10" font-weight="800" fill="#78350F">⚠</text>'
+          );
+
+      // Visueel obstakel bij Nooduitgang (binnen data-spot="exit" zodat direct klikken altijd werkt!)
+      const exitObstacle = !ext.fixed
+        ? (c.defectExit.visual === 'cart'
+            ? '<g data-cart-blocking="true" transform="translate(116, 300)" filter="url(#softShadow)"><rect x="0" y="0" width="66" height="30" rx="5" fill="#F59E0B" stroke="#78350F" stroke-width="1.8"/><rect x="8" y="5" width="50" height="9" rx="2" fill="#FEF3C7"/><circle cx="13" cy="32" r="3.8" fill="#334155"/><circle cx="53" cy="32" r="3.8" fill="#334155"/><text x="33" y="25" text-anchor="middle" font-size="8.5" font-weight="700" fill="#78350F">Rolkar</text></g>'
+            : '<g data-cart-blocking="true"><ellipse cx="152" cy="318" rx="44" ry="13" fill="#93C5FD" stroke="#1D4ED8" stroke-width="1.6" fill-opacity="0.85"/><text x="152" y="321" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E3A8A">Vloeistofplas</text></g>'
+          )
+        : '';
+
+      const parkedCart = ext.fixed && c.defectExit.visual === 'cart'
+        ? '<g class="anim-cart-slide" transform="translate(268, 294)" filter="url(#softShadow)"><rect x="0" y="0" width="46" height="30" rx="5" fill="#94A3B8" stroke="#334155" stroke-width="1.5"/><rect x="6" y="5" width="34" height="10" rx="2" fill="#E2E8F0"/><circle cx="10" cy="32" r="3.5" fill="#334155"/><circle cx="36" cy="32" r="3.5" fill="#334155"/><text x="23" y="25" text-anchor="middle" font-size="8" font-weight="700" fill="#1E293B">Opslag</text></g>'
+        : '';
+
+      return (
+        '<svg viewBox="0 0 600 390" role="img" aria-label="Geïllustreerde plattegrond van Praktijklokaal 1.14 voor materiaalvoorbereiding en veiligheidscheck">' +
+          G.renderClassroomBaseDefs('Praktijklokaal 1.14 · ' + c.label) +
+
+          // Teamoverleg-bord (W1)
           '<g filter="url(#softShadow)">' +
             '<rect x="30" y="54" width="136" height="66" rx="10" fill="' + (state.w1Done ? '#DCFCE7' : '#EFF6FF') + '" stroke="' + (state.w1Done ? '#16A34A' : '#2563EB') + '" stroke-width="2"/>' +
-            '<circle cx="56" cy="84" r="9" fill="#CBD5E1" stroke="#36404D" stroke-width="1.2"/>' +
-            '<circle cx="80" cy="84" r="9" fill="#FDE68A" stroke="#36404D" stroke-width="1.2"/>' +
-            '<text x="128" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Team</text>' +
-            '<text x="128" y="91" text-anchor="middle" font-size="9.5" fill="#526071">W1</text>' +
-            '<text x="98" y="111" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (state.w1Done ? '#14532D' : '#1E3A8A') + '">' + (state.w1Done ? '✓ Afgestemd' : 'Overleg docent') + '</text>' +
+            G.svgAvatar(56, 75, '#36404D', '#F2C6A0', 'neutral', false, { hairStyle: 'side', hair: '#475569', role: 'staff' }) +
+            G.svgAvatar(90, 75, '#2563EB', '#DFA884', 'happy', false, { hairStyle: 'bun', hair: '#1E293B', role: 'staff' }) +
+            '<text x="136" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#36404D">W1</text>' +
+            '<text x="98" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="' + (state.w1Done ? '#14532D' : '#1E3A8A') + '">' + (state.w1Done ? '✓ Afspraak staat' : 'Afstemmen') + '</text>' +
           '</g>' +
 
-          // Digibord boven midden (W2 + W3 hotspot)
-          '<g class="svg-interactive" data-spot="board" role="button" tabindex="0" aria-label="Digibord inspecteren" filter="url(#softShadow)">' +
-            '<rect x="182" y="54" width="236" height="66" rx="6" fill="#FFFFFF" stroke="' + ringStroke('board', brd) + '" stroke-width="' + (state.activeSpot === 'board' && state.step === 3 ? '3' : '2') + '"/>' +
-            '<rect x="188" y="58" width="224" height="12" rx="3" fill="#E2E8F0"/>' +
-            '<text x="300" y="67" text-anchor="middle" font-size="9" font-weight="700" fill="#36404D">DIGIBORD · LESPLAN 45 MIN</text>' +
-            boardContent +
-            pulseDot(408, 64, brd) +
-          '</g>' +
-
-          // Glazen PBM-kast rechtsboven (W3 hotspot)
-          '<g class="svg-interactive" data-spot="pbm" role="button" tabindex="0" aria-label="PBM-kast met veiligheidsbrillen inspecteren" filter="url(#softShadow)">' +
-            '<rect x="434" y="54" width="136" height="66" rx="8" fill="' + (pbm.fixed ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + ringStroke('pbm', pbm) + '" stroke-width="' + (state.activeSpot === 'pbm' && state.step === 3 ? '3' : '2') + '"/>' +
-            '<text x="502" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#36404D">PBM-kast (' + goggleCount + '/12)</text>' +
-            gogglesSvg +
-            '<text x="502" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="' + (pbm.fixed ? '#14532D' : '#526071') + '">' + (pbm.fixed ? '✓ 12 brillen klaar' : 'Brillenrek inspecteren') + '</text>' +
-            pulseDot(560, 64, pbm) +
-          '</g>' +
-
-          // Werkbank A (houten blad + keurig gereedschap)
-          '<g class="svg-interactive" data-spot="stationA" role="button" tabindex="0" aria-label="Werkbank A inspecteren" filter="url(#softShadow)">' +
-            '<rect x="34" y="148" width="160" height="98" rx="8" fill="url(#woodBench)" stroke="' + ringStroke('stationA', sA) + '" stroke-width="' + (state.activeSpot === 'stationA' && state.step === 3 ? '3' : '2') + '"/>' +
-            '<rect x="46" y="160" width="44" height="32" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>' +
-            '<line x1="52" y1="168" x2="84" y2="168" stroke="#64748B" stroke-width="1.5"/>' +
-            '<line x1="52" y1="176" x2="78" y2="176" stroke="#94A3B8" stroke-width="1.5"/>' +
-            '<rect x="104" y="162" width="76" height="12" rx="3" fill="#475569"/>' +
-            '<circle cx="114" cy="168" r="2.5" fill="#16A34A"/>' +
-            '<rect x="104" y="180" width="54" height="10" rx="2" fill="#94A3B8"/>' +
-            '<text x="114" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Werkbank A</text>' +
-            '<text x="114" y="235" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (sA.inspected ? '#14532D' : '#526071') + '">' + (sA.inspected ? '✓ Gecontroleerd OK' : 'Klik om te inspecteren') + '</text>' +
-            pulseDot(182, 160, sA) +
-          '</g>' +
-
-          // Werkbank B (visueel beschadigd snoer + stekkerdoos -> label Defect na herstel)
-          '<g class="svg-interactive" data-spot="stationB" role="button" tabindex="0" aria-label="Werkbank B inspecteren" filter="url(#softShadow)">' +
-            '<rect x="220" y="148" width="160" height="98" rx="8" fill="' + (sB.fixed ? '#DCFCE7' : 'url(#woodBench)') + '" stroke="' + ringStroke('stationB', sB) + '" stroke-width="' + (state.activeSpot === 'stationB' && state.step === 3 ? '3' : '2') + '"/>' +
-            '<rect x="234" y="162" width="58" height="18" rx="3" fill="#334155"/>' +
-            '<circle cx="246" cy="171" r="3" fill="#F8FAFC"/><circle cx="260" cy="171" r="3" fill="#F8FAFC"/><circle cx="274" cy="171" r="3" fill="#F8FAFC"/>' +
-            (sB.fixed
-              ? '<rect x="302" y="160" width="66" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" class="anim-pop"/><text x="335" y="176" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350F">DEFECT</text>'
-              : '<path d="M 292 171 C 312 162, 318 190, 344 182" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>' +
-                '<path d="M 320 174 L 327 166 L 324 176 L 333 171" fill="none" stroke="#D97706" stroke-width="2" class="anim-spark"/>'
-            ) +
-            '<text x="300" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Werkbank B</text>' +
-            '<text x="300" y="235" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (sB.fixed ? '#14532D' : (sB.inspected ? '#78350F' : '#526071')) + '">' + (sB.fixed ? '✓ Uitgeschakeld &amp; gemeld' : (sB.inspected ? '⚠ Defect gevonden' : 'Klik om te inspecteren')) + '</text>' +
-            pulseDot(368, 160, sB) +
-          '</g>' +
-
-          // Werkbank C (gedifferentieerde stappenkaart voor Yasmin)
+          // Digibord met live samenvatting van de gemaakte afspraak
           '<g filter="url(#softShadow)">' +
-            '<rect x="406" y="148" width="160" height="98" rx="8" fill="url(#woodBench)" stroke="' + (state.w2Done ? '#16A34A' : '#94A3B8') + '" stroke-width="2"/>' +
-            '<rect x="422" y="160" width="60" height="36" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>' +
-            '<text x="452" y="175" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E3A8A">STAP 1-2-3</text>' +
-            '<text x="452" y="188" text-anchor="middle" font-size="8" fill="#1E3A8A">Visuele kaart</text>' +
-            '<rect x="494" y="162" width="56" height="12" rx="3" fill="#475569"/>' +
-            '<text x="486" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Werkbank C</text>' +
-            '<text x="486" y="235" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (state.w2Done ? '#14532D' : '#526071') + '">' + (state.w2Done ? '✓ Differentiatie klaar' : 'Standaardopstelling') + '</text>' +
+            '<rect x="182" y="54" width="236" height="66" rx="6" fill="#FFFFFF" stroke="' + (state.w1Done ? '#16A34A' : '#64748B') + '" stroke-width="2"/>' +
+            '<rect x="188" y="58" width="224" height="14" rx="3" fill="#E2E8F0"/>' +
+            '<text x="300" y="68" text-anchor="middle" font-size="8.4" font-weight="700" fill="#36404D">' + G.esc(c.shortTitle) + '</text>' +
+            '<text x="300" y="89" text-anchor="middle" font-size="9.5" font-weight="700" fill="#36404D">' + (state.w1Done ? 'Klaargezet: ' + placedCount() + ' / 3 materialen' : 'Bevestig eerst de teamafspraak (stap 1)') + '</text>' +
+            '<text x="300" y="106" text-anchor="middle" font-size="9" fill="#526071">Groep: ' + c.pbmTarget + ' studenten · 45 min praktijkles</text>' +
           '</g>' +
 
-          // Groene ISO 7010 Nooduitgang linksonder (inclusief blokkerende rolkar zodat klik op kar direct werkt!)
+          // Glazen PBM-kast (doelzone in stap 2!)
+          '<g class="svg-interactive" data-place-zone="pbm" role="button" tabindex="0" aria-label="PBM-kast: plaats veiligheidsbrillen" filter="url(#softShadow)">' +
+            '<rect x="434" y="54" width="136" height="66" rx="8" fill="' + (state.placed.pbm ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + targetStroke('pbm') + '" stroke-width="' + (state.step === 2 && state.heldItem && !state.placed.pbm ? '3' : '2') + '"/>' +
+            '<text x="502" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#36404D">PBM-kast (' + goggleCount + '/' + totalSlots + ')</text>' +
+            gogglesSvg +
+            '<text x="502" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="' + (state.placed.pbm ? '#14532D' : '#526071') + '">' + (state.placed.pbm ? '✓ ' + goggleCount + '/' + totalSlots + ' brillen klaar' : 'Aanvullen voor ' + totalSlots + ' stud.') + '</text>' +
+            zonePulse(560, 64, 'pbm') +
+          '</g>' +
+
+          // Werkbank A (doelzone in stap 2!)
+          '<g class="svg-interactive" data-place-zone="stationA" role="button" tabindex="0" aria-label="Werkbank A: plaats materiaal" filter="url(#softShadow)">' +
+            '<rect x="34" y="148" width="160" height="98" rx="8" fill="url(#woodBench)" stroke="' + targetStroke('stationA') + '" stroke-width="' + (state.step === 2 && state.heldItem && !state.placed.stationA ? '3' : '2') + '"/>' +
+            bankAVisual +
+            '<text x="114" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Werkbank A</text>' +
+            '<text x="114" y="235" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (state.placed.stationA ? '#14532D' : '#526071') + '">' + (state.placed.stationA ? '✓ Materiaal staat klaar' : (state.caseId === 'A' ? 'Plek voor Daan' : 'Prikkelarme plek Noah')) + '</text>' +
+            zonePulse(182, 160, 'stationA') +
+          '</g>' +
+
+          // Werkbank B (veiligheidsinspectie in stap 3!)
+          '<g class="svg-interactive" data-spot="stationB" role="button" tabindex="0" aria-label="Werkbank B inspecteren" filter="url(#softShadow)">' +
+            '<rect x="220" y="148" width="160" height="98" rx="8" fill="' + (sB.fixed ? '#DCFCE7' : 'url(#woodBench)') + '" stroke="' + (sB.fixed ? '#16A34A' : (state.activeSpot === 'stationB' ? '#2563EB' : (sB.inspected ? '#D97706' : '#64748B'))) + '" stroke-width="' + (state.activeSpot === 'stationB' && state.step === 3 ? '3' : '2') + '"/>' +
+            bankBVisual +
+            '<text x="300" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Werkbank B</text>' +
+            '<text x="300" y="235" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (sB.fixed ? '#14532D' : '#526071') + '">' + (sB.fixed ? '✓ Uitgeschakeld &amp; gemeld' : (state.step === 3 ? 'Klik om te inspecteren' : 'Controle in stap 3')) + '</text>' +
+            defectPulse(368, 160, sB) +
+          '</g>' +
+
+          // Werkbank C (doelzone in stap 2!)
+          '<g class="svg-interactive" data-place-zone="stationC" role="button" tabindex="0" aria-label="Werkbank C: plaats materiaal" filter="url(#softShadow)">' +
+            '<rect x="406" y="148" width="160" height="98" rx="8" fill="url(#woodBench)" stroke="' + targetStroke('stationC') + '" stroke-width="' + (state.step === 2 && state.heldItem && !state.placed.stationC ? '3' : '2') + '"/>' +
+            bankCVisual +
+            '<text x="486" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Werkbank C</text>' +
+            '<text x="486" y="235" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (state.placed.stationC ? '#14532D' : '#526071') + '">' + (state.placed.stationC ? '✓ Materiaal staat klaar' : (state.caseId === 'A' ? 'Plek voor Yasmin' : 'Duo-werkplek')) + '</text>' +
+            zonePulse(554, 160, 'stationC') +
+          '</g>' +
+
+          // Nooduitgang (stap 3!)
           '<g class="svg-interactive" data-spot="exit" role="button" tabindex="0" aria-label="Nooduitgang en vluchtroute inspecteren">' +
-            '<rect x="34" y="274" width="222" height="82" rx="8" fill="' + (ext.fixed ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + ringStroke('exit', ext) + '" stroke-width="' + (state.activeSpot === 'exit' && state.step === 3 ? '3' : '2') + '"/>' +
+            '<rect x="34" y="274" width="222" height="82" rx="8" fill="' + (ext.fixed ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + (ext.fixed ? '#16A34A' : (state.activeSpot === 'exit' ? '#2563EB' : (ext.inspected ? '#D97706' : '#64748B'))) + '" stroke-width="' + (state.activeSpot === 'exit' && state.step === 3 ? '3' : '2') + '"/>' +
             '<rect x="46" y="284" width="64" height="22" rx="3" fill="#15803D"/>' +
             '<text x="78" y="299" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">EXIT →</text>' +
             '<text x="184" y="298" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Vluchtroute</text>' +
-            blockingCartSvg +
-            '<text x="145" y="346" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (ext.fixed ? '#14532D' : (ext.inspected ? '#78350F' : '#526071')) + '">' + (ext.fixed ? '✓ Vluchtroute volledig vrij' : 'Klik om vluchtroute te checken') + '</text>' +
-            pulseDot(244, 286, ext) +
+            exitObstacle +
+            '<text x="145" y="346" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (ext.fixed ? '#14532D' : '#526071') + '">' + (ext.fixed ? '✓ Vluchtroute volledig vrij' : (state.step === 3 ? 'Klik om vluchtroute te checken' : 'Controle in stap 3')) + '</text>' +
+            defectPulse(244, 286, ext) +
           '</g>' +
+          parkedCart +
 
-          // Verplaatste rolkar in opslagvak (schuift met animatie opzij!)
-          parkedCartSvg +
-
-          // Vrijgavepaneel rechtsonder
+          // Lokaalvrijgave-paneel
           '<g filter="url(#softShadow)">' +
             '<rect x="330" y="274" width="236" height="82" rx="8" fill="' + (state.step === 4 ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + (state.step === 4 ? '#16A34A' : '#64748B') + '" stroke-width="2"/>' +
-            '<text x="448" y="298" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Lokaalvrijgave (W1–W3)</text>' +
-            '<text x="448" y="318" text-anchor="middle" font-size="10.5" fill="#526071">Opgeloste gebreken: ' + fixedDefectsCount() + ' / 3</text>' +
-            '<text x="448" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + (state.step === 4 ? '#14532D' : '#526071') + '">' + (state.step === 4 ? '✓ Praktijklokaal gereed' : 'Wacht op inspectie') + '</text>' +
+            '<text x="448" y="298" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Lokaalstatus (W1–W3)</text>' +
+            '<text x="448" y="318" text-anchor="middle" font-size="10" fill="#526071">Materiaal: ' + placedCount() + '/3 · Veiligheid: ' + fixedDefectsCount() + '/2</text>' +
+            '<text x="448" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + (state.step === 4 ? '#14532D' : '#526071') + '">' + (state.step === 4 ? '✓ Praktijklokaal gereed' : 'In voorbereiding') + '</text>' +
           '</g>' +
         '</svg>'
       );
     }
 
+    function renderHintBlock() {
+      const c = curCase();
+      const hintTxt = c.hints[state.step];
+      if (!state.showHint || !hintTxt) return '';
+      return '<div class="hint-box anim-pop" role="note">' + G.icon('bulb') + '<div><strong>Hint:</strong> ' + G.esc(hintTxt) + '</div></div>';
+    }
+
     function renderStepContent() {
+      const c = curCase();
       const termBox = G.renderTermPopover(state.activeTerm);
       const bannerBox = G.renderStepBanner(state.banner);
+      const hintBox = renderHintBlock();
 
       if (state.step === 1) {
         return (
-          bannerBox + termBox +
+          bannerBox + termBox + hintBox +
           '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap 1 van 3 · Vooraf afstemmen met docent &amp; SLB’er</h3>' +
+            '<h3 class="step-title" tabindex="-1">Stap 1 van 3 · Teamafspraak vastleggen</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>' +
           '</div>' +
           '<div class="scenario-box">' +
-            '<p><strong>Situatie:</strong> Over 30 minuten start de 45-minuten praktijkles voor klas MBO-2B (12 studenten). Docent <strong>Sander Bakker</strong> stuurde het ' + G.termBtn('curriculum', 'teamcurriculum') + '. ' + G.termBtn('slb', 'SLB’er') + ' <strong>Nadia El Amrani</strong> meldt dat <em>Yasmin</em> gebaat is bij taalsteun en <em>Daan</em> extra uitdaging aankan.</p>' +
-            '<p><strong>Opdracht:</strong> Selecteer de <strong>3 juiste afstemmingsacties</strong> vóór je de les verder uitwerkt.</p>' +
+            '<p><strong>Briefing (' + G.esc(c.label) + '):</strong> ' + G.esc(c.briefing) + ' (Let op ' + G.termBtn('curriculum', 'curriculum') + ' en ' + G.termBtn('slb', 'SLB-afstemming') + '.)</p>' +
+            '<p><strong>Opdracht:</strong> Selecteer de <strong>2 passende teamafspraken</strong> waarop je zo direct het lokaal inricht.</p>' +
           '</div>' +
           '<div class="choice-list">' +
-            G.ordered(W1_OPTIONS, 2).map(function (opt) {
+            c.agreements.map(function (opt) {
               const sel = state.w1Selected.indexOf(opt.id) !== -1;
               const isWrong = state.lastWrongIds.indexOf(opt.id) !== -1;
               return (
                 '<button type="button" class="choice-btn' + (isWrong ? ' is-wrong anim-shake' : (sel ? ' is-selected' : '')) + '" data-w1="' + opt.id + '" aria-pressed="' + sel + '">' +
                   '<span class="choice-icon" aria-hidden="true">' + (isWrong ? '✕' : (sel ? '✓' : '+')) + '</span>' +
-                  '<span>' + G.esc(opt.label) + '</span>' +
+                  '<span>' + G.esc(opt.text) + '</span>' +
                 '</button>'
               );
             }).join('') +
           '</div>' +
           (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
           '<div class="action-row">' +
-            '<button type="button" class="btn btn-primary" id="btn-check-w1">Afstemming bevestigen</button>' +
+            '<button type="button" class="btn btn-primary" id="btn-check-w1">Afspraak vaststellen →</button>' +
           '</div>'
         );
       }
 
       if (state.step === 2) {
-        const groups = [
-          {
-            key: 'goal',
-            title: '1. Leerdoel voor de praktijkles (45 min)',
-            opts: [
-              { v: 'bad', t: 'Student leert alle onderdelen van het hele beroep en kent het volledige handboek uit het hoofd.' },
-              { v: 'ok', t: 'Student voert de basisopstelling zelfstandig en veilig uit volgens de werkkaart.' }
-            ]
-          },
-          {
-            key: 'method',
-            title: '2. Begeleidingsvorm & differentiatie',
-            opts: [
-              { v: 'ok', t: 'Korte demonstratie + begeleid oefenen met visuele stappenkaart (Yasmin) en verdiepingsopdracht (Daan).' },
-              { v: 'bad', t: 'Zelfstandig 12 pagina’s tekst laten lezen zonder demonstratie of taalsteun.' }
-            ]
-          },
-          {
-            key: 'timing',
-            title: '3. Tijdsverdeling op het digibord (totaal 45 min)',
-            opts: [
-              { v: 'bad', t: '35 min klassikale uitleg · 10 min snel oefenen zonder nabespreking.' },
-              { v: 'ok', t: '10 min instructie/demo · 25 min praktisch oefenen · 10 min nabespreken en opruimen.' }
-            ]
-          }
-        ];
-
+        const allPlaced = placedCount() === 3;
         return (
-          bannerBox + termBox +
+          bannerBox + termBox + hintBox +
           '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap 2 van 3 · Praktijkles voorbereiden (visueel lesplan)</h3>' +
+            '<h3 class="step-title" tabindex="-1">Stap 2 van 3 · Materiaal klaarzetten o.b.v. afspraak</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>' +
           '</div>' +
           '<div class="scenario-box">' +
-            '<p><strong>Opdracht:</strong> Klik per onderdeel de juiste lesplankaart aan met aandacht voor ' + G.termBtn('differentiatie', 'differentiatie') + '. De tijdbalk op het digibord past zich direct aan.</p>' +
+            '<p><strong>' + G.esc(c.agreementSummary) + '</strong></p>' +
+            '<p><strong>Handeling:</strong> Klik eerst een materiaal uit de voorraad hieronder aan, en klik daarna de juiste plek op de <strong>SVG-plattegrond</strong> (of via de plaatsingsknoppen) om het klaar te zetten.</p>' +
           '</div>' +
-          groups.map(function (g) {
-            return (
-              '<div class="card-group">' +
-                '<p class="card-group-title">' + G.esc(g.title) + '</p>' +
-                '<div class="mini-choice-row">' +
-                  g.opts.map(function (o) {
-                    const sel = state[g.key] === o.v;
-                    const wrong = sel && state.lastWrongIds.indexOf(g.key) !== -1;
-                    return (
-                      '<button type="button" class="mini-choice-btn' + (wrong ? ' is-wrong anim-shake' : (sel ? ' is-selected' : '')) + '" data-w2="' + g.key + ':' + o.v + '" aria-pressed="' + sel + '">' +
-                        '<span class="choice-icon" aria-hidden="true">' + (wrong ? '✕' : (sel ? '✓' : '•')) + '</span>' +
-                        '<span>' + G.esc(o.t) + '</span>' +
-                      '</button>'
-                    );
-                  }).join('') +
-                '</div>' +
-              '</div>'
-            );
-          }).join('') +
+          '<p style="margin:0 0 6px;font-size:0.86rem;font-weight:700;">1. Pak materiaal uit het magazijnrek:</p>' +
+          '<div class="tray-grid" role="group" aria-label="Materiaalvoorraad">' +
+            MATERIALS.map(function (m) {
+              const isPlaced = Object.values(state.placed).indexOf(m.id) !== -1;
+              const isHeld = state.heldItem === m.id;
+              const isWrong = state.wrongTrayItem === m.id;
+              return (
+                '<button type="button" class="tray-item' + (isPlaced ? ' is-placed' : (isWrong ? ' is-wrong anim-shake' : (isHeld ? ' is-held' : ''))) + '" data-tray="' + m.id + '"' + (isPlaced ? ' disabled' : '') + ' aria-pressed="' + isHeld + '">' +
+                  '<span>' + G.esc(m.label) + '</span>' +
+                  '<span aria-hidden="true">' + (isPlaced ? '✓' : (isHeld ? '●' : '+')) + '</span>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>' +
+          '<p style="margin:0 0 6px;font-size:0.86rem;font-weight:700;">2. Zet het gekozen materiaal neer op (of klik direct in de SVG links):</p>' +
+          '<div class="hotspot-grid" role="group" aria-label="Doelwerkplek kiezen">' +
+            [
+              { k: 'stationA', lbl: 'Werkbank A' },
+              { k: 'stationC', lbl: 'Werkbank C' },
+              { k: 'pbm', lbl: 'PBM-kast' }
+            ].map(function (z) {
+              const done = Boolean(state.placed[z.k]);
+              return (
+                '<button type="button" class="hotspot-chip' + (done ? ' is-done' : (state.heldItem ? ' is-active' : '')) + '" data-place-btn="' + z.k + '"' + (done ? ' disabled' : '') + '>' +
+                  '<span>' + z.lbl + '</span>' +
+                  '<span aria-hidden="true">' + (done ? '✓' : '→') + '</span>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>' +
           (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
           '<div class="action-row">' +
-            '<button type="button" class="btn btn-primary" id="btn-check-w2">Lesplan vaststellen</button>' +
+            '<button type="button" class="btn ' + (allPlaced ? 'btn-primary' : 'btn-secondary') + '" id="btn-to-step3">Door naar veiligheidsinspectie (' + placedCount() + '/3 klaar) →</button>' +
           '</div>'
         );
       }
 
       if (state.step === 3) {
-        const detailMap = {
-          stationA: {
-            desc: 'Werkbank A: werkblad schoon, gereedschap compleet en stekkerdoos onbeschadigd.',
-            actions: [
-              { id: 'ok', label: 'Vrijgeven als gecontroleerd en veilig (in orde).' },
-              { id: 'bad', label: 'Onnodig buiten gebruik stellen zonder gebrek.' }
-            ]
-          },
-          stationB: {
-            desc: 'Werkbank B: je ziet een beschadigde stekkerdoos met open isolatie en een loshangend snoer (elektrisch & valrisico).',
-            fixedDesc: 'Werkbank B is uitgeschakeld, voorzien van label "DEFECT" en gemeld bij conciërge/facilitair; de reserveplek staat klaar.',
-            actions: [
-              { id: 'fix', label: 'Direct uitschakelen, voorzien van label "DEFECT", melden bij conciërge/facilitair en reserveplek openen.' },
-              { id: 'ignore', label: 'Met plakband vastplakken en studenten laten gebruiken om tijd te besparen.' }
-            ]
-          },
-          pbm: {
-            desc: 'PBM-kast: er liggen maar 6 veiligheidsbrillen op het rek, terwijl er 12 studenten in klas MBO-2B komen.',
-            fixedDesc: 'De PBM-kast is aangevuld: er liggen nu 12 gecontroleerde veiligheidsbrillen klaar voor klas MBO-2B.',
-            actions: [
-              { id: 'fix', label: 'Direct 6 extra gecontroleerde brillen ophalen bij beheer/magazijn vóór lesstart.' },
-              { id: 'ignore', label: 'Studenten om de beurt een bril laten delen terwijl iedereen tegelijk werkt.' }
-            ]
-          },
-          exit: {
-            desc: 'Nooduitgang: een volle gele rolkar blokkeert de groene vluchtroute (ARBO/BHV-risico).',
-            fixedDesc: 'De rolkar staat nu veilig in het opslagvak; de groene vluchtroute en nooduitgang zijn volledig vrij.',
-            actions: [
-              { id: 'fix', label: 'Rolkar direct verplaatsen naar het opslagvak zodat de vluchtroute volledig vrij is.' },
-              { id: 'ignore', label: 'Laten staan tot na de les; er gebeurt toch bijna nooit iets.' }
-            ]
-          },
-          board: {
-            desc: 'Digibord: scherm scherp leesbaar en 45-minuten lesplan staat klaar voor alle werkbanken.',
-            fixedDesc: 'Digibord gecontroleerd en vrijgegeven voor lesstart.',
-            actions: [
-              { id: 'ok', label: 'Vrijgeven als gereed voor gebruik.' },
-              { id: 'bad', label: 'Digibord uitschakelen en les zonder zichtbare planning starten.' }
-            ]
-          }
-        };
-
+        const defectMap = { stationB: c.defectB, exit: c.defectExit };
         const sp = state.activeSpot ? state.spots[state.activeSpot] : null;
-        const info = state.activeSpot ? detailMap[state.activeSpot] : null;
-        const nextDef = nextOpenDefect();
-        const readyToRelease = fixedDefectsCount() === 3;
-        const shownDesc = info ? (((sp.defect && sp.fixed) || (!sp.defect && sp.inspected)) && info.fixedDesc ? info.fixedDesc : info.desc) : '';
+        const info = state.activeSpot ? defectMap[state.activeSpot] : null;
+        const ready = fixedDefectsCount() === 2;
 
         return (
-          bannerBox + termBox +
+          bannerBox + termBox + hintBox +
           '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap 3 van 3 · Inspecteer het praktijklokaal</h3>' +
+            '<h3 class="step-title" tabindex="-1">Stap 3 van 3 · Lokaalveiligheid inspecteren</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>' +
           '</div>' +
           '<div class="scenario-box">' +
-            '<p><strong>Opdracht:</strong> Klik de plekken op de plattegrond aan (of kies hieronder), ontdek zelf de <strong>3 gebreken</strong> (snoer, brillenkast, vluchtroute) en herstel ze vóór lesstart.</p>' +
+            '<p><strong>Opdracht:</strong> Klik de <strong>2 veiligheidsgebreken</strong> op de plattegrond aan (Werkbank B en de vluchtroute bij de nooduitgang) en herstel ze vóór vrijgave.</p>' +
           '</div>' +
-          '<div class="hotspot-grid" role="group" aria-label="Lokaalonderdelen inspecteren">' +
-            Object.keys(state.spots).map(function (key) {
-              const s = state.spots[key];
-              const done = (s.defect && s.fixed) || (!s.defect && s.inspected);
-              const alert = s.defect && s.inspected && !s.fixed;
-              const cls = 'hotspot-chip' + (state.activeSpot === key ? ' is-active' : '') + (done ? ' is-done' : (alert ? ' is-alert' : ''));
-              const sym = done ? '✓' : (alert ? '⚠' : '?');
-              return '<button type="button" class="' + cls + '" data-spot-btn="' + key + '"><span>' + G.esc(s.label) + '</span><span aria-hidden="true">' + sym + '</span></button>';
+          '<div class="hotspot-grid">' +
+            ['stationB', 'exit'].map(function (k) {
+              const s = state.spots[k];
+              return (
+                '<button type="button" class="hotspot-chip' + (state.activeSpot === k ? ' is-active' : '') + (s.fixed ? ' is-done' : (s.inspected ? ' is-alert' : '')) + '" data-spot-btn="' + k + '">' +
+                  '<span>' + G.esc(defectMap[k].title) + '</span>' +
+                  '<span aria-hidden="true">' + (s.fixed ? '✓' : '⚠') + '</span>' +
+                '</button>'
+              );
             }).join('') +
           '</div>' +
           (info
             ? '<div class="card anim-pop" style="margin-top:12px;padding:14px;background:#F8FAFC;">' +
-                '<p style="margin:0 0 10px;"><strong>Inspectie · ' + G.esc(sp.label) + ':</strong> ' + G.esc(shownDesc) + '</p>' +
+                '<p style="margin:0 0 10px;"><strong>Inspectie · ' + G.esc(info.title) + ':</strong> ' + G.esc(sp.fixed ? info.fixedDesc : info.desc) + '</p>' +
                 '<div class="choice-list" style="margin-bottom:0;">' +
-                  G.ordered(info.actions, state.activeSpot.length).map(function (a) {
-                    const disabled = (sp.defect && sp.fixed) || (!sp.defect && sp.inspected);
+                  info.actions.map(function (a) {
                     const isWrong = state.lastSpotWrong === a.id;
                     return (
-                      '<button type="button" class="choice-btn' + (disabled && (a.id === 'fix' || a.id === 'ok') ? ' is-correct' : (isWrong ? ' is-wrong anim-shake' : '')) + '" data-spot-act="' + a.id + '"' + (disabled ? ' disabled' : '') + '>' +
-                        '<span class="choice-icon" aria-hidden="true">' + (disabled && (a.id === 'fix' || a.id === 'ok') ? '✓' : (isWrong ? '✕' : '→')) + '</span>' +
-                        '<span>' + G.esc(a.label) + '</span>' +
+                      '<button type="button" class="choice-btn' + (sp.fixed && a.id === 'fix' ? ' is-correct' : (isWrong ? ' is-wrong anim-shake' : '')) + '" data-spot-act="' + a.id + '"' + (sp.fixed ? ' disabled' : '') + '>' +
+                        '<span class="choice-icon" aria-hidden="true">' + (sp.fixed && a.id === 'fix' ? '✓' : (isWrong ? '✕' : '→')) + '</span>' +
+                        '<span>' + G.esc(a.text) + '</span>' +
                       '</button>'
                     );
                   }).join('') +
                 '</div>' +
               '</div>'
-            : '<div class="card" style="margin-top:12px;padding:14px;background:#F8FAFC;color:#526071;">Klik op een onderdeel in Praktijklokaal 1.14 (links) of op één van de knoppen hierboven om te inspecteren.</div>'
+            : '<div class="card" style="margin-top:12px;padding:14px;background:#F8FAFC;color:#526071;">Klik op Werkbank B of het obstakel bij de nooduitgang in het lokaal (links) om te inspecteren.</div>'
           ) +
           (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
           '<div class="action-row">' +
-            '<button type="button" class="btn ' + (readyToRelease ? 'btn-primary' : 'btn-secondary') + '" id="btn-release-room">Praktijklokaal vrijgeven (' + fixedDefectsCount() + '/3 gebreken hersteld)</button>' +
-            (nextDef && state.activeSpot && ((sp.defect && sp.fixed) || (!sp.defect && sp.inspected))
-              ? '<button type="button" class="btn btn-ghost btn-sm" id="btn-next-spot">Volgende open punt →</button>'
-              : '') +
+            '<button type="button" class="btn ' + (ready ? 'btn-primary' : 'btn-secondary') + '" id="btn-release-room">Praktijklokaal vrijgeven (' + fixedDefectsCount() + '/2 veilig)</button>' +
           '</div>' +
-          G.renderDocentNote('Controleer of de interne meldroute voor defecte apparatuur en PBM-aanvulling (conciërge/facilitair) overeenkomt met MBO College Hilversum.')
+          G.renderDocentNote('Controleer de interne meldroute voor defecte werkplekken en PBM-aanvulling bij facilitair beheer op MBO College Hilversum.')
         );
       }
 
+      const otherCase = state.caseId === 'A' ? 'B' : 'A';
       return (
         '<div class="step-header">' +
-          '<h3 class="step-title" tabindex="-1">Oefening 1 afgerond</h3>' +
-          '<span class="badge badge-ok">✓ Succescriterium behaald</span>' +
+          '<h3 class="step-title" tabindex="-1">Oefening 1 afgerond (' + G.esc(c.label) + ')</h3>' +
+          '<span class="badge badge-ok">✓ Lokaal op maat ingericht</span>' +
         '</div>' +
         G.renderFeedback(
           'ok',
-          'Praktijkles afgestemd, voorbereid en lokaal veilig vrijgegeven',
-          'Je hebt vooraf afgestemd met docent Sander Bakker en SLB’er Nadia El Amrani (B1-K1-W1), een gedifferentieerd 45-minuten lesplan opgesteld (B1-K1-W2) en alle 3 veiligheids- en materiaalgebreken opgespoord en hersteld (B1-K1-W3).',
+          'Afspraak vertaald naar een veilig ingerichte werkplek (B1-K1-W1/W2/W3)',
+          'Je hebt op basis van ' + c.label + ' de juiste materialen op de werkbanken en PBM-kast klaargezet en beide veiligheidsgebreken hersteld.',
           ''
         ) +
         '<p><strong>Aantal herstelde fouten:</strong> ' + state.errors + '</p>' +
-        G.renderDocentNote('Lokale afspraken over curriculumkaders, magazijnaanvraag en defectmeldingen worden in de eigen opleiding gecontroleerd door de docent.')
+        '<div class="action-row">' +
+          '<button type="button" class="btn btn-primary" id="btn-try-other-case">Oefen met andere afspraak (Casus ' + otherCase + ') →</button>' +
+        '</div>' +
+        G.renderDocentNote('Probeer ook de andere casus: een gewijzigde teamafspraak vraagt om andere materialen en aantallen in het lokaal.')
       );
     }
 
+    function placeOnZone(zoneKey) {
+      if (state.step !== 2 || state.placed[zoneKey]) return;
+      if (!state.heldItem) {
+        state.feedback = { type: 'info', title: 'Kies eerst een materiaal', body: 'Selecteer eerst een materiaal uit het magazijnrek voordat je een werkbank of kast kiest.', recovery: '' };
+        render('.feedback-box');
+        return;
+      }
+      const c = curCase();
+      state.banner = '';
+      if (c.required[zoneKey] === state.heldItem) {
+        state.placed[zoneKey] = state.heldItem;
+        state.heldItem = null;
+        state.wrongTrayItem = '';
+        G.Sound.play('ok');
+        state.feedback = {
+          type: 'ok',
+          title: 'Materiaal passend klaargezet',
+          body: 'De werkplek sluit op dit punt precies aan op ' + c.label + '.',
+          recovery: ''
+        };
+      } else {
+        state.errors += 1;
+        state.wrongTrayItem = state.heldItem;
+        G.Sound.play('err');
+        const zoneNames = { stationA: 'Werkbank A', stationC: 'Werkbank C', pbm: 'de PBM-kast' };
+        state.feedback = {
+          type: 'err',
+          title: 'Past niet bij de afspraak op ' + zoneNames[zoneKey],
+          body: 'Dit materiaal of aantal hoort niet op ' + zoneNames[zoneKey] + ' volgens de vastgestelde afspraak (' + c.shortTitle + ').',
+          recovery: 'Controleer de afspraak op het bord en kies het materiaal dat precies bij deze plek en groepsgrootte past.'
+        };
+      }
+      render('.feedback-box');
+    }
+
     function render(focusSel) {
-      const pct = state.step === 1 ? 15 : state.step === 2 ? 45 : state.step === 3 ? 65 + fixedDefectsCount() * 10 : 100;
+      const pct = state.step === 1 ? 15 : state.step === 2 ? 35 + placedCount() * 12 : state.step === 3 ? 75 + fixedDefectsCount() * 10 : 100;
       root.innerHTML =
         '<div class="hud-bar">' +
           '<div class="hud-left">' +
@@ -2284,6 +2472,10 @@ body.is-embedded .main-container {
             '<div class="progress-track" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Voortgang oefening 1"><div class="progress-fill" data-anim-bar="pct" data-target-w="' + pct + '%" style="width:' + pct + '%"></div></div>' +
           '</div>' +
           '<div class="hud-stats">' +
+            '<div class="case-pill-group" role="group" aria-label="Casus kiezen">' +
+              '<button type="button" class="case-pill' + (state.caseId === 'A' ? ' is-active' : '') + '" data-switch-case="A" aria-pressed="' + (state.caseId === 'A') + '">Casus A</button>' +
+              '<button type="button" class="case-pill' + (state.caseId === 'B' ? ' is-active' : '') + '" data-switch-case="B" aria-pressed="' + (state.caseId === 'B') + '">Casus B</button>' +
+            '</div>' +
             '<span class="stat-chip' + (state.errors > 0 ? ' has-err' : '') + '" aria-live="polite">Fouten: ' + state.errors + '</span>' +
             '<button type="button" class="btn btn-secondary btn-sm" id="btn-reset-ex">' + G.icon('reset') + '<span>Opnieuw</span></button>' +
           '</div>' +
@@ -2292,40 +2484,38 @@ body.is-embedded .main-container {
           '<div class="svg-stage-card">' +
             '<div class="svg-stage-header">' +
               '<p class="svg-stage-title">Werkplek · Praktijklokaal 1.14</p>' +
-              '<span class="badge badge-info">Breed inzetbaar mbo-lokaal</span>' +
+              '<span class="badge badge-info">' + G.esc(curCase().label) + '</span>' +
             '</div>' +
             '<div class="svg-frame">' + renderSvg() + '</div>' +
-            '<div class="svg-legend">' +
-              '<span class="legend-item"><span class="legend-dot" style="background:#2563EB;border-color:#2563EB"></span>Te inspecteren / actief</span>' +
-              '<span class="legend-item"><span class="legend-dot" style="background:#FEF3C7;border-color:#D97706"></span>Gebrek gevonden</span>' +
-              '<span class="legend-item"><span class="legend-dot" style="background:#DCFCE7;border-color:#16A34A"></span>Veilig / hersteld</span>' +
-            '</div>' +
           '</div>' +
           '<div class="action-panel">' + renderStepContent() + '</div>' +
         '</div>';
 
       root.querySelector('#btn-reset-ex').addEventListener('click', function () {
-        mount(root, onComplete);
+        resetForCase(state.caseId);
       });
-      G.bindTermHandlers(root, function (t) {
-        state.activeTerm = t;
-        render();
-      });
-      G.bindSvgKeyHandlers(root);
-
-      root.querySelectorAll('[data-spot], [data-spot-btn]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          if (state.step === 3) {
-            const key = el.getAttribute('data-spot') || el.getAttribute('data-spot-btn');
-            state.activeSpot = key;
-            state.spots[key].inspected = true;
-            state.banner = '';
-            state.feedback = null;
-            state.lastSpotWrong = '';
-            render();
-          }
+      root.querySelectorAll('[data-switch-case]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const cid = b.getAttribute('data-switch-case');
+          if (cid !== state.caseId) resetForCase(cid);
         });
       });
+      const hintBtn = root.querySelector('#btn-hint');
+      if (hintBtn) {
+        hintBtn.addEventListener('click', function () {
+          state.showHint = !state.showHint;
+          render();
+        });
+      }
+      const otherBtn = root.querySelector('#btn-try-other-case');
+      if (otherBtn) {
+        otherBtn.addEventListener('click', function () {
+          resetForCase(state.caseId === 'A' ? 'B' : 'A');
+        });
+      }
+
+      G.bindTermHandlers(root, function (t) { state.activeTerm = t; render(); });
+      G.bindSvgKeyHandlers(root);
 
       if (state.step === 1) {
         root.querySelectorAll('[data-w1]').forEach(function (btn) {
@@ -2340,171 +2530,114 @@ body.is-embedded .main-container {
           });
         });
         root.querySelector('#btn-check-w1').addEventListener('click', function () {
-          const badPicked = W1_OPTIONS.filter(function (o) { return !o.ok && state.w1Selected.indexOf(o.id) !== -1; });
-          const goodPicked = W1_OPTIONS.filter(function (o) { return o.ok && state.w1Selected.indexOf(o.id) !== -1; });
+          const c = curCase();
+          const badPicked = c.agreements.filter(function (o) { return !o.ok && state.w1Selected.indexOf(o.id) !== -1; });
+          const goodPicked = c.agreements.filter(function (o) { return o.ok && state.w1Selected.indexOf(o.id) !== -1; });
           if (badPicked.length > 0) {
             state.errors += 1;
             state.lastWrongIds = badPicked.map(function (b) { return b.id; });
             G.Sound.play('err');
-            state.feedback = {
-              type: 'err',
-              title: badPicked[0].kind + ' in afstemming',
-              body: badPicked[0].consequence,
-              recovery: badPicked[0].recovery
-            };
+            state.feedback = { type: 'err', title: badPicked[0].kind, body: badPicked[0].body, recovery: badPicked[0].rec };
             render('.feedback-box');
             return;
           }
-          if (goodPicked.length < 3) {
+          if (goodPicked.length < 2) {
             state.errors += 1;
             G.Sound.play('err');
-            state.feedback = {
-              type: 'warn',
-              title: 'Afstemming nog onvolledig',
-              body: 'Je koos ' + goodPicked.length + ' van de 3 juiste afstemmingsacties.',
-              recovery: 'Selecteer alle 3 acties gericht op docent, SLB’er en beroepspraktijk.'
-            };
+            state.feedback = { type: 'warn', title: 'Afstemming nog niet compleet', body: 'Selecteer beide passende werkplekafspraken uit de briefing.', recovery: 'Kies 2 afspraken die bij deze klas passen.' };
             render('.feedback-box');
             return;
           }
           state.w1Done = true;
           state.step = 2;
+          state.showHint = false;
           state.lastWrongIds = [];
           state.feedback = null;
-          state.banner = 'Stap 1 afgerond: afgestemd met docent Sander & SLB’er Nadia (B1-K1-W1).';
+          state.banner = 'Afspraak vastgesteld: richt nu het praktijklokaal in met de bijbehorende materialen.';
           G.Sound.play('ok');
           render('.step-title');
         });
       }
 
       if (state.step === 2) {
-        root.querySelectorAll('[data-w2]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const parts = btn.getAttribute('data-w2').split(':');
-            state[parts[0]] = parts[1];
-            state.banner = '';
-            state.lastWrongIds = state.lastWrongIds.filter(function (x) { return x !== parts[0]; });
+        root.querySelectorAll('[data-tray]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            const id = b.getAttribute('data-tray');
+            state.heldItem = state.heldItem === id ? null : id;
+            state.wrongTrayItem = '';
             state.feedback = null;
             render();
           });
         });
-        root.querySelector('#btn-check-w2').addEventListener('click', function () {
-          if (!state.goal || !state.method || !state.timing) {
+        root.querySelectorAll('[data-place-zone], [data-place-btn]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            placeOnZone(el.getAttribute('data-place-zone') || el.getAttribute('data-place-btn'));
+          });
+        });
+        root.querySelector('#btn-to-step3').addEventListener('click', function () {
+          if (placedCount() < 3) {
             state.errors += 1;
             G.Sound.play('err');
             state.feedback = {
               type: 'warn',
-              title: 'Lesplan nog niet compleet',
-              body: 'Kies bij alle drie onderdelen een kaart voordat je het lesplan vaststelt.',
-              recovery: 'Vul leerdoel, begeleidingsvorm en tijdsverdeling in.'
+              title: 'Lokaalinrichting nog onvolledig',
+              body: 'Er staan ' + placedCount() + ' van de 3 afgesproken materialen op hun plek.',
+              recovery: 'Zet eerst het juiste materiaal op Werkbank A, Werkbank C en de PBM-kast.'
             };
             render('.feedback-box');
             return;
           }
-          const badKeys = [];
-          if (state.goal !== 'ok') badKeys.push('goal');
-          if (state.method !== 'ok') badKeys.push('method');
-          if (state.timing !== 'ok') badKeys.push('timing');
-          if (badKeys.length > 0) {
-            state.errors += 1;
-            state.lastWrongIds = badKeys;
-            G.Sound.play('err');
-            state.feedback = {
-              type: 'err',
-              title: 'Lesplan vraagt bijstelling',
-              body: 'De rood gemarkeerde kaart(en) sluiten niet aan op 45 minuten praktijktijd of de leerbehoeften van Yasmin en Daan.',
-              recovery: 'Vervang de gemarkeerde kaart(en) door een haalbaar doel, actieve differentiatie en 10–25–10 indeling.'
-            };
-            render('.feedback-box');
-            return;
-          }
-          state.w2Done = true;
           state.step = 3;
-          state.lastWrongIds = [];
+          state.showHint = false;
           state.feedback = null;
-          state.banner = 'Stap 2 afgerond: 45-minuten lesplan staat op het digibord (B1-K1-W2).';
+          state.banner = 'Alle 3 materialen staan klaar volgens afspraak. Controleer nu de lokaalveiligheid.';
           G.Sound.play('ok');
           render('.step-title');
         });
       }
 
       if (state.step === 3) {
+        root.querySelectorAll('[data-spot], [data-spot-btn]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            const key = el.getAttribute('data-spot') || el.getAttribute('data-spot-btn');
+            state.activeSpot = key;
+            state.spots[key].inspected = true;
+            state.banner = '';
+            state.feedback = null;
+            state.lastSpotWrong = '';
+            render();
+          });
+        });
         root.querySelectorAll('[data-spot-act]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const act = btn.getAttribute('data-spot-act');
-            const sp = state.spots[state.activeSpot];
-            state.banner = '';
             if (act === 'fix') {
-              sp.fixed = true;
-              sp.inspected = true;
+              state.spots[state.activeSpot].fixed = true;
               state.lastSpotWrong = '';
               G.Sound.play('ok');
-              state.feedback = {
-                type: 'ok',
-                title: sp.label + ' hersteld',
-                body: 'Kijk op de plattegrond: dit veiligheids- of materiaalgebrek is direct opgelost (B1-K1-W3).',
-                recovery: ''
-              };
-            } else if (act === 'ok') {
-              sp.inspected = true;
-              state.lastSpotWrong = '';
-              G.Sound.play('ok');
-              state.feedback = {
-                type: 'ok',
-                title: sp.label + ' in orde bevonden',
-                body: 'Dit onderdeel is gecontroleerd en veilig gereed.',
-                recovery: ''
-              };
+              state.feedback = { type: 'ok', title: 'Veiligheidsgebrek hersteld', body: 'De werkplek voldoet op dit punt aan de ARBO- en veiligheidsvoorschriften (B1-K1-W3).', recovery: '' };
             } else {
               state.errors += 1;
               state.lastSpotWrong = act;
               G.Sound.play('err');
-              state.feedback = {
-                type: 'err',
-                title: 'Veiligheids- of materiaalfout bij ' + sp.label,
-                body: sp.defect
-                  ? 'Gevolg: studenten lopen direct risico of kunnen de praktijkopdracht niet veilig uitvoeren (ARBO / B1-K1-W3).'
-                  : 'Gevolg: je blokkeert een goed werkende faciliteit zonder gebrek.',
-                recovery: sp.defect
-                  ? 'Kies de veilige herstelactie (uitschakelen/melden, brillen aanvullen of rolkar verplaatsen).'
-                  : 'Geef dit onderdeel vrij als gecontroleerd.'
-              };
+              state.feedback = { type: 'err', title: 'Onveilige noodoplossing', body: 'Een tijdelijke lapmiddel-aanpak laat direct veiligheidsrisico bestaan voor studenten.', recovery: 'Kies de structurele veilige herstelactie.' };
             }
             render('.feedback-box');
           });
         });
-
-        const nextBtn = root.querySelector('#btn-next-spot');
-        if (nextBtn) {
-          nextBtn.addEventListener('click', function () {
-            const nxt = nextOpenDefect();
-            if (nxt) {
-              state.activeSpot = nxt;
-              state.spots[nxt].inspected = true;
-              state.feedback = null;
-              state.lastSpotWrong = '';
-              render();
-            }
-          });
-        }
-
         root.querySelector('#btn-release-room').addEventListener('click', function () {
-          if (fixedDefectsCount() < 3) {
+          if (fixedDefectsCount() < 2) {
             state.errors += 1;
             G.Sound.play('err');
-            state.feedback = {
-              type: 'err',
-              title: 'Veiligheidsfout: lokaal nog niet veilig vrij te geven',
-              body: 'Er staan nog ' + (3 - fixedDefectsCount()) + ' onopgeloste gebreken open in Praktijklokaal 1.14.',
-              recovery: 'Inspecteer Werkbank B, de PBM-kast en de Nooduitgang op de plattegrond en herstel alle 3 gebreken.'
-            };
+            state.feedback = { type: 'err', title: 'Veiligheidsfout: lokaal nog niet veilig vrij te geven', body: 'Herstel eerst Werkbank B én de vluchtroute bij de nooduitgang.', recovery: 'Klik beide openstaande gebreken aan en los ze op.' };
             render('.feedback-box');
             return;
           }
           state.step = 4;
+          state.showHint = false;
           state.feedback = null;
           G.Sound.play('finish');
-          if (onComplete) onComplete({ id: 'ex1', errors: state.errors });
+          if (onComplete) onComplete({ id: 'ex1', caseId: state.caseId, errors: state.errors });
           render('.step-title');
         });
       }
@@ -2521,7 +2654,7 @@ body.is-embedded .main-container {
     num: 1,
     filename: 'oefening-1-voorbereiden.html',
     title: 'Afstemmen, praktijkles voorbereiden & lokaalcheck',
-    shortDesc: 'Stem af met docent en SLB’er, stel een gedifferentieerd lesplan samen en inspecteer Praktijklokaal 1.14 op veiligheid.',
+    shortDesc: 'Leg de teamafspraak vast, zet bijpassend materiaal klaar op de werkbanken en herstel lokaalgebreken (2 casussen).',
     kd: 'B1-K1-W1, W2, W3',
     pages: 'p. 7–9',
     mount: mount

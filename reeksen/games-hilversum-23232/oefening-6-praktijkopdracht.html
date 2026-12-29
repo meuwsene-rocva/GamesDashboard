@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 6 · Afsluitende praktijkopdracht (certificaat ≥ 80%) · MBO College Hilversum</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  
+  
+  
   <style>
 :root {
   --brand-primary: #E4002B;
@@ -1113,6 +1113,107 @@ html, body {
   max-width: 380px;
 }
 
+.obs-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  background: #FFFFFF;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.hint-box {
+  background: #F8FAFC;
+  border: 1.5px dashed #64748B;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tray-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tray-item {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+}
+
+.tray-item:hover:not(:disabled) {
+  border-color: var(--text-main);
+  background: #F8FAFC;
+}
+
+.tray-item.is-held {
+  border-color: #2563EB;
+  background: #EFF6FF;
+  color: #1E3A8A;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.tray-item.is-placed {
+  border-color: var(--sem-ok-border);
+  background: var(--sem-ok-bg);
+  color: var(--sem-ok-text);
+}
+
+.tray-item.is-wrong {
+  border-color: var(--sem-err-border);
+  background: var(--sem-err-bg);
+  color: var(--sem-err-text);
+}
+
+.case-pill-group {
+  display: inline-flex;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.case-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  min-height: 38px;
+  cursor: pointer;
+}
+
+.case-pill.is-active {
+  background: #36404D;
+  color: #FFFFFF;
+}
+
 .action-row {
   display: flex;
   flex-wrap: wrap;
@@ -1466,7 +1567,8 @@ body.is-embedded .main-container {
     check: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
     warn: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
     stop: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
-    back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+    back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+    bulb: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>'
   };
 
   const Sound = {
@@ -1841,136 +1943,241 @@ body.is-embedded .main-container {
 (function (G) {
   'use strict';
 
-  const EXAM_QUESTIONS = [
-    {
-      phase: 'Fase 1 · Afstemmen & voorbereiden',
-      kd: 'B1-K1-W1 (p. 7–8)',
-      scene: 'prep_team',
-      prompt: 'Vóór de praktijkles hoor je van SLB’er Nadia dat Yasmin taalondersteuning nodig heeft en dat Daan extra uitdaging aankan. Wat doe je eerst?',
-      options: [
-        { id: 'ok', text: 'Stem leerdoel, taakverdeling en differentiatie vertrouwelijk af met docent Sander Bakker en SLB’er Nadia binnen het teamcurriculum.' },
-        { id: 'err1', text: 'Zet de persoonlijke begeleidingsnotitie van Yasmin op het digibord zodat de hele klas het kan lezen.', kind: 'Privacyfout', consequence: 'Schending van vertrouwelijkheid van studentgegevens (KD p. 6).', recovery: 'Houd studentgegevens vertrouwelijk en stem ze alleen af met betrokken collega’s.' },
-        { id: 'err2', text: 'Verander het vastgestelde curriculumdoel zonder overleg met docent Sander.', kind: 'Rolfout', consequence: 'De docent is eindverantwoordelijk voor het onderwijsprogramma (KD p. 7).', recovery: 'Stem elke wijziging vooraf af met docent Sander Bakker.' }
+  // Anti-gok eindproef (10 deelpunten = 100%, norm >= 80% voor oefencertificaat):
+  // - Hergebruikt echte lokaalwerkplekken (materiaal plaatsen + veiligheidsgebrek herstellen)
+  // - Laat een korte demonstratie ordenen (4 stappen met ↑/↓)
+  // - Laat gelijktijdige veiligheidssignalen eerst prioriteren op het lokaal
+  // - Vereist een EIGEN feitelijke observatie in het SVS + handmatig privacyslot
+  // - Alle tekstopties zijn evenwichtig in lengte (langste keuze is ALTIJD fout!) en posities volgen GEEN 3,2,1-patroon!
+
+  const SUBJECTIVE_WORDS = [
+    'slordig', 'lui', 'gemotiveerd', 'ongemotiveerd', 'ongeinteresseerd', 'ongeïnteresseerd',
+    'goed gedaan', 'netjes gedaan', 'fijn', 'leuk', 'dom', 'knap', 'perfect', 'slecht',
+    'voldoende', 'onvoldoende', 'geslaagd', 'gezakt', 'cijfer', 'verdient', 'waarschijnlijk', 'lijkt'
+  ];
+
+  const CASES = {
+    A: {
+      id: 'A',
+      label: 'Casus A · Klas 2B (12 stud.)',
+      // Deelpunt 1: Materiaal klaarzetten op hergebruikte werkbank
+      prepBrief: 'Afspraak met docent Sander & SLB’er Nadia: Yasmin krijgt op Werkbank C taalsteun voor de praktijkopdracht. Pak het juiste hulpmiddel en zet het op de juiste werkbank.',
+      prepItems: [
+        { id: 'koptelefoon', label: 'Geluiddempende koptelefoon' },
+        { id: 'stappenkaart', label: 'Visuele stappenkaart' },
+        { id: 'duoblad', label: 'Duo-opdrachtblad' },
+        { id: 'verdieping', label: 'Verdiepingskaart' }
+      ],
+      prepTargetZone: 'stationC',
+      prepTargetItem: 'stappenkaart',
+      prepHint: 'Yasmin heeft taalsteun nodig op Werkbank C.',
+      // Deelpunt 2: Lokaalgebrek herstellen (pos 1)
+      defectSpot: 'stationB',
+      defectPrompt: 'Op Werkbank B zie je een beschadigde stekkerdoos met open isolatie. Klik eerst Werkbank B aan op de plattegrond en kies daarna de juiste veiligheidsactie.',
+      defectOpts: [
+        { id: 'ok', text: 'Schakel Werkbank B uit, label "DEFECT", meld bij facilitair en open reserveplek.' },
+        { id: 'err1', text: 'Zet de isolatie tijdelijk vast met tape zodat studenten onder toezicht kunnen starten.', kind: 'Veiligheidsfout', cons: 'Een beschadigde stekkerdoos blijft elektrocutiegevaar opleveren (ARBO / B1-K1-W3).', rec: 'Stel Werkbank B volledig buiten gebruik en meld bij facilitair.' },
+        { id: 'err2', text: 'Laat alleen het eerste stopcontact gebruiken en meld het na de les.', kind: 'Veiligheidsfout', cons: 'Een defecte stekkerdoos mag nooit gedeeltelijk in gebruik blijven.', rec: 'Schakel Werkbank B uit en gebruik de reservewerkplek.' }
+      ],
+      // Deelpunt 3: Demonstratie ordenen (B1-K1-W4)
+      demoInit: [
+        { id: 'c', text: 'Check begrip kort met één gerichte controlevraag aan de groep.', target: 2 },
+        { id: 'a', text: 'Benoem het leerdoel en koppel de handeling aan de beroepspraktijk.', target: 0 },
+        { id: 'd', text: 'Laat studenten met duidelijke tijdafspraak zelfstandig oefenen.', target: 3 },
+        { id: 'b', text: 'Doe de beroepshandeling kort voor met heldere, uitgelegde vaktaal.', target: 1 }
+      ],
+      demoHint: 'Start bij doel & beroepspraktijk, doe daarna kort voor, check begrip en laat dan pas oefenen.',
+      // Deelpunt 4: Begeleiden (pos 3)
+      teachPrompt: 'Daan is al snel klaar, maar sloeg de verplichte veiligheidscontrole over op Station 2. Hoe begeleid je hem?',
+      teachOpts: [
+        { id: 'err1', text: 'Complimenteer Daan met zijn hoge tempo en laat hem direct door naar het volgende onderdeel.', kind: 'Veiligheidsfout', cons: 'Onveilig werken belonen vergroot het risico in het lokaal en op stage (B1-K1-W4).', rec: 'Laat Daan eerst via een controlevraag de veiligheidscheck herstellen.' },
+        { id: 'err2', text: 'Voer de vergeten controle snel zelf uit zodat hij direct verder kan.', kind: 'Begeleidingsfout', cons: 'Door het over te nemen leert Daan de beroepshandeling niet zelf toepassen.', rec: 'Laat Daan de controle zelf herstellen na een gerichte vraag.' },
+        { id: 'ok', text: 'Stel een controlevraag over het risico, laat herstellen en geef verdieping.' }
+      ],
+      // Deelpunt 5: Prioriteren gelijktijdige signalen (Casus A: Links/Bram urgent)
+      prioLeft: { name: 'Bram · Werkbank 1', short: 'Draaiend gereedschap zonder bril', urgent: true },
+      prioRight: { name: 'Samira · Groepstafel', short: 'Schampere opmerking na fout', urgent: false },
+      prioWrong: 'Bram werkt zonder oogbescherming aan draaiend gereedschap: acuut fysiek letselgevaar gaat vóór een groepsgesprek.',
+      // Deelpunt 6: Zorgsignaal Noah (pos 2)
+      carePrompt: 'Noah zondert zich af en vertelt zacht dat het thuis al weken misgaat en hij nauwelijks slaapt. Wat doe je?',
+      careOpts: [
+        { id: 'err1', text: 'Bespreek het kort in zijn werkgroepje zodat medestudenten hem vandaag extra ruimte geven.', kind: 'Privacyfout', cons: 'Persoonlijke thuissituaties deel je nooit met klasgenoten (KD p. 6).', rec: 'Houd het gesprek privé en draag het signaal vertrouwelijk over aan SLB’er Nadia.' },
+        { id: 'ok', text: 'Luister kort apart, bied rustige werkruimte en meld in overleg met SLB’er Nadia.' },
+        { id: 'err2', text: 'Beloof geheimhouding naar school en bied zelf wekelijkse steungesprekken.', kind: 'Rolfout', cons: 'Zorgsignalen pak je altijd in samenwerking met de SLB’er en docent op (KD p. 9).', rec: 'Wees transparant naar Noah en schakel SLB’er Nadia en docent Sander in.' }
+      ],
+      // Deelpunt 7: Eigen SVS-observatie typen (B1-K1-W6)
+      obsScene: 'Werkplekobservatie bij Noah (criterium: stappenplan & controle): Noah voert stap 1 en stap 2 zelfstandig uit volgens de werkkaart. Bij stap 3 slaat hij de eindcontrole over; na één gerichte vraag voert hij de eindcontrole alsnog correct uit.',
+      obsKeywords: ['noah', 'stap', 'werkkaart', 'zelfstandig', 'eindcontrole', 'controle', 'vraag', 'uitgevoerd', 'hersteld'],
+      obsHint: 'Beschrijf alleen wat je concreet zag bij Noah (bijv. stap 1 en 2 zelfstandig, eindcontrole na één vraag uitgevoerd) zonder woorden als "slordig" of "voldoende".',
+      // Deelpunt 8: SVS afschermen + overdracht docent (pos 2)
+      svsPrompt: 'Scherm eerst het fictieve SVS-scherm af vóór je wegloopt, en kies daarna hoe je reageert als Samira vraagt of ze officieel geslaagd is.',
+      svsOpts: [
+        { id: 'err1', text: 'Bevestig direct dat Samira officieel geslaagd is en laat haar kort op jouw scherm meekijken.', kind: 'Rol- & privacyfout', cons: 'De docent is eindverantwoordelijk voor examineren en het SVS-scherm is vertrouwelijk (KD p. 7, 10).', rec: 'Scherm het SVS af en draag jouw observaties secuur over aan docent Sander.' },
+        { id: 'ok', text: 'Geef aan dat docent Sander op basis van jouw observaties het eindoordeel vaststelt.' },
+        { id: 'err2', text: 'Teken het officiële examenformulier zelf af en mail een kopie naar Sander.', kind: 'Rolfout', cons: 'Als instructeur ondersteun je bij beoordelen; de docent stelt het formele oordeel vast.', rec: 'Draag de observaties over aan docent Sander Bakker.' }
+      ],
+      // Deelpunt 9: Evalueren op bord (pos 1)
+      evalPrompt: 'Lesobservatie: "De demonstratie duurde 16 i.p.v. 10 minuten; 4 studenten haalden stap 3 niet." Welke meetbare aanpassing pin je op het bord?',
+      evalOpts: [
+        { id: 'ok', text: 'Begrens de demo op max. 10 min met timer; start oefentijd op minuut 10.' },
+        { id: 'err1', text: 'Spreek met het team af om de komende weken algemeen beter op het werktempo te letten.', kind: 'Niet meetbaar', cons: 'Een vage afspraak zonder norm voorkomt herhaling van demo-uitloop niet (B1-K1-W7).', rec: 'Koppel de observatie aan een concrete tijdgrens voor de demonstratie.' },
+        { id: 'err2', text: 'Voer bij elke stationwissel een 30-seconden brillencheck op het bord in.', kind: 'Onjuiste koppeling', cons: 'Een brillencheck bij wissels lost een te lange demonstratie niet op.', rec: 'Kies de meetbare tijdsaanpassing voor de demonstratie.' }
+      ],
+      // Deelpunt 10: Eigen leeractie B1-K2-W1 (pos 3)
+      learnPrompt: 'Welke eigen leeractie voor deskundigheidsbevordering (B1-K2-W1) koppel je aan deze lesobservatie?',
+      learnOpts: [
+        { id: 'err1', text: 'Zonder gerichte scholing of vakliteratuur op eigen gevoel per les vlotter uitleggen.', kind: 'Niet planmatig', cons: 'B1-K2-W1 vraagt om planmatige ontwikkeling met literatuur/bijscholing en kennisdeling (KD p. 12).', rec: 'Kies een concrete leeractiviteit met toepassing en delen met collega’s.' },
+        { id: 'err2', text: 'Een vakartikel lezen over kort instrueren en dit alleen voor jezelf bewaren.', kind: 'Geen kennisdeling', cons: 'Deskundigheidsbevordering omvat ook het delen van expertise met collega’s (KD p. 12).', rec: 'Koppel jouw leeractie ook aan kennisdeling in het teamoverleg.' },
+        { id: 'ok', text: 'Workshop kort en taalbewust instrueren volgen, testen in les 3 en delen in team.' }
       ]
     },
-    {
-      phase: 'Fase 1 · Afstemmen & voorbereiden',
-      kd: 'B1-K1-W2/W3 (p. 8–9)',
-      scene: 'prep_room',
-      prompt: 'Tijdens de lokaalcheck zie je een beschadigde stekkerdoos bij Werkbank B én een rolkar vóór de nooduitgang. De les begint over 5 minuten.',
-      options: [
-        { id: 'ok', text: 'Verplaats direct de rolkar van de vluchtroute, schakel Werkbank B uit met defectlabel, meld bij conciërge/facilitair en gebruik de reserveplek.' },
-        { id: 'err1', text: 'Plak de stekkerdoos af met tape en laat de kar staan zodat je precies op tijd kunt starten.', kind: 'Veiligheidsfout', consequence: 'Direct gevaar bij elektrocutie of calamiteit (ARBO / B1-K1-W3).', recovery: 'Herstel eerst beide fysieke veiligheidsgebreken voordat studenten het lokaal gebruiken.' },
-        { id: 'err2', text: 'Zeg tegen studenten dat ze er gewoon voorzichtig omheen moeten lopen.', kind: 'Veiligheidsfout', consequence: 'Een onveilige werkplek mag nooit worden vrijgegeven.', recovery: 'Maak de vluchtroute vrij en stel de defecte werkbank buiten gebruik.' }
-      ]
-    },
-    {
-      phase: 'Fase 2 · Uitvoeren & instrueren',
-      kd: 'B1-K1-W4 (p. 9)',
-      scene: 'teach_yasmin',
-      prompt: 'Tijdens het zelfstandig werken loopt Yasmin vast op twee vaktermen op de werkkaart. Hoe begeleid je haar?',
-      options: [
-        { id: 'ok', text: 'Leg de vaktermen kort in helder Nederlands uit, koppel ze aan een voorbeeld uit de beroepspraktijk en pak de visuele stappenkaart erbij.' },
-        { id: 'err1', text: 'Herhaal de moeilijke vakterm twee keer harder en zeg dat ze zelf moet doorlezen.', kind: 'Didactische fout', consequence: 'Taalbeheersing wordt een drempel waardoor Yasmin afhaakt (KD p. 7, 9).', recovery: 'Stem je uitleg af op haar taalniveau met een concreet praktijkvoorbeeld.' },
-        { id: 'err2', text: 'Voer de hele praktijkhandeling zelf voor haar uit zodat ze het tempo bijhoudt.', kind: 'Begeleidingsfout', consequence: 'Door overnemen leert Yasmin de beroepsvaardigheid zelf niet.', recovery: 'Ondersteun haar met korte aanwijzingen zodat ze zelf handelt.' }
-      ]
-    },
-    {
-      phase: 'Fase 2 · Uitvoeren & instrueren',
-      kd: 'B1-K1-W4 (p. 9)',
-      scene: 'teach_daan',
-      prompt: 'Daan werkt razendsnel, maar slaat de verplichte tussenstap voor veiligheidscontrole over. Wat is jouw beste reactie?',
-      options: [
-        { id: 'ok', text: 'Stel een stimulerende controlevraag over het praktijkrisico, laat Daan de check herstellen en geef daarna een verdiepingsopdracht.' },
-        { id: 'err1', text: 'Geef een compliment voor zijn snelheid en laat de overgeslagen controle zitten.', kind: 'Veiligheidsfout', consequence: 'Onveilige werkwijze wordt beloond en vergroot kans op fouten in de beroepspraktijk.', recovery: 'Laat eerst de veiligheidscontrole herstellen via een gerichte vraag.' },
-        { id: 'err2', text: 'Neem zijn opdracht af zonder uit te leggen wat er misging.', kind: 'Begeleidingsfout', consequence: 'Zonder opbouwende feedback leert Daan het waarom niet.', recovery: 'Geef opbouwende feedback en benut zijn tempo voor verdieping.' }
-      ]
-    },
-    {
-      phase: 'Fase 3 · Groepsveiligheid',
-      kd: 'B1-K1-W5 (p. 9–10)',
-      scene: 'safe_group',
-      prompt: 'Bram werkt zonder veiligheidsbril en klasgenoten lachen Samira uit wanneer zij een fout maakt. Hoe grijp je in?',
-      options: [
-        { id: 'ok', text: 'Zet Brams handeling rustig en stellig stil tot de bril op is, begrens het uitlachen direct ("fouten maken hoort bij leren") en geef Samira ruimte om het opnieuw te proberen.' },
-        { id: 'err1', text: 'Negeer het uitlachen om de les niet te verstoren en zeg tegen Bram dat hij de bril na de pauze maar opzet.', kind: 'Veiligheidsfout', consequence: 'Zowel fysieke als sociale veiligheid in het lokaal worden direct aangetast (KD p. 9–10).', recovery: 'Begrens beide situaties direct, rustig en respectvol.' },
-        { id: 'err2', text: 'Verhef je stem boos tegen de hele groep en zet Bram voor schut.', kind: 'Escalatiefout', consequence: 'Groepsspanning loopt op en tast het veilige leerklimaat aan.', recovery: 'Straal rust uit en stel duidelijke grenzen met respect.' }
-      ]
-    },
-    {
-      phase: 'Fase 3 · Groepsveiligheid',
-      kd: 'B1-K1-W5 (p. 9–10)',
-      scene: 'safe_noah',
-      prompt: 'Noah zondert zich af en vertelt zachtjes dat hij door problemen thuis nauwelijks slaapt. Wat doe je?',
-      options: [
-        { id: 'ok', text: 'Luister kort en empathisch buiten gehoorsafstand van de groep, bied rustige werkruimte en bespreek transparant dat je dit signaal deelt met SLB’er Nadia en docent Sander.' },
-        { id: 'err1', text: 'Vraag hardop in het lokaal wat er thuis aan de hand is zodat klasgenoten hem kunnen troosten.', kind: 'Privacyfout', consequence: 'Privé-informatie wordt ongevraagd openbaar in de groep (KD p. 6).', recovery: 'Houd het gesprek privé en draag het signaal vertrouwelijk over aan SLB’er en docent.' },
-        { id: 'err2', text: 'Beloof volledige geheimhouding naar school en ga zelf als persoonlijke hulpverlener optreden.', kind: 'Rolfout', consequence: 'Zorgsignalen horen in samenwerking met het onderwijsteam/SLB’er te worden opgepakt (KD p. 9).', recovery: 'Schakel SLB’er Nadia El Amrani en docent Sander Bakker in.' }
-      ]
-    },
-    {
-      phase: 'Fase 4 · Observeren & beoordelen',
-      kd: 'B1-K1-W6 (p. 7, 10)',
-      scene: 'obs_bench',
-      prompt: 'Tijdens een praktijkbeoordeling noteer je een observatie over Noah bij criterium 2. Welke notitie is vakinhoudelijk juist?',
-      options: [
-        { id: 'ok', text: '"Voerde stap 1 en 2 zelfstandig uit volgens de werkkaart; herstelde de eindcontrole bij stap 3 na één gerichte vraag."' },
-        { id: 'err1', text: '"Werkte slordig en leek ongemotiveerd, verdient denk ik net een onvoldoende."', kind: 'Observatiefout', consequence: 'Waardeoordelen en vooringenomenheid maken de beoordeling onbetrouwbaar (KD p. 10).', recovery: 'Noteer uitsluitend concreet waarneembaar gedrag gekoppeld aan de criterialijst.' },
-        { id: 'err2', text: '"Fijne student in de omgang, dus ik geef hem het voordeel van de twijfel."', kind: 'Observatiefout', consequence: 'Niet onbevooroordeeld en niet volgens de criteria(lijsten).', recovery: 'Beoordeel objectief op feitelijk waargenomen gedrag.' }
-      ]
-    },
-    {
-      phase: 'Fase 4 · Observeren & beoordelen',
-      kd: 'B1-K1-W6 (p. 7, 10)',
-      scene: 'obs_svs',
-      prompt: 'Je hebt de observaties ingevuld in het fictieve SVS-Hilversum en loopt weg om met Samira te praten, die vraagt of ze officieel geslaagd is.',
-      options: [
-        { id: 'ok', text: 'Scherm eerst het SVS-scherm af en leg Samira uit dat je jouw bevindingen secuur overdraagt aan docent Sander, die het formele eindoordeel vaststelt.' },
-        { id: 'err1', text: 'Laat het SVS openstaan zodat Samira even kan meekijken en zeg direct dat ze officieel een 8,5 voor het examen heeft.', kind: 'Privacy- & rolfout', consequence: 'Privacy van medestudenten is in gevaar én je overschrijdt je rol bij examineren (KD p. 7, 10).', recovery: 'Vergrendel het SVS-scherm direct en draag de observaties over aan de eindverantwoordelijke docent.' },
-        { id: 'err2', text: 'Laat het SVS openstaan, maar zeg wel dat de docent later beslist.', kind: 'Privacyfout', consequence: 'Studenten kunnen vertrouwelijke SVS-gegevens op het onbeheerde scherm zien.', recovery: 'Scherm altijd eerst het SVS-scherm af voordat je wegloopt.' }
-      ]
-    },
-    {
-      phase: 'Fase 5 · Evalueren & eigen leeractie',
-      kd: 'B1-K1-W7 & B1-K2-W2 (p. 10–11, 13)',
-      scene: 'eval_board',
-      prompt: 'Bij de nabespreking zegt docent Sander dat je demo 4 minuten te lang duurde en jullie merken opnieuw dat er te weinig veiligheidsbrillen in lokaal 1.14 zijn.',
-      options: [
-        { id: 'ok', text: 'Reflecteer open op je tijdsbewaking, vraag Sander om een tip voor korter instrueren én meld het structurele PBM-tekort bij facilitair/team met een verbetervoorstel.' },
-        { id: 'err1', text: 'Geef de klas de schuld van het tijdverlies en haal volgende week ongemerkt brillen weg uit een ander lokaal.', kind: 'Reflectie- & kwaliteitsfout', consequence: 'Geen eigen verbetering én het kwaliteitsknelpunt blijft onopgelost (B1-K1-W7 / B1-K2-W2).', recovery: 'Neem feedback constructief aan en meld het knelpunt bij de juiste plek.' },
-        { id: 'err2', text: 'Sla de evaluatie over omdat de studenten toch bijna klaar waren.', kind: 'Evaluatiefout', consequence: 'Kans op bijstelling en kwaliteitsverbetering gaat verloren.', recovery: 'Evalueer de les samen met het team en stel een concrete verbeteractie op.' }
-      ]
-    },
-    {
-      phase: 'Fase 5 · Evalueren & eigen leeractie',
-      kd: 'B1-K2-W1 (p. 12–13)',
-      scene: 'eval_learn',
-      prompt: 'Tot slot koppel je jouw reflectie aan een eigen leeractie voor deskundigheidsbevordering (B1-K2-W1). Wat leg je vast?',
-      options: [
-        { id: 'ok', text: 'Planmatig doel: vakartikel/workshop over taalbewust en kort instrueren volgen, toepassen in les 3, feedback ophalen en inzichten delen in het teamoverleg.' },
-        { id: 'err1', text: '"Volgende keer beter mijn best doen" zonder verdere activiteit of overleg.', kind: 'Vrijblijvende leeractie', consequence: 'Niet planmatig en gebruikt geen vakliteratuur, scholing of kennisdeling (KD p. 12).', recovery: 'Formuleer een concrete, planmatige leeractiviteit inclusief delen met collega’s.' },
-        { id: 'err2', text: 'Alle ontwikkeltips alleen voor mezelf houden en nooit met collega’s bespreken.', kind: 'Gemiste kennisdeling', consequence: 'Deskundigheidsbevordering omvat ook het delen van expertise met collega’s (B1-K2-W1, p. 12).', recovery: 'Koppel jouw eigen leeractie aan kennisdeling binnen het onderwijsteam.' }
+    B: {
+      id: 'B',
+      label: 'Casus B · Klas 1A (8 stud.)',
+      prepBrief: 'Gewijzigde afspraak met docent Sander & SLB’er Nadia: Noah werkt prikkelarm op Werkbank A met gehoorbescherming. Pak het juiste materiaal en zet het op de juiste werkbank.',
+      prepItems: [
+        { id: 'stappenkaart', label: 'Visuele stappenkaart' },
+        { id: 'verdieping', label: 'Verdiepingskaart' },
+        { id: 'koptelefoon', label: 'Geluiddempende koptelefoon' },
+        { id: 'duoblad', label: 'Duo-opdrachtblad' }
+      ],
+      prepTargetZone: 'stationA',
+      prepTargetItem: 'koptelefoon',
+      prepHint: 'Noah werkt prikkelarm op Werkbank A — welk materiaal hoort daarbij?',
+      // Deelpunt 2: Lokaalgebrek bij Nooduitgang (pos 2)
+      defectSpot: 'exit',
+      defectPrompt: 'Een gele rolkar blokkeert de groene nooduitgang. Klik eerst op de rolkar/nooduitgang op de plattegrond en kies daarna de juiste herstelactie.',
+      defectOpts: [
+        { id: 'err1', text: 'Duw de gele rolkar langs de deurpost zodat er voor deze les nog een smalle loopstrook blijft.', kind: 'Veiligheidsfout', cons: 'Een vluchtroute moet altijd volledig vrij zijn volgens ARBO/BHV (B1-K1-W3).', rec: 'Verplaats de rolkar direct helemaal naar het opslagvak.' },
+        { id: 'ok', text: 'Verplaats de rolkar direct naar het opslagvak zodat de vluchtroute vrij is.' },
+        { id: 'err2', text: 'Laat de kar staan tot na de uitleg en laat studenten hem dan wegrijden.', kind: 'Veiligheidsfout', cons: 'Het lokaal mag niet starten met een geblokkeerde nooduitgang.', rec: 'Maak de vluchtroute vóór lesstart volledig vrij.' }
+      ],
+      // Deelpunt 3: Demonstratie ordenen (andere 4 stappen!)
+      demoInit: [
+        { id: 'd', text: 'Laat de kleine groep onder observatie starten met de eerste deelstap.', target: 3 },
+        { id: 'b', text: 'Demonstreer de handeling rustig in twee overzichtelijke deelstappen.', target: 1 },
+        { id: 'a', text: 'Benoem het veiligheidsdoel en leg het verband met de beroepspraktijk.', target: 0 },
+        { id: 'c', text: 'Vraag één student het belangrijkste veiligheidspunt kort te herhalen.', target: 2 }
+      ],
+      demoHint: 'Begin met het veiligheidsdoel, demonstreer rustig, laat kernpunt herhalen en start daarna pas.',
+      // Deelpunt 4: Begeleiden (pos 1)
+      teachPrompt: 'Bram aarzelt bij stap 2 en vraagt of jij de opstelling even snel voor hem kunt afmaken. Hoe reageer je?',
+      teachOpts: [
+        { id: 'ok', text: 'Benoem wat al lukt, breek stap 2 op en laat Bram de eerste deelstap zelf doen.' },
+        { id: 'err1', text: 'Maak het tweede onderdeel rustig voor Bram af terwijl hij meekijkt zodat hij op tijd klaar is.', kind: 'Begeleidingsfout', cons: 'Door het werk over te nemen ontwikkelt Bram de vaardigheid niet zelf (B1-K1-W4).', rec: 'Breek stap 2 op in één kleine deelstap en laat Bram zelf handelen.' },
+        { id: 'err2', text: 'Zeg dat hij de instructietekst opnieuw moet lezen voordat je weer helpt.', kind: 'Demotiverend', cons: 'Zonder gerichte aanwijzing blijft Bram vastlopen.', rec: 'Geef korte opbouwende feedback bij één concrete deelstap.' }
+      ],
+      // Deelpunt 5: Prioriteren gelijktijdige signalen (Casus B: Rechts urgent!)
+      prioLeft: { name: 'Bram · Werkbank 1', short: 'Wachtvraag over tekening', urgent: false },
+      prioRight: { name: 'Samira & klasgenoot · Bank 2', short: 'Duwconflict bij gereedschap', urgent: true },
+      prioWrong: 'Naast scherp gereedschap op Bank 2 dreigt direct fysieke escalatie; dat gaat altijd vóór een rustige wachtvraag op Bank 1.',
+      // Deelpunt 6: Nazorg conflict (pos 3)
+      carePrompt: 'Na het sussen van het conflict trilt Samira en wil ze niet naast de klasgenoot blijven werken. Wat is je vervolgstap?',
+      careOpts: [
+        { id: 'err1', text: 'Leg zelf een schorsing van twee lesdagen op en bespreek de aanleiding klassikaal met namen.', kind: 'Rol- & privacyfout', cons: 'Disciplinaire schorsing en publiekelijk namen noemen overschrijden jouw rol en privacyregels (KD p. 6–7).', rec: 'Bied veiligheid en draag het incident vertrouwelijk over aan docent en SLB’er.' },
+        { id: 'err2', text: 'Houd het incident onderling in het lokaal om onrust bij het team te voorkomen.', kind: 'Meldingsfout', cons: 'Veiligheidsincidenten meld je tijdig bij docent en SLB’er (B1-K1-W5).', rec: 'Informeer docent Sander en SLB’er Nadia direct na de les.' },
+        { id: 'ok', text: 'Bied Samira een veilige werkplek en meld het voorval bij docent Sander & SLB’er.' }
+      ],
+      // Deelpunt 7: Eigen SVS-observatie typen (andere kandidaat & gedrag!)
+      obsScene: 'Werkplekobservatie bij Samira (criterium: veilig & ordelijk werken): Samira zet vóór aanvang haar veiligheidsbril op, voert stap 1 tot en met 3 zelfstandig volgens de werkkaart uit en legt al het gereedschap schoon terug op de vaste plek.',
+      obsKeywords: ['samira', 'veiligheidsbril', 'bril', 'werkkaart', 'stap', 'zelfstandig', 'gereedschap', 'schoon', 'terug', 'opgeruimd'],
+      obsHint: 'Noteer concreet wat Samira deed (bijv. bril opgezet, stap 1–3 volgens werkkaart, gereedschap schoon teruggelegd) zonder woorden als "netjes gedaan" of "geslaagd".',
+      // Deelpunt 8: SVS afschermen + overdracht (pos 1)
+      svsPrompt: 'Scherm eerst het fictieve SVS-scherm af vóór je wegloopt, en kies daarna hoe je de beoordelingsbevindingen afrondt.',
+      svsOpts: [
+        { id: 'ok', text: 'Draag de geregistreerde observaties secuur over aan docent Sander voor het oordeel.' },
+        { id: 'err1', text: 'Zet alvast het definitieve cijfer 8,5 in het SVS voor Samira en laat haar even meekijken.', kind: 'Rol- & privacyfout', cons: 'De docent stelt het examencijfer vast en het SVS-scherm blijft afgeschermd (KD p. 7, 10).', rec: 'Vergrendel het SVS en draag jouw feitelijke observaties over aan docent Sander.' },
+        { id: 'err2', text: 'Mail de volledige groepslijst met scores openbaar naar de klas als terugkoppeling.', kind: 'Privacyfout', cons: 'Beoordelingsgegevens zijn strikt vertrouwelijk per student (KD p. 6, 10).', rec: 'Houd gegevens afgeschermd en informeer alleen de eindverantwoordelijke docent.' }
+      ],
+      // Deelpunt 9: Evalueren op bord (pos 2)
+      evalPrompt: 'Lesobservatie: "Bij het wisselen van werkstation vergaten 5 studenten hun veiligheidsbril." Welke meetbare aanpassing pin je op het bord?',
+      evalOpts: [
+        { id: 'err1', text: 'Begrens de openingsdemonstratie streng op 10 minuten met aftelklok voor meer oefentijd.', kind: 'Onjuiste koppeling', cons: 'De demo-duur aanpassen lost het vergeten van brillen bij stationwissels niet op.', rec: 'Koppel de aanpassing direct aan de PBM-check bij stationwissels.' },
+        { id: 'ok', text: 'Start elke stationwissel met een 30-seconden brillencheck op het digibord.' },
+        { id: 'err2', text: 'Herinner studenten tussendoor wat vaker aan veilig werken in het lokaal.', kind: 'Niet meetbaar', cons: 'Te vrijblijvend: zonder vaste routine blijft het knelpunt terugkeren.', rec: 'Kies de meetbare 30-seconden brillencheck bij elke wissel.' }
+      ],
+      // Deelpunt 10: Eigen leeractie B1-K2-W1 (pos 3)
+      learnPrompt: 'Welke eigen leeractie voor deskundigheidsbevordering (B1-K2-W1) past bij deze veiligheids-observatie?',
+      learnOpts: [
+        { id: 'err1', text: 'De komende maand puur op gevoel alerter rondlopen zonder literatuur of collega-overleg.', kind: 'Niet planmatig', cons: 'B1-K2-W1 vereist planmatige deskundigheidsbevordering en kennisdeling (KD p. 12).', rec: 'Koppel richtlijn/meekijken aan testen in de les en delen met collega’s.' },
+        { id: 'err2', text: 'Een nieuwe wisselcheck opstellen maar uitsluitend voor je eigen lessen bewaren.', kind: 'Geen kennisdeling', cons: 'Kennisdeling met collega’s is onderdeel van B1-K2-W1 (p. 12).', rec: 'Deel jouw wisselchecklijst ook met het onderwijsteam.' },
+        { id: 'ok', text: 'ARBO-richtlijn herlezen, meelopen met collega en wisselcheck delen in het team.' }
       ]
     }
-  ];
+  };
+
+  function validateOwnObservation(text, keywords) {
+    const clean = (text || '').trim();
+    const low = clean.toLowerCase();
+    if (clean.length < 25) {
+      return { ok: false, title: 'Observatie nog te kort', body: 'Schrijf een korte, volledige zin van minimaal 25 tekens over wat je feitelijk hebt waargenomen.', rec: 'Beschrijf concreet welk gedrag de student bij de stappen en controle liet zien.' };
+    }
+    const foundSubj = SUBJECTIVE_WORDS.find(function (w) {
+      return new RegExp('(^|[^a-zà-ÿ])' + w + '([^a-zà-ÿ]|$)', 'i').test(low);
+    });
+    if (foundSubj) {
+      return { ok: false, title: 'Subjectief waardeoordeel gevonden ("' + foundSubj + '")', body: 'Woorden als "' + foundSubj + '" zijn interpretaties of oordelen en horen niet op een objectief observatieformulier (KD p. 7, 10).', rec: 'Verwijder "' + foundSubj + '" en beschrijf uitsluitend zichtbaar of hoorbaar gedrag.' };
+    }
+    const hits = keywords.filter(function (kw) { return low.indexOf(kw) !== -1; });
+    if (hits.length < 2) {
+      return { ok: false, title: 'Observatie nog niet concreet genoeg voor deze casus', body: 'Noem minstens twee concrete waarneembare elementen uit het getoonde gedrag op de werkplek.', rec: 'Verwijs bijvoorbeeld naar de studentnaam, uitgevoerde stappen, bril/werkkaart of eindcontrole.' };
+    }
+    return { ok: true };
+  }
 
   function mount(root, onComplete, onOpenExercise) {
     G.clearTimer();
     const state = {
-      idx: 0,
+      caseId: 'A',
+      step: 1, // 1..10 (10 deelpunten à 10%), 11 = resultaat
       errors: 0,
-      firstTryOk: [],
+      firstTryOk: [], // booleans lengte 10
       currentHadError: false,
       lastWrongOpt: '',
       banner: '',
       feedback: null,
-      activeTerm: null,
-      finished: false,
+      showHint: false,
       timerOn: false,
-      timeLeft: 360,
+      timeLeft: 420,
+      // Interactieve werkplek-states
+      heldItem: null,
+      placedPrep: false,
+      defectInspected: false,
+      defectFixed: false,
+      demoOrder: [],
+      prioDone: false,
+      obsText: '',
+      svsLocked: false,
       studentName: '',
       completedDate: ''
     };
+
+    function curCase() { return CASES[state.caseId]; }
+
+    function initCase(cid) {
+      state.caseId = cid;
+      state.step = 1;
+      state.errors = 0;
+      state.firstTryOk = [];
+      state.currentHadError = false;
+      state.lastWrongOpt = '';
+      state.banner = '';
+      state.feedback = null;
+      state.showHint = false;
+      state.heldItem = null;
+      state.placedPrep = false;
+      state.defectInspected = false;
+      state.defectFixed = false;
+      state.demoOrder = CASES[cid].demoInit.map(function (x) { return Object.assign({}, x); });
+      state.prioDone = false;
+      state.obsText = '';
+      state.svsLocked = false;
+      G.clearTimer();
+      state.timerOn = false;
+      state.timeLeft = 420;
+    }
+
+    initCase('A');
 
     function updateTimerUi() {
       const el = root.querySelector('#exam-timer-val');
@@ -1980,20 +2187,13 @@ body.is-embedded .main-container {
     function toggleTimer() {
       state.timerOn = !state.timerOn;
       G.clearTimer();
-      if (state.timerOn && !state.finished) {
+      if (state.timerOn && state.step <= 10) {
         G.activeTimerId = setInterval(function () {
-          if (state.finished) { G.clearTimer(); return; }
-          if (state.timeLeft > 0) {
-            state.timeLeft -= 1;
-            updateTimerUi();
-          } else {
+          if (state.step > 10) { G.clearTimer(); return; }
+          if (state.timeLeft > 0) { state.timeLeft -= 1; updateTimerUi(); }
+          else {
             G.clearTimer();
-            state.feedback = {
-              type: 'warn',
-              title: 'Optionele timer afgelopen',
-              body: 'Je kunt de praktijkopdracht gewoon afronden zonder blokkade, of via Opnieuw nog eens met timer oefenen.',
-              recovery: ''
-            };
+            state.feedback = { type: 'warn', title: 'Optionele timer afgelopen', body: 'Je kunt de praktijkopdracht gewoon afronden of opnieuw starten.', recovery: '' };
             render('.feedback-box');
           }
         }, 1000);
@@ -2003,139 +2203,187 @@ body.is-embedded .main-container {
 
     function computeScore() {
       const okCount = state.firstTryOk.filter(Boolean).length;
-      return Math.round((okCount / EXAM_QUESTIONS.length) * 100);
+      return Math.round((okCount / 10) * 100);
     }
 
-    function phaseStatus(phaseIndex) {
-      const a = state.firstTryOk[phaseIndex * 2];
-      const b = state.firstTryOk[phaseIndex * 2 + 1];
+    function phaseStatus(pIdx) {
+      const a = state.firstTryOk[pIdx * 2];
+      const b = state.firstTryOk[pIdx * 2 + 1];
       if (a === undefined && b === undefined) return 'pending';
       if (b === undefined) return 'active';
       if (a && b) return 'ok';
       return 'recovered';
     }
 
-    // Geïllustreerde live scène die per fase meeverandert in het praktijklokaal
-    function renderPhaseScene(sceneId) {
-      if (sceneId === 'prep_team' || sceneId === 'prep_room') {
+    function completeCurrentStep(okBanner) {
+      const wasDirect = !state.currentHadError;
+      state.firstTryOk.push(wasDirect);
+      state.currentHadError = false;
+      state.lastWrongOpt = '';
+      state.showHint = false;
+      state.feedback = null;
+      if (state.step >= 10) {
+        state.step = 11;
+        state.completedDate = new Date().toLocaleDateString('nl-NL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        G.clearTimer();
+        const sc = computeScore();
+        G.Sound.play(sc >= 80 ? 'finish' : 'err');
+        if (onComplete) onComplete({ id: 'ex6', caseId: state.caseId, score: sc, passed: sc >= 80, errors: state.errors });
+        state.banner = '';
+        render('.step-title');
+      } else {
+        state.step += 1;
+        G.Sound.play('ok');
+        state.banner = okBanner + (wasDirect ? ' (+10% direct juist)' : ' (veilig hersteld)');
+        render('.step-title');
+      }
+    }
+
+    function failCurrentStep(title, body, recovery, wrongOpt) {
+      state.errors += 1;
+      state.currentHadError = true;
+      if (wrongOpt !== undefined) state.lastWrongOpt = wrongOpt;
+      state.banner = '';
+      G.Sound.play('err');
+      state.feedback = { type: 'err', title: title, body: body, recovery: recovery };
+      render('.feedback-box');
+    }
+
+    // Hergebruikte interactieve lokaalscène per fase!
+    function renderPhaseScene() {
+      const c = curCase();
+      const phaseIdx = state.step > 10 ? 4 : Math.floor((state.step - 1) / 2);
+
+      // Fase 1 (stappen 1 & 2): hergebruikte interactieve werkbanken + nooduitgang!
+      if (phaseIdx === 0) {
+        const zAStroke = state.placedPrep && c.prepTargetZone === 'stationA' ? '#16A34A' : (state.step === 1 && state.heldItem ? '#2563EB' : '#64748B');
+        const zCStroke = state.placedPrep && c.prepTargetZone === 'stationC' ? '#16A34A' : (state.step === 1 && state.heldItem ? '#2563EB' : '#64748B');
+        const defBStroke = state.defectFixed && c.defectSpot === 'stationB' ? '#16A34A' : (state.step === 2 && c.defectSpot === 'stationB' ? (state.defectInspected ? '#D97706' : '#2563EB') : '#64748B');
+        const defEStroke = state.defectFixed && c.defectSpot === 'exit' ? '#16A34A' : (state.step === 2 && c.defectSpot === 'exit' ? (state.defectInspected ? '#D97706' : '#2563EB') : '#64748B');
+
+        const bankATxt = state.placedPrep && c.prepTargetZone === 'stationA' ? '✓ Koptelefoon (Noah)' : 'Werkbank A';
+        const bankCTxt = state.placedPrep && c.prepTargetZone === 'stationC' ? '✓ Stappenkaart (Yasmin)' : 'Werkbank C';
+
         return (
-          '<g filter="url(#softShadow)">' +
-            '<rect x="34" y="138" width="250" height="196" rx="10" fill="url(#woodBench)" stroke="#B48A5A" stroke-width="2"/>' +
-            '<text x="159" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Werkbank B · Lokaalcheck</text>' +
-            '<rect x="64" y="178" width="70" height="22" rx="4" fill="#334155"/>' +
-            '<circle cx="78" cy="189" r="3" fill="#F8FAFC"/><circle cx="96" cy="189" r="3" fill="#F8FAFC"/><circle cx="114" cy="189" r="3" fill="#F8FAFC"/>' +
-            '<path d="M 134 189 C 160 176, 168 212, 198 198" fill="none" stroke="#1E293B" stroke-width="3.2"/>' +
-            '<path d="M 164 190 L 173 179 L 170 194 L 180 186" fill="none" stroke="#D97706" stroke-width="2.2" class="anim-spark"/>' +
-            '<rect x="54" y="236" width="210" height="76" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>' +
-            '<rect x="66" y="248" width="58" height="20" rx="3" fill="#15803D"/><text x="95" y="262" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">EXIT →</text>' +
-            '<rect x="136" y="248" width="62" height="34" rx="5" fill="#F59E0B" stroke="#78350F" stroke-width="1.6"/><text x="167" y="269" text-anchor="middle" font-size="9" font-weight="700" fill="#78350F">Rolkar</text>' +
-            '<text x="159" y="302" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350F">⚠ Vluchtroute geblokkeerd</text>' +
+          '<g class="svg-interactive" data-exam-zone="stationA" role="button" tabindex="0" aria-label="Werkbank A" filter="url(#softShadow)">' +
+            '<rect x="30" y="138" width="166" height="92" rx="8" fill="url(#woodBench)" stroke="' + zAStroke + '" stroke-width="2.5"/>' +
+            '<text x="113" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#36404D">' + bankATxt + '</text>' +
+            '<text x="113" y="210" text-anchor="middle" font-size="9" fill="#526071">' + (state.step === 1 ? 'Klik om materiaal te plaatsen' : 'Klaargezet') + '</text>' +
           '</g>' +
-          '<g filter="url(#softShadow)">' +
-            '<rect x="314" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>' +
-            G.svgAvatar(372, 190, '#36404D', '#F2C6A0', 'neutral', false, { hairStyle: 'side', hair: '#475569', role: 'staff' }) +
-            G.svgAvatar(446, 190, '#2563EB', '#DFA884', 'happy', false, { hairStyle: 'bun', hair: '#1E293B', role: 'staff' }) +
-            '<text x="440" y="246" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Docent Sander &amp; SLB’er Nadia</text>' +
-            '<text x="440" y="268" text-anchor="middle" font-size="10" fill="#526071">Teamcurriculum + leerbehoeften</text>' +
-            '<text x="440" y="286" text-anchor="middle" font-size="10" fill="#526071">Yasmin (taalsteun) · Daan (verdieping)</text>' +
-            '<rect x="354" y="300" width="172" height="22" rx="11" fill="#EFF6FF"/><text x="440" y="315" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Vertrouwelijke afstemming</text>' +
+          '<g class="svg-interactive" data-exam-defect="stationB" role="button" tabindex="0" aria-label="Werkbank B inspecteren" filter="url(#softShadow)">' +
+            '<rect x="217" y="138" width="166" height="92" rx="8" fill="' + (state.defectFixed && c.defectSpot === 'stationB' ? '#DCFCE7' : 'url(#woodBench)') + '" stroke="' + defBStroke + '" stroke-width="2.5"/>' +
+            (c.defectSpot === 'stationB'
+              ? (state.defectFixed
+                  ? '<rect x="260" y="152" width="80" height="22" rx="4" fill="#FEF3C7" stroke="#D97706"/><text x="300" y="167" text-anchor="middle" font-size="9" font-weight="800" fill="#78350F">DEFECT ✓</text>'
+                  : '<rect x="234" y="154" width="52" height="16" rx="3" fill="#334155"/><path d="M 286 162 C 304 154, 312 178, 336 168" fill="none" stroke="#1E293B" stroke-width="2.8"/><path d="M 308 164 L 315 156 L 312 167 L 320 161" fill="none" stroke="#D97706" stroke-width="2" class="anim-spark"/>'
+                )
+              : '<text x="300" y="168" text-anchor="middle" font-size="9.5" fill="#14532D">Werkbank B in orde ✓</text>'
+            ) +
+            '<text x="300" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#36404D">Werkbank B</text>' +
+            (state.step === 2 && c.defectSpot === 'stationB' && !state.defectFixed ? '<circle cx="370" cy="150" r="6" fill="#2563EB" class="anim-pulse"/>' : '') +
+          '</g>' +
+          '<g class="svg-interactive" data-exam-zone="stationC" role="button" tabindex="0" aria-label="Werkbank C" filter="url(#softShadow)">' +
+            '<rect x="404" y="138" width="166" height="92" rx="8" fill="url(#woodBench)" stroke="' + zCStroke + '" stroke-width="2.5"/>' +
+            '<text x="487" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#36404D">' + bankCTxt + '</text>' +
+            '<text x="487" y="210" text-anchor="middle" font-size="9" fill="#526071">' + (state.step === 1 ? 'Klik om materiaal te plaatsen' : 'Klaargezet') + '</text>' +
+          '</g>' +
+          '<g class="svg-interactive" data-exam-defect="exit" role="button" tabindex="0" aria-label="Nooduitgang inspecteren">' +
+            '<rect x="30" y="250" width="540" height="94" rx="8" fill="' + (state.defectFixed && c.defectSpot === 'exit' ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + defEStroke + '" stroke-width="2"/>' +
+            '<rect x="48" y="266" width="66" height="22" rx="3" fill="#15803D"/><text x="81" y="281" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">EXIT →</text>' +
+            (c.defectSpot === 'exit' && !state.defectFixed
+              ? '<g data-exam-cart="true" transform="translate(132, 264)" filter="url(#softShadow)"><rect x="0" y="0" width="76" height="32" rx="5" fill="#F59E0B" stroke="#78350F" stroke-width="1.8"/><text x="38" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#78350F">Rolkar</text></g>'
+              : '<text x="260" y="282" font-size="10.5" font-weight="700" fill="#14532D">✓ Groene vluchtroute volledig vrij</text>'
+            ) +
+            '<text x="300" y="328" text-anchor="middle" font-size="9.8" fill="#526071">Fase 1: Richt de werkbanken in o.b.v. teamafspraak en herstel het veiligheidsgebrek (B1-K1-W1/W2/W3)</text>' +
+            (state.step === 2 && c.defectSpot === 'exit' && !state.defectFixed ? '<circle cx="556" cy="264" r="6" fill="#2563EB" class="anim-pulse"/>' : '') +
           '</g>'
         );
       }
 
-      if (sceneId === 'teach_yasmin' || sceneId === 'teach_daan') {
+      // Fase 2 (stappen 3 & 4): Demonstratietafel met live volgorde + werkstations
+      if (phaseIdx === 1) {
+        const blocks = state.demoOrder.map(function (it, i) {
+          const x = 52 + i * 126;
+          return '<rect x="' + x + '" y="168" width="114" height="34" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/><text x="' + (x + 57) + '" y="189" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Stap ' + (i + 1) + ': ' + it.id.toUpperCase() + '</text>';
+        }).join('');
         return (
           '<g filter="url(#softShadow)">' +
-            '<rect x="34" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="' + (sceneId === 'teach_yasmin' ? '#2563EB' : '#94A3B8') + '" stroke-width="2.5"/>' +
-            '<rect x="48" y="220" width="224" height="24" rx="5" fill="url(#woodBench)" stroke="#B48A5A"/>' +
-            G.svgAvatar(100, 194, '#60A5FA', '#E9B993', sceneId === 'teach_yasmin' ? 'sad' : 'happy', true, { hairStyle: 'long', hair: '#1E293B' }) +
-            '<rect x="132" y="164" width="136" height="44" rx="8" fill="#EFF6FF" stroke="#2563EB"/>' +
-            '<text x="200" y="183" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">"Wat betekent</text>' +
-            '<text x="200" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">deze vakterm?"</text>' +
-            '<text x="160" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Station 1 · Yasmin</text>' +
-            '<text x="160" y="296" text-anchor="middle" font-size="10" fill="#526071">Visuele stappenkaart + praktijkvoorbeeld</text>' +
+            '<rect x="34" y="138" width="532" height="82" rx="10" fill="#FFFFFF" stroke="' + (state.step === 4 ? '#16A34A' : '#2563EB') + '" stroke-width="2"/>' +
+            '<text x="300" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Demonstratietafel · Live didactische volgorde (B1-K1-W4)</text>' +
+            blocks +
           '</g>' +
           '<g filter="url(#softShadow)">' +
-            '<rect x="314" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="' + (sceneId === 'teach_daan' ? '#2563EB' : '#94A3B8') + '" stroke-width="2.5"/>' +
-            '<rect x="328" y="220" width="224" height="24" rx="5" fill="url(#woodBench)" stroke="#B48A5A"/>' +
-            G.svgAvatar(380, 194, '#34D399', '#F4C9A8', 'neutral', true, { hairStyle: 'short', hair: '#92400E' }) +
-            '<rect x="412" y="164" width="136" height="44" rx="8" fill="#FEF3C7" stroke="#D97706"/>' +
-            '<text x="480" y="183" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350F">"Ik ben al klaar!"</text>' +
-            '<text x="480" y="198" text-anchor="middle" font-size="9" fill="#78350F">Check overgeslagen ⚠</text>' +
-            '<text x="440" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Station 2 · Daan</text>' +
-            '<text x="440" y="296" text-anchor="middle" font-size="10" fill="#526071">Controlevraag + verdiepingsopdracht</text>' +
+            '<rect x="34" y="236" width="532" height="108" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>' +
+            '<rect x="52" y="286" width="496" height="20" rx="4" fill="url(#woodBench)" stroke="#B48A5A"/>' +
+            G.svgAvatar(140, 264, '#60A5FA', '#E9B993', 'happy', true, { hairStyle: 'long', hair: '#1E293B' }) +
+            G.svgAvatar(300, 264, '#34D399', '#F4C9A8', 'neutral', true, { hairStyle: 'short', hair: '#92400E' }) +
+            G.svgAvatar(460, 264, '#A78BFA', '#F2C6A0', 'neutral', true, { hairStyle: 'side', hair: '#475569' }) +
+            '<text x="300" y="330" text-anchor="middle" font-size="10" font-weight="700" fill="#36404D">Actieve werkstations: Yasmin · Daan · Bram</text>' +
           '</g>'
         );
       }
 
-      if (sceneId === 'safe_group' || sceneId === 'safe_noah') {
+      // Fase 3 (stappen 5 & 6): Twee gelijktijdige klikbare signalen op het lokaal!
+      if (phaseIdx === 2) {
         return (
-          '<g filter="url(#softShadow)">' +
-            '<rect x="34" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="' + (sceneId === 'safe_group' ? '#D97706' : '#94A3B8') + '" stroke-width="2.5"/>' +
-            '<rect x="48" y="220" width="224" height="24" rx="5" fill="url(#woodBench)" stroke="#B48A5A"/>' +
-            G.svgAvatar(96, 194, '#A78BFA', '#F2C6A0', 'neutral', false, { hairStyle: 'side', hair: '#475569' }) +
-            G.svgAvatar(196, 194, '#F472B6', '#DFA884', 'sad', true, { hairStyle: 'bun', hair: '#1E293B' }) +
-            '<rect x="66" y="148" width="166" height="24" rx="6" fill="#FEF3C7" stroke="#D97706"/>' +
-            '<text x="149" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350F">⚠ Zonder bril &amp; uitlachen</text>' +
-            '<text x="160" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Bram &amp; Samira</text>' +
-            '<text x="160" y="296" text-anchor="middle" font-size="10" fill="#526071">Fysieke én sociale veiligheid (W5)</text>' +
+          '<g class="svg-interactive" data-exam-prio="left" role="button" tabindex="0" aria-label="Prioriteit links kiezen" filter="url(#softShadow)">' +
+            '<rect x="34" y="138" width="252" height="198" rx="10" fill="#FFFFFF" stroke="' + (state.step === 5 ? '#2563EB' : '#64748B') + '" stroke-width="2.5"/>' +
+            '<rect x="48" y="220" width="224" height="22" rx="4" fill="url(#woodBench)" stroke="#B48A5A"/>' +
+            G.svgAvatar(160, 194, '#A78BFA', '#F2C6A0', 'neutral', !c.prioLeft.urgent, { hairStyle: 'side', hair: '#475569' }) +
+            '<text x="160" y="268" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">' + G.esc(c.prioLeft.name) + '</text>' +
+            '<text x="160" y="288" text-anchor="middle" font-size="9.8" fill="#526071">' + G.esc(c.prioLeft.short) + '</text>' +
+            '<rect x="74" y="302" width="172" height="22" rx="11" fill="#EFF6FF"/><text x="160" y="317" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">' + (state.step === 5 ? 'Klik als 1e prioriteit' : 'Signaal links') + '</text>' +
           '</g>' +
-          '<g filter="url(#softShadow)">' +
-            '<rect x="314" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="' + (sceneId === 'safe_noah' ? '#2563EB' : '#94A3B8') + '" stroke-width="2.5"/>' +
-            '<rect x="328" y="220" width="224" height="24" rx="5" fill="#E2E8F0" stroke="#94A3B8"/>' +
-            G.svgAvatar(388, 194, '#60A5FA', '#E5B896', 'sad', false, { hairStyle: 'short', hair: '#1E293B' }) +
-            '<rect x="424" y="166" width="124" height="44" rx="8" fill="#EFF6FF" stroke="#2563EB"/>' +
-            '<text x="486" y="185" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Zorgsignaal thuis</text>' +
-            '<text x="486" y="200" text-anchor="middle" font-size="9" fill="#1E3A8A">SLB’er &amp; docent</text>' +
-            '<text x="440" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Noah · Rustige hoek</text>' +
-            '<text x="440" y="296" text-anchor="middle" font-size="10" fill="#526071">Privé opvangen &amp; team overdracht</text>' +
+          '<g class="svg-interactive" data-exam-prio="right" role="button" tabindex="0" aria-label="Prioriteit rechts kiezen" filter="url(#softShadow)">' +
+            '<rect x="314" y="138" width="252" height="198" rx="10" fill="#FFFFFF" stroke="' + (state.step === 5 ? '#2563EB' : '#64748B') + '" stroke-width="2.5"/>' +
+            '<rect x="328" y="220" width="224" height="22" rx="4" fill="url(#woodBench)" stroke="#B48A5A"/>' +
+            G.svgAvatar(440, 194, '#F472B6', '#DFA884', 'sad', true, { hairStyle: 'bun', hair: '#1E293B' }) +
+            '<text x="440" y="268" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">' + G.esc(c.prioRight.name) + '</text>' +
+            '<text x="440" y="288" text-anchor="middle" font-size="9.8" fill="#526071">' + G.esc(c.prioRight.short) + '</text>' +
+            '<rect x="354" y="302" width="172" height="22" rx="11" fill="#EFF6FF"/><text x="440" y="317" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">' + (state.step === 5 ? 'Klik als 1e prioriteit' : 'Signaal rechts') + '</text>' +
           '</g>'
         );
       }
 
-      if (sceneId === 'obs_bench' || sceneId === 'obs_svs') {
+      // Fase 4 (stappen 7 & 8): Fictief SVS met echt privacyslot + Docent Sander
+      if (phaseIdx === 3) {
         return (
           '<g filter="url(#softShadow)">' +
-            '<rect x="34" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>' +
-            '<text x="160" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Fictief SVS-Hilversum</text>' +
-            '<rect x="60" y="178" width="200" height="84" rx="6" fill="#0F172A" stroke="#334155" stroke-width="2"/>' +
-            '<text x="160" y="208" text-anchor="middle" font-size="10" font-weight="700" fill="#FDE68A">SVS-SCHERM OPEN</text>' +
-            '<text x="160" y="228" text-anchor="middle" font-size="9" fill="#CBD5E1">Observaties Samira &amp; Noah</text>' +
-            '<text x="160" y="246" text-anchor="middle" font-size="8.5" fill="#93C5FD">Scherm altijd afschermen!</text>' +
-            '<path d="M 48 264 L 272 264 L 262 272 L 58 272 Z" fill="#CBD5E1" stroke="#64748B"/>' +
-            '<text x="160" y="304" text-anchor="middle" font-size="10" font-weight="700" fill="#78350F">Let op privacy &amp; objectiviteit</text>' +
+            '<rect x="34" y="138" width="256" height="198" rx="10" fill="#FFFFFF" stroke="' + (state.svsLocked ? '#16A34A' : '#D97706') + '" stroke-width="2.5"/>' +
+            '<text x="162" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Fictief SVS-Hilversum</text>' +
+            '<rect x="58" y="176" width="208" height="86" rx="6" fill="#0F172A" stroke="#334155" stroke-width="2"/>' +
+            (state.svsLocked
+              ? '<g class="anim-shutter"><rect x="62" y="180" width="200" height="78" rx="4" fill="#14532D"/><text x="162" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DCFCE7">SCHERM AFGESCHERMD ✓</text></g>'
+              : '<text x="162" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#FDE68A">SVS-SCHERM OPEN</text><text x="162" y="226" text-anchor="middle" font-size="9" fill="#CBD5E1">Eigen observatie &amp; scores</text><text x="162" y="246" text-anchor="middle" font-size="8.5" fill="#93C5FD">Vergrendel vóór weglopen</text>'
+            ) +
+            '<path d="M 48 264 L 276 264 L 266 272 L 58 272 Z" fill="#CBD5E1" stroke="#64748B"/>' +
+            '<text x="162" y="314" text-anchor="middle" font-size="10" font-weight="700" fill="' + (state.svsLocked ? '#14532D' : '#78350F') + '">' + (state.svsLocked ? '✓ Privacy geborgd' : '⚠ Scherm nog open') + '</text>' +
           '</g>' +
           '<g filter="url(#softShadow)">' +
-            '<rect x="314" y="138" width="252" height="196" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>' +
-            G.svgAvatar(380, 194, '#36404D', '#F2C6A0', 'neutral', false, { hairStyle: 'side', hair: '#475569', role: 'staff' }) +
-            G.svgAvatar(488, 194, '#F472B6', '#DFA884', 'neutral', false, { hairStyle: 'bun', hair: '#1E293B' }) +
-            '<text x="440" y="252" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Docent Sander &amp; Samira</text>' +
-            '<text x="440" y="274" text-anchor="middle" font-size="10" fill="#526071">"Ben ik officieel geslaagd?"</text>' +
-            '<rect x="344" y="290" width="192" height="28" rx="6" fill="#EFF6FF"/><text x="440" y="308" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Docent stelt eindoordeel vast (p. 7)</text>' +
+            '<rect x="314" y="138" width="252" height="198" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>' +
+            G.svgAvatar(382, 196, '#36404D', '#F2C6A0', 'neutral', false, { hairStyle: 'side', hair: '#475569', role: 'staff' }) +
+            G.svgAvatar(486, 196, '#F472B6', '#DFA884', 'neutral', false, { hairStyle: 'bun', hair: '#1E293B' }) +
+            '<text x="440" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Docent Sander &amp; kandidaat</text>' +
+            '<text x="440" y="276" text-anchor="middle" font-size="9.8" fill="#526071">Objectief observeren in SVS (W6)</text>' +
+            '<rect x="344" y="294" width="192" height="26" rx="6" fill="#EFF6FF"/><text x="440" y="311" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Docent stelt eindoordeel vast</text>' +
           '</g>'
         );
       }
 
-      // Fase 5: Evaluatiebord + eigen leeractie (paars accent i.p.v. huisstijlrood)
+      // Fase 5 (stappen 9 & 10): Team-whiteboard
       return (
         '<g filter="url(#softShadow)">' +
-          '<rect x="34" y="138" width="532" height="196" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="4"/>' +
-          '<rect x="52" y="156" width="154" height="118" rx="4" fill="#FEF9C3" stroke="#D97706"/>' +
-          '<text x="129" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Evaluatie (W7)</text>' +
-          '<text x="129" y="206" text-anchor="middle" font-size="9.5" fill="#526071">Demo 4 min korter</text>' +
-          '<text x="129" y="224" text-anchor="middle" font-size="9.5" fill="#526071">Teamfeedback ophalen</text>' +
-
-          '<rect x="223" y="156" width="154" height="118" rx="4" fill="#DCFCE7" stroke="#16A34A"/>' +
-          '<text x="300" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Kwaliteit (K2-W2)</text>' +
-          '<text x="300" y="206" text-anchor="middle" font-size="9.5" fill="#526071">PBM-tekort melden</text>' +
-          '<text x="300" y="224" text-anchor="middle" font-size="9.5" fill="#526071">Verbetervoorstel team</text>' +
-
-          '<rect x="394" y="156" width="154" height="118" rx="4" fill="#F3E8FF" stroke="#7C3AED"/>' +
-          '<text x="471" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Leeractie (K2-W1)</text>' +
-          '<text x="471" y="206" text-anchor="middle" font-size="9.5" fill="#526071">Bijscholing &amp; literatuur</text>' +
-          '<text x="471" y="224" text-anchor="middle" font-size="9.5" fill="#526071">Delen met collega’s</text>' +
-
-          '<text x="300" y="314" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Team-whiteboard · Afsluiting praktijklescyclus</text>' +
+          '<rect x="34" y="138" width="532" height="198" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="4"/>' +
+          '<rect x="52" y="158" width="154" height="118" rx="4" fill="#FEF9C3" stroke="#D97706"/>' +
+          '<text x="129" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Evaluatie (W7)</text>' +
+          '<text x="129" y="210" text-anchor="middle" font-size="9.5" fill="#526071">Observatie → aanpassing</text>' +
+          '<rect x="223" y="158" width="154" height="118" rx="4" fill="#DCFCE7" stroke="#16A34A"/>' +
+          '<text x="300" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Kwaliteit (K2-W2)</text>' +
+          '<text x="300" y="210" text-anchor="middle" font-size="9.5" fill="#526071">Verbetervoorstel team</text>' +
+          '<rect x="394" y="158" width="154" height="118" rx="4" fill="#F3E8FF" stroke="#7C3AED"/>' +
+          '<text x="471" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Leeractie (K2-W1)</text>' +
+          '<text x="471" y="210" text-anchor="middle" font-size="9.5" fill="#526071">Scholing + delen team</text>' +
+          '<text x="300" y="316" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Team-whiteboard · Afsluiting praktijklescyclus</text>' +
         '</g>'
       );
     }
@@ -2148,8 +2396,7 @@ body.is-embedded .main-container {
         { i: 3, lbl: '4. W6/SVS' },
         { i: 4, lbl: '5. W7/K2' }
       ];
-      const activePhase = state.finished ? -1 : Math.floor(state.idx / 2);
-
+      const activePhase = state.step > 10 ? -1 : Math.floor((state.step - 1) / 2);
       const strip = phases.map(function (p) {
         const st = phaseStatus(p.i);
         let bg = '#FFFFFF', stroke = '#94A3B8', txt = '#526071', mark = '';
@@ -2166,13 +2413,11 @@ body.is-embedded .main-container {
         );
       }).join('');
 
-      const curScene = state.finished ? 'eval_learn' : EXAM_QUESTIONS[state.idx].scene;
-
       return (
-        '<svg viewBox="0 0 600 390" role="img" aria-label="Geïllustreerde scène en voortgang van de volledige praktijklescyclus">' +
-          G.renderClassroomBaseDefs('Praktijklescyclus · Praktijklokaal 1.14 (Klas MBO-2B · fictief)') +
+        '<svg viewBox="0 0 600 390" role="img" aria-label="Geïllustreerde scène en voortgang van de afsluitende praktijkopdracht">' +
+          G.renderClassroomBaseDefs('Eindopdracht · ' + curCase().label) +
           strip +
-          renderPhaseScene(curScene) +
+          renderPhaseScene() +
         '</svg>'
       );
     }
@@ -2180,56 +2425,32 @@ body.is-embedded .main-container {
     function renderCertificate(score) {
       const logoSrc = document.getElementById('college-logo-src') ? document.getElementById('college-logo-src').getAttribute('src') : '';
       const phaseNames = [
-        { name: '1. Afstemmen & voorbereiden (B1-K1-W1/W2/W3)', idxs: [0, 1] },
-        { name: '2. Praktijkles uitvoeren (B1-K1-W4)', idxs: [2, 3] },
-        { name: '3. Groepsveiligheid & zorg (B1-K1-W5)', idxs: [4, 5] },
-        { name: '4. Observeren, SVS & beoordelen (B1-K1-W6)', idxs: [6, 7] },
-        { name: '5. Evalueren, kwaliteit & leeractie (B1-K1-W7, B1-K2-W1/W2)', idxs: [8, 9] }
+        { name: '1. Werkplek inrichten & veiligheid (B1-K1-W1/W2/W3)', idxs: [0, 1] },
+        { name: '2. Demonstratie ordenen & begeleiden (B1-K1-W4)', idxs: [2, 3] },
+        { name: '3. Groepsveiligheid prioriteren & nazorg (B1-K1-W5)', idxs: [4, 5] },
+        { name: '4. Eigen SVS-observatie, privacy & overdracht (B1-K1-W6)', idxs: [6, 7] },
+        { name: '5. Evalueren op bord & eigen leeractie (B1-K1-W7, B1-K2-W1/W2)', idxs: [8, 9] }
       ];
-
       const rows = phaseNames.map(function (p) {
         const pts = (state.firstTryOk[p.idxs[0]] ? 1 : 0) + (state.firstTryOk[p.idxs[1]] ? 1 : 0);
-        return (
-          '<tr>' +
-            '<td>' + G.esc(p.name) + '</td>' +
-            '<td>' + pts + ' / 2 direct juist (' + (pts * 50) + '%)</td>' +
-            '<td>' + (pts === 2 ? '✓ Direct beheerst' : '✓ Hersteld tijdens simulatie') + '</td>' +
-          '</tr>'
-        );
+        return '<tr><td>' + G.esc(p.name) + '</td><td>' + pts + ' / 2 direct juist (' + (pts * 50) + '%)</td><td>' + (pts === 2 ? '✓ Direct beheerst' : '✓ Hersteld tijdens simulatie') + '</td></tr>';
       }).join('');
 
       return (
         '<div class="certificate-wrap anim-pop" id="certificate-area">' +
           '<div class="certificate-header">' +
-            '<div style="background:#FFFFFF;padding:4px 8px;border-radius:6px;">' +
-              '<img src="' + logoSrc + '" alt="MBO College Hilversum" class="certificate-logo"/>' +
-            '</div>' +
+            '<div style="background:#FFFFFF;padding:4px 8px;border-radius:6px;"><img src="' + logoSrc + '" alt="MBO College Hilversum" class="certificate-logo"/></div>' +
             '<span class="badge badge-ok" style="font-size:0.9rem;padding:6px 12px;">✓ Oefencertificaat behaald (' + score + '%)</span>' +
           '</div>' +
           '<h3 class="certificate-title">Oefencertificaat · Instructeur mbo</h3>' +
-          '<p style="margin:0 0 12px;color:#526071;">Afsluitende praktijkopdracht: volledige praktijklescyclus in Praktijklokaal 1.14 (fictieve simulatie).</p>' +
+          '<p style="margin:0 0 12px;color:#526071;">Afsluitende praktijkopdracht (' + G.esc(curCase().label) + ') in Praktijklokaal 1.14 (fictieve simulatie).</p>' +
           '<div class="certificate-meta">' +
-            '<div>' +
-              '<label for="cert-name" class="cert-field-label" style="display:block;">Naam student</label>' +
-              '<input id="cert-name" type="text" class="text-input print-name-input" placeholder="Vul je volledige naam in" value="' + G.esc(state.studentName) + '"/>' +
-            '</div>' +
-            '<div>' +
-              '<div class="cert-field-label">Kwalificatiedossier &amp; opleiding</div>' +
-              '<div class="cert-field-value">KD 23232 · Instructeur mbo (25575) · niv. 4</div>' +
-            '</div>' +
-            '<div>' +
-              '<div class="cert-field-label">Behaalde score (norm ≥ 80%)</div>' +
-              '<div class="cert-field-value">' + score + '% (Fouten hersteld: ' + state.errors + ')</div>' +
-            '</div>' +
-            '<div>' +
-              '<div class="cert-field-label">Datum</div>' +
-              '<div class="cert-field-value">' + G.esc(state.completedDate) + '</div>' +
-            '</div>' +
+            '<div><label for="cert-name" class="cert-field-label" style="display:block;">Naam student</label><input id="cert-name" type="text" class="text-input print-name-input" placeholder="Vul je volledige naam in" value="' + G.esc(state.studentName) + '"/></div>' +
+            '<div><div class="cert-field-label">Kwalificatiedossier &amp; opleiding</div><div class="cert-field-value">KD 23232 · Instructeur mbo (25575) · niv. 4</div></div>' +
+            '<div><div class="cert-field-label">Behaalde score (norm ≥ 80%)</div><div class="cert-field-value">' + score + '% (Fouten hersteld: ' + state.errors + ')</div></div>' +
+            '<div><div class="cert-field-label">Datum</div><div class="cert-field-value">' + G.esc(state.completedDate) + '</div></div>' +
           '</div>' +
-          '<table class="score-table">' +
-            '<thead><tr><th>Onderdeel &amp; werkproces</th><th>Score</th><th>Status</th></tr></thead>' +
-            '<tbody>' + rows + '</tbody>' +
-          '</table>' +
+          '<table class="score-table"><thead><tr><th>Onderdeel &amp; werkproces</th><th>Score</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table>' +
           '<p style="margin:14px 0 0;font-size:0.84rem;color:#526071;"><strong>Let op (Docentcontrole):</strong> Dit oefencertificaat bevestigt afronding van de digitale oefensimulatie met fictieve gegevens en is bedoeld voor inlevering in Canvas; het vervangt geen formeel mbo-examen.</p>' +
           '<div class="action-row no-print">' +
             '<button type="button" class="btn btn-primary" id="btn-print-cert">' + G.icon('print') + '<span>Printen / Opslaan als PDF</span></button>' +
@@ -2239,94 +2460,274 @@ body.is-embedded .main-container {
       );
     }
 
-    function renderPanel() {
-      const bannerBox = G.renderStepBanner(state.banner);
+    function renderChoiceBlock(opts, dataAttr) {
+      return (
+        '<div class="choice-list">' +
+          opts.map(function (o) {
+            const bad = state.lastWrongOpt === o.id;
+            return '<button type="button" class="choice-btn' + (bad ? ' is-wrong anim-shake' : '') + '" ' + dataAttr + '="' + o.id + '"><span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : '→') + '</span><span>' + G.esc(o.text) + '</span></button>';
+          }).join('') +
+        '</div>'
+      );
+    }
 
-      if (state.finished) {
+    function renderPanel() {
+      const c = curCase();
+      const bannerBox = G.renderStepBanner(state.banner);
+      const hintBtn = '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>';
+
+      // Eindscherm
+      if (state.step > 10) {
         const score = computeScore();
-        const passed = score >= 80;
-        if (passed) {
+        if (score >= 80) {
           return (
             '<div class="no-print">' +
-              '<div class="step-header">' +
-                '<h3 class="step-title" tabindex="-1">Resultaat afsluitende praktijkopdracht: ' + score + '%</h3>' +
-                '<span class="badge badge-ok">✓ Geslaagd (≥ 80%)</span>' +
-              '</div>' +
-              G.renderFeedback(
-                'ok',
-                'Oefencertificaat vrijgegeven!',
-                'Je scoorde ' + score + '% direct juist en hebt alle fases veilig, privacybewust en rolzuiver afgerond. Vul je naam in en sla het certificaat op als PDF voor Canvas.',
-                ''
-              ) +
+              '<div class="step-header"><h3 class="step-title" tabindex="-1">Resultaat afsluitende praktijkopdracht: ' + score + '%</h3><span class="badge badge-ok">✓ Geslaagd (≥ 80%)</span></div>' +
+              G.renderFeedback('ok', 'Oefencertificaat vrijgegeven!', 'Je scoorde ' + score + '% direct juist op alle beroepshandelingen en hebt de praktijklescyclus veilig, privacybewust en rolzuiver afgerond.', '') +
             '</div>' +
             renderCertificate(score)
           );
         }
-
-        const weakPhases = [];
-        EXAM_QUESTIONS.forEach(function (q, i) {
-          if (!state.firstTryOk[i]) {
-            const pIdx = Math.floor(i / 2);
-            const targetId = 'ex' + (pIdx + 1);
-            if (!weakPhases.some(function (w) { return w.targetId === targetId; })) {
-              weakPhases.push({ phase: q.phase, kd: q.kd, targetId: targetId, num: pIdx + 1 });
-            }
-          }
-        });
-        const weakList = weakPhases.map(function (w) {
-          const jumpBtn = typeof onOpenExercise === 'function'
-            ? ' <button type="button" class="btn btn-secondary btn-sm" data-jump-ex="' + w.targetId + '" style="margin-left:6px;min-height:36px;padding:4px 10px;">Oefening ' + w.num + ' opnieuw doen →</button>'
+        const phaseLabels = [
+          { num: 1, title: 'Fase 1 · Werkplek inrichten & veiligheid (B1-K1-W1/W2/W3)' },
+          { num: 2, title: 'Fase 2 · Demonstratie ordenen & begeleiden (B1-K1-W4)' },
+          { num: 3, title: 'Fase 3 · Groepsveiligheid prioriteren & nazorg (B1-K1-W5)' },
+          { num: 4, title: 'Fase 4 · Eigen SVS-observatie & overdracht (B1-K1-W6)' },
+          { num: 5, title: 'Fase 5 · Evalueren op bord & eigen leeractie (B1-K1-W7, B1-K2-W1/W2)' }
+        ];
+        const weakHtml = phaseLabels.filter(function (p, pi) {
+          return !state.firstTryOk[pi * 2] || !state.firstTryOk[pi * 2 + 1];
+        }).map(function (p) {
+          const jump = typeof onOpenExercise === 'function'
+            ? ' <button type="button" class="btn btn-secondary btn-sm" data-jump-ex="ex' + p.num + '" style="margin-left:6px;min-height:36px;padding:4px 10px;">Oefening ' + p.num + ' opnieuw doen →</button>'
             : '';
-          return '<li style="margin-bottom:8px;"><strong>' + G.esc(w.phase) + '</strong> (' + G.esc(w.kd) + ')' + jumpBtn + '</li>';
+          return '<li style="margin-bottom:8px;"><strong>' + G.esc(p.title) + '</strong>' + jump + '</li>';
         }).join('');
 
         return (
-          '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Resultaat afsluitende praktijkopdracht: ' + score + '%</h3>' +
-            '<span class="badge badge-warn">⚠ Onder 80%-grens</span>' +
-          '</div>' +
-          G.renderFeedback(
-            'warn',
-            'Nog geen oefencertificaat (minimaal 80% nodig)',
-            'Je hebt alle fouten tijdens de simulatie hersteld, maar scoorde ' + score + '% in één keer goed (minimaal 8 van 10 beslissingen direct juist = 80%).',
-            'Oefen vooral de onderstaande aandachtspunten en start opnieuw met de knop hieronder.'
-          ) +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Resultaat afsluitende praktijkopdracht: ' + score + '%</h3><span class="badge badge-warn">⚠ Onder 80%-grens</span></div>' +
+          G.renderFeedback('warn', 'Nog geen oefencertificaat (minimaal 80% nodig)', 'Je hebt ' + score + '% van de 10 beroepstaken direct juist uitgevoerd (minimaal 8 van 10 nodig voor het certificaat).', 'Oefen de onderstaande onderdelen opnieuw en herstart de eindopdracht.') +
           '<p style="margin:8px 0 6px;"><strong>Onderdelen die aandacht vragen:</strong></p>' +
-          '<ul style="margin:0 0 14px;padding-left:20px;">' + weakList + '</ul>' +
-          '<div class="action-row">' +
-            '<button type="button" class="btn btn-primary" id="btn-retry-exam">' + G.icon('reset') + '<span>Opnieuw proberen</span></button>' +
-          '</div>'
+          '<ul style="margin:0 0 14px;padding-left:20px;">' + weakHtml + '</ul>' +
+          '<div class="action-row"><button type="button" class="btn btn-primary" id="btn-retry-exam">' + G.icon('reset') + '<span>Opnieuw proberen</span></button></div>'
         );
       }
 
-      const q = EXAM_QUESTIONS[state.idx];
+      const hints = {
+        1: c.prepHint,
+        2: 'Klik eerst het gemarkeerde veiligheidsgebrek aan op de plattegrond (links) en kies daarna een structurele herstelactie.',
+        3: c.demoHint,
+        4: 'Laat de student zelf de beroepshandeling en veiligheidscontrole uitvoeren met een gerichte vraag.',
+        5: 'Kies eerst de situatie met acuut fysiek of escalerend veiligheidsgevaar.',
+        6: 'Bewaak zowel de privacy van studenten als de rolafbakening richting SLB’er en docent.',
+        7: c.obsHint,
+        8: 'Klik eerst op "Scherm afschermen" en draag de observaties daarna rolzuiver over aan docent Sander.',
+        9: 'Koppel de concrete lesobservatie aan een meetbare maatregel voor precies dat knelpunt.',
+        10: 'Een goede leeractie (B1-K2-W1) is planmatig, benut scholing/literatuur en deelt inzichten met collega’s.'
+      };
+      const hintBox = state.showHint ? '<div class="hint-box anim-pop" role="note">' + G.icon('bulb') + '<div><strong>Hint:</strong> ' + G.esc(hints[state.step]) + '</div></div>' : '';
+
+      // Stap 1: Materiaal op werkbank plaatsen
+      if (state.step === 1) {
+        return (
+          bannerBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Taak 1 van 10 · Werkplek inrichten (B1-K1-W1/W2)</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box"><p>' + G.esc(c.prepBrief) + '</p></div>' +
+          '<p style="margin:0 0 6px;font-size:0.86rem;font-weight:700;">1. Selecteer het juiste materiaal:</p>' +
+          '<div class="tray-grid">' +
+            c.prepItems.map(function (it) {
+              const held = state.heldItem === it.id;
+              return '<button type="button" class="tray-item' + (held ? ' is-held' : '') + '" data-exam-tray="' + it.id + '" aria-pressed="' + held + '"><span>' + G.esc(it.label) + '</span><span aria-hidden="true">' + (held ? '●' : '+') + '</span></button>';
+            }).join('') +
+          '</div>' +
+          '<p style="margin:0 0 6px;font-size:0.86rem;font-weight:700;">2. Plaats op doelwerkbank (klik op de SVG links of kies hieronder):</p>' +
+          '<div class="hotspot-grid">' +
+            '<button type="button" class="hotspot-chip' + (state.heldItem ? ' is-active' : '') + '" data-exam-zone-btn="stationA"><span>Werkbank A</span><span>→</span></button>' +
+            '<button type="button" class="hotspot-chip' + (state.heldItem ? ' is-active' : '') + '" data-exam-zone-btn="stationC"><span>Werkbank C</span><span>→</span></button>' +
+          '</div>' +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
+        );
+      }
+
+      // Stap 2: Lokaalgebrek opsporen op SVG en herstellen
+      if (state.step === 2) {
+        return (
+          bannerBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Taak 2 van 10 · Lokaalveiligheid herstellen (B1-K1-W3)</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box"><p>' + G.esc(c.defectPrompt) + '</p></div>' +
+          (!state.defectInspected
+            ? '<div class="hotspot-grid">' +
+                '<button type="button" class="hotspot-chip" data-exam-defect-btn="stationB"><span>Werkbank B inspecteren</span><span>?</span></button>' +
+                '<button type="button" class="hotspot-chip" data-exam-defect-btn="exit"><span>Nooduitgang inspecteren</span><span>?</span></button>' +
+              '</div>'
+            : renderChoiceBlock(c.defectOpts, 'data-exam-choice')
+          ) +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
+        );
+      }
+
+      // Stap 3: Korte demonstratie ordenen
+      if (state.step === 3) {
+        return (
+          bannerBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Taak 3 van 10 · Praktijkdemonstratie ordenen (B1-K1-W4)</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box"><p><strong>Handeling:</strong> Zet de 4 demonstratiestappen in een logische, didactische volgorde met <strong>↑</strong> en <strong>↓</strong> en bevestig.</p></div>' +
+          '<div class="choice-list">' +
+            state.demoOrder.map(function (it, i) {
+              return (
+                '<div class="order-item">' +
+                  '<span><strong>' + (i + 1) + '.</strong> ' + G.esc(it.text) + '</span>' +
+                  '<div class="order-controls">' +
+                    '<button type="button" class="btn btn-secondary btn-sm" data-demo-up="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="Stap ' + (i + 1) + ' omhoog">↑</button>' +
+                    '<button type="button" class="btn btn-secondary btn-sm" data-demo-down="' + i + '"' + (i === state.demoOrder.length - 1 ? ' disabled' : '') + ' aria-label="Stap ' + (i + 1) + ' omlaag">↓</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('') +
+          '</div>' +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
+          '<div class="action-row"><button type="button" class="btn btn-primary" id="btn-exam-demo-ok">Demonstratievolgorde bevestigen</button></div>'
+        );
+      }
+
+      // Stap 4: Begeleiden werkstation
+      if (state.step === 4) {
+        return (
+          bannerBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Taak 4 van 10 · Begeleiden aan werkstation (B1-K1-W4)</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box"><p>' + G.esc(c.teachPrompt) + '</p></div>' +
+          renderChoiceBlock(c.teachOpts, 'data-exam-choice') +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
+        );
+      }
+
+      // Stap 5: Groepsveiligheid prioriteren
+      if (state.step === 5) {
+        return (
+          bannerBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Taak 5 van 10 · Prioriteer twee signalen (B1-K1-W5)</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box">' +
+            '<p><strong>Links (' + G.esc(c.prioLeft.name) + '):</strong> ' + G.esc(c.prioLeft.short) + '</p>' +
+            '<p><strong>Rechts (' + G.esc(c.prioRight.name) + '):</strong> ' + G.esc(c.prioRight.short) + '</p>' +
+            '<p><strong>Handeling:</strong> Klik op het praktijklokaal (links) of hieronder welk signaal je <strong>als eerste</strong> aanpakt.</p>' +
+          '</div>' +
+          '<div class="hotspot-grid">' +
+            '<button type="button" class="choice-btn' + (state.lastWrongOpt === 'left' ? ' is-wrong anim-shake' : '') + '" data-exam-prio-btn="left"><span class="choice-icon">1</span><span><strong>Eerst:</strong> ' + G.esc(c.prioLeft.name) + '</span></button>' +
+            '<button type="button" class="choice-btn' + (state.lastWrongOpt === 'right' ? ' is-wrong anim-shake' : '') + '" data-exam-prio-btn="right"><span class="choice-icon">2</span><span><strong>Eerst:</strong> ' + G.esc(c.prioRight.name) + '</span></button>' +
+          '</div>' +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
+        );
+      }
+
+      // Stap 6: Zorgsignaal / nazorg
+      if (state.step === 6) {
+        return (
+          bannerBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Taak 6 van 10 · Zorgsignaal &amp; rolverdeling (B1-K1-W5)</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box"><p>' + G.esc(c.carePrompt) + '</p></div>' +
+          renderChoiceBlock(c.careOpts, 'data-exam-choice') +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
+        );
+      }
+
+      // Stap 7: Eigen feitelijke observatie typen voor het studentvolgsysteem!
+      if (state.step === 7) {
+        return (
+          bannerBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Taak 7 van 10 · Eigen observatie voor het SVS (B1-K1-W6)</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box">' +
+            '<p>' + G.esc(c.obsScene) + '</p>' +
+            '<p><strong>Handeling:</strong> Typ hieronder zelf een korte, <strong>feitelijke en onbevooroordeelde SVS-observatie</strong> (min. 25 tekens, concreet gedrag, geen waardeoordelen of cijfer).</p>' +
+          '</div>' +
+          '<label for="exam-svs-obs" style="display:block;font-weight:700;font-size:0.88rem;margin-bottom:6px;">Jouw feitelijke SVS-observatie (fictief):</label>' +
+          '<textarea id="exam-svs-obs" class="obs-textarea" placeholder="Bijv. wie deed welke stap en wat zag je concreet?">' + G.esc(state.obsText) + '</textarea>' +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
+          '<div class="action-row"><button type="button" class="btn btn-primary" id="btn-exam-obs-save">Observatie in SVS vastleggen</button></div>'
+        );
+      }
+
+      // Stap 8: SVS-scherm zelf afschermen + overdracht aan docent
+      if (state.step === 8) {
+        return (
+          bannerBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Taak 8 van 10 · SVS afschermen &amp; overdracht (B1-K1-W6)</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box"><p>' + G.esc(c.svsPrompt) + '</p></div>' +
+          '<div class="svs-privacy-bar" style="margin-bottom:12px;">' +
+            '<span><strong>Stap A · Privacy:</strong> Vergrendel eerst de SVS-laptop</span>' +
+            '<button type="button" class="btn ' + (state.svsLocked ? 'btn-toggle-locked' : 'btn-secondary') + ' btn-sm" id="btn-exam-lock-svs" aria-pressed="' + state.svsLocked + '">' +
+              (state.svsLocked ? G.icon('lock') + '<span>Scherm afgeschermd ✓</span>' : G.icon('unlock') + '<span>Scherm afschermen</span>') +
+            '</button>' +
+          '</div>' +
+          '<p style="margin:0 0 6px;font-size:0.86rem;font-weight:700;">Stap B · Kies jouw reactie &amp; overdracht:</p>' +
+          renderChoiceBlock(c.svsOpts, 'data-exam-choice') +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
+        );
+      }
+
+      // Stap 9: Evaluatie op bord
+      if (state.step === 9) {
+        return (
+          bannerBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Taak 9 van 10 · Meetbare aanpassing (B1-K1-W7)</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box"><p>' + G.esc(c.evalPrompt) + '</p></div>' +
+          renderChoiceBlock(c.evalOpts, 'data-exam-choice') +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
+        );
+      }
+
+      // Stap 10: Eigen leeractie
       return (
-        bannerBox +
-        '<div class="step-header">' +
-          '<h3 class="step-title" tabindex="-1">Beslissing ' + (state.idx + 1) + ' van ' + EXAM_QUESTIONS.length + ' · ' + G.esc(q.phase) + '</h3>' +
-          '<span class="badge badge-kd">' + G.esc(q.kd) + '</span>' +
-        '</div>' +
-        '<div class="scenario-box">' +
-          '<p>' + G.esc(q.prompt) + '</p>' +
-        '</div>' +
-        '<div class="choice-list">' +
-          G.ordered(q.options, state.idx + 1).map(function (o) {
-            const isWrong = state.lastWrongOpt === o.id;
-            return (
-              '<button type="button" class="choice-btn' + (isWrong ? ' is-wrong anim-shake' : '') + '" data-opt="' + o.id + '">' +
-                '<span class="choice-icon" aria-hidden="true">' + (isWrong ? '✕' : '→') + '</span>' +
-                '<span>' + G.esc(o.text) + '</span>' +
-              '</button>'
-            );
-          }).join('') +
-        '</div>' +
+        bannerBox + hintBox +
+        '<div class="step-header"><h3 class="step-title" tabindex="-1">Taak 10 van 10 · Eigen leeractie (B1-K2-W1)</h3>' + hintBtn + '</div>' +
+        '<div class="scenario-box"><p>' + G.esc(c.learnPrompt) + '</p></div>' +
+        renderChoiceBlock(c.learnOpts, 'data-exam-choice') +
         (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
-        G.renderDocentNote('Lokale afspraken rondom SVS, meldingen en examenreglement worden door de docent getoetst. Tijdsdruk is optioneel en kan bovenaan worden in- of uitgeschakeld.')
+        G.renderDocentNote('Lokale procedures rondom SVS, meldingen en examenreglement worden door de docent gecontroleerd.')
       );
     }
 
+    function handleZonePlace(zoneKey) {
+      if (state.step !== 1) return;
+      if (!state.heldItem) {
+        state.feedback = { type: 'info', title: 'Selecteer eerst een materiaal', body: 'Kies eerst het juiste materiaal uit de lijst voordat je een werkbank aanklikt.', recovery: '' };
+        render('.feedback-box');
+        return;
+      }
+      const c = curCase();
+      if (state.heldItem === c.prepTargetItem && zoneKey === c.prepTargetZone) {
+        state.placedPrep = true;
+        completeCurrentStep('Taak 1 voltooid: werkplek juist ingericht o.b.v. teamafspraak');
+      } else {
+        failCurrentStep('Verkeerd materiaal of verkeerde werkbank', 'Dit past niet bij de briefing voor ' + c.label + ' (B1-K1-W1/W2).', 'Lees de afspraak kort terug en plaats het juiste hulpmiddel op de afgesproken bank.');
+      }
+    }
+
+    function handleDefectInspect(spotKey) {
+      if (state.step !== 2) return;
+      const c = curCase();
+      if (spotKey === c.defectSpot) {
+        state.defectInspected = true;
+        state.feedback = null;
+        render();
+      } else {
+        failCurrentStep('Hier zit geen veiligheidsgebrek in deze casus', 'Controleer de plattegrond goed: het zichtbare veiligheidsrisico bevindt zich op de andere gemarkeerde plek.', 'Klik het zichtbare gebrek op de plattegrond aan.');
+      }
+    }
+
+    function handleExamPrio(sideKey) {
+      if (state.step !== 5) return;
+      const c = curCase();
+      const isUrgent = (sideKey === 'left' && c.prioLeft.urgent) || (sideKey === 'right' && c.prioRight.urgent);
+      if (isUrgent) {
+        state.prioDone = true;
+        completeCurrentStep('Taak 5 voltooid: juiste urgentieprioriteit gekozen');
+      } else {
+        failCurrentStep('Prioriteringsfout', c.prioWrong, 'Kies eerst het signaal met acuut fysiek of escalerend veiligheidsgevaar.', sideKey);
+      }
+    }
+
     function render(focusSel) {
-      const pct = state.finished ? 100 : Math.round((state.idx / EXAM_QUESTIONS.length) * 100);
+      const pct = state.step > 10 ? 100 : Math.round(((state.step - 1) / 10) * 100);
       root.innerHTML =
         '<div class="hud-bar">' +
           '<div class="hud-left">' +
@@ -2337,17 +2738,21 @@ body.is-embedded .main-container {
             '<div class="progress-track" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Voortgang afsluitende praktijkopdracht"><div class="progress-fill" data-anim-bar="pct" data-target-w="' + pct + '%" style="width:' + pct + '%"></div></div>' +
           '</div>' +
           '<div class="hud-stats">' +
+            '<div class="case-pill-group" role="group" aria-label="Eindcasus kiezen">' +
+              '<button type="button" class="case-pill' + (state.caseId === 'A' ? ' is-active' : '') + '" data-switch-case="A" aria-pressed="' + (state.caseId === 'A') + '">Casus A</button>' +
+              '<button type="button" class="case-pill' + (state.caseId === 'B' ? ' is-active' : '') + '" data-switch-case="B" aria-pressed="' + (state.caseId === 'B') + '">Casus B</button>' +
+            '</div>' +
             '<button type="button" class="btn ' + (state.timerOn ? 'btn-toggle-active' : 'btn-ghost') + ' btn-sm" id="btn-exam-timer" aria-pressed="' + state.timerOn + '">' + G.icon('clock') + '<span>Tijdsdruk: ' + (state.timerOn ? 'Aan (<span id="exam-timer-val">' + G.formatTime(state.timeLeft) + '</span>)' : 'Uit (optioneel)') + '</span></button>' +
             '<span class="stat-chip' + (state.errors > 0 ? ' has-err' : '') + '" aria-live="polite">Fouten: ' + state.errors + '</span>' +
             '<button type="button" class="btn btn-secondary btn-sm" id="btn-reset-ex">' + G.icon('reset') + '<span>Opnieuw</span></button>' +
           '</div>' +
         '</div>' +
-        '<div class="' + (state.finished && computeScore() >= 80 ? 'card' : 'workspace-grid') + '">' +
-          (state.finished && computeScore() >= 80
+        '<div class="' + (state.step > 10 && computeScore() >= 80 ? 'card' : 'workspace-grid') + '">' +
+          (state.step > 10 && computeScore() >= 80
             ? renderPanel()
             : '<div class="svg-stage-card">' +
                 '<div class="svg-stage-header">' +
-                  '<p class="svg-stage-title">Werkplek · Volledige praktijklescyclus</p>' +
+                  '<p class="svg-stage-title">Werkplek · Praktijklokaal 1.14</p>' +
                   '<span class="badge badge-info">Norm oefencertificaat: ≥ 80%</span>' +
                 '</div>' +
                 '<div class="svg-frame">' + renderSvg() + '</div>' +
@@ -2356,82 +2761,138 @@ body.is-embedded .main-container {
         '</div>';
 
       root.querySelector('#btn-reset-ex').addEventListener('click', function () {
-        mount(root, onComplete, onOpenExercise);
+        initCase(state.caseId);
+        render('.step-title');
+      });
+      root.querySelectorAll('[data-switch-case]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const cid = b.getAttribute('data-switch-case');
+          if (cid !== state.caseId) { initCase(cid); render('.step-title'); }
+        });
       });
       root.querySelector('#btn-exam-timer').addEventListener('click', toggleTimer);
 
+      const hintBtn = root.querySelector('#btn-hint');
+      if (hintBtn) {
+        hintBtn.addEventListener('click', function () { state.showHint = !state.showHint; render(); });
+      }
       const retryBtn = root.querySelector('#btn-retry-exam');
       if (retryBtn) {
-        retryBtn.addEventListener('click', function () {
-          mount(root, onComplete, onOpenExercise);
-        });
+        retryBtn.addEventListener('click', function () { initCase(state.caseId); render('.step-title'); });
       }
-
       root.querySelectorAll('[data-jump-ex]').forEach(function (jb) {
         jb.addEventListener('click', function () {
-          if (typeof onOpenExercise === 'function') {
-            onOpenExercise(jb.getAttribute('data-jump-ex'));
-          }
+          if (typeof onOpenExercise === 'function') onOpenExercise(jb.getAttribute('data-jump-ex'));
+        });
+      });
+      const certNameInput = root.querySelector('#cert-name');
+      if (certNameInput) {
+        certNameInput.addEventListener('input', function (e) { state.studentName = e.target.value; });
+      }
+      const printBtn = root.querySelector('#btn-print-cert');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () { window.print(); });
+      }
+
+      G.bindSvgKeyHandlers(root);
+
+      // Stap 1 events
+      root.querySelectorAll('[data-exam-tray]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const id = b.getAttribute('data-exam-tray');
+          state.heldItem = state.heldItem === id ? null : id;
+          state.feedback = null;
+          render();
+        });
+      });
+      root.querySelectorAll('[data-exam-zone], [data-exam-zone-btn]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          handleZonePlace(el.getAttribute('data-exam-zone') || el.getAttribute('data-exam-zone-btn'));
         });
       });
 
-      const certNameInput = root.querySelector('#cert-name');
-      if (certNameInput) {
-        certNameInput.addEventListener('input', function (e) {
-          state.studentName = e.target.value;
+      // Stap 2 events
+      root.querySelectorAll('[data-exam-defect], [data-exam-defect-btn]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          handleDefectInspect(el.getAttribute('data-exam-defect') || el.getAttribute('data-exam-defect-btn'));
+        });
+      });
+
+      // Stap 3 demo-volgorde events
+      root.querySelectorAll('[data-demo-up]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const i = Number(b.getAttribute('data-demo-up'));
+          const tmp = state.demoOrder[i - 1]; state.demoOrder[i - 1] = state.demoOrder[i]; state.demoOrder[i] = tmp;
+          state.feedback = null;
+          render();
+        });
+      });
+      root.querySelectorAll('[data-demo-down]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const i = Number(b.getAttribute('data-demo-down'));
+          const tmp = state.demoOrder[i + 1]; state.demoOrder[i + 1] = state.demoOrder[i]; state.demoOrder[i] = tmp;
+          state.feedback = null;
+          render();
+        });
+      });
+      const demoOkBtn = root.querySelector('#btn-exam-demo-ok');
+      if (demoOkBtn) {
+        demoOkBtn.addEventListener('click', function () {
+          const ok = state.demoOrder.every(function (it, idx) { return it.target === idx; });
+          if (ok) completeCurrentStep('Taak 3 voltooid: demonstratie logisch geordend');
+          else failCurrentStep('Demonstratievolgorde nog onjuist', 'Studenten hebben eerst het doel/kader nodig, daarna een korte demonstratie, een begripcheck en pas dan zelfstandig oefenen.', 'Zet de 4 stappen in volgorde met ↑ en ↓ en bevestig opnieuw.');
         });
       }
 
-      const printBtn = root.querySelector('#btn-print-cert');
-      if (printBtn) {
-        printBtn.addEventListener('click', function () {
-          window.print();
+      // Stap 5 prioriteit events
+      root.querySelectorAll('[data-exam-prio], [data-exam-prio-btn]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          handleExamPrio(el.getAttribute('data-exam-prio') || el.getAttribute('data-exam-prio-btn'));
+        });
+      });
+
+      // Stap 7 eigen SVS-observatie events
+      const obsArea = root.querySelector('#exam-svs-obs');
+      if (obsArea) {
+        obsArea.addEventListener('input', function (e) { state.obsText = e.target.value; });
+      }
+      const obsSave = root.querySelector('#btn-exam-obs-save');
+      if (obsSave) {
+        obsSave.addEventListener('click', function () {
+          const res = validateOwnObservation(state.obsText, curCase().obsKeywords);
+          if (res.ok) completeCurrentStep('Taak 7 voltooid: eigen feitelijke observatie in SVS vastgelegd');
+          else failCurrentStep(res.title, res.body, res.rec);
         });
       }
 
-      root.querySelectorAll('[data-opt]').forEach(function (btn) {
+      // Stap 8 SVS privacyslot
+      const lockBtn = root.querySelector('#btn-exam-lock-svs');
+      if (lockBtn) {
+        lockBtn.addEventListener('click', function () {
+          state.svsLocked = !state.svsLocked;
+          if (state.svsLocked) G.Sound.play('ok');
+          state.feedback = null;
+          render();
+        });
+      }
+
+      // Tekstkeuzes voor stappen 2, 4, 6, 8, 9, 10
+      root.querySelectorAll('[data-exam-choice]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          const optId = btn.getAttribute('data-opt');
-          const q = EXAM_QUESTIONS[state.idx];
-          const chosen = q.options.find(function (x) { return x.id === optId; });
-
+          const optId = btn.getAttribute('data-exam-choice');
+          const c = curCase();
+          if (state.step === 8 && !state.svsLocked) {
+            failCurrentStep('Privacyfout: SVS-scherm staat nog open', 'Vergrendel altijd eerst het fictieve SVS-scherm voordat je wegloopt naar het gesprek met een student (KD p. 6, 10).', 'Klik op "Scherm afschermen" en kies daarna de juiste overdracht.', optId);
+            return;
+          }
+          const map = { 2: c.defectOpts, 4: c.teachOpts, 6: c.careOpts, 8: c.svsOpts, 9: c.evalOpts, 10: c.learnOpts };
+          const opts = map[state.step] || [];
+          const chosen = opts.find(function (x) { return x.id === optId; });
           if (optId === 'ok') {
-            const wasDirect = !state.currentHadError;
-            state.firstTryOk.push(wasDirect);
-            state.currentHadError = false;
-            state.lastWrongOpt = '';
-            if (state.idx + 1 >= EXAM_QUESTIONS.length) {
-              state.finished = true;
-              state.completedDate = new Date().toLocaleDateString('nl-NL', { day: '2-digit', month: '2-digit', year: 'numeric' });
-              G.clearTimer();
-              const sc = computeScore();
-              G.Sound.play(sc >= 80 ? 'finish' : 'err');
-              if (onComplete) onComplete({ id: 'ex6', score: sc, passed: sc >= 80, errors: state.errors });
-              state.feedback = null;
-              state.banner = '';
-              render('.step-title');
-            } else {
-              state.idx += 1;
-              G.Sound.play('ok');
-              state.feedback = null;
-              state.banner = wasDirect
-                ? 'Beslissing ' + state.idx + ' direct juist uitgevoerd (+10%).'
-                : 'Beslissing ' + state.idx + ' veilig hersteld — door naar de volgende situatie.';
-              render('.step-title');
-            }
-          } else {
-            state.errors += 1;
-            state.currentHadError = true;
-            state.lastWrongOpt = optId;
-            state.banner = '';
-            G.Sound.play('err');
-            state.feedback = {
-              type: 'err',
-              title: chosen.kind + ' — herstel vereist',
-              body: chosen.consequence,
-              recovery: chosen.recovery + ' (Kies nu de juiste handeling om deze stap veilig te herstellen.)'
-            };
-            render('.feedback-box');
+            if (state.step === 2) state.defectFixed = true;
+            completeCurrentStep('Taak ' + state.step + ' voltooid');
+          } else if (chosen) {
+            failCurrentStep(chosen.kind + ' — herstel vereist', chosen.cons, chosen.rec, optId);
           }
         });
       });
@@ -2448,7 +2909,7 @@ body.is-embedded .main-container {
     num: 6,
     filename: 'oefening-6-praktijkopdracht.html',
     title: 'Afsluitende praktijkopdracht: volledige praktijklescyclus',
-    shortDesc: 'Doorloop alle 5 geïllustreerde fasen van voorbereiding tot eigen leeractie. Bij ≥ 80% ontvang je een printbaar oefencertificaat.',
+    shortDesc: 'Richt werkplekken in, orden een demonstratie, prioriteer veiligheid, typ een eigen SVS-observatie en evalueer (≥ 80% certificaat).',
     kd: 'B1-K1-W1 t/m W7 · B1-K2-W1/W2',
     pages: 'p. 7–13',
     mount: mount
