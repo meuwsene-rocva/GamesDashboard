@@ -44,12 +44,14 @@
         <button type="button" class="btn-header-home" id="header-colleges-btn" hidden>
           ← Alle colleges
         </button>
-        <button type="button" class="btn-canvas-guide" id="open-canvas-guide-btn">
+        <button type="button" class="btn-canvas-guide" id="open-canvas-guide-btn" aria-haspopup="dialog" aria-controls="guide-modal-backdrop">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <polyline points="10 9 13 12 10 15"></polyline>
+            <line x1="14" y1="15" x2="17" y2="15"></line>
           </svg>
-          <span>Hoe plaats ik een game in Canvas?</span>
+          <span>Game in Canvas plaatsen</span>
         </button>
       </div>
     </div>
@@ -63,20 +65,21 @@
           <div class="hero-copy">
             <h1 id="hero-heading">Alle onderwijsgames per MBO College &amp; KD</h1>
             <p>
-              Kies hieronder jouw MBO College en opleiding, of zoek direct op kwalificatiedossier (KD). Probeer elke game direct uit en kopieer met één klik de speellink voor het digibord of de embed-code voor Canvas.
+              Kies hieronder jouw MBO College en opleiding, of zoek direct op kwalificatiedossier (KD). Probeer elke game direct uit en kopieer met één klik de speellink voor het digibord of de code voor Canvas.
             </p>
             <div class="hero-stats">
               <span class="stat-chip"><strong id="stat-colleges-count">12</strong> MBO Colleges</span>
               <span class="stat-chip"><strong id="stat-kds-count">94</strong> opleidingen &amp; KD's</span>
-              <span class="stat-chip"><strong id="stat-games-count">39</strong> game-collecties (<strong id="stat-modules-count">297</strong> oefeningen)</span>
+              <span class="stat-chip"><strong id="stat-games-count">49</strong> game-collecties (<strong id="stat-modules-count">361</strong> oefeningen)</span>
             </div>
           </div>
 
-          <div class="steps-visual" aria-label="Uitleg in drie stappen">
+          <div class="steps-visual" aria-label="Korte uitleg voor docenten">
             <div class="steps-visual-header">
               <span class="steps-visual-title">Zo werkt het voor docenten</span>
-              <button type="button" class="steps-help-link" id="steps-open-guide-btn">
-                Bekijk visuele Canvas-hulp →
+              <button type="button" class="btn-steps-guide" id="steps-open-guide-btn" aria-haspopup="dialog" aria-controls="guide-modal-backdrop">
+                <span>Game in Canvas plaatsen</span>
+                <span aria-hidden="true">→</span>
               </button>
             </div>
 
@@ -100,9 +103,9 @@
               <li class="step-item">
                 <div class="step-badge-row">
                   <span class="step-num">3</span>
-                  <span class="step-label">Plak in Canvas</span>
+                  <span class="step-label">Plaats in Canvas</span>
                 </div>
-                <span class="step-sub">Klik in Canvas rechtsonder op <strong>&lt;/&gt;</strong> en plak de code.</span>
+                <span class="step-sub">Kies in Canvas <strong>Invoegen → Insluiten</strong>, plak de code en klik op <strong>Inleveren</strong>.</span>
               </li>
             </ol>
           </div>
@@ -133,7 +136,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true">
                   <polygon points="5 3 19 12 5 21 5 3"></polygon>
                 </svg>
-                <span>Alle speelbare games (39)</span>
+                <span>Alle speelbare games (<span id="mode-all-games-count">49</span>)</span>
               </button>
             </div>
           </div>
@@ -253,6 +256,15 @@
             <span>Canvas-code</span>
           </button>
 
+          <button type="button" class="btn-player-tool btn-player-guide" id="player-canvas-guide-btn" title="Open de handleiding voor Canvas" aria-haspopup="dialog" aria-controls="guide-modal-backdrop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>Game in Canvas plaatsen</span>
+          </button>
+
           <button type="button" class="btn-player-tool" id="player-fullscreen-btn" title="Volledig scherm (ideaal voor digibord)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="15 3 21 3 21 9"></polyline>
@@ -301,31 +313,35 @@
   </div>
 
   <!-- ========================================================================
-       MODAL 2: Visuele Canvas-Hulp & Embed-opties voor Docenten
+       MODAL 2: Handleiding ‘Game in Canvas plaatsen’ (5 korte stappen, B1)
        ======================================================================== -->
   <div
     class="modal-backdrop"
     id="guide-modal-backdrop"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="guide-modal-heading">
-    <div class="guide-dialog">
+    aria-labelledby="guide-modal-heading"
+    aria-describedby="guide-modal-intro">
+    <div class="guide-dialog" id="guide-dialog">
       <div class="guide-header">
         <div>
-          <h2 id="guide-modal-heading">Game delen of in Canvas plaatsen</h2>
-          <p>Eenvoudig stappenplan voor docenten — geen technische kennis nodig.</p>
+          <h2 id="guide-modal-heading">Game in Canvas plaatsen</h2>
+          <p id="guide-modal-intro">Korte handleiding in 5 stappen. Je hebt geen HTML-kennis nodig en je overschrijft geen code.</p>
         </div>
-        <button type="button" class="btn-modal-close" id="guide-close-btn" aria-label="Sluit venster">×</button>
+        <button type="button" class="btn-modal-close-text" id="guide-close-btn" aria-label="Sluit handleiding">
+          <span aria-hidden="true">✕</span>
+          <span>Sluiten</span>
+        </button>
       </div>
 
-      <div class="guide-body">
-        <!-- Gekozen game sectie (zichtbaar wanneer geopend vanaf een specifieke game-tegel) -->
+      <div class="guide-body" id="guide-body">
+        <!-- Gekozen game & kopieerfunctie (zichtbaar wanneer geopend vanaf een game of na kopiëren) -->
         <div class="embed-share-box" id="guide-selected-game-box" style="display: none;">
           <div class="embed-share-top">
             <span class="embed-share-game" id="guide-game-title">Geselecteerde game</span>
           </div>
 
-          <label for="guide-module-select" class="sr-only">Kies onderdeel of oefening</label>
+          <label for="guide-module-select" class="guide-field-label">Gekozen spelmenu of oefening:</label>
           <div class="module-select-wrap" id="guide-module-select-wrap">
             <select id="guide-module-select" class="module-select">
             </select>
@@ -337,21 +353,9 @@
           <div class="teacher-tip-banner" id="guide-teacher-tip"></div>
 
           <div class="embed-share-grid">
-            <div class="share-action-card">
-              <h4>Optie A · Directe speellink</h4>
-              <p>Handig om te openen op het <strong>digibord</strong> in de klas, of te delen via Teams of e-mail.</p>
-              <button type="button" class="btn-copy" id="guide-copy-link-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                </svg>
-                <span>Kopieer speellink</span>
-              </button>
-            </div>
-
-            <div class="share-action-card">
-              <h4>Optie B · Canvas embed-code</h4>
-              <p>Hiermee verschijnt de game <strong>direct speelbaar ín je Canvas-pagina</strong> of opdracht.</p>
+            <div class="share-action-card is-primary-share">
+              <h4>Voor in Canvas · Canvas-code</h4>
+              <p>Plaatst de game <strong>direct op je Canvas-pagina</strong>. Gebruik deze knop voor stap 1 hieronder.</p>
               <button type="button" class="btn-play-main" id="guide-copy-embed-btn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true">
                   <polyline points="16 18 22 12 16 6"></polyline>
@@ -360,56 +364,322 @@
                 <span>Kopieer Canvas-code</span>
               </button>
             </div>
+
+            <div class="share-action-card">
+              <h4>Alleen speeladres · Link</h4>
+              <p>Kopieert alleen het <strong>speeladres</strong> (webadres). Handig voor het digibord, Teams of e-mail.</p>
+              <button type="button" class="btn-copy" id="guide-copy-link-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <span>Kopieer speellink</span>
+              </button>
+            </div>
           </div>
 
           <details class="code-details">
-            <summary>Bekijk de technische HTML embed-code (optioneel)</summary>
+            <summary>Bekijk de gekopieerde code (aanpassen is niet nodig)</summary>
             <pre class="code-preview" id="guide-code-preview"></pre>
           </details>
         </div>
 
-        <!-- Visuele 3-stappen uitleg met herkenbare Canvas-editor tekening -->
-        <div class="canvas-visual-section">
-          <h3>Zo plaats je de gekopieerde Canvas-code in 3 stappen:</h3>
-
-          <div class="canvas-steps-cards">
-            <div class="c-step">
-              <span class="c-step-num">Stap 1</span>
-              <h4>Open je Canvas-pagina</h4>
-              <p>Ga in je Canvas-cursus naar de gewenste <strong>Pagina</strong> of <strong>Opdracht</strong> en klik rechtsboven op <strong>Bewerken</strong>.</p>
-            </div>
-
-            <div class="c-step">
-              <span class="c-step-num">Stap 2</span>
-              <h4>Klik rechtsonder op &lt;/&gt;</h4>
-              <p>Klik rechtsonder onder het tekstvak op het icoontje <strong>&lt;/&gt;</strong> (overschakelen naar HTML-editor).</p>
-            </div>
-
-            <div class="c-step">
-              <span class="c-step-num">Stap 3</span>
-              <h4>Plakken &amp; Opslaan</h4>
-              <p>Plak de gekopieerde code (<strong>Ctrl+V</strong> of <strong>Cmd+V</strong>) en klik op <strong>Opslaan</strong>. De game staat er direct in!</p>
-            </div>
-          </div>
-
-          <!-- Visueel voorbeeld van waar het </> knopje in Canvas zit -->
-          <div class="canvas-editor-mockup" aria-label="Visuele weergave van de Canvas teksteditor met het HTML-icoon rechtsonder gemarkeerd">
-            <div class="mockup-toolbar">
-              <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span>Voorbeeld: Canvas Teksteditor (Bewerken)</span>
-            </div>
-            <div class="mockup-canvas-area">
-              Hier typ je normaal je lesinstructie voor studenten...
-            </div>
-            <div class="mockup-bottombar">
-              <span class="mockup-words">0 woorden</span>
-              <div class="mockup-html-highlight">
-                <span class="mockup-arrow">Klik hier rechtsonder in Canvas →</span>
-                <span class="mockup-code-btn">&lt;/&gt;</span>
-              </div>
-            </div>
-          </div>
+        <!-- Korte geruststelling + tip voor vergroten -->
+        <div class="canvas-reassure-bar">
+          <span class="canvas-reassure-icon" aria-hidden="true">✓</span>
+          <p>
+            <strong>Geen codekennis nodig:</strong> je gebruikt alleen <strong>Invoegen → Insluiten</strong> in Canvas. Je hoeft niets aan te passen of te overschrijven. Klik of druk op Enter bij een afbeelding om deze groter te bekijken.
+          </p>
         </div>
+
+        <!-- 5 korte stappen op B1-niveau met alle 7 echte schermafbeeldingen -->
+        <section class="canvas-guide-steps" aria-labelledby="canvas-steps-heading">
+          <h3 id="canvas-steps-heading" class="sr-only">Stappenplan in 5 stappen</h3>
+
+          <ol class="guide-step-list">
+            <!-- STAP 1 -->
+            <li class="guide-step-card" id="canvas-stap-1">
+              <div class="guide-step-head">
+                <span class="guide-step-num">Stap 1</span>
+                <h4>Kies het spel en kopieer de Canvas-code</h4>
+              </div>
+              <p class="guide-step-text">
+                Kies in het dashboard het <strong>hele spelmenu</strong> of <strong>één oefening</strong>. Klik ernaast op <strong>Canvas</strong> om de code te kopiëren. De knop <strong>Link</strong> kopieert alleen het speeladres (bijvoorbeeld voor het digibord).
+              </p>
+              <figure class="guide-shot-figure">
+                <button
+                  type="button"
+                  class="guide-shot-btn"
+                  data-zoom-index="0"
+                  data-zoom-src="assets/canvas-hulp/kopieren.png"
+                  data-zoom-alt="Overzicht in het dashboard met het spelmenu en een losse oefening, met rechts de knoppen Link en Canvas."
+                  data-zoom-caption="Stap 1 · Klik naast het spelmenu of een oefening op Canvas om de code te kopiëren."
+                  aria-label="Vergroot afbeelding van stap 1: knoppen Link en Canvas naast het spelmenu en een oefening">
+                  <span class="guide-shot-stage">
+                    <img
+                      src="assets/canvas-hulp/kopieren.png"
+                      alt="Overzicht in het dashboard met het spelmenu en een losse oefening, met rechts de knoppen Link en Canvas."
+                      width="1183"
+                      height="173"
+                      loading="lazy">
+                  </span>
+                  <span class="guide-shot-zoom-badge" aria-hidden="true">Vergroten</span>
+                </button>
+                <figcaption>Klik op <strong>Canvas</strong> voor een Canvas-pagina. <strong>Link</strong> kopieert alleen het speeladres.</figcaption>
+              </figure>
+            </li>
+
+            <!-- STAP 2 -->
+            <li class="guide-step-card" id="canvas-stap-2">
+              <div class="guide-step-head">
+                <span class="guide-step-num">Stap 2</span>
+                <h4>Open de Canvas-pagina en klik op ‘Bewerken’</h4>
+              </div>
+              <p class="guide-step-text">
+                Open in Canvas de gewenste cursuspagina. Klik rechtsboven op <strong>Bewerken</strong>. Zet daarna je cursor op een lege regel op de plek waar de game moet komen.
+              </p>
+              <figure class="guide-shot-figure">
+                <button
+                  type="button"
+                  class="guide-shot-btn"
+                  data-zoom-index="1"
+                  data-zoom-src="assets/canvas-hulp/bewerken.png"
+                  data-zoom-alt="Knop Bewerken rechtsboven op een pagina in Canvas."
+                  data-zoom-caption="Stap 2 · Klik rechtsboven op Bewerken in je Canvas-pagina."
+                  aria-label="Vergroot afbeelding van stap 2: knop Bewerken rechtsboven in Canvas">
+                  <span class="guide-shot-stage is-compact-shot">
+                    <img
+                      src="assets/canvas-hulp/bewerken.png"
+                      alt="Knop Bewerken rechtsboven op een pagina in Canvas."
+                      width="340"
+                      height="90"
+                      loading="lazy">
+                  </span>
+                  <span class="guide-shot-zoom-badge" aria-hidden="true">Vergroten</span>
+                </button>
+                <figcaption>Klik op <strong>Bewerken</strong> en zet de cursor op een lege regel.</figcaption>
+              </figure>
+            </li>
+
+            <!-- STAP 3 -->
+            <li class="guide-step-card" id="canvas-stap-3">
+              <div class="guide-step-head">
+                <span class="guide-step-num">Stap 3</span>
+                <h4>Klik op ‘Invoegen’ en dan op ‘Insluiten’</h4>
+              </div>
+              <p class="guide-step-text">
+                Klik boven het tekstvak op <strong>Invoegen</strong>. Klik onderaan in het menu op <strong>Insluiten</strong>. Je hoeft geen HTML-code te openen.
+              </p>
+              <figure class="guide-shot-figure">
+                <button
+                  type="button"
+                  class="guide-shot-btn"
+                  data-zoom-index="2"
+                  data-zoom-src="assets/canvas-hulp/invoegen.png"
+                  data-zoom-alt="Menu Invoegen boven het tekstvak in Canvas met onderaan de optie Insluiten gemarkeerd."
+                  data-zoom-caption="Stap 3 · Kies boven het tekstvak voor Invoegen en dan Insluiten."
+                  aria-label="Vergroot afbeelding van stap 3: menu Invoegen met de keuze Insluiten">
+                  <span class="guide-shot-stage is-medium-shot">
+                    <img
+                      src="assets/canvas-hulp/invoegen.png"
+                      alt="Menu Invoegen boven het tekstvak in Canvas met onderaan de optie Insluiten gemarkeerd."
+                      width="484"
+                      height="390"
+                      loading="lazy">
+                  </span>
+                  <span class="guide-shot-zoom-badge" aria-hidden="true">Vergroten</span>
+                </button>
+                <figcaption>Kies <strong>Invoegen</strong> en klik daarna op <strong>Insluiten</strong>.</figcaption>
+              </figure>
+            </li>
+
+            <!-- STAP 4 -->
+            <li class="guide-step-card" id="canvas-stap-4">
+              <div class="guide-step-head">
+                <span class="guide-step-num">Stap 4</span>
+                <h4>Plak de code en klik op ‘Inleveren’</h4>
+              </div>
+              <p class="guide-step-text">
+                Klik in het vak <strong>Code insluiten</strong>. Plak de code met <strong>Ctrl+V</strong> (Windows) of <strong>Cmd+V</strong> (Mac). Klik op <strong>Inleveren</strong>. Dat plaatst het spel direct in de editor.
+              </p>
+              <figure class="guide-shot-figure">
+                <button
+                  type="button"
+                  class="guide-shot-btn"
+                  data-zoom-index="3"
+                  data-zoom-src="assets/canvas-hulp/plakken.png"
+                  data-zoom-alt="Venster Insluiten in Canvas met geplakte code in het vak Code insluiten en rechtsonder de rode knop Inleveren."
+                  data-zoom-caption="Stap 4 · Plak de code in Code insluiten met Ctrl+V of Cmd+V en klik op Inleveren."
+                  aria-label="Vergroot afbeelding van stap 4: venster Code insluiten met de knop Inleveren">
+                  <span class="guide-shot-stage">
+                    <img
+                      src="assets/canvas-hulp/plakken.png"
+                      alt="Venster Insluiten in Canvas met geplakte code in het vak Code insluiten en rechtsonder de rode knop Inleveren."
+                      width="808"
+                      height="374"
+                      loading="lazy">
+                  </span>
+                  <span class="guide-shot-zoom-badge" aria-hidden="true">Vergroten</span>
+                </button>
+                <figcaption>Plak met <strong>Ctrl+V</strong> of <strong>Cmd+V</strong> en klik op <strong>Inleveren</strong>.</figcaption>
+              </figure>
+            </li>
+
+            <!-- STAP 5 -->
+            <li class="guide-step-card" id="canvas-stap-5">
+              <div class="guide-step-head">
+                <span class="guide-step-num">Stap 5</span>
+                <h4>Bekijk het resultaat, sla op en test als student</h4>
+              </div>
+              <p class="guide-step-text">
+                Na <strong>Inleveren</strong> verschijnt het spel meteen in de editor. Controleer of je het spel ziet staan, zoals hieronder.
+              </p>
+              <figure class="guide-shot-figure">
+                <button
+                  type="button"
+                  class="guide-shot-btn"
+                  data-zoom-index="4"
+                  data-zoom-src="assets/canvas-hulp/voorbeeld.png"
+                  data-zoom-alt="Voorbeeld van een ingesloten onderwijsgame die zichtbaar is in de Canvas-editor."
+                  data-zoom-caption="Stap 5a · Verwacht resultaat: het spel verschijnt direct in de Canvas-editor."
+                  aria-label="Vergroot afbeelding van stap 5: voorbeeld van het spel in de Canvas-editor">
+                  <span class="guide-shot-stage">
+                    <img
+                      src="assets/canvas-hulp/voorbeeld.png"
+                      alt="Voorbeeld van een ingesloten onderwijsgame die zichtbaar is in de Canvas-editor."
+                      width="1509"
+                      height="459"
+                      loading="lazy">
+                  </span>
+                  <span class="guide-shot-zoom-badge" aria-hidden="true">Vergroten</span>
+                </button>
+                <figcaption>Verwacht resultaat: je ziet het spel direct in het tekstvak staan.</figcaption>
+              </figure>
+
+              <div class="guide-step5-subgrid">
+                <div class="guide-substep">
+                  <p class="guide-step-text">
+                    Klik onderaan op <strong>Opslaan</strong>. Let op: was de pagina nog niet gepubliceerd? Dan publiceert <strong>Opslaan</strong> de pagina niet automatisch. Studenten zien de pagina pas nadat je kiest voor <strong>Opslaan &amp; publiceren</strong> of <strong>Publiceren</strong>.
+                  </p>
+                  <figure class="guide-shot-figure">
+                    <button
+                      type="button"
+                      class="guide-shot-btn"
+                      data-zoom-index="5"
+                      data-zoom-src="assets/canvas-hulp/opslaan.png"
+                      data-zoom-alt="Knoppen Annuleren, Opslaan en publiceren, en de rode knop Opslaan onderaan de Canvas-pagina."
+                      data-zoom-caption="Stap 5b · Klik op Opslaan. Een ongepubliceerde pagina wordt daarmee niet automatisch gepubliceerd."
+                      aria-label="Vergroot afbeelding van stap 5: knop Opslaan onderaan de Canvas-pagina">
+                      <span class="guide-shot-stage is-compact-shot">
+                        <img
+                          src="assets/canvas-hulp/opslaan.png"
+                          alt="Knoppen Annuleren, Opslaan en publiceren, en de rode knop Opslaan onderaan de Canvas-pagina."
+                          width="219"
+                          height="51"
+                          loading="lazy">
+                      </span>
+                      <span class="guide-shot-zoom-badge" aria-hidden="true">Vergroten</span>
+                    </button>
+                    <figcaption><strong>Opslaan</strong> bewaart je werk zonder een ongepubliceerde pagina automatisch te publiceren.</figcaption>
+                  </figure>
+                </div>
+
+                <div class="guide-substep">
+                  <p class="guide-step-text">
+                    Controleer de pagina daarna met <strong>Bekijken als student</strong> en start een spel om te zien of alles goed werkt.
+                  </p>
+                  <figure class="guide-shot-figure">
+                    <button
+                      type="button"
+                      class="guide-shot-btn"
+                      data-zoom-index="6"
+                      data-zoom-src="assets/canvas-hulp/student.png"
+                      data-zoom-alt="Knop Bekijken als student rechtsboven in Canvas."
+                      data-zoom-caption="Stap 5c · Klik op Bekijken als student en start een spel om te controleren."
+                      aria-label="Vergroot afbeelding van stap 5: knop Bekijken als student in Canvas">
+                      <span class="guide-shot-stage is-compact-shot">
+                        <img
+                          src="assets/canvas-hulp/student.png"
+                          alt="Knop Bekijken als student rechtsboven in Canvas."
+                          width="218"
+                          height="65"
+                          loading="lazy">
+                      </span>
+                      <span class="guide-shot-zoom-badge" aria-hidden="true">Vergroten</span>
+                    </button>
+                    <figcaption>Test je pagina via <strong>Bekijken als student</strong> en start even een spel.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Hulp bij veelvoorkomende problemen -->
+        <section class="canvas-help-trouble" aria-labelledby="canvas-trouble-heading">
+          <h3 id="canvas-trouble-heading">Lukt het niet? Twee snelle oplossingen</h3>
+
+          <div class="trouble-grid">
+            <div class="trouble-card">
+              <h4>Ik zie code als tekst op mijn pagina</h4>
+              <p>
+                Zie je tekst staan die begint met <code>&lt;iframe</code>? Dan is de code direct in het tekstvak geplakt in plaats van via <strong>Invoegen → Insluiten</strong>.
+              </p>
+              <p>
+                <strong>Oplossing:</strong> klik op <strong>Bewerken</strong>, verwijder die regel tekst en voeg de code opnieuw in via <strong>Invoegen → Insluiten</strong> (stap 3 en 4).
+              </p>
+            </div>
+
+            <div class="trouble-card">
+              <h4>Ik zie geen knop ‘Bewerken’</h4>
+              <p>
+                Dan heb je in deze cursus geen bewerkrechten, of je staat nog in de studentweergave.
+              </p>
+              <p>
+                <strong>Oplossing:</strong> klik eerst rechtsonder op <strong>Studentweergave verlaten</strong> als je die balk ziet. Zie je <strong>Bewerken</strong> nog steeds niet? Vraag je cursusbeheerder of Canvas-beheerder om docentrechten voor deze cursus.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="guide-footer">
+        <span class="guide-footer-link-hint">Directe link naar deze handleiding: <code>#canvas-hulp</code></span>
+        <button type="button" class="btn-guide-done" id="guide-footer-close-btn">
+          Handleiding sluiten
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: Schermafbeelding Vergroten (Lightbox, ook met toetsenbord)
+       ======================================================================== -->
+  <div
+    class="modal-backdrop zoom-backdrop"
+    id="image-zoom-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="image-zoom-caption">
+    <div class="zoom-dialog" id="image-zoom-dialog">
+      <div class="zoom-topbar">
+        <p class="zoom-caption" id="image-zoom-caption">Vergrote schermafbeelding</p>
+        <div class="zoom-controls">
+          <button type="button" class="btn-zoom-nav" id="image-zoom-prev-btn" aria-label="Vorige afbeelding">
+            ← Vorige
+          </button>
+          <span class="zoom-counter" id="image-zoom-counter" aria-live="polite">1 / 7</span>
+          <button type="button" class="btn-zoom-nav" id="image-zoom-next-btn" aria-label="Volgende afbeelding">
+            Volgende →
+          </button>
+          <button type="button" class="btn-zoom-close" id="image-zoom-close-btn" aria-label="Sluit vergrote afbeelding">
+            ✕ Sluiten
+          </button>
+        </div>
+      </div>
+
+      <div class="zoom-stage">
+        <img id="image-zoom-img" src="" alt="" class="zoom-img">
       </div>
     </div>
   </div>
@@ -419,7 +689,7 @@
     <span class="toast-check" aria-hidden="true">✓</span>
     <span id="copy-toast-message">Gekopieerd naar klembord!</span>
     <button type="button" class="toast-action" id="copy-toast-help-btn" style="display: none;">
-      Hoe plak ik in Canvas?
+      Game in Canvas plaatsen
     </button>
   </div>
 

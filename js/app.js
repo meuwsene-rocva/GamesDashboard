@@ -45,7 +45,11 @@
     selectedModules: {},
     playerGameId: null,
     guideGameId: null,
-    lastTriggerEl: null,
+    playerTriggerEl: null,
+    guideTriggerEl: null,
+    zoomTriggerEl: null,
+    lastCopyTriggerEl: null,
+    zoomIndex: -1,
     toastTimer: null
   };
 
@@ -64,6 +68,7 @@
     statKdsCount: document.getElementById("stat-kds-count"),
     statGamesCount: document.getElementById("stat-games-count"),
     statModulesCount: document.getElementById("stat-modules-count"),
+    modeAllGamesCount: document.getElementById("mode-all-games-count"),
 
     modeBtnColleges: document.getElementById("mode-btn-colleges"),
     modeBtnAllGames: document.getElementById("mode-btn-all-games"),
@@ -91,6 +96,7 @@
     playerReloadBtn: document.getElementById("player-reload-btn"),
     playerCopyLinkBtn: document.getElementById("player-copy-link-btn"),
     playerCopyEmbedBtn: document.getElementById("player-copy-embed-btn"),
+    playerCanvasGuideBtn: document.getElementById("player-canvas-guide-btn"),
     playerFullscreenBtn: document.getElementById("player-fullscreen-btn"),
     playerFullscreenLabel: document.getElementById("player-fullscreen-label"),
     playerNewTabLink: document.getElementById("player-newtab-link"),
@@ -98,11 +104,14 @@
     playerIframe: document.getElementById("player-iframe"),
     playerLoader: document.getElementById("player-loader"),
 
-    // Canvas Uitleg & Embed Modal
+    // Canvas Handleiding & Embed Modal
     guideBackdrop: document.getElementById("guide-modal-backdrop"),
+    guideDialog: document.getElementById("guide-dialog"),
+    guideBody: document.getElementById("guide-body"),
     guideHeaderOpenBtn: document.getElementById("open-canvas-guide-btn"),
     guideStepsOpenBtn: document.getElementById("steps-open-guide-btn"),
     guideCloseBtn: document.getElementById("guide-close-btn"),
+    guideFooterCloseBtn: document.getElementById("guide-footer-close-btn"),
     guideGameBox: document.getElementById("guide-selected-game-box"),
     guideGameTitle: document.getElementById("guide-game-title"),
     guideModuleSelectWrap: document.getElementById("guide-module-select-wrap"),
@@ -111,6 +120,16 @@
     guideCopyLinkBtn: document.getElementById("guide-copy-link-btn"),
     guideCopyEmbedBtn: document.getElementById("guide-copy-embed-btn"),
     guideCodePreview: document.getElementById("guide-code-preview"),
+
+    // Schermafbeelding Vergroten Modal (Lightbox)
+    zoomBackdrop: document.getElementById("image-zoom-backdrop"),
+    zoomDialog: document.getElementById("image-zoom-dialog"),
+    zoomImg: document.getElementById("image-zoom-img"),
+    zoomCaption: document.getElementById("image-zoom-caption"),
+    zoomCounter: document.getElementById("image-zoom-counter"),
+    zoomPrevBtn: document.getElementById("image-zoom-prev-btn"),
+    zoomNextBtn: document.getElementById("image-zoom-next-btn"),
+    zoomCloseBtn: document.getElementById("image-zoom-close-btn"),
 
     // Toast
     toast: document.getElementById("copy-toast"),
@@ -288,6 +307,9 @@
     if (els.statGamesCount) {
       els.statGamesCount.textContent = String(games.length);
     }
+    if (els.modeAllGamesCount) {
+      els.modeAllGamesCount.textContent = String(games.length);
+    }
     if (els.statModulesCount) {
       const totalItems = games.reduce(
         (sum, g) => sum + ((g.modules && g.modules.length) || 0),
@@ -345,25 +367,35 @@
     buttonEl.dataset.copyTimer = String(timer);
   }
 
-  function showToast(message, gameIdForHelp) {
+  function showToast(message, gameIdForHelp, moduleIdForHelp, triggerEl) {
     if (!els.toast || !els.toastMessage) return;
     clearTimeout(state.toastTimer);
     els.toastMessage.textContent = message;
 
+    const guideAlreadyOpen = Boolean(
+      els.guideBackdrop && els.guideBackdrop.classList.contains("open")
+    );
+
     if (els.toastHelpBtn) {
-      if (gameIdForHelp) {
+      if (gameIdForHelp && !guideAlreadyOpen) {
         els.toastHelpBtn.style.display = "inline-block";
         els.toastHelpBtn.dataset.gameId = gameIdForHelp;
+        els.toastHelpBtn.dataset.moduleId = moduleIdForHelp || "";
+        state.lastCopyTriggerEl = triggerEl || document.activeElement;
       } else {
         els.toastHelpBtn.style.display = "none";
         els.toastHelpBtn.dataset.gameId = "";
+        els.toastHelpBtn.dataset.moduleId = "";
       }
     }
 
     els.toast.classList.add("visible");
-    state.toastTimer = window.setTimeout(() => {
-      els.toast.classList.remove("visible");
-    }, 4200);
+    state.toastTimer = window.setTimeout(
+      () => {
+        els.toast.classList.remove("visible");
+      },
+      gameIdForHelp ? 6200 : 4200
+    );
   }
 
   // ==========================================================================
@@ -884,13 +916,15 @@
                 </span>
                 <button
                   type="button"
-                  class="tile-help-link"
+                  class="tile-help-link tile-canvas-help-btn"
                   id="embed-help-btn-${escapeHtml(game.id)}"
                   data-action="open-guide"
                   data-game-id="${escapeHtml(game.id)}"
-                  title="Uitleg en opties voor plaatsen in Canvas">
+                  aria-haspopup="dialog"
+                  aria-controls="guide-modal-backdrop"
+                  title="Handleiding en kopieerknoppen om deze game in Canvas te plaatsen">
                   ${ICONS.help}
-                  <span>Canvas-uitleg</span>
+                  <span>Game in Canvas plaatsen</span>
                 </button>
               </div>
 
@@ -1673,10 +1707,53 @@
     els.playerIframe.src = mod.playUrl;
   }
 
+  function restoreFocusSafely(el, fallbackEl) {
+    const target =
+      el && el.isConnected && typeof el.focus === "function" && el !== document.body
+        ? el
+        : fallbackEl;
+    if (target && target.isConnected && typeof target.focus === "function") {
+      target.focus();
+    }
+  }
+
+  function getFocusableElements(container) {
+    if (!container) return [];
+    const selector = [
+      "a[href]",
+      "button:not([disabled])",
+      "input:not([disabled])",
+      "select:not([disabled])",
+      "textarea:not([disabled])",
+      "summary",
+      "[tabindex]:not([tabindex='-1'])"
+    ].join(",");
+    return Array.from(container.querySelectorAll(selector)).filter((node) => {
+      return node.offsetParent !== null && getComputedStyle(node).visibility !== "hidden";
+    });
+  }
+
+  function trapFocusInDialog(e, dialogEl) {
+    if (e.key !== "Tab" || !dialogEl) return;
+    const focusables = getFocusableElements(dialogEl);
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !dialogEl.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last || !dialogEl.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   function openPlayerModal(gameId, moduleId, triggerEl) {
     const game = getGameById(gameId);
     if (!game) return;
-    state.lastTriggerEl = triggerEl || document.activeElement;
+    state.playerTriggerEl = triggerEl || document.activeElement;
     state.playerGameId = gameId;
     if (moduleId) {
       state.selectedModules[gameId] = moduleId;
@@ -1693,17 +1770,72 @@
       document.exitFullscreen().catch(() => {});
     }
     els.playerBackdrop.classList.remove("open");
-    document.body.classList.remove("modal-open");
+    if (!els.guideBackdrop.classList.contains("open")) {
+      document.body.classList.remove("modal-open");
+    }
     els.playerIframe.src = "about:blank";
     state.playerGameId = null;
-    if (state.lastTriggerEl && typeof state.lastTriggerEl.focus === "function") {
-      state.lastTriggerEl.focus();
-    }
+    restoreFocusSafely(state.playerTriggerEl, els.guideHeaderOpenBtn);
   }
 
   // ==========================================================================
-  // Visuele Canvas-Uitleg & Embed Modal
+  // Handleiding ‘Game in Canvas plaatsen’ & Schermafbeelding Vergroten
   // ==========================================================================
+
+  function getGuideShotButtons() {
+    if (!els.guideBackdrop) return [];
+    return Array.from(els.guideBackdrop.querySelectorAll(".guide-shot-btn[data-zoom-src]"));
+  }
+
+  function renderZoomShot(index) {
+    const buttons = getGuideShotButtons();
+    if (!buttons.length || !els.zoomImg) return;
+    const safeIndex = ((index % buttons.length) + buttons.length) % buttons.length;
+    const btn = buttons[safeIndex];
+    state.zoomIndex = safeIndex;
+    state.zoomTriggerEl = btn;
+
+    els.zoomImg.src = btn.dataset.zoomSrc || "";
+    els.zoomImg.alt = btn.dataset.zoomAlt || "";
+    if (els.zoomCaption) {
+      els.zoomCaption.textContent = btn.dataset.zoomCaption || "Vergrote schermafbeelding";
+    }
+    if (els.zoomCounter) {
+      els.zoomCounter.textContent = `${safeIndex + 1} / ${buttons.length}`;
+    }
+  }
+
+  function openImageZoom(buttonEl) {
+    if (!els.zoomBackdrop || !buttonEl) return;
+    const buttons = getGuideShotButtons();
+    const idx = buttons.indexOf(buttonEl);
+    if (idx < 0) return;
+
+    renderZoomShot(idx);
+    els.zoomBackdrop.classList.add("open");
+    document.body.classList.add("modal-open");
+    if (els.zoomCloseBtn) {
+      els.zoomCloseBtn.focus();
+    }
+  }
+
+  function closeImageZoom(skipFocusReturn) {
+    if (!els.zoomBackdrop || !els.zoomBackdrop.classList.contains("open")) return;
+    els.zoomBackdrop.classList.remove("open");
+    if (els.zoomImg) {
+      els.zoomImg.src = "";
+      els.zoomImg.alt = "";
+    }
+    if (
+      !els.guideBackdrop.classList.contains("open") &&
+      !els.playerBackdrop.classList.contains("open")
+    ) {
+      document.body.classList.remove("modal-open");
+    }
+    if (!skipFocusReturn) {
+      restoreFocusSafely(state.zoomTriggerEl, els.guideCloseBtn);
+    }
+  }
 
   function updateGuideModalGameSection() {
     const game = getGameById(state.guideGameId);
@@ -1742,7 +1874,14 @@
   }
 
   function openGuideModal(gameId, moduleId, triggerEl) {
-    state.lastTriggerEl = triggerEl || document.activeElement;
+    const fallbackEl = els.guideHeaderOpenBtn;
+    const candidateTrigger =
+      triggerEl && triggerEl !== document.body
+        ? triggerEl
+        : document.activeElement && document.activeElement !== document.body
+        ? document.activeElement
+        : fallbackEl;
+    state.guideTriggerEl = candidateTrigger;
     state.guideGameId = gameId || null;
     if (gameId && moduleId) {
       state.selectedModules[gameId] = moduleId;
@@ -1750,18 +1889,38 @@
     updateGuideModalGameSection();
     els.guideBackdrop.classList.add("open");
     document.body.classList.add("modal-open");
+    if (els.guideBody) {
+      els.guideBody.scrollTop = 0;
+    }
     els.guideCloseBtn.focus();
   }
 
   function closeGuideModal() {
     if (!els.guideBackdrop.classList.contains("open")) return;
+    if (els.zoomBackdrop && els.zoomBackdrop.classList.contains("open")) {
+      closeImageZoom(true);
+    }
     els.guideBackdrop.classList.remove("open");
     if (!els.playerBackdrop.classList.contains("open")) {
       document.body.classList.remove("modal-open");
     }
     state.guideGameId = null;
-    if (state.lastTriggerEl && typeof state.lastTriggerEl.focus === "function") {
-      state.lastTriggerEl.focus();
+
+    if (window.location.hash === "#canvas-hulp" && window.history && window.history.replaceState) {
+      const cleanUrl = window.location.pathname + window.location.search;
+      window.history.replaceState(null, "", cleanUrl);
+    }
+
+    restoreFocusSafely(state.guideTriggerEl, els.guideHeaderOpenBtn);
+  }
+
+  function syncGuideWithHash() {
+    if (window.location.hash === "#canvas-hulp") {
+      if (!els.guideBackdrop.classList.contains("open")) {
+        openGuideModal(null, null, els.guideHeaderOpenBtn);
+      }
+    } else if (els.guideBackdrop.classList.contains("open") && state.guideGameId === null) {
+      closeGuideModal();
     }
   }
 
@@ -1779,7 +1938,7 @@
     const ok = await copyToClipboard(mod.playUrl);
     if (ok) {
       flashButtonCopied(buttonEl, shortLabel ? "Gekopieerd" : "Gekopieerd!");
-      showToast(`Speellink gekopieerd: ${mod.label}`, null);
+      showToast(`Speellink gekopieerd: ${mod.label}`, null, null, buttonEl);
     }
   }
 
@@ -1793,7 +1952,7 @@
     const ok = await copyToClipboard(mod.embedCode);
     if (ok) {
       flashButtonCopied(buttonEl, shortLabel ? "Gekopieerd" : "Gekopieerd!");
-      showToast(`Canvas-code gekopieerd: ${mod.label}`, game.id);
+      showToast(`Canvas-code gekopieerd: ${mod.label}`, game.id, mod.id, buttonEl);
     }
   }
 
@@ -2116,6 +2275,17 @@
       }
     });
 
+    if (els.playerCanvasGuideBtn) {
+      els.playerCanvasGuideBtn.addEventListener("click", (e) => {
+        if (!state.playerGameId) return;
+        openGuideModal(
+          state.playerGameId,
+          state.selectedModules[state.playerGameId],
+          e.currentTarget
+        );
+      });
+    }
+
     els.playerFullscreenBtn.addEventListener("click", () => {
       if (!document.fullscreenElement && els.playerDialog.requestFullscreen) {
         els.playerDialog.requestFullscreen().catch(() => {});
@@ -2136,7 +2306,7 @@
       if (e.target === els.playerBackdrop) closePlayerModal();
     });
 
-    // Canvas-Uitleg Modal events
+    // Canvas-handleiding Modal events
     if (els.guideHeaderOpenBtn) {
       els.guideHeaderOpenBtn.addEventListener("click", (e) => openGuideModal(null, null, e.currentTarget));
     }
@@ -2173,24 +2343,81 @@
     });
 
     els.guideCloseBtn.addEventListener("click", closeGuideModal);
+    if (els.guideFooterCloseBtn) {
+      els.guideFooterCloseBtn.addEventListener("click", closeGuideModal);
+    }
     els.guideBackdrop.addEventListener("click", (e) => {
-      if (e.target === els.guideBackdrop) closeGuideModal();
+      if (e.target === els.guideBackdrop) {
+        closeGuideModal();
+        return;
+      }
+      const shotBtn = e.target.closest(".guide-shot-btn[data-zoom-src]");
+      if (shotBtn) {
+        openImageZoom(shotBtn);
+      }
     });
+
+    // Schermafbeelding Vergroten Modal (Lightbox) events
+    if (els.zoomCloseBtn) {
+      els.zoomCloseBtn.addEventListener("click", () => closeImageZoom(false));
+    }
+    if (els.zoomPrevBtn) {
+      els.zoomPrevBtn.addEventListener("click", () => renderZoomShot(state.zoomIndex - 1));
+    }
+    if (els.zoomNextBtn) {
+      els.zoomNextBtn.addEventListener("click", () => renderZoomShot(state.zoomIndex + 1));
+    }
+    if (els.zoomBackdrop) {
+      els.zoomBackdrop.addEventListener("click", (e) => {
+        if (e.target === els.zoomBackdrop) closeImageZoom(false);
+      });
+    }
 
     if (els.toastHelpBtn) {
       els.toastHelpBtn.addEventListener("click", () => {
         const gid = els.toastHelpBtn.dataset.gameId || null;
+        const mid = els.toastHelpBtn.dataset.moduleId || null;
         els.toast.classList.remove("visible");
-        openGuideModal(gid, null, null);
+        openGuideModal(gid, mid, state.lastCopyTriggerEl || els.guideHeaderOpenBtn);
       });
     }
 
-    // Sneltoetsen (Escape sluit modal of suggestielijst, '/' focust KD-zoekveld)
+    window.addEventListener("hashchange", syncGuideWithHash);
+
+    // Sneltoetsen (Tab focus-trap, Escape sluit bovenste modal, pijltjes in zoom, '/' focust KD-zoekveld)
     document.addEventListener("keydown", (e) => {
+      const zoomOpen = Boolean(els.zoomBackdrop && els.zoomBackdrop.classList.contains("open"));
+      const guideOpen = Boolean(els.guideBackdrop && els.guideBackdrop.classList.contains("open"));
+      const playerOpen = Boolean(els.playerBackdrop && els.playerBackdrop.classList.contains("open"));
+
+      if (e.key === "Tab") {
+        if (zoomOpen) {
+          trapFocusInDialog(e, els.zoomDialog);
+        } else if (guideOpen) {
+          trapFocusInDialog(e, els.guideDialog);
+        } else if (playerOpen) {
+          trapFocusInDialog(e, els.playerDialog);
+        }
+        return;
+      }
+
+      if (zoomOpen && e.key === "ArrowLeft") {
+        e.preventDefault();
+        renderZoomShot(state.zoomIndex - 1);
+        return;
+      }
+      if (zoomOpen && e.key === "ArrowRight") {
+        e.preventDefault();
+        renderZoomShot(state.zoomIndex + 1);
+        return;
+      }
+
       if (e.key === "Escape") {
-        if (els.guideBackdrop.classList.contains("open")) {
+        if (zoomOpen) {
+          closeImageZoom(false);
+        } else if (guideOpen) {
           closeGuideModal();
-        } else if (els.playerBackdrop.classList.contains("open")) {
+        } else if (playerOpen) {
           closePlayerModal();
         } else if (els.autocompleteList && !els.autocompleteList.hidden) {
           closeAutocomplete();
@@ -2198,9 +2425,7 @@
         return;
       }
 
-      const modalOpen =
-        els.guideBackdrop.classList.contains("open") ||
-        els.playerBackdrop.classList.contains("open");
+      const modalOpen = zoomOpen || guideOpen || playerOpen;
       const tag = (document.activeElement && document.activeElement.tagName) || "";
       if (
         !modalOpen &&
@@ -2221,4 +2446,5 @@
   readStateFromUrl(true);
   renderDashboard();
   bindEvents();
+  syncGuideWithHash();
 })();
