@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 2 · Praktijkles uitvoeren & instrueren · MBO College Hilversum</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
 :root {
   --brand-primary: #E4002B;
@@ -51,7 +48,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, sans-serif;
   color: var(--text-main);
   background-color: var(--bg-page);
   line-height: 1.5;
@@ -88,7 +85,7 @@ html, body {
   vertical-align: middle;
 }
 
-/* Doelgerichte animaties */
+/* Doelgerichte functionele animaties */
 @keyframes pulseBeacon {
   0% { opacity: 0.9; transform: scale(0.95); }
   50% { opacity: 0.35; transform: scale(1.12); }
@@ -133,6 +130,22 @@ html, body {
   100% { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes sightFade {
+  0% { opacity: 0.15; }
+  100% { opacity: 1; }
+}
+
+@keyframes waveRipple {
+  0% { opacity: 0.85; transform: scale(0.86); }
+  100% { opacity: 0.22; transform: scale(1.12); }
+}
+
+@keyframes benchWobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.5deg); }
+  75% { transform: rotate(2.5deg); }
+}
+
 .anim-pulse {
   transform-box: fill-box;
   transform-origin: center;
@@ -173,9 +186,26 @@ html, body {
   animation: goggleSnap 0.26s ease-out both;
 }
 
+.anim-sight {
+  animation: sightFade 0.28s ease-out both;
+}
+
+.anim-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: waveRipple 1.6s ease-out infinite alternate;
+}
+
+.anim-wobble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: benchWobble 1.1s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-pulse, .anim-spark, .anim-shake, .anim-pop,
-  .anim-shutter, .anim-cart-slide, .anim-pin, .anim-goggle {
+  .anim-shutter, .anim-cart-slide, .anim-pin, .anim-goggle,
+  .anim-sight, .anim-wave, .anim-wobble {
     animation: none !important;
   }
   .progress-fill, .svg-meter-bar, .btn, .choice-btn, .exercise-card {
@@ -1113,6 +1143,107 @@ html, body {
   max-width: 380px;
 }
 
+.obs-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  background: #FFFFFF;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.hint-box {
+  background: #F8FAFC;
+  border: 1.5px dashed #64748B;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tray-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tray-item {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+}
+
+.tray-item:hover:not(:disabled) {
+  border-color: var(--text-main);
+  background: #F8FAFC;
+}
+
+.tray-item.is-held {
+  border-color: #2563EB;
+  background: #EFF6FF;
+  color: #1E3A8A;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.tray-item.is-placed {
+  border-color: var(--sem-ok-border);
+  background: var(--sem-ok-bg);
+  color: var(--sem-ok-text);
+}
+
+.tray-item.is-wrong {
+  border-color: var(--sem-err-border);
+  background: var(--sem-err-bg);
+  color: var(--sem-err-text);
+}
+
+.case-pill-group {
+  display: inline-flex;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.case-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  min-height: 38px;
+  cursor: pointer;
+}
+
+.case-pill.is-active {
+  background: #36404D;
+  color: #FFFFFF;
+}
+
 .action-row {
   display: flex;
   flex-wrap: wrap;
@@ -1466,7 +1597,8 @@ body.is-embedded .main-container {
     check: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
     warn: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
     stop: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
-    back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+    back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+    bulb: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>'
   };
 
   const Sound = {
@@ -1620,18 +1752,24 @@ body.is-embedded .main-container {
     return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
   }
 
-  // Geïllustreerde basis voor Praktijklokaal 1.14 (tegelvloer, muren, ramen, deur-markering)
+  // Geïllustreerde basis voor Praktijklokaal 1.14 (oefenwerkplaats-details: tegelvloer, houtnerf, gereedschapsrail, looplijn, ramen)
   function renderClassroomBaseDefs(titleText) {
     const heading = titleText || 'Praktijklokaal 1.14 · MBO College Hilversum (fictieve simulatie)';
     return (
       '<defs>' +
         '<pattern id="tileFloor" width="28" height="28" patternUnits="userSpaceOnUse">' +
           '<rect width="28" height="28" fill="#F8FAFC"/>' +
-          '<path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E2E8F0" stroke-width="1"/>' +
+          '<path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E2E8F0" stroke-width="0.9"/>' +
+          '<circle cx="14" cy="14" r="0.6" fill="#CBD5E1" opacity="0.5"/>' +
         '</pattern>' +
         '<linearGradient id="woodBench" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="#F6E6CE"/>' +
-          '<stop offset="100%" stop-color="#E7CCA5"/>' +
+          '<stop offset="0%" stop-color="#F5E4C8"/>' +
+          '<stop offset="55%" stop-color="#ECD1A7"/>' +
+          '<stop offset="100%" stop-color="#DFBA86"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="steelGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#E2E8F0"/>' +
+          '<stop offset="100%" stop-color="#94A3B8"/>' +
         '</linearGradient>' +
         '<linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">' +
           '<stop offset="0%" stop-color="#E2E8F0"/>' +
@@ -1642,14 +1780,19 @@ body.is-embedded .main-container {
         '</filter>' +
       '</defs>' +
       '<rect x="0" y="0" width="600" height="390" fill="#EDF2F7"/>' +
-      // Buitenmuur & tegelvloer
+      // Buitenmuur & werkplaatsvloer
       '<rect x="14" y="14" width="572" height="362" rx="12" fill="url(#tileFloor)" stroke="#475569" stroke-width="4"/>' +
-      // Bovenste muurstrip met ramen links/rechts
+      // Subtiele werkplaats-veiligheidsloopstrook (onderrand & linkerwand)
+      '<rect x="20" y="44" width="560" height="6" fill="#E2E8F0" opacity="0.7"/>' +
+      '<line x1="24" y1="274" x2="576" y2="274" stroke="#CBD5E1" stroke-dasharray="6 5" stroke-width="1.2" opacity="0.7"/>' +
+      // Bovenste muurstrip met titel en werkplaatsnummer
       '<rect x="16" y="16" width="568" height="28" rx="8" fill="#36404D"/>' +
-      '<text x="30" y="34" font-size="11.5" font-weight="700" fill="#FFFFFF">' + esc(heading) + '</text>' +
-      // Ramen op rechterwand (decoratief lokaaldetail)
-      '<rect x="582" y="88" width="6" height="62" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>' +
-      '<rect x="582" y="170" width="6" height="62" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>'
+      '<circle cx="570" cy="30" r="4" fill="#22C55E"/>' +
+      '<text x="30" y="34" font-size="11.2" font-weight="700" fill="#FFFFFF">' + esc(heading) + '</text>' +
+      // Ramen op rechterwand (daglichtwerkplaats)
+      '<rect x="582" y="78" width="6" height="64" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>' +
+      '<rect x="582" y="160" width="6" height="64" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>' +
+      '<rect x="582" y="242" width="6" height="54" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>'
     );
   }
 
@@ -1841,54 +1984,185 @@ body.is-embedded .main-container {
 (function (G) {
   'use strict';
 
+  // H87 Oefening 2 · Praktijkles uitvoeren & instrueren (B1-K1-W4 · p. 9)
+  // 1) Zelf voordoen op gesimuleerde praktijkopstelling in de juiste veilige volgorde
+  // 2) Live zien welke stap de groep mist en diagnosticeren
+  // 3) Gericht bijsturen zonder werk over te nemen + korte docentoverdracht (2 varianten: Casus A & Casus B)
+  const CASES = {
+    A: {
+      id: 'A',
+      label: 'Casus A · Klas 2B (Meetopstelling)',
+      setupName: 'Praktijkopstelling: Meet- & aansluitmodule',
+      demoSteps: [
+        { id: 'pbm', label: '1. Bril & werkkaart', short: 'PBM-check', desc: 'Veiligheidsbril op en werkkaart naast opstelling leggen.' },
+        { id: 'klem', label: '2. Module vastklemmen', short: 'Vastklemmen', desc: 'Testmodule vergrendelen in de werkbankklem.' },
+        { id: 'uitvoer', label: '3. Spanning & meting', short: 'Meting doen', desc: 'Meetvoeding inschakelen en waarde aflezen.' },
+        { id: 'eindcheck', label: '4. Uitschakelen & check', short: 'Eindcheck', desc: 'Voeding uit en meetwaarde op werkkaart aftekenen.' }
+      ],
+      outOfOrderMsg: {
+        klem: 'Zet eerst veiligheidsbril en werkkaart klaar voordat je de module vastzet in de klem (veilige routine, B1-K1-W4).',
+        uitvoer: 'Je schakelt spanning in terwijl PBM of klembevestiging nog mist! Een losse module onder spanning levert direct veiligheidsrisico op.',
+        eindcheck: 'Je kunt pas afsluiten en aftekenen nadat de meting veilig is uitgevoerd.'
+      },
+      missedStepId: 'klem',
+      missedStepNum: 2,
+      missedSummary: 'Daan en Bram slaan Stap 2 (Module vastklemmen) over: hun werkstuk schuift los op de bank terwijl de meter al aan staat.',
+      groupStations: [
+        { id: 'yasmin', name: 'Yasmin · Bank 1', shirt: '#60A5FA', skin: '#E9B993', hairStyle: 'long', hair: '#1E293B', stepsOk: [true, true, false, false], issue: 'Twijfelt bij vakterm', fixedTxt: 'Stappenkaart helpt ✓' },
+        { id: 'daan', name: 'Daan · Bank 2', shirt: '#34D399', skin: '#F4C9A8', hairStyle: 'short', hair: '#92400E', stepsOk: [true, false, true, false], issue: 'Slaat klemmen over!', fixedTxt: 'Vastgeklemd ✓' },
+        { id: 'bram', name: 'Bram · Bank 3', shirt: '#A78BFA', skin: '#F2C6A0', hairStyle: 'side', hair: '#475569', stepsOk: [true, false, true, false], issue: 'Module schuift los!', fixedTxt: 'Veilig vastgezet ✓' }
+      ],
+      steerGroupPrompt: 'Je ziet op Bank 2 en 3 dat studenten Stap 2 (vastklemmen) overslaan tijdens het meten. Hoe stuur je de groep effectief bij?',
+      steerGroupOpts: [
+        { id: 'err_take', text: 'Loop snel langs Bank 2 en 3 om de klemmen zelf voor hen dicht te draaien zodat het tempo hoog blijft.' },
+        { id: 'ok', text: 'Las een korte 30-sec stop in, doe klemmen opnieuw voor en laat iedereen eerst vergrendelen.' },
+        { id: 'err_end', text: 'Laat hen de meting afmaken en meld na de les dat vastklemmen voortaan verplicht is.' }
+      ],
+      steerGroupErr: {
+        err_take: { title: 'Handeling overgenomen zonder leerwinst', body: 'Als jij het vastklemmen overneemt, oefenen studenten de veilige werkroutine niet zelf (KD p. 9).', rec: 'Laat de groep kort stoppen, toon het knelpunt zichtbaar en laat hen zelf herstellen.' },
+        err_end: { title: 'Veiligheidsstap te laat bijgestuurd', body: 'Doorwerken met losse modules blijft onveilig en bevestigt een foute gewoonte.', rec: 'Stuur direct en kort klassikaal bij op de gemiste stap.' }
+      },
+      steerIndivPrompt: 'Yasmin op Bank 1 heeft de module wel veilig vastgeklemd, maar blijft steken bij het vakwoord "nulmeting" op de werkkaart. Hoe begeleid je haar?',
+      steerIndivOpts: [
+        { id: 'err_skip', text: 'Geef haar een andere, makkelijkere basisopdracht zodat ze de lastige vaktermen vandaag kan overslaan.' },
+        { id: 'err_do', text: 'Voer de nulmeting zelf één keer voor haar uit en schrijf de waarde direct op haar kaart.' },
+        { id: 'ok', text: 'Leg "nulmeting" kort uit bij haar stappenkaart en laat haar de meting zelf aflezen.' }
+      ],
+      steerIndivErr: {
+        err_skip: { title: 'Lesdoel onterecht verlaagd', body: 'Taalsteun betekent vaktermen verhelderen met hulpmiddelen, niet het beroepsdoel schrappen.', rec: 'Koppel de vakterm aan de visuele stappenkaart en laat Yasmin zelf handelen.' },
+        err_do: { title: 'Werk overgenomen', body: 'Zelf de waarde invullen verlaagt haar competentiegevoel en geeft geen beeld van haar voortgang.', rec: 'Laat Yasmin na jouw korte uitleg zelf meten en noteren.' }
+      },
+      handoverPrompt: 'Aan het einde van de oefening stem je kort af met eindverantwoordelijk docent Sander Bakker. Wat geef je door?',
+      handoverOpts: [
+        { id: 'ok', text: 'Meld dat klemmen bijgestuurd is, Yasmin met stappenkaart werkt en 2 studenten extra oefentijd vragen.' },
+        { id: 'err_grade', text: 'Geef door dat Yasmin voor deze les een 6 krijgt en Daan en Bram een onvoldoende voor hun tempo en aanpak.' },
+        { id: 'err_none', text: 'Meld niets omdat alle studenten aan het eind van de les weer rustig doorwerkten.' }
+      ],
+      handoverErr: {
+        err_grade: { title: 'Rolfout: zelf cijfers vastgesteld', body: 'De instructeur signaleert leervorderingen en knelpunten; de docent is eindverantwoordelijk voor beoordeling (KD p. 7, 9).', rec: 'Deel feitelijke voortgangssignalen met docent Sander.' },
+        err_none: { title: 'Belangrijk voortgangssignaal gemist', body: 'Terugkerende knelpunten uit de instructie helpen de docent de vervolgles aan te passen (B1-K1-W4).', rec: 'Meld zowel de bijsturing als de ondersteuningsbehoefte.' }
+      },
+      hints: {
+        1: 'Volg de veilige werkplaatsvolgorde op de opstelling: eerst PBM/werkkaart, dan vastklemmen, dan spanning/meting, tot slot uitschakelen & eindcheck.',
+        2: 'Kijk naar de oranje knipperende stapnummers op Bank 2 (Daan) en Bank 3 (Bram) in het praktijklokaal.',
+        3: 'Stuur kort en zichtbaar bij zonder het werk van de student over te nemen of het lesdoel te verlagen.'
+      }
+    },
+    B: {
+      id: 'B',
+      label: 'Casus B · Klas 1A (Pasmaatopstelling)',
+      setupName: 'Praktijkopstelling: Klem- & pasmaatbank',
+      demoSteps: [
+        { id: 'pbm', label: '1. Bril & werkkaart', short: 'PBM-check', desc: 'Veiligheidsbril op en maattekening naast de bank.' },
+        { id: 'klem', label: '2. Werkstuk in bankschroef', short: 'Bankschroef', desc: 'Werkstuk stevig op de aanslag vastklemmen.' },
+        { id: 'uitvoer', label: '3. Bewerking op aftekenlijn', short: 'Bewerken', desc: 'Rustige proefbewerking langs de aftekenlijn uitvoeren.' },
+        { id: 'eindcheck', label: '4. Schuifmaat-eindcheck', short: 'Schuifmaat', desc: 'Pasmaat meten met schuifmaat en werkplek vrijmaken.' }
+      ],
+      outOfOrderMsg: {
+        klem: 'Controleer altijd eerst bril en maattekening voordat je de bankschroef bedient (B1-K1-W4).',
+        uitvoer: 'Je start de bewerking zonder bril of zonder dat het werkstuk vastgeklemd zit — het werkstuk schiet weg!',
+        eindcheck: 'Je kunt de pasmaat pas met de schuifmaat controleren nadat de bewerking is uitgevoerd.'
+      },
+      missedStepId: 'eindcheck',
+      missedStepNum: 4,
+      missedSummary: 'Yasmin en Daan slaan Stap 4 (Schuifmaat-eindcheck) over: hun schuifmaat ligt ongebruikt op de bank terwijl ze al "Klaar!" roepen.',
+      groupStations: [
+        { id: 'yasmin', name: 'Yasmin · Bank 1', shirt: '#60A5FA', skin: '#E9B993', hairStyle: 'long', hair: '#1E293B', stepsOk: [true, true, true, false], issue: 'Slaat eindcheck over!', fixedTxt: 'Nagemeten ✓' },
+        { id: 'daan', name: 'Daan · Bank 2', shirt: '#34D399', skin: '#F4C9A8', hairStyle: 'short', hair: '#92400E', stepsOk: [true, true, true, false], issue: 'Schuifmaat niet gebruikt!', fixedTxt: 'Pasmaat klopt ✓' },
+        { id: 'bram', name: 'Bram · Bank 3', shirt: '#A78BFA', skin: '#F2C6A0', hairStyle: 'side', hair: '#475569', stepsOk: [true, true, false, false], issue: 'Aarzelt bij aftekenlijn', fixedTxt: 'Zelf bewerkt ✓' }
+      ],
+      steerGroupPrompt: 'Op Bank 1 en 2 leggen studenten hun werkstuk direct weg zonder Stap 4 (schuifmaat-eindcheck). Hoe stuur je bij?',
+      steerGroupOpts: [
+        { id: 'ok', text: 'Vraag centraal hoe ze weten of de maat klopt en laat eerst de schuifmaatcheck uitvoeren.' },
+        { id: 'err_take', text: 'Meet alle werkstukken zelf even na met jouw schuifmaat zodat je zeker weet dat de maten voor vandaag kloppen.' },
+        { id: 'err_end', text: 'Complimenteer het snelle tempo en sla de eindcontrole vandaag over wegens tijdgebrek.' }
+      ],
+      steerGroupErr: {
+        err_take: { title: 'Controle overgenomen', body: 'Studenten moeten zelfstandig leren controleren op kwaliteitsnormen (KD p. 9).', rec: 'Stel een gerichte controlevraag en laat studenten zelf nameten.' },
+        err_end: { title: 'Kwaliteitscontrole geschrapt', body: 'Tempo boven vaknorm plaatsen leert studenten onzorgvuldig opleveren.', rec: 'Houd vast aan de eindcontrole en begeleid kort hoe snel die gaat.' }
+      },
+      steerIndivPrompt: 'Bram op Bank 3 aarzelt bij de aftekenlijn en vraagt of jij de eerste snede even voor hem kunt maken. Hoe reageer je?',
+      steerIndivOpts: [
+        { id: 'err_do', text: 'Maak de eerste bewerking even rustig voor hem zodat hij een strak voorbeeld heeft om verder op te bouwen.' },
+        { id: 'ok', text: 'Benoem dat zijn klem goed staat, wijs het startpunt aan en laat Bram zelf starten.' },
+        { id: 'err_skip', text: 'Laat hem eerst de hele theoriepagina opnieuw doorlezen voordat hij het gereedschap pakt.' }
+      ],
+      steerIndivErr: {
+        err_do: { title: 'Beroepshandeling overgenomen', body: 'Door voor hem te werken bouwt Bram geen zelfvertrouwen (competentie) op.', rec: 'Bevestig wat goed staat en geef één kleine vervolgstap zodat hij zelf begint.' },
+        err_skip: { title: 'Niet praktijkgericht gecoacht', body: 'Terugsturen naar lange theorie verhoogt de drempel in plaats van de handeling op gang te brengen.', rec: 'Geef korte, concrete aanwijzing direct op de werkbank.' }
+      },
+      handoverPrompt: 'Na de les bespreek je het verloop kort met docent Sander Bakker. Wat signaleer je?',
+      handoverOpts: [
+        { id: 'err_none', text: 'Meld dat alles vlot ging zodat de docent het lesplan niet onnodig hoeft aan te passen.' },
+        { id: 'ok', text: 'Meld dat eindcontrole vaak vergeten werd, Bram startsteun nodig had en deel de voortgang.' },
+        { id: 'err_grade', text: 'Geef aan dat Daan alvast vrijstelling krijgt voor de volgende praktijkopdracht omdat hij snel werkte.' }
+      ],
+      handoverErr: {
+        err_none: { title: 'Signaal voor vervolgles gemist', body: 'Het structureel vergeten van de eindcontrole is waardevolle input voor de docent (B1-K1-W4).', rec: 'Deel het concrete groepspatroon én de individuele voortgang.' },
+        err_grade: { title: 'Rolfout: vrijstelling toegekend', body: 'Vrijstellingen en formele beslissingen liggen bij docent/examencommissie, niet bij de instructeur (KD p. 7).', rec: 'Geef feitelijke voortgangssignalen door aan docent Sander.' }
+      },
+      hints: {
+        1: 'Voer de praktijkhandeling in veilige volgorde uit op de opstelling: PBM → bankschroef → bewerking → schuifmaat-eindcheck.',
+        2: 'Let op welk stapnummer oranje knippert op Bank 1 (Yasmin) en Bank 2 (Daan) in het lokaaloverzicht.',
+        3: 'Laat studenten zelf meten en starten; houd jouw rol zuiver bij het signaleren naar docent Sander.'
+      }
+    }
+  };
+
   function mount(root, onComplete) {
     G.clearTimer();
     const state = {
-      step: 1, // 1: Demo-volgorde, 2: Begeleiden 3 stations, 3: Signaleren aan docent, 4: Klaar
+      caseId: 'A',
+      step: 1, // 1: Voordoen op opstelling, 2: Gemiste stap herkennen, 3: Bijsturen (3A groep, 3B individueel, 3C overdracht), 4: Klaar
+      subStep: 'group', // 'group' | 'indiv' | 'handover'
       errors: 0,
       banner: '',
       feedback: null,
       activeTerm: null,
-      lastWrongOpt: '',
+      showHint: false,
       timerOn: false,
-      timeLeft: 180,
-      order: [
-        { id: 'c', text: 'Begrip kort checken met een controlevraag aan de groep.', target: 2 },
-        { id: 'a', text: 'Leerdoel benoemen en koppelen aan de beroepspraktijk.', target: 0 },
-        { id: 'd', text: 'Studenten met duidelijke tijdsafspraak zelfstandig laten oefenen.', target: 3 },
-        { id: 'b', text: 'Beroepshandeling kort en zichtbaar voordoen met heldere vaktaal.', target: 1 }
-      ],
-      activeStation: 'yasmin',
-      stations: {
-        yasmin: { name: 'Yasmin (Station 1)', done: false },
-        daan:   { name: 'Daan (Station 2)',   done: false },
-        bram:   { name: 'Bram (Station 3)',   done: false }
-      },
-      w4ReportDone: false
+      timeLeft: 210,
+      demoDone: [], // ['pbm', 'klem', ...]
+      demoWrongId: '',
+      groupFixed: false,
+      indivFixed: false,
+      lastWrongOpt: ''
     };
 
-    function updateTimerUi() {
-      const el = root.querySelector('#timer-val');
-      if (el) el.textContent = G.formatTime(state.timeLeft);
+    function curCase() { return CASES[state.caseId]; }
+
+    function resetForCase(cid) {
+      G.clearTimer();
+      state.caseId = cid;
+      state.step = 1;
+      state.subStep = 'group';
+      state.errors = 0;
+      state.banner = '';
+      state.feedback = null;
+      state.showHint = false;
+      state.timerOn = false;
+      state.timeLeft = 210;
+      state.demoDone = [];
+      state.demoWrongId = '';
+      state.groupFixed = false;
+      state.indivFixed = false;
+      state.lastWrongOpt = '';
+      render('.step-title');
     }
 
     function toggleTimer() {
       state.timerOn = !state.timerOn;
       G.clearTimer();
-      if (state.timerOn) {
+      if (state.timerOn && state.step < 4) {
         G.activeTimerId = setInterval(function () {
-          if (state.step === 4) { G.clearTimer(); return; }
+          if (state.step >= 4) { G.clearTimer(); return; }
           if (state.timeLeft > 0) {
             state.timeLeft -= 1;
-            updateTimerUi();
+            const el = root.querySelector('#ex2-timer-val');
+            if (el) el.textContent = G.formatTime(state.timeLeft);
           } else {
             G.clearTimer();
-            state.feedback = {
-              type: 'warn',
-              title: 'Optionele oefentimer afgelopen',
-              body: 'Je kunt de oefening rustig afronden of opnieuw starten om je tempo te oefenen.',
-              recovery: ''
-            };
+            state.feedback = { type: 'warn', title: 'Optionele oefentimer afgelopen', body: 'Je kunt de oefening rustig afronden of opnieuw oefenen.', recovery: '' };
             render('.feedback-box');
           }
         }, 1000);
@@ -1896,240 +2170,356 @@ body.is-embedded .main-container {
       render();
     }
 
-    function doneStationsCount() {
-      return Object.keys(state.stations).filter(function (k) { return state.stations[k].done; }).length;
-    }
-
-    function nextOpenStation() {
-      return ['yasmin', 'daan', 'bram'].find(function (k) { return !state.stations[k].done; }) || null;
-    }
-
     function renderSvg() {
-      function stMeta(key) {
-        const s = state.stations[key];
-        if (s.done) return { stroke: '#16A34A', badgeBg: '#DCFCE7', badgeTxt: '#14532D', label: '✓ Taakgericht klaar', bar: 120, mood: 'happy' };
-        if (state.step === 2 && state.activeStation === key) return { stroke: '#2563EB', badgeBg: '#EFF6FF', badgeTxt: '#1E3A8A', label: '● Nu begeleiden', bar: 48, mood: 'neutral' };
-        return { stroke: '#D97706', badgeBg: '#FEF3C7', badgeTxt: '#78350F', label: '⚠ Hulp nodig', bar: 32, mood: 'sad' };
-      }
+      const c = curCase();
+      // STAP 1: Interactieve gesimuleerde praktijkopstelling (voordoen!)
+      if (state.step === 1) {
+        const hasPbm = state.demoDone.indexOf('pbm') !== -1;
+        const hasKlem = state.demoDone.indexOf('klem') !== -1;
+        const hasUitvoer = state.demoDone.indexOf('uitvoer') !== -1;
+        const hasCheck = state.demoDone.indexOf('eindcheck') !== -1;
 
-      const sY = stMeta('yasmin');
-      const sD = stMeta('daan');
-      const sB = stMeta('bram');
-
-      // Live volgorde-preview op het digibord in stap 1
-      const demoPreview = state.step === 1
-        ? state.order.map(function (it, i) {
-            const x = 148 + i * 78;
-            return '<rect x="' + x + '" y="82" width="70" height="22" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>' +
-                   '<text x="' + (x + 35) + '" y="96" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Stap ' + (i + 1) + ': ' + it.id.toUpperCase() + '</text>';
-          }).join('')
-        : '<text x="300" y="97" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532D">✓ Korte demonstratie afgerond · 3 stations actief aan het werk</text>';
-
-      function stationCard(key, x, title, sub1, bubbleText, shirt, skin, hasGoggles, meta, avOpts) {
-        const pulse = (state.step === 2 && !state.stations[key].done && state.activeStation !== key)
-          ? '<circle cx="' + (x + 150) + '" cy="154" r="6" fill="#D97706" class="anim-pulse"/>'
+        function partStroke(id) {
+          if (state.demoDone.indexOf(id) !== -1) return '#16A34A';
+          if (state.demoWrongId === id) return '#9F1239';
+          return '#2563EB';
+        }
+        function partFill(id) {
+          if (state.demoDone.indexOf(id) !== -1) return '#DCFCE7';
+          if (state.demoWrongId === id) return '#FDF2F4';
+          return '#FFFFFF';
+        }
+        const hazardFlash = state.demoWrongId === 'uitvoer'
+          ? '<path d="M 300 170 L 310 156 L 306 172 L 318 162" fill="none" stroke="#D97706" stroke-width="2.6" class="anim-spark"/>'
           : '';
+
         return (
-          '<g class="svg-interactive" data-station="' + key + '" role="button" tabindex="0" aria-label="' + title + ' openen" filter="url(#softShadow)">' +
-            '<rect x="' + x + '" y="140" width="166" height="148" rx="10" fill="#FFFFFF" stroke="' + meta.stroke + '" stroke-width="2.5"/>' +
-            '<rect x="' + (x + 10) + '" y="206" width="146" height="20" rx="4" fill="url(#woodBench)" stroke="#B48A5A" stroke-width="1"/>' +
-            G.svgAvatar(x + 42, 180, shirt, skin, meta.mood, hasGoggles, avOpts) +
-            '<rect x="' + (x + 64) + '" y="156" width="92" height="36" rx="6" fill="' + meta.badgeBg + '" stroke="' + meta.stroke + '" stroke-width="1"/>' +
-            '<text x="' + (x + 110) + '" y="172" text-anchor="middle" font-size="9" font-weight="700" fill="' + meta.badgeTxt + '">' + bubbleText + '</text>' +
-            '<text x="' + (x + 110) + '" y="185" text-anchor="middle" font-size="8.5" fill="#526071">' + sub1 + '</text>' +
-            '<text x="' + (x + 83) + '" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#36404D">' + title + '</text>' +
-            '<rect x="' + (x + 23) + '" y="250" width="120" height="9" rx="4.5" fill="#E2E8F0"/>' +
-            '<rect class="svg-meter-bar" data-anim-bar="st-' + key + '" data-target-w="' + meta.bar + '" x="' + (x + 23) + '" y="250" width="' + meta.bar + '" height="9" rx="4.5" fill="' + meta.stroke + '"/>' +
-            '<text x="' + (x + 83) + '" y="276" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + meta.badgeTxt + '">' + meta.label + '</text>' +
-            pulse +
-          '</g>'
+          '<svg viewBox="0 0 600 390" role="img" aria-label="Gesimuleerde praktijkopstelling op demonstratiewerkbank met vier bedienbare onderdelen">' +
+            G.renderClassroomBaseDefs('Demonstratietafel · ' + c.label) +
+
+            // Volgordebalk bovenaan
+            '<g filter="url(#softShadow)">' +
+              '<rect x="30" y="54" width="540" height="44" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>' +
+              '<text x="44" y="72" font-size="9.5" font-weight="700" fill="#36404D">' + G.esc(c.setupName) + '</text>' +
+              c.demoSteps.map(function (st, idx) {
+                const done = state.demoDone.indexOf(st.id) !== -1;
+                const bx = 44 + idx * 130;
+                return '<rect x="' + bx + '" y="78" width="122" height="15" rx="4" fill="' + (done ? '#DCFCE7' : '#F1F5F9') + '" stroke="' + (done ? '#16A34A' : '#CBD5E1') + '"/>' +
+                       '<text x="' + (bx + 61) + '" y="89" text-anchor="middle" font-size="8.2" font-weight="700" fill="' + (done ? '#14532D' : '#526071') + '">' + (done ? '✓ ' : (idx + 1) + '. ') + G.esc(st.short) + '</text>';
+              }).join('') +
+            '</g>' +
+
+            // Grote houten demonstratiewerkbank in het midden
+            '<g filter="url(#softShadow)">' +
+              '<rect x="30" y="112" width="540" height="196" rx="10" fill="url(#woodBench)" stroke="#94A3B8" stroke-width="2"/>' +
+              '<rect x="38" y="118" width="524" height="6" rx="3" fill="#94A3B8" opacity="0.55"/>' +
+
+              // Onderdeel 1: PBM-bak & werkkaart (linksboven op bank)
+              '<g class="svg-interactive" data-demo-part="pbm" role="button" tabindex="0" aria-label="Stap uitvoeren: Bril en werkkaart">' +
+                '<rect x="48" y="134" width="144" height="76" rx="8" fill="' + partFill('pbm') + '" stroke="' + partStroke('pbm') + '" stroke-width="2.2"/>' +
+                '<rect x="64" y="146" width="38" height="22" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.4"/>' +
+                '<line x1="83" y1="146" x2="83" y2="168" stroke="#1D4ED8" stroke-width="1.2"/>' +
+                '<rect x="112" y="144" width="64" height="26" rx="3" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>' +
+                '<line x1="120" y1="153" x2="166" y2="153" stroke="#64748B" stroke-width="1.4"/>' +
+                '<line x1="120" y1="161" x2="156" y2="161" stroke="#64748B" stroke-width="1.4"/>' +
+                '<text x="120" y="191" text-anchor="middle" font-size="9.5" font-weight="700" fill="#36404D">PBM &amp; werkkaart</text>' +
+                '<text x="120" y="203" text-anchor="middle" font-size="8.2" fill="' + (hasPbm ? '#14532D' : '#1E3A8A') + '">' + (hasPbm ? '✓ Voorgedaan' : 'Klik om voor te doen') + '</text>' +
+              '</g>' +
+
+              // Onderdeel 2: Werkbankklem / bankschroef (midden)
+              '<g class="svg-interactive" data-demo-part="klem" role="button" tabindex="0" aria-label="Stap uitvoeren: Werkstuk vastklemmen">' +
+                '<rect x="210" y="134" width="166" height="156" rx="8" fill="' + partFill('klem') + '" stroke="' + partStroke('klem') + '" stroke-width="2.2"/>' +
+                // Klembekken + werkstuk (schuift strak dicht bij hasKlem!)
+                '<rect x="230" y="170" width="24" height="46" rx="3" fill="url(#steelGrad)" stroke="#334155" stroke-width="1.4"/>' +
+                '<rect x="' + (hasKlem ? '256' : '266') + '" y="176" width="66" height="34" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6" class="' + (state.demoWrongId === 'uitvoer' && !hasKlem ? 'anim-wobble' : '') + '"/>' +
+                '<text x="' + (hasKlem ? '289' : '299') + '" y="197" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0369A1">Werkstuk</text>' +
+                '<rect x="' + (hasKlem ? '324' : '338') + '" y="170" width="24" height="46" rx="3" fill="url(#steelGrad)" stroke="#334155" stroke-width="1.4"/>' +
+                '<line x1="348" y1="193" x2="366" y2="193" stroke="#334155" stroke-width="3"/>' +
+                hazardFlash +
+                '<text x="293" y="246" text-anchor="middle" font-size="9.5" font-weight="700" fill="#36404D">' + G.esc(c.demoSteps[1].short) + '</text>' +
+                '<text x="293" y="261" text-anchor="middle" font-size="8.4" fill="' + (hasKlem ? '#14532D' : '#1E3A8A') + '">' + (hasKlem ? '✓ Stevig vergrendeld' : 'Klem nog los (klik)') + '</text>' +
+              '</g>' +
+
+              // Onderdeel 3: Bedieningspaneel / meting of bewerking (rechtsboven)
+              '<g class="svg-interactive" data-demo-part="uitvoer" role="button" tabindex="0" aria-label="Stap uitvoeren: Kernhandeling uitvoeren">' +
+                '<rect x="394" y="134" width="158" height="76" rx="8" fill="' + partFill('uitvoer') + '" stroke="' + partStroke('uitvoer') + '" stroke-width="2.2"/>' +
+                '<rect x="412" y="144" width="66" height="28" rx="4" fill="#0F172A" stroke="#334155"/>' +
+                '<text x="445" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (hasUitvoer ? '#4ADE80' : '#94A3B8') + '">' + (hasUitvoer ? (c.id === 'A' ? '23.4 V ✓' : '45.0 mm') : 'UIT') + '</text>' +
+                '<circle cx="516" cy="158" r="13" fill="' + (hasUitvoer ? '#16A34A' : '#E2E8F0') + '" stroke="#334155" stroke-width="1.5"/>' +
+                '<text x="516" y="161" text-anchor="middle" font-size="8" font-weight="800" fill="' + (hasUitvoer ? '#FFFFFF' : '#36404D') + '">' + (hasUitvoer ? 'AAN' : 'RUN') + '</text>' +
+                '<text x="473" y="191" text-anchor="middle" font-size="9.5" font-weight="700" fill="#36404D">' + G.esc(c.demoSteps[2].short) + '</text>' +
+                '<text x="473" y="203" text-anchor="middle" font-size="8.2" fill="' + (hasUitvoer ? '#14532D' : '#1E3A8A') + '">' + (hasUitvoer ? '✓ Uitgevoerd' : 'Klik om te bedienen') + '</text>' +
+              '</g>' +
+
+              // Onderdeel 4: Schuifmaat / eindcheck & aftekenlijst (rechtsonder)
+              '<g class="svg-interactive" data-demo-part="eindcheck" role="button" tabindex="0" aria-label="Stap uitvoeren: Eindcontrole en uitschakelen">' +
+                '<rect x="394" y="220" width="158" height="70" rx="8" fill="' + partFill('eindcheck') + '" stroke="' + partStroke('eindcheck') + '" stroke-width="2.2"/>' +
+                '<rect x="412" y="232" width="122" height="10" rx="2" fill="url(#steelGrad)" stroke="#475569" stroke-width="1"/>' +
+                '<rect x="438" y="229" width="16" height="16" rx="2" fill="#2563EB"/>' +
+                '<text x="473" y="264" text-anchor="middle" font-size="9.5" font-weight="700" fill="#36404D">' + G.esc(c.demoSteps[3].short) + '</text>' +
+                '<text x="473" y="278" text-anchor="middle" font-size="8.2" fill="' + (hasCheck ? '#14532D' : '#1E3A8A') + '">' + (hasCheck ? '✓ Afgetekend' : 'Klik voor eindcheck') + '</text>' +
+              '</g>' +
+
+              // Instructeur-avatar linksonder (voordoen met oogcontact)
+              '<g>' +
+                '<rect x="48" y="220" width="144" height="70" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>' +
+                G.svgAvatar(82, 248, '#36404D', '#F2C6A0', state.demoWrongId ? 'sad' : 'happy', hasPbm, { hairStyle: 'side', hair: '#475569', role: 'staff', goggleAnim: hasPbm }) +
+                '<text x="142" y="250" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E3A8A">Jij doet voor</text>' +
+                '<text x="142" y="264" text-anchor="middle" font-size="8.2" fill="#36404D">Stap ' + Math.min(4, state.demoDone.length + 1) + ' van 4</text>' +
+                '<text x="142" y="278" text-anchor="middle" font-size="8" fill="#526071">' + (hasPbm ? 'Bril op ✓' : 'Nog zonder bril') + '</text>' +
+              '</g>' +
+            '</g>' +
+
+            '<rect x="30" y="320" width="540" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>' +
+            '<text x="300" y="346" text-anchor="middle" font-size="9.8" font-weight="700" fill="#36404D">Klik de 4 onderdelen op de praktijkopstelling in de juiste veilige werkvolgorde (B1-K1-W4)</text>' +
+          '</svg>'
         );
       }
 
+      // STAP 2, 3 & 4: Live groepsbeeld op 3 studentwerkbanken (toont welke stap de groep mist!)
       return (
-        '<svg viewBox="0 0 600 390" role="img" aria-label="Geïllustreerd praktijklokaal met drie actieve werkstations en student-avatars">' +
-          G.renderClassroomBaseDefs() +
+        '<svg viewBox="0 0 600 390" role="img" aria-label="Drie studentwerkbanken met live stappenstatus waarop zichtbaar is welke stap de groep overslaat">' +
+          G.renderClassroomBaseDefs('Praktijklokaal 1.14 · Live groepsbeeld (' + c.label + ')') +
 
+          // Bovenbalk: referentie-demonstratie
           '<g filter="url(#softShadow)">' +
-            '<rect x="130" y="54" width="340" height="66" rx="8" fill="' + (state.step >= 2 ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + (state.step >= 2 ? '#16A34A' : '#2563EB') + '" stroke-width="2"/>' +
-            '<text x="300" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Instructie- &amp; demonstratietafel</text>' +
-            demoPreview +
+            '<rect x="30" y="54" width="540" height="48" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>' +
+            '<text x="300" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#14532D">✓ Jouw demonstratie afgerond · Groep aan het werk in 4 stappen</text>' +
+            c.demoSteps.map(function (st, idx) {
+              const bx = 44 + idx * 130;
+              const isMissed = st.id === c.missedStepId && !state.groupFixed;
+              return '<g class="' + (state.step === 2 ? 'svg-interactive' : '') + '" data-miss-step="' + st.id + '" role="button" tabindex="' + (state.step === 2 ? '0' : '-1') + '" aria-label="Kies gemiste stap ' + (idx + 1) + '">' +
+                '<rect x="' + bx + '" y="79" width="122" height="17" rx="4" fill="' + (isMissed ? '#FEF3C7' : '#FFFFFF') + '" stroke="' + (isMissed ? '#D97706' : '#16A34A') + '" stroke-width="' + (isMissed ? '1.8' : '1.1') + '"/>' +
+                '<text x="' + (bx + 61) + '" y="91" text-anchor="middle" font-size="8.2" font-weight="700" fill="' + (isMissed ? '#78350F' : '#14532D') + '">' + (idx + 1) + '. ' + G.esc(st.short) + (isMissed ? ' !' : ' ✓') + '</text>' +
+              '</g>';
+            }).join('') +
           '</g>' +
 
-          stationCard('yasmin', 30, 'Station 1 · Yasmin', state.stations.yasmin.done ? 'Stappenkaart werkt' : 'Vaktaal onduidelijk', state.stations.yasmin.done ? 'Ik snap het!' : 'Wat is dit?', '#60A5FA', '#E9B993', true, sY, { hairStyle: 'long', hair: '#1E293B' }) +
-          stationCard('daan', 217, 'Station 2 · Daan', state.stations.daan.done ? 'Check + verdieping' : 'Slaat check over', state.stations.daan.done ? 'Check gedaan!' : 'Al klaar!', '#34D399', '#F4C9A8', true, sD, { hairStyle: 'short', hair: '#92400E' }) +
-          stationCard('bram', 404, 'Station 3 · Bram', state.stations.bram.done ? 'Oefent deelstap zelf' : 'Vraagt overname', state.stations.bram.done ? 'Lukt zelf!' : 'Doet u het?', '#A78BFA', '#F2C6A0', true, sB, { hairStyle: 'side', hair: '#475569' }) +
+          // 3 Studentwerkbanken met live stappendots (1-2-3-4)
+          c.groupStations.map(function (st, idx) {
+            const x = 30 + idx * 186;
+            const missesGroupStep = !st.stepsOk[c.missedStepNum - 1];
+            const isIndivTarget = !missesGroupStep;
+            const fixed = missesGroupStep ? state.groupFixed : state.indivFixed;
+            const stroke = fixed ? '#16A34A' : (missesGroupStep ? '#D97706' : '#2563EB');
+            const bg = fixed ? '#DCFCE7' : (missesGroupStep ? '#FEF3C7' : '#EFF6FF');
+            const txt = fixed ? '#14532D' : (missesGroupStep ? '#78350F' : '#1E3A8A');
 
-          // Docent-terugkoppelingsbalk
+            const dots = [0, 1, 2, 3].map(function (di) {
+              const stepDone = fixed ? true : st.stepsOk[di];
+              const isMissHighlight = !fixed && missesGroupStep && di === (c.missedStepNum - 1);
+              const dx = x + 16 + di * 36;
+              return '<rect x="' + dx + '" y="220" width="30" height="20" rx="4" fill="' + (stepDone ? '#DCFCE7' : (isMissHighlight ? '#FEF3C7' : '#F1F5F9')) + '" stroke="' + (stepDone ? '#16A34A' : (isMissHighlight ? '#D97706' : '#94A3B8')) + '" stroke-width="' + (isMissHighlight ? '2' : '1') + '" class="' + (isMissHighlight ? 'anim-pulse' : '') + '"/>' +
+                     '<text x="' + (dx + 15) + '" y="234" text-anchor="middle" font-size="9" font-weight="800" fill="' + (stepDone ? '#14532D' : (isMissHighlight ? '#78350F' : '#64748B')) + '">' + (stepDone ? '✓' : (di + 1) + (isMissHighlight ? '!' : '')) + '</text>';
+            }).join('');
+
+            // Werkstuk-illustratie op de bank (wiebelt als klem mist, of toont schuifmaat ongebruikt!)
+            const benchProp = !fixed && missesGroupStep && c.id === 'A'
+              ? '<rect x="' + (x + 88) + '" y="182" width="52" height="14" rx="3" fill="#E0F2FE" stroke="#D97706" stroke-width="1.5" class="anim-wobble"/><text x="' + (x + 114) + '" y="192" text-anchor="middle" font-size="7.5" font-weight="700" fill="#78350F">Los!</text>'
+              : (!fixed && missesGroupStep && c.id === 'B'
+                  ? '<rect x="' + (x + 86) + '" y="183" width="56" height="11" rx="2" fill="#E2E8F0" stroke="#D97706" stroke-width="1.4"/><text x="' + (x + 114) + '" y="191" text-anchor="middle" font-size="7.3" font-weight="700" fill="#78350F">Onbenut</text>'
+                  : '<rect x="' + (x + 88) + '" y="183" width="52" height="12" rx="3" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/><text x="' + (x + 114) + '" y="192" text-anchor="middle" font-size="7.5" font-weight="700" fill="#14532D">OK ✓</text>');
+
+            return (
+              '<g filter="url(#softShadow)">' +
+                '<rect x="' + x + '" y="116" width="168" height="172" rx="10" fill="#FFFFFF" stroke="' + stroke + '" stroke-width="2.4"/>' +
+                '<rect x="' + (x + 10) + '" y="176" width="148" height="24" rx="4" fill="url(#woodBench)" stroke="#B48A5A" stroke-width="1"/>' +
+                G.svgAvatar(x + 42, 152, st.shirt, st.skin, fixed ? 'happy' : (missesGroupStep ? 'sad' : 'neutral'), true, { hairStyle: st.hairStyle, hair: st.hair }) +
+                '<rect x="' + (x + 68) + '" y="130" width="90" height="34" rx="6" fill="' + bg + '" stroke="' + stroke + '" stroke-width="1"/>' +
+                '<text x="' + (x + 113) + '" y="150" text-anchor="middle" font-size="8.2" font-weight="700" fill="' + txt + '">' + G.esc(fixed ? st.fixedTxt : st.issue) + '</text>' +
+                benchProp +
+                '<text x="' + (x + 84) + '" y="213" text-anchor="middle" font-size="10.2" font-weight="700" fill="#36404D">' + G.esc(st.name) + '</text>' +
+                dots +
+                '<text x="' + (x + 84) + '" y="266" text-anchor="middle" font-size="8.6" font-weight="700" fill="' + txt + '">' + (fixed ? '✓ Veilig bijgestuurd' : (missesGroupStep ? '⚠ Mist stap ' + c.missedStepNum : '● Individuele vraag')) + '</text>' +
+              '</g>'
+            );
+          }).join('') +
+
+          // Onderbalk: overdracht docent
           '<g filter="url(#softShadow)">' +
-            '<rect x="30" y="306" width="540" height="54" rx="8" fill="' + (state.w4ReportDone ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + (state.w4ReportDone ? '#16A34A' : '#64748B') + '" stroke-width="2"/>' +
-            '<text x="300" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Stations begeleid: ' + doneStationsCount() + ' / 3 · Docent Sander Bakker: ' + (state.w4ReportDone ? '✓ Geïnformeerd' : 'Wacht op terugkoppeling') + '</text>' +
-            '<text x="300" y="347" text-anchor="middle" font-size="10" fill="#526071">Heldere vaktaal, opbouwende feedback zonder overnemen en tijdig signaleren (B1-K1-W4)</text>' +
+            '<rect x="30" y="302" width="540" height="60" rx="8" fill="' + (state.step === 4 ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + (state.step === 4 ? '#16A34A' : '#64748B') + '" stroke-width="1.8"/>' +
+            G.svgAvatar(64, 326, '#36404D', '#F2C6A0', state.step === 4 ? 'happy' : 'neutral', false, { hairStyle: 'side', hair: '#475569', role: 'staff' }) +
+            '<text x="320" y="327" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">Voortgangssignalering aan docent Sander Bakker (B1-K1-W4)</text>' +
+            '<text x="320" y="346" text-anchor="middle" font-size="9" fill="#526071">' + (state.step === 4 ? '✓ Bijsturing en leervorderingen feitelijk overgedragen' : (state.step === 2 ? 'Analyseer eerst welke stap de groep overslaat (klik op de gele stap)' : 'Stuur groep en student gericht bij zonder het werk over te nemen')) + '</text>' +
           '</g>' +
         '</svg>'
       );
     }
 
+    function renderHintBlock() {
+      const h = curCase().hints[state.step];
+      if (!state.showHint || !h) return '';
+      return '<div class="hint-box anim-pop" role="note">' + G.icon('bulb') + '<div><strong>Hint:</strong> ' + G.esc(h) + '</div></div>';
+    }
+
     function renderStepContent() {
+      const c = curCase();
       const termBox = G.renderTermPopover(state.activeTerm);
       const bannerBox = G.renderStepBanner(state.banner);
+      const hintBox = renderHintBlock();
+      const hintBtn = '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>';
 
       if (state.step === 1) {
         return (
-          bannerBox + termBox +
-          '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap 1 van 3 · Korte demonstratie opbouwen</h3>' +
-          '</div>' +
+          bannerBox + termBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Stap 1 van 3 · Voordoen op praktijkopstelling</h3>' + hintBtn + '</div>' +
           '<div class="scenario-box">' +
-            '<p><strong>Opdracht:</strong> Zet de 4 instructiestappen in een logische, activerende volgorde met <strong>↑</strong> en <strong>↓</strong>. Op de demonstratietafel zie je live jouw volgorde.</p>' +
+            '<p><strong>' + G.esc(c.setupName) + ':</strong> Doe de beroepshandeling in de juiste, veilige volgorde voor op de opstelling links (of klik de knoppen hieronder).</p>' +
+            '<p style="margin:4px 0 0;font-size:0.88rem;color:#526071;">Let op ' + G.termBtn('differentiatie', 'duidelijke vaktaal & demonstratie') + ' (B1-K1-W4, p. 9).</p>' +
           '</div>' +
-          '<div class="choice-list">' +
-            state.order.map(function (item, idx) {
-              return (
-                '<div class="order-item">' +
-                  '<span><strong>' + (idx + 1) + '.</strong> ' + G.esc(item.text) + '</span>' +
-                  '<div class="order-controls">' +
-                    '<button type="button" class="btn btn-secondary btn-sm" data-move-up="' + idx + '"' + (idx === 0 ? ' disabled' : '') + ' aria-label="Stap ' + (idx + 1) + ' omhoog">↑</button>' +
-                    '<button type="button" class="btn btn-secondary btn-sm" data-move-down="' + idx + '"' + (idx === state.order.length - 1 ? ' disabled' : '') + ' aria-label="Stap ' + (idx + 1) + ' omlaag">↓</button>' +
-                  '</div>' +
-                '</div>'
-              );
-            }).join('') +
-          '</div>' +
-          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
-          '<div class="action-row">' +
-            '<button type="button" class="btn btn-primary" id="btn-check-order">Demonstratie starten</button>' +
-          '</div>'
-        );
-      }
-
-      if (state.step === 2) {
-        const scenarios = {
-          yasmin: {
-            intro: 'Yasmin wijst naar een vakterm op de opdrachtkaart en kijkt twijfelend. Ze begrijpt niet wat de eerste handeling is.',
-            options: [
-              { id: 'ok', text: 'Leg de vakterm in helder Nederlands uit, koppel die aan de beroepspraktijk en pak samen de visuele stappenkaart erbij.' },
-              { id: 'bad1', text: 'Herhaal precies dezelfde vakterm luider en sneller zodat de planning niet uitloopt.' },
-              { id: 'bad2', text: 'Zeg dat Yasmin het thuis maar moet opzoeken en loop direct door.' }
-            ]
-          },
-          daan: {
-            intro: 'Daan is bijna klaar, maar sloeg de verplichte veiligheidscontrole over om als eerste klaar te zijn.',
-            options: [
-              { id: 'ok', text: 'Stel een stimulerende controlevraag over het risico in de beroepspraktijk, laat hem de controle herstellen en bied daarna de verdiepingsopdracht aan.' },
-              { id: 'bad1', text: 'Geef een compliment voor zijn snelheid en laat de overgeslagen controle zitten.' },
-              { id: 'bad2', text: 'Stuur Daan zonder inhoudelijke uitleg naar de gang.' }
-            ]
-          },
-          bram: {
-            intro: 'Bram blijft hangen bij stap 2 en vraagt: "Kunt u het anders even snel voor mij afmaken, dan klopt het tenminste?"',
-            options: [
-              { id: 'ok', text: 'Geef gerichte opbouwende feedback op wat al goed ging, breek stap 2 op in één kleine deelstap en laat Bram die zelf uitvoeren.' },
-              { id: 'bad1', text: 'Neem het gereedschap over en maak de hele opstelling voor Bram af.' },
-              { id: 'bad2', text: 'Zeg: "Dat had je bij de demo maar moeten opletten" en geef geen hint.' }
-            ]
-          }
-        };
-        const cur = scenarios[state.activeStation];
-        const done = state.stations[state.activeStation].done;
-        const nxt = nextOpenStation();
-
-        return (
-          bannerBox + termBox +
-          '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap 2 van 3 · Begeleiden aan de 3 werkstations</h3>' +
-          '</div>' +
-          '<div class="hotspot-grid" role="group" aria-label="Werkstations selecteren">' +
-            Object.keys(state.stations).map(function (k) {
-              const s = state.stations[k];
-              return (
-                '<button type="button" class="hotspot-chip' + (state.activeStation === k ? ' is-active' : '') + (s.done ? ' is-done' : ' is-alert') + '" data-st-btn="' + k + '">' +
-                  '<span>' + G.esc(s.name) + '</span>' +
-                  '<span aria-hidden="true">' + (s.done ? '✓' : '⚠') + '</span>' +
-                '</button>'
-              );
-            }).join('') +
-          '</div>' +
-          '<div class="scenario-box" style="margin-top:12px;">' +
-            '<p><strong>' + G.esc(state.stations[state.activeStation].name) + ':</strong> ' + G.esc(cur.intro) + ' (Pas ' + G.termBtn('differentiatie', 'differentiatie') + ' toe waar nodig.)</p>' +
-          '</div>' +
-          '<div class="choice-list">' +
-            G.ordered(cur.options, state.activeStation.charCodeAt(0)).map(function (o) {
-              const isWrong = state.lastWrongOpt === o.id;
-              return (
-                '<button type="button" class="choice-btn' + (done && o.id === 'ok' ? ' is-correct' : (isWrong ? ' is-wrong anim-shake' : '')) + '" data-st-opt="' + o.id + '"' + (done ? ' disabled' : '') + '>' +
-                  '<span class="choice-icon" aria-hidden="true">' + (done && o.id === 'ok' ? '✓' : (isWrong ? '✕' : '→')) + '</span>' +
-                  '<span>' + G.esc(o.text) + '</span>' +
-                '</button>'
-              );
-            }).join('') +
-          '</div>' +
-          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
-          '<div class="action-row">' +
-            (doneStationsCount() === 3
-              ? '<button type="button" class="btn btn-primary" id="btn-to-step3">Door naar terugkoppeling aan docent →</button>'
-              : (done && nxt ? '<button type="button" class="btn btn-primary btn-sm" id="btn-next-st">Naar volgend open station →</button>' : '')) +
-          '</div>'
-        );
-      }
-
-      if (state.step === 3) {
-        const repOpts = [
-          { id: 'rol', text: 'Besluit zelfstandig om de moeilijke vaktaal voortaan uit het examenprogramma te halen zonder de docent te informeren.' },
-          { id: 'ok', text: 'Informeer docent Sander concreet over het taalstruikelblok op de werkkaart (Yasmin), de versnelde voortgang van Daan en de extra oefenbehoefte van Bram.' },
-          { id: 'skip', text: 'Meld niets aan de docent omdat iedereen uiteindelijk toch klaar was.' }
-        ];
-        return (
-          bannerBox + termBox +
-          '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap 3 van 3 · Voortgang &amp; bijzonderheden signaleren</h3>' +
-          '</div>' +
-          '<div class="scenario-box">' +
-            '<p><strong>Situatie:</strong> Alle drie stations hebben de praktijkhandeling afgerond. Hoe koppel je jouw bevindingen terug aan eindverantwoordelijk docent <strong>Sander Bakker</strong> (' + G.termBtn('curriculum', 'rolverdeling') + ')?</p>' +
-          '</div>' +
-          '<div class="choice-list">' +
-            repOpts.map(function (o) {
-              const isWrong = state.lastWrongOpt === o.id;
-              return (
-                '<button type="button" class="choice-btn' + (isWrong ? ' is-wrong anim-shake' : '') + '" data-rep="' + o.id + '">' +
-                  '<span class="choice-icon" aria-hidden="true">' + (isWrong ? '✕' : '→') + '</span>' +
-                  '<span>' + G.esc(o.text) + '</span>' +
-                '</button>'
-              );
+          '<div class="hotspot-grid" role="group" aria-label="Onderdelen praktijkopstelling bedienen">' +
+            c.demoSteps.map(function (st) {
+              const done = state.demoDone.indexOf(st.id) !== -1;
+              const wrong = state.demoWrongId === st.id;
+              return '<button type="button" class="hotspot-chip' + (done ? ' is-done' : (wrong ? ' is-wrong anim-shake' : '')) + '" data-demo-btn="' + st.id + '"' + (done ? ' disabled' : '') + '>' +
+                '<span>' + G.esc(st.short) + '</span><span>' + (done ? '✓' : '→') + '</span>' +
+              '</button>';
             }).join('') +
           '</div>' +
           (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
         );
       }
 
+      if (state.step === 2) {
+        return (
+          bannerBox + termBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Stap 2 van 3 · Welke stap mist de groep?</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box">' +
+            '<p>De studenten oefenen nu zelfstandig op de 3 werkbanken. Kijk naar het <strong>live groepsbeeld links</strong>: welke stap uit jouw demonstratie slaan twee studenten over?</p>' +
+          '</div>' +
+          '<div class="choice-list">' +
+            c.demoSteps.map(function (st) {
+              const bad = state.lastWrongOpt === st.id;
+              return '<button type="button" class="choice-btn' + (bad ? ' is-wrong anim-shake' : '') + '" data-miss-choice="' + st.id + '">' +
+                '<span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : '?') + '</span>' +
+                '<span><strong>' + G.esc(st.label) + ':</strong> ' + G.esc(st.desc) + '</span>' +
+              '</button>';
+            }).join('') +
+          '</div>' +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
+        );
+      }
+
+      if (state.step === 3) {
+        const subTitle = state.subStep === 'group'
+          ? 'Stap 3a · Groep bijsturen op gemiste stap'
+          : (state.subStep === 'indiv' ? 'Stap 3b · Individueel coachen' : 'Stap 3c · Signaleren aan docent Sander');
+        const promptTxt = state.subStep === 'group' ? c.steerGroupPrompt : (state.subStep === 'indiv' ? c.steerIndivPrompt : c.handoverPrompt);
+        const opts = state.subStep === 'group' ? c.steerGroupOpts : (state.subStep === 'indiv' ? c.steerIndivOpts : c.handoverOpts);
+        return (
+          bannerBox + termBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">' + subTitle + '</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box"><p>' + G.esc(promptTxt) + '</p></div>' +
+          '<div class="choice-list">' +
+            opts.map(function (o) {
+              const bad = state.lastWrongOpt === o.id;
+              return '<button type="button" class="choice-btn' + (bad ? ' is-wrong anim-shake' : '') + '" data-steer="' + o.id + '">' +
+                '<span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : '→') + '</span>' +
+                '<span>' + G.esc(o.text) + '</span>' +
+              '</button>';
+            }).join('') +
+          '</div>' +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
+          (state.subStep === 'handover' ? G.renderDocentNote('Controleer hoe leervorderingen in het eigen team op MBO College Hilversum worden overgedragen.') : '')
+        );
+      }
+
+      const other = state.caseId === 'A' ? 'B' : 'A';
       return (
         '<div class="step-header">' +
-          '<h3 class="step-title" tabindex="-1">Oefening 2 afgerond</h3>' +
-          '<span class="badge badge-ok">✓ Succescriterium behaald</span>' +
+          '<h3 class="step-title" tabindex="-1">Oefening 2 afgerond (' + G.esc(c.label) + ')</h3>' +
+          '<span class="badge badge-ok">✓ Voorgedaan &amp; bijgestuurd</span>' +
         '</div>' +
         G.renderFeedback(
           'ok',
-          'Praktijkles taakgericht uitgevoerd en teruggekoppeld (B1-K1-W4)',
-          'Je hebt helder gedemonstreerd, taalbewust en stimulerend begeleid zonder over te nemen, veiligheid bewaakt en de docent gericht geïnformeerd.',
+          'Praktijkopstelling veilig voorgedaan, groepsknelpunt herkend en bijgestuurd (B1-K1-W4)',
+          'Je liet de 4 stappen zichtbaar zien, herkende de gemiste stap op de werkbanken en stuurde bij zonder het werk over te nemen.',
           ''
         ) +
-        '<p><strong>Aantal herstelde fouten:</strong> ' + state.errors + '</p>'
+        '<p><strong>Aantal herstelde fouten:</strong> ' + state.errors + '</p>' +
+        '<div class="action-row">' +
+          '<button type="button" class="btn btn-primary" id="btn-other-case">Oefen andere opstelling (Casus ' + other + ') →</button>' +
+        '</div>'
       );
     }
 
+    function handleDemoPart(partId) {
+      if (state.step !== 1) return;
+      if (state.demoDone.indexOf(partId) !== -1) return;
+      const c = curCase();
+      const expected = c.demoSteps[state.demoDone.length].id;
+      if (partId === expected) {
+        state.demoDone.push(partId);
+        state.demoWrongId = '';
+        state.feedback = null;
+        G.Sound.play('ok');
+        if (state.demoDone.length === 4) {
+          state.step = 2;
+          state.showHint = false;
+          state.banner = 'Demonstratie veilig uitgevoerd! Bekijk nu op de 3 werkbanken welke stap de groep mist.';
+          render('.step-title');
+        } else {
+          state.banner = 'Stap ' + state.demoDone.length + ' voorgedaan (' + c.demoSteps[state.demoDone.length - 1].short + '). Kies de volgende stap.';
+          render();
+        }
+      } else {
+        state.errors += 1;
+        state.demoWrongId = partId;
+        state.banner = '';
+        G.Sound.play('err');
+        state.feedback = {
+          type: 'err',
+          title: 'Onveilige of onlogische demonstratievolgorde',
+          body: c.outOfOrderMsg[partId] || 'Voer eerst de voorgaande stap op de opstelling uit.',
+          recovery: 'Begin met de volgende vereiste stap: ' + c.demoSteps[state.demoDone.length].label + '.'
+        };
+        render('.feedback-box');
+      }
+    }
+
+    function handleMissPick(stepId) {
+      if (state.step !== 2) return;
+      const c = curCase();
+      if (stepId === c.missedStepId) {
+        state.step = 3;
+        state.subStep = 'group';
+        state.lastWrongOpt = '';
+        state.showHint = false;
+        state.feedback = null;
+        state.banner = 'Juist herkend: ' + c.missedSummary;
+        G.Sound.play('ok');
+        render('.step-title');
+      } else {
+        state.errors += 1;
+        state.lastWrongOpt = stepId;
+        G.Sound.play('err');
+        state.feedback = {
+          type: 'err',
+          title: 'Kijk nog eens naar de werkbanken',
+          body: 'Deze stap staat bij de meeste studenten wél groen afgevinkt (of komt pas later aan bod). Zoek het oranje knipperende stapnummer op Bank 1–3.',
+          recovery: 'Selecteer het stapnummer met het oranje uitroepteken (!) op twee werkbanken.'
+        };
+        render('.feedback-box');
+      }
+    }
+
     function render(focusSel) {
-      const pct = state.step === 1 ? 20 : state.step === 2 ? 35 + doneStationsCount() * 15 : state.step === 3 ? 85 : 100;
+      const pct = state.step === 1 ? 10 + state.demoDone.length * 10 : state.step === 2 ? 55 : state.step === 3 ? (state.subStep === 'group' ? 70 : state.subStep === 'indiv' ? 84 : 94) : 100;
       root.innerHTML =
         '<div class="hud-bar">' +
           '<div class="hud-left">' +
             '<div class="hud-title-row">' +
-              '<h2 class="hud-title">2. Praktijkles uitvoeren &amp; instrueren</h2>' +
+              '<h2 class="hud-title">2. Praktijkles uitvoeren &amp; bijsturen</h2>' +
               '<span class="badge badge-kd">B1-K1-W4 · p. 9</span>' +
             '</div>' +
             '<div class="progress-track" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Voortgang oefening 2"><div class="progress-fill" data-anim-bar="pct" data-target-w="' + pct + '%" style="width:' + pct + '%"></div></div>' +
           '</div>' +
           '<div class="hud-stats">' +
-            '<button type="button" class="btn ' + (state.timerOn ? 'btn-toggle-active' : 'btn-ghost') + ' btn-sm" id="btn-timer-toggle" aria-pressed="' + state.timerOn + '">' + G.icon('clock') + '<span>Tijdsdruk: ' + (state.timerOn ? 'Aan (<span id="timer-val">' + G.formatTime(state.timeLeft) + '</span>)' : 'Uit (optioneel)') + '</span></button>' +
+            '<div class="case-pill-group" role="group" aria-label="Variant kiezen">' +
+              '<button type="button" class="case-pill' + (state.caseId === 'A' ? ' is-active' : '') + '" data-switch-case="A" aria-pressed="' + (state.caseId === 'A') + '">Casus A</button>' +
+              '<button type="button" class="case-pill' + (state.caseId === 'B' ? ' is-active' : '') + '" data-switch-case="B" aria-pressed="' + (state.caseId === 'B') + '">Casus B</button>' +
+            '</div>' +
+            '<button type="button" class="btn ' + (state.timerOn ? 'btn-toggle-active' : 'btn-ghost') + ' btn-sm" id="btn-ex2-timer" aria-pressed="' + state.timerOn + '">' + G.icon('clock') + '<span>Tijdsdruk: ' + (state.timerOn ? '<span id="ex2-timer-val">' + G.formatTime(state.timeLeft) + '</span>' : 'Uit') + '</span></button>' +
             '<span class="stat-chip' + (state.errors > 0 ? ' has-err' : '') + '" aria-live="polite">Fouten: ' + state.errors + '</span>' +
             '<button type="button" class="btn btn-secondary btn-sm" id="btn-reset-ex">' + G.icon('reset') + '<span>Opnieuw</span></button>' +
           '</div>' +
@@ -2137,177 +2527,81 @@ body.is-embedded .main-container {
         '<div class="workspace-grid">' +
           '<div class="svg-stage-card">' +
             '<div class="svg-stage-header">' +
-              '<p class="svg-stage-title">Werkplek · 3 Actieve werkstations</p>' +
-              '<span class="badge badge-info">Klas MBO-2B (fictief)</span>' +
+              '<p class="svg-stage-title">' + (state.step === 1 ? 'Praktijkopstelling · Zelf voordoen' : 'Werkbanken · Live groepsbeeld') + '</p>' +
+              '<span class="badge badge-info">' + G.esc(curCase().label) + '</span>' +
             '</div>' +
             '<div class="svg-frame">' + renderSvg() + '</div>' +
           '</div>' +
           '<div class="action-panel">' + renderStepContent() + '</div>' +
         '</div>';
 
-      root.querySelector('#btn-reset-ex').addEventListener('click', function () {
-        mount(root, onComplete);
+      root.querySelector('#btn-reset-ex').addEventListener('click', function () { resetForCase(state.caseId); });
+      root.querySelector('#btn-ex2-timer').addEventListener('click', toggleTimer);
+      root.querySelectorAll('[data-switch-case]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const cid = b.getAttribute('data-switch-case');
+          if (cid !== state.caseId) resetForCase(cid);
+        });
       });
-      root.querySelector('#btn-timer-toggle').addEventListener('click', toggleTimer);
+      const hintBtn = root.querySelector('#btn-hint');
+      if (hintBtn) hintBtn.addEventListener('click', function () { state.showHint = !state.showHint; render(); });
+      const otherBtn = root.querySelector('#btn-other-case');
+      if (otherBtn) otherBtn.addEventListener('click', function () { resetForCase(state.caseId === 'A' ? 'B' : 'A'); });
+
       G.bindTermHandlers(root, function (t) { state.activeTerm = t; render(); });
       G.bindSvgKeyHandlers(root);
 
-      root.querySelectorAll('[data-station], [data-st-btn]').forEach(function (el) {
+      root.querySelectorAll('[data-demo-part], [data-demo-btn]').forEach(function (el) {
         el.addEventListener('click', function () {
-          if (state.step === 2) {
-            state.activeStation = el.getAttribute('data-station') || el.getAttribute('data-st-btn');
-            state.banner = '';
-            state.feedback = null;
-            state.lastWrongOpt = '';
-            render();
-          }
+          handleDemoPart(el.getAttribute('data-demo-part') || el.getAttribute('data-demo-btn'));
         });
       });
 
-      if (state.step === 1) {
-        root.querySelectorAll('[data-move-up]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            const i = Number(b.getAttribute('data-move-up'));
-            const tmp = state.order[i - 1]; state.order[i - 1] = state.order[i]; state.order[i] = tmp;
-            state.feedback = null;
-            render();
-          });
+      root.querySelectorAll('[data-miss-step], [data-miss-choice]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          handleMissPick(el.getAttribute('data-miss-step') || el.getAttribute('data-miss-choice'));
         });
-        root.querySelectorAll('[data-move-down]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            const i = Number(b.getAttribute('data-move-down'));
-            const tmp = state.order[i + 1]; state.order[i + 1] = state.order[i]; state.order[i] = tmp;
-            state.feedback = null;
-            render();
-          });
-        });
-        root.querySelector('#btn-check-order').addEventListener('click', function () {
-          const ok = state.order.every(function (item, idx) { return item.target === idx; });
-          if (!ok) {
-            state.errors += 1;
-            G.Sound.play('err');
-            state.feedback = {
-              type: 'err',
-              title: 'Demonstratievolgorde nog niet logisch',
-              body: 'Gevolg: studenten weten niet waarom ze de handeling uitvoeren of starten zonder begripcheck.',
-              recovery: 'Begin met leerdoel/beroepspraktijk, doe kort voor, check begrip en laat daarna oefenen.'
-            };
-            render('.feedback-box');
-            return;
-          }
-          state.step = 2;
-          state.feedback = null;
-          state.banner = 'Stap 1 afgerond: korte demonstratie geslaagd. Begeleid nu alle 3 stations.';
-          G.Sound.play('ok');
-          render('.step-title');
-        });
-      }
+      });
 
-      if (state.step === 2) {
-        root.querySelectorAll('[data-st-opt]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            const optId = b.getAttribute('data-st-opt');
-            state.banner = '';
-            if (optId === 'ok') {
-              state.stations[state.activeStation].done = true;
-              state.lastWrongOpt = '';
-              G.Sound.play('ok');
-              state.feedback = {
-                type: 'ok',
-                title: state.stations[state.activeStation].name + ' effectief begeleid',
-                body: 'Kijk op het station: de student werkt weer veilig, zelfstandig en taakgericht verder.',
-                recovery: ''
-              };
-            } else {
-              state.errors += 1;
-              state.lastWrongOpt = optId;
-              G.Sound.play('err');
-              const map = {
-                yasmin: {
-                  bad1: ['Taalfout: vaktaal niet verduidelijkt', 'Onverklaard jargon belemmert het leren (KD p. 7 & 9).', 'Vertaal de vakterm met een praktijkvoorbeeld en pak de stappenkaart erbij.'],
-                  bad2: ['Begeleiding gemist', 'Yasmin blijft vastlopen en verliest motivatie.', 'Geef korte, toegankelijke uitleg op haar niveau.']
-                },
-                daan: {
-                  bad1: ['Veiligheidsfout bij hoog tempo', 'Een overgeslagen veiligheidscontrole geeft risico op ongelukken in lokaal of beroepspraktijk.', 'Stel een gerichte controlevraag, laat herstellen en geef dan verdieping.'],
-                  bad2: ['Geen opbouwende feedback', 'Wegsturen zonder uitleg leert Daan het vakinhoudelijke risico niet.', 'Bespreek het risico constructief en bied daarna extra uitdaging.']
-                },
-                bram: {
-                  bad1: ['Werk overgenomen van student', 'Als jij het afmaakt, leert Bram de beroepshandeling zelf niet.', 'Geef opbouwende feedback en laat hem één kleine deelstap zelf zetten.'],
-                  bad2: ['Demotiverende reactie', 'Afwijzen zonder steun vergroot onzekerheid.', 'Benoem wat al lukt en begeleid hem stap voor stap.']
-                }
-              };
-              const msg = map[state.activeStation][optId];
-              state.feedback = { type: 'err', title: msg[0], body: msg[1], recovery: msg[2] };
-            }
-            render('.feedback-box');
-          });
-        });
-
-        const nextSt = root.querySelector('#btn-next-st');
-        if (nextSt) {
-          nextSt.addEventListener('click', function () {
-            const nxt = nextOpenStation();
-            if (nxt) {
-              state.activeStation = nxt;
-              state.feedback = null;
-              state.lastWrongOpt = '';
-              render();
-            }
-          });
-        }
-
-        const nextBtn = root.querySelector('#btn-to-step3');
-        if (nextBtn) {
-          nextBtn.addEventListener('click', function () {
-            state.step = 3;
-            state.feedback = null;
+      root.querySelectorAll('[data-steer]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-steer');
+          const c = curCase();
+          state.banner = '';
+          if (id === 'ok') {
             state.lastWrongOpt = '';
-            state.banner = 'Stap 2 afgerond: alle 3 werkstations taakgericht begeleid.';
-            render('.step-title');
-          });
-        }
-      }
-
-      if (state.step === 3) {
-        root.querySelectorAll('[data-rep]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            const v = b.getAttribute('data-rep');
-            state.banner = '';
-            if (v === 'ok') {
-              state.w4ReportDone = true;
+            state.feedback = null;
+            state.showHint = false;
+            if (state.subStep === 'group') {
+              state.groupFixed = true;
+              state.subStep = 'indiv';
+              state.banner = 'Groep bijgestuurd: alle werkbanken voeren de gemiste stap nu veilig uit!';
+              G.Sound.play('ok');
+              render('.step-title');
+            } else if (state.subStep === 'indiv') {
+              state.indivFixed = true;
+              state.subStep = 'handover';
+              state.banner = 'Individuele student zelfstandig op gang geholpen. Rond nu kort af met docent Sander.';
+              G.Sound.play('ok');
+              render('.step-title');
+            } else {
               state.step = 4;
-              state.lastWrongOpt = '';
-              state.feedback = null;
               G.clearTimer();
               G.Sound.play('finish');
-              if (onComplete) onComplete({ id: 'ex2', errors: state.errors });
+              if (onComplete) onComplete({ id: 'ex2', caseId: state.caseId, errors: state.errors });
               render('.step-title');
-            } else if (v === 'rol') {
-              state.errors += 1;
-              state.lastWrongOpt = v;
-              G.Sound.play('err');
-              state.feedback = {
-                type: 'err',
-                title: 'Rolfout: buiten mandaat gehandeld',
-                body: 'De docent is eindverantwoordelijk voor het onderwijsprogramma en exameninhoud (KD p. 7).',
-                recovery: 'Signaleer het taalstruikelblok concreet aan docent Sander zodat jullie samen het lesmateriaal verbeteren.'
-              };
-              render('.feedback-box');
-            } else {
-              state.errors += 1;
-              state.lastWrongOpt = v;
-              G.Sound.play('err');
-              state.feedback = {
-                type: 'warn',
-                title: 'Belangrijke voortgangssignalen niet gedeeld',
-                body: 'Zonder terugkoppeling mist de docent waardevolle info voor vervolglessen (B1-K1-W4).',
-                recovery: 'Geef een korte, concrete samenvatting door aan docent Sander.'
-              };
-              render('.feedback-box');
             }
-          });
+          } else {
+            state.errors += 1;
+            state.lastWrongOpt = id;
+            G.Sound.play('err');
+            const errMap = state.subStep === 'group' ? c.steerGroupErr : (state.subStep === 'indiv' ? c.steerIndivErr : c.handoverErr);
+            const msg = errMap[id];
+            state.feedback = { type: 'err', title: msg.title, body: msg.body, recovery: msg.rec };
+            render('.feedback-box');
+          }
         });
-      }
+      });
 
       G.animateBars(root, 'ex2');
       if (focusSel) G.focusAfterRender(root, focusSel);
@@ -2320,8 +2614,8 @@ body.is-embedded .main-container {
     id: 'ex2',
     num: 2,
     filename: 'oefening-2-uitvoeren.html',
-    title: 'Praktijkles uitvoeren & instrueren',
-    shortDesc: 'Bouw een korte demonstratie op, begeleid 3 diverse werkstations en koppel bijzonderheden terug aan de docent.',
+    title: 'Praktijkles uitvoeren, voordoen & bijsturen',
+    shortDesc: 'Doe een beroepshandeling voor op een gesimuleerde praktijkopstelling, herken welke stap de groep mist en stuur gericht bij.',
     kd: 'B1-K1-W4',
     pages: 'p. 9',
     mount: mount

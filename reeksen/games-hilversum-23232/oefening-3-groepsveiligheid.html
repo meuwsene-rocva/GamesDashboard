@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 3 · Groepsveiligheid & pedagogisch handelen · MBO College Hilversum</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E" />
-  
-  
-  
   <style>
 :root {
   --brand-primary: #E4002B;
@@ -51,7 +48,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, sans-serif;
   color: var(--text-main);
   background-color: var(--bg-page);
   line-height: 1.5;
@@ -88,7 +85,7 @@ html, body {
   vertical-align: middle;
 }
 
-/* Doelgerichte animaties */
+/* Doelgerichte functionele animaties */
 @keyframes pulseBeacon {
   0% { opacity: 0.9; transform: scale(0.95); }
   50% { opacity: 0.35; transform: scale(1.12); }
@@ -133,6 +130,22 @@ html, body {
   100% { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes sightFade {
+  0% { opacity: 0.15; }
+  100% { opacity: 1; }
+}
+
+@keyframes waveRipple {
+  0% { opacity: 0.85; transform: scale(0.86); }
+  100% { opacity: 0.22; transform: scale(1.12); }
+}
+
+@keyframes benchWobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.5deg); }
+  75% { transform: rotate(2.5deg); }
+}
+
 .anim-pulse {
   transform-box: fill-box;
   transform-origin: center;
@@ -173,9 +186,26 @@ html, body {
   animation: goggleSnap 0.26s ease-out both;
 }
 
+.anim-sight {
+  animation: sightFade 0.28s ease-out both;
+}
+
+.anim-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: waveRipple 1.6s ease-out infinite alternate;
+}
+
+.anim-wobble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: benchWobble 1.1s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-pulse, .anim-spark, .anim-shake, .anim-pop,
-  .anim-shutter, .anim-cart-slide, .anim-pin, .anim-goggle {
+  .anim-shutter, .anim-cart-slide, .anim-pin, .anim-goggle,
+  .anim-sight, .anim-wave, .anim-wobble {
     animation: none !important;
   }
   .progress-fill, .svg-meter-bar, .btn, .choice-btn, .exercise-card {
@@ -1722,18 +1752,24 @@ body.is-embedded .main-container {
     return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
   }
 
-  // Geïllustreerde basis voor Praktijklokaal 1.14 (tegelvloer, muren, ramen, deur-markering)
+  // Geïllustreerde basis voor Praktijklokaal 1.14 (oefenwerkplaats-details: tegelvloer, houtnerf, gereedschapsrail, looplijn, ramen)
   function renderClassroomBaseDefs(titleText) {
     const heading = titleText || 'Praktijklokaal 1.14 · MBO College Hilversum (fictieve simulatie)';
     return (
       '<defs>' +
         '<pattern id="tileFloor" width="28" height="28" patternUnits="userSpaceOnUse">' +
           '<rect width="28" height="28" fill="#F8FAFC"/>' +
-          '<path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E2E8F0" stroke-width="1"/>' +
+          '<path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E2E8F0" stroke-width="0.9"/>' +
+          '<circle cx="14" cy="14" r="0.6" fill="#CBD5E1" opacity="0.5"/>' +
         '</pattern>' +
         '<linearGradient id="woodBench" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="#F6E6CE"/>' +
-          '<stop offset="100%" stop-color="#E7CCA5"/>' +
+          '<stop offset="0%" stop-color="#F5E4C8"/>' +
+          '<stop offset="55%" stop-color="#ECD1A7"/>' +
+          '<stop offset="100%" stop-color="#DFBA86"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="steelGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#E2E8F0"/>' +
+          '<stop offset="100%" stop-color="#94A3B8"/>' +
         '</linearGradient>' +
         '<linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">' +
           '<stop offset="0%" stop-color="#E2E8F0"/>' +
@@ -1744,14 +1780,19 @@ body.is-embedded .main-container {
         '</filter>' +
       '</defs>' +
       '<rect x="0" y="0" width="600" height="390" fill="#EDF2F7"/>' +
-      // Buitenmuur & tegelvloer
+      // Buitenmuur & werkplaatsvloer
       '<rect x="14" y="14" width="572" height="362" rx="12" fill="url(#tileFloor)" stroke="#475569" stroke-width="4"/>' +
-      // Bovenste muurstrip met ramen links/rechts
+      // Subtiele werkplaats-veiligheidsloopstrook (onderrand & linkerwand)
+      '<rect x="20" y="44" width="560" height="6" fill="#E2E8F0" opacity="0.7"/>' +
+      '<line x1="24" y1="274" x2="576" y2="274" stroke="#CBD5E1" stroke-dasharray="6 5" stroke-width="1.2" opacity="0.7"/>' +
+      // Bovenste muurstrip met titel en werkplaatsnummer
       '<rect x="16" y="16" width="568" height="28" rx="8" fill="#36404D"/>' +
-      '<text x="30" y="34" font-size="11.5" font-weight="700" fill="#FFFFFF">' + esc(heading) + '</text>' +
-      // Ramen op rechterwand (decoratief lokaaldetail)
-      '<rect x="582" y="88" width="6" height="62" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>' +
-      '<rect x="582" y="170" width="6" height="62" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>'
+      '<circle cx="570" cy="30" r="4" fill="#22C55E"/>' +
+      '<text x="30" y="34" font-size="11.2" font-weight="700" fill="#FFFFFF">' + esc(heading) + '</text>' +
+      // Ramen op rechterwand (daglichtwerkplaats)
+      '<rect x="582" y="78" width="6" height="64" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>' +
+      '<rect x="582" y="160" width="6" height="64" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>' +
+      '<rect x="582" y="242" width="6" height="54" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>'
     );
   }
 
@@ -1943,8 +1984,9 @@ body.is-embedded .main-container {
 (function (G) {
   'use strict';
 
-  // Twee volledige casussen waarbij het DRINGENDE signaal van kant wisselt (Links vs Rechts)!
-  // Alle keuzereacties hebben een evenwichtige lengte en geen karikaturen (geen "negeren" of "schreeuwen").
+  // H87 Oefening 3 · Groepsveiligheid & pedagogisch handelen (B1-K1-W5 · p. 9–10)
+  // Plek, zicht op de groep (zichtkegel/dode hoek) en aanspreektoon werken zichtbaar door op de veilige situatie.
+  // Mislukte interventie zichtbaar in beeld en herstelbaar + 2 casussen met gewisseld dringend signaal.
   const CASES = {
     A: {
       id: 'A',
@@ -1956,40 +1998,42 @@ body.is-embedded .main-container {
         avatar: { shirt: '#A78BFA', skin: '#F2C6A0', hairStyle: 'side', hair: '#475569', gogglesBefore: false, gogglesAfter: true },
         short: 'Draaiend apparaat zonder bril',
         bubbleBefore: 'Zonder bril!',
+        bubbleFail: 'Doe niet zo!',
         bubbleAfter: 'Bril op ✓',
         situation: 'Bram bedient een draaiend apparaat zonder veiligheidsbril met loshangende mouw, terwijl de bewerking al loopt.',
         options: [
-          { id: 'err_delay', text: 'Laat Bram deze laatste snede rustig afmaken en bespreek direct daarna de brilregel met hem.' },
-          { id: 'ok', text: 'Zet het apparaat rustig en direct stil tot bril en mouw veilig zijn; licht kort toe.' },
-          { id: 'err_take', text: 'Vraag Bram opzij te stappen en rond deze bewerking zelf snel voor hem af.' }
+          { id: 'err_sharp', tone: 'sharp', text: 'Roep door de werkplaats dat Bram direct moet stoppen omdat hij het slechte voorbeeld geeft.' },
+          { id: 'ok', tone: 'calm', text: 'Stap naast hem, zet het apparaat kalm stil tot bril en mouw veilig zijn; licht kort toe.' },
+          { id: 'err_delay', tone: 'weak', text: 'Laat Bram deze snede afmaken en bespreek daarna zacht de brilregel.' }
         ],
         errFeedback: {
-          err_delay: { title: 'Uitgesteld ingrijpen bij acuut risico', body: 'Elke seconde doordraaien zonder oogbescherming geeft direct letselrisico (B1-K1-W5, p. 10).', rec: 'Zet de handeling direct maar rustig stil en herstel eerst de fysieke veiligheid.' },
-          err_take: { title: 'Werk overgenomen zonder leerwinst', body: 'Als jij het afmaakt leert Bram veilig vakmanschap niet zelf toepassen.', rec: 'Laat Bram zelf bril en mouw in orde brengen en veilig hervatten.' }
+          err_sharp: { title: 'Mislukte interventie: te scherpe toon in volle groep', body: 'Hard publiekelijk corrigeren roept weerstand op bij Bram (zie rode spanningsgolven en gedaald leerklimaat).', rec: 'Herstel direct: stap op ooghoogte naast Bram en begrens op een rustige, stellige toon.' },
+          err_delay: { title: 'Mislukte interventie: uitgesteld bij acuut risico', body: 'Elke seconde doordraaien zonder bril geeft direct letselrisico (B1-K1-W5, p. 10).', rec: 'Herstel direct: leg het apparaat kalm stil en laat Bram eerst bril en mouw in orde brengen.' }
         }
       },
       right: {
         id: 'right',
-        name: 'Samira · Groepstafel',
+        name: 'Samira · Werkbank 2',
         avatar: { shirt: '#F472B6', skin: '#DFA884', hairStyle: 'bun', hair: '#1E293B', gogglesBefore: true, gogglesAfter: true },
         short: 'Schampere opmerking na fout',
         bubbleBefore: '"Weer fout!"',
+        bubbleFail: 'Ik stop wel...',
         bubbleAfter: 'Respect ✓',
-        situation: 'Twee studenten maken schampere opmerkingen na een meetfout van Samira; zij legt haar werk stil en kijkt weg.',
+        failedIntro: 'Een eerdere gehaaste opmerking vanaf afstand ("Even rustig daar!") hielp niet: twee studenten lachen door en Samira schuift haar werk weg. Herstel de mislukte interventie.',
         options: [
-          { id: 'err_swap', text: 'Geef Samira een makkelijkere deelopdracht zodat de opmerkingen van de anderen vanzelf stoppen.' },
-          { id: 'ok', text: 'Begrens de opmerking direct en rustig ("fouten horen bij leren") en steun Samira.' },
-          { id: 'err_later', text: 'Wacht tot na de les en spreek de twee studenten dan pas apart aan.' }
+          { id: 'err_swap', tone: 'weak', text: 'Geef Samira een makkelijkere taak zodat de opmerkingen van de anderen vanzelf stoppen.' },
+          { id: 'ok', tone: 'calm', text: 'Ga bij de tafel staan, begrens rustig ("fouten horen bij leren") en steun Samira.' },
+          { id: 'err_later', tone: 'sharp', text: 'Waarschuw de hele klas luid dat je iedereen direct wegstuurt bij nog één grapje.' }
         ],
         errFeedback: {
-          err_swap: { title: 'Groepsnorm niet hersteld', body: 'Door alleen de taak te verlagen blijft uitlachen onbegrensd en schaad je Samira’s competentiegevoel.', rec: 'Stel direct een heldere, respectvolle groepsnorm en geef ruimte om van fouten te leren.' },
-          err_later: { title: 'Te laat ingegrepen in groepsklimaat', body: 'De klas ziet dat uitlachen ongemoeid blijft; Samira blijft zich tijdens de les onveilig voelen.', rec: 'Herstel de sociale veiligheid direct op een rustige toon.' }
+          err_swap: { title: 'Interventie herstelt groepsnorm niet', body: 'Alleen de taak verlagen laat uitlachen onbegrensd en raakt Samira’s competentiegevoel.', rec: 'Spreek de norm direct en kalm uit bij de tafel en ondersteun Samira.' },
+          err_later: { title: 'Te dreigende toon verhoogt spanning', body: 'Collectief dreigen verlaagt het sociale leerklimaat in de hele groep (KD p. 9).', rec: 'Herstel de toon: rustig, duidelijk en gericht op gewenst gedrag bij de tafel.' }
         }
       },
-      priorityWrongMsg: 'Terwijl je het groepsgesprek bij Samira voert, draait het apparaat bij Bram door zonder oogbescherming! Acuut fysiek letselgevaar vraagt altijd als eerste om begrenzing.',
+      priorityWrongMsg: 'Terwijl je naar Werkbank 2 loopt, draait het apparaat bij Bram door zonder bril! Acuut fysiek letselgevaar vraagt altijd als eerste om begrenzing.',
       careCase: {
         title: 'Vervolgsignaal · Noah (vertrouwelijk zorgsignaal)',
-        situation: 'Na rust in het lokaal geeft Noah fluisterend bij de achterste tafel aan dat het thuis wekenlang misgaat en hij niet slaapt.',
+        situation: 'Na rust in het lokaal vertelt Noah zacht dat het thuis wekenlang misgaat en hij nauwelijks slaapt.',
         options: [
           { id: 'ok', text: 'Luister kort apart, bied rustige werkruimte en meld in overleg met SLB’er Nadia.' },
           { id: 'err_priv', text: 'Vraag in het werkgroepje kort om begrip voor Noahs thuissituatie zodat ze hem ontzien.' },
@@ -2001,8 +2045,9 @@ body.is-embedded .main-container {
         }
       },
       hints: {
-        prio: 'Vergelijk beide signalen op direct letselgevaar versus sociale/didactische begeleiding.',
-        react: 'Kies een korte, rustige reactie die direct begrenst zonder te escaleren of het werk over te nemen.',
+        pos: 'Kies de standplaats op de plattegrond van waaruit je zonder dode hoek zicht houdt op beide werkbanken én de nooduitgang.',
+        prio: 'Vergelijk beide signalen op direct letselgevaar versus sociale begeleiding.',
+        react: 'Let op plek + toon: op ooghoogte, kalm en stellig begrenzen zonder publiekelijk te escaleren of uit te stellen.',
         care: 'Bewaak zowel de privacy van Noah als de rolverdeling met SLB’er Nadia El Amrani.'
       }
     },
@@ -2016,16 +2061,17 @@ body.is-embedded .main-container {
         avatar: { shirt: '#A78BFA', skin: '#F2C6A0', hairStyle: 'side', hair: '#475569', gogglesBefore: true, gogglesAfter: true },
         short: 'Wachtvraag over tekening',
         bubbleBefore: 'Vraag over maat',
+        bubbleFail: 'Snap het nog niet',
         bubbleAfter: 'Weer bezig ✓',
-        situation: 'Bram zucht hoorbaar over een lastige maat op de werktekening, legt zijn potlood neer en steekt zijn hand op.',
+        failedIntro: 'Een gehaast antwoord in het voorbijlopen ("Lees gewoon nog eens goed!") werkte averechts: Bram legt zijn potlood geïrriteerd neer. Herstel je begeleiding op rustige toon.',
         options: [
-          { id: 'err_take', text: 'Teken de lastige maat direct zelf voor hem uit zodat hij snel weer op het schema ligt.' },
-          { id: 'ok', text: 'Check kort waar hij vastloopt en laat hem met één gerichte vraag zelf verder meten.' },
-          { id: 'err_send', text: 'Vraag Bram de maat over te slaan en direct naar het eindonderdeel te gaan.' }
+          { id: 'err_take', tone: 'weak', text: 'Teken de lastige maat snel zelf voor hem uit zodat hij weer op het tijdschema ligt.' },
+          { id: 'ok', tone: 'calm', text: 'Ga naast Bram staan, erken de korte wachttijd en laat hem met één vraag zelf meten.' },
+          { id: 'err_sharp', tone: 'sharp', text: 'Zeg op strenge toon dat hij eerst beter had moeten opletten tijdens de uitleg.' }
         ],
         errFeedback: {
-          err_take: { title: 'Handeling overgenomen', body: 'Door zelf te tekenen oefent Bram de beroepsvaardigheid niet zelfstandig (KD p. 9).', rec: 'Stel één korte vervolgvraag zodat Bram de maat zelf afleest.' },
-          err_send: { title: 'Kernstap overgeslagen', body: 'Zonder maatcontrole klopt de verdere uitvoering niet.', rec: 'Begeleid hem kort naar het juiste inzicht op de tekening.' }
+          err_take: { title: 'Handeling overgenomen', body: 'Door zelf te tekenen ontwikkelt Bram de vaardigheid niet zelfstandig (KD p. 9).', rec: 'Herstel door één gerichte vraag te stellen zodat Bram zelf verder kan.' },
+          err_sharp: { title: 'Afkeurende toon schaadt relatie', body: 'Een verwijtende toon verlaagt het vertrouwen en de motivatie van de student.', rec: 'Herstel met een rustige, helpende houding naast zijn werkbank.' }
         }
       },
       right: {
@@ -2034,54 +2080,65 @@ body.is-embedded .main-container {
         avatar: { shirt: '#F472B6', skin: '#DFA884', hairStyle: 'bun', hair: '#1E293B', gogglesBefore: true, gogglesAfter: true },
         short: 'Duwconflict bij gereedschap',
         bubbleBefore: 'Duwpartij!',
+        bubbleFail: 'Hij begon!',
         bubbleAfter: 'Gekalmeerd ✓',
-        situation: 'Naast een scherp gereedschapstation lopen irritaties hoog op: een klasgenoot duwt Samira opzij en scheldt haar uit.',
+        situation: 'Naast scherp gereedschap lopen irritaties hoog op: een klasgenoot duwt Samira opzij en scheldt haar uit.',
         options: [
-          { id: 'err_later', text: 'Noteer de namen in je logboek en bespreek het incident aan het eind van deze praktijkles.' },
-          { id: 'err_both', text: 'Stuur beide studenten direct weg zonder wederhoor zodat de klas door kan.' },
-          { id: 'ok', text: 'Stap rustig tussenbeide, stop het werk naast het gereedschap en scheid beiden kort.' }
+          { id: 'err_later', tone: 'weak', text: 'Noteer de namen op afstand in je logboek en bespreek het incident aan het eind van deze les.' },
+          { id: 'err_sharp', tone: 'sharp', text: 'Stuur beide studenten direct met luide stem de gang op zonder te luisteren.' },
+          { id: 'ok', tone: 'calm', text: 'Stap rustig tussenbeide naast het gereedschap, leg het werk stil en scheid beiden kort.' }
         ],
         errFeedback: {
-          err_later: { title: 'Acuut fysiek en sociaal risico onbegrensd', body: 'Een duwpartij naast scherp gereedschap kan binnen seconden tot letsel leiden (B1-K1-W5).', rec: 'Grijp direct en kalm in om fysieke afstand en veiligheid te herstellen.' },
-          err_both: { title: 'Onzorgvuldige escalatie zonder begrenzing', body: 'Zonder kalme eerste de-escalatie en onderscheid voelt Samira zich onterecht gestraft.', rec: 'Herstel eerst rust en veiligheid, luister kort apart en schakel docent Sander in.' }
+          err_later: { title: 'Mislukte interventie: acuut risico onbegrensd', body: 'Een duwpartij naast scherp gereedschap kan binnen seconden tot letsel leiden (B1-K1-W5).', rec: 'Herstel direct: stap kalm dichterbij, leg het gereedschap vrij en scheid beiden.' },
+          err_sharp: { title: 'Mislukte interventie: escalerende toon', body: 'Luid wegsturen zonder kalme begrenzing vergroot de spanning en straft Samira onterecht.', rec: 'Herstel je toon: kalm, duidelijk en veilig afstand scheppen bij Werkbank 2.' }
         }
       },
-      priorityWrongMsg: 'Terwijl je Bram helpt met zijn tekening, escaleert de duwpartij naast scherp gereedschap bij Werkbank 2! Fysieke escalatie gaat altijd vóór een reguliere wachtvraag.',
+      priorityWrongMsg: 'Terwijl je Bram helpt met zijn tekening, escaleert het duwconflict naast scherp gereedschap op Werkbank 2! Fysieke escalatie gaat altijd vóór een wachtvraag.',
       careCase: {
         title: 'Vervolgsignaal · Nazorg & melding aan team',
-        situation: 'Na het sussen van het conflict merk je dat Samira trilt en niet meer naast die klasgenoot wil werken. Wat is je volgende stap?',
+        situation: 'Na het sussen van het conflict trilt Samira en wil ze niet naast die klasgenoot blijven werken. Wat doe je?',
         options: [
           { id: 'err_priv', text: 'Bespreek het voorval klassikaal met namen zodat iedereen in de groep leert van het incident.' },
           { id: 'ok', text: 'Geef Samira een rustige werkplek en meld het voorval direct bij docent Sander & SLB’er.' },
           { id: 'err_role', text: 'Leg zelfstandig een formele schorsing van twee dagen op aan de klasgenoot.' }
         ],
         errFeedback: {
-          err_priv: { title: 'Privacy- en klimaatfout', body: 'Een persoonlijk conflict klassikaal met namen behandelen schaadt veiligheid en privacy.', rec: 'Zorg voor een veilige werkplek en draag het incident zorgvuldig over aan docent en SLB’er.' },
-          err_role: { title: 'Rolfout: buiten bevoegdheid', body: 'Formele disciplinaire maatregelen liggen bij docent/teamleiding, niet eenzijdig bij de instructeur (KD p. 7).', rec: 'Herstel de rust in het lokaal en informeer docent Sander en SLB’er Nadia direct.' }
+          err_priv: { title: 'Privacy- en klimaatfout', body: 'Een conflict klassikaal met namen bespreken schaadt sociale veiligheid en privacy.', rec: 'Zorg voor een veilige werkplek en draag het over aan docent Sander en SLB’er Nadia.' },
+          err_role: { title: 'Rolfout: buiten bevoegdheid', body: 'Formele disciplinaire maatregelen liggen bij docent/teamleiding, niet eenzijdig bij de instructeur (KD p. 7).', rec: 'Herstel rust in het lokaal en informeer docent en SLB’er direct.' }
         }
       },
       hints: {
-        prio: 'Eén van beide situaties vormt direct fysiek escalatiegevaar naast gereedschap — welke moet eerst?',
-        react: 'Kies de kalme, directe begrenzing zonder uitstel en zonder onterechte maatregelen.',
+        pos: 'Kies de positie op de vloer waarvandaan je beide werkbanken tegelijk ziet (zonder rode dode hoek).',
+        prio: 'Welke van beide situaties heeft direct risico op letsel naast gereedschap?',
+        react: 'Kies kalme, directe nabijheid en de-escalerende toon; herstel wanneer de spanning oploopt.',
         care: 'Zorg voor veilige werkruimte en draag het voorval rol- en privacyzuiver over aan het team.'
       }
     }
   };
 
+  const POSITIONS = [
+    { id: 'hoek', label: 'Achterin bij magazijn (rug naar Bank 2)', x: 64, y: 316, ok: false, blindText: 'Dode hoek over Werkbank 2!', msg: 'Met je rug naar Werkbank 2 ontstaat een grote dode hoek: je mist het tweede signaal en de vluchtroute.' },
+    { id: 'overzicht', label: 'Centraal zichtpunt looppad (totaaloverzicht)', x: 300, y: 314, ok: true, blindText: '', msg: '' },
+    { id: 'tussen', label: 'Dicht tegen de zijwand (beperkt zicht)', x: 526, y: 316, ok: false, blindText: 'Dode hoek over Werkbank 1!', msg: 'Tegen de rechterwand verlies je zicht op Werkbank 1 en kun je niet snel bij beide banken ingrijpen.' }
+  ];
+
   function mount(root, onComplete) {
     G.clearTimer();
     const state = {
       caseId: 'A',
-      // phase: 'prio' -> 'first' -> 'second' -> 'care' -> 'done'
-      phase: 'prio',
+      // phase: 'pos' -> 'prio' -> 'first' -> 'second' -> 'care' -> 'done'
+      phase: 'pos',
       errors: 0,
       banner: '',
       feedback: null,
       activeTerm: null,
       showHint: false,
       lastWrongOpt: '',
+      posId: 'hoek', // start in minder gunstige plek zodat zichtlijnen zichtbaar verbeteren!
+      posWrong: false,
       physSafety: 42,
       socialClimate: 48,
+      toneState: 'neutral', // 'neutral' | 'sharp' | 'weak' | 'calm'
       leftDone: false,
       rightDone: false,
       careDone: false
@@ -2091,14 +2148,17 @@ body.is-embedded .main-container {
 
     function resetForCase(cid) {
       state.caseId = cid;
-      state.phase = 'prio';
+      state.phase = 'pos';
       state.errors = 0;
       state.banner = '';
       state.feedback = null;
       state.showHint = false;
       state.lastWrongOpt = '';
+      state.posId = 'hoek';
+      state.posWrong = false;
       state.physSafety = 42;
       state.socialClimate = 48;
+      state.toneState = 'neutral';
       state.leftDone = false;
       state.rightDone = false;
       state.careDone = false;
@@ -2118,58 +2178,119 @@ body.is-embedded .main-container {
       const physColor = state.physSafety >= 95 ? '#16A34A' : state.physSafety >= 60 ? '#D97706' : '#9F1239';
       const socColor = state.socialClimate >= 95 ? '#16A34A' : state.socialClimate >= 60 ? '#D97706' : '#9F1239';
 
+      // Instructeur-positie & zichtkegel berekenen op basis van fase & plek
+      let instX = 300;
+      let instY = 314;
+      let sightCone = '';
+      let blindOverlay = '';
+
+      if (state.phase === 'pos') {
+        const curP = POSITIONS.find(function (p) { return p.id === state.posId; }) || POSITIONS[0];
+        instX = curP.x;
+        instY = curP.y;
+        if (curP.id === 'overzicht') {
+          sightCone = '<polygon points="300,308 38,144 562,144" fill="#22C55E" fill-opacity="0.14" stroke="#16A34A" stroke-dasharray="4 3" stroke-width="1.2" class="anim-sight"/>';
+        } else if (curP.id === 'hoek') {
+          sightCone = '<polygon points="64,310 34,148 250,148" fill="#F59E0B" fill-opacity="0.15" stroke="#D97706" stroke-dasharray="4 3" stroke-width="1.2" class="anim-sight"/>';
+          blindOverlay = '<rect x="314" y="128" width="256" height="142" rx="10" fill="#9F1239" fill-opacity="0.14" stroke="#9F1239" stroke-dasharray="5 3" stroke-width="1.8"/>' +
+                         '<rect x="366" y="188" width="152" height="22" rx="5" fill="#9F1239"/><text x="442" y="203" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">DODE HOEK · GEEN ZICHT</text>';
+        } else {
+          sightCone = '<polygon points="526,310 350,148 566,148" fill="#F59E0B" fill-opacity="0.15" stroke="#D97706" stroke-dasharray="4 3" stroke-width="1.2" class="anim-sight"/>';
+          blindOverlay = '<rect x="30" y="128" width="256" height="142" rx="10" fill="#9F1239" fill-opacity="0.14" stroke="#9F1239" stroke-dasharray="5 3" stroke-width="1.8"/>' +
+                         '<rect x="82" y="188" width="152" height="22" rx="5" fill="#9F1239"/><text x="158" y="203" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">DODE HOEK · GEEN ZICHT</text>';
+        }
+      } else {
+        // Instructeur beweegt mee naar actieve bank (ooghoogte!) met behoud van overzicht
+        if (actSide === 'left') { instX = 196; instY = 310; }
+        else if (actSide === 'right') { instX = 404; instY = 310; }
+        else { instX = 300; instY = 314; }
+        sightCone = '<polygon points="' + instX + ',' + (instY - 6) + ' 44,142 556,142" fill="#22C55E" fill-opacity="0.11" stroke="#16A34A" stroke-dasharray="4 4" stroke-width="1"/>';
+      }
+
+      // Aanspreektoon-golven rondom instructeur
+      let toneWaves = '';
+      if (state.toneState === 'sharp') {
+        toneWaves = '<circle cx="' + instX + '" cy="' + (instY - 4) + '" r="26" fill="none" stroke="#9F1239" stroke-width="2.2" stroke-dasharray="4 2" class="anim-wave"/>' +
+                    '<circle cx="' + instX + '" cy="' + (instY - 4) + '" r="36" fill="none" stroke="#9F1239" stroke-width="1.4" stroke-dasharray="3 3" class="anim-wave"/>' +
+                    '<rect x="' + (instX - 58) + '" y="' + (instY + 26) + '" width="116" height="17" rx="4" fill="#9F1239"/><text x="' + instX + '" y="' + (instY + 38) + '" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFFFFF">Toon: te scherp!</text>';
+      } else if (state.toneState === 'weak') {
+        toneWaves = '<circle cx="' + instX + '" cy="' + (instY - 4) + '" r="24" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4" class="anim-wave"/>' +
+                    '<rect x="' + (instX - 58) + '" y="' + (instY + 26) + '" width="116" height="17" rx="4" fill="#D97706"/><text x="' + instX + '" y="' + (instY + 38) + '" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFFFFF">Toon: te vaag/laat</text>';
+      } else if (state.toneState === 'calm') {
+        toneWaves = '<circle cx="' + instX + '" cy="' + (instY - 4) + '" r="24" fill="none" stroke="#16A34A" stroke-width="2" class="anim-wave"/>' +
+                    '<rect x="' + (instX - 58) + '" y="' + (instY + 26) + '" width="116" height="17" rx="4" fill="#DCFCE7" stroke="#16A34A"/><text x="' + instX + '" y="' + (instY + 38) + '" text-anchor="middle" font-size="8.2" font-weight="700" fill="#14532D">Toon: kalm &amp; helder ✓</text>';
+      }
+
       function sideCard(sideKey, x, data, done) {
         const isAct = actSide === sideKey;
-        const stroke = done ? '#16A34A' : (isAct ? '#2563EB' : '#D97706');
-        const bg = done ? '#DCFCE7' : (isAct ? '#EFF6FF' : '#FEF3C7');
-        const txt = done ? '#14532D' : (isAct ? '#1E3A8A' : '#78350F');
-        const tag = done ? '✓ Afgehandeld' : (state.phase === 'prio' ? 'Klik als 1e prioriteit' : (isAct ? '● Nu reageren' : 'Daarna oppakken'));
+        const failedActive = isAct && (state.toneState === 'sharp' || state.toneState === 'weak' || state.phase === 'second');
+        const stroke = done ? '#16A34A' : (failedActive && state.toneState !== 'calm' ? '#9F1239' : (isAct ? '#2563EB' : '#D97706'));
+        const bg = done ? '#DCFCE7' : (failedActive && state.toneState !== 'calm' ? '#FDF2F4' : (isAct ? '#EFF6FF' : '#FEF3C7'));
+        const txt = done ? '#14532D' : (failedActive && state.toneState !== 'calm' ? '#6B1A26' : (isAct ? '#1E3A8A' : '#78350F'));
+        const bubbleTxt = done ? data.bubbleAfter : (failedActive && (state.toneState === 'sharp' || state.toneState === 'weak' || state.phase === 'second') ? data.bubbleFail : data.bubbleBefore);
+        const tag = done ? '✓ Veilig hersteld' : (state.phase === 'prio' ? 'Klik als 1e prioriteit' : (isAct ? (state.phase === 'second' || state.toneState === 'sharp' || state.toneState === 'weak' ? '⚠ Interventie herstellen' : '● Nu aanspreken') : 'Wacht op aanpak'));
         const goggles = done ? data.avatar.gogglesAfter : data.avatar.gogglesBefore;
         const gAnim = done && !data.avatar.gogglesBefore && data.avatar.gogglesAfter;
         const pulse = state.phase === 'prio' && !done
-          ? '<circle cx="' + (x + 238) + '" cy="150" r="6" fill="#2563EB" class="anim-pulse"/>'
+          ? '<circle cx="' + (x + 238) + '" cy="142" r="6" fill="#2563EB" class="anim-pulse"/>'
           : '';
         return (
-          '<g class="svg-interactive" data-prio-side="' + sideKey + '" role="button" tabindex="0" aria-label="' + G.esc(data.name) + ' kiezen" filter="url(#softShadow)">' +
-            '<rect x="' + x + '" y="136" width="256" height="148" rx="10" fill="#FFFFFF" stroke="' + stroke + '" stroke-width="2.5"/>' +
-            '<rect x="' + (x + 12) + '" y="204" width="232" height="20" rx="4" fill="url(#woodBench)" stroke="#B48A5A" stroke-width="1"/>' +
-            G.svgAvatar(x + 56, 178, data.avatar.shirt, data.avatar.skin, done ? 'happy' : 'sad', goggles, { hairStyle: data.avatar.hairStyle, hair: data.avatar.hair, goggleAnim: gAnim }) +
-            '<rect x="' + (x + 92) + '" y="154" width="144" height="38" rx="6" fill="' + bg + '" stroke="' + stroke + '" stroke-width="1"/>' +
-            '<text x="' + (x + 164) + '" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + txt + '">' + G.esc(done ? data.bubbleAfter : data.bubbleBefore) + '</text>' +
-            '<text x="' + (x + 164) + '" y="184" text-anchor="middle" font-size="8.5" fill="#526071">' + G.esc(data.short) + '</text>' +
-            '<text x="' + (x + 128) + '" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#36404D">' + G.esc(data.name) + '</text>' +
-            '<rect x="' + (x + 48) + '" y="252" width="160" height="22" rx="11" fill="' + bg + '"/>' +
-            '<text x="' + (x + 128) + '" y="267" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + txt + '">' + tag + '</text>' +
+          '<g class="' + (state.phase === 'prio' ? 'svg-interactive' : '') + '" data-prio-side="' + sideKey + '" role="button" tabindex="' + (state.phase === 'prio' ? '0' : '-1') + '" aria-label="' + G.esc(data.name) + ' kiezen" filter="url(#softShadow)">' +
+            '<rect x="' + x + '" y="128" width="256" height="142" rx="10" fill="#FFFFFF" stroke="' + stroke + '" stroke-width="2.4"/>' +
+            '<rect x="' + (x + 12) + '" y="194" width="232" height="18" rx="4" fill="url(#woodBench)" stroke="#B48A5A" stroke-width="1"/>' +
+            G.svgAvatar(x + 56, 168, data.avatar.shirt, data.avatar.skin, done ? 'happy' : 'sad', goggles, { hairStyle: data.avatar.hairStyle, hair: data.avatar.hair, goggleAnim: gAnim }) +
+            '<rect x="' + (x + 92) + '" y="144" width="146" height="38" rx="6" fill="' + bg + '" stroke="' + stroke + '" stroke-width="1"/>' +
+            '<text x="' + (x + 165) + '" y="160" text-anchor="middle" font-size="9.2" font-weight="700" fill="' + txt + '">' + G.esc(bubbleTxt) + '</text>' +
+            '<text x="' + (x + 165) + '" y="174" text-anchor="middle" font-size="8.2" fill="#526071">' + G.esc(data.short) + '</text>' +
+            '<text x="' + (x + 128) + '" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#36404D">' + G.esc(data.name) + '</text>' +
+            '<rect x="' + (x + 48) + '" y="240" width="160" height="20" rx="10" fill="' + bg + '"/>' +
+            '<text x="' + (x + 128) + '" y="254" text-anchor="middle" font-size="9" font-weight="700" fill="' + txt + '">' + tag + '</text>' +
             pulse +
           '</g>'
         );
       }
 
+      // Klikbare standplaatsen op de werkvloer in Stap 1 ('pos')
+      const posMarkers = state.phase === 'pos'
+        ? POSITIONS.map(function (p) {
+            const isSel = state.posId === p.id;
+            return '<g class="svg-interactive" data-pos="' + p.id + '" role="button" tabindex="0" aria-label="Standplaats kiezen: ' + G.esc(p.label) + '">' +
+              '<circle cx="' + p.x + '" cy="' + p.y + '" r="22" fill="' + (isSel ? (p.ok ? '#DCFCE7' : '#FDF2F4') : '#FFFFFF') + '" stroke="' + (isSel ? (p.ok ? '#16A34A' : '#9F1239') : '#2563EB') + '" stroke-width="2.2" stroke-dasharray="' + (isSel ? '' : '4 3') + '"/>' +
+              '<text x="' + p.x + '" y="' + (p.y + 34) + '" text-anchor="middle" font-size="8.2" font-weight="700" fill="#36404D">' + (p.id === 'hoek' ? 'Hoek' : (p.id === 'overzicht' ? 'Zichtpunt' : 'Zijwand')) + '</text>' +
+            '</g>';
+          }).join('')
+        : '';
+
       return (
-        '<svg viewBox="0 0 600 390" role="img" aria-label="Praktijklokaal met twee gelijktijdige veiligheidssignalen en live veiligheidsmeters">' +
+        '<svg viewBox="0 0 600 390" role="img" aria-label="Praktijklokaal met instructeur-standplaats, zichtkegel, toon-golven en twee werkbanken">' +
           G.renderClassroomBaseDefs('Praktijklokaal 1.14 · ' + c.label) +
 
+          // Live meters
           '<g filter="url(#softShadow)">' +
             '<rect x="30" y="54" width="260" height="58" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>' +
-            '<text x="44" y="75" font-size="11.5" font-weight="700" fill="#36404D">Fysieke veiligheid: ' + state.physSafety + '%</text>' +
+            '<text x="44" y="75" font-size="11" font-weight="700" fill="#36404D">Fysieke veiligheid: ' + state.physSafety + '%</text>' +
             '<rect x="44" y="85" width="232" height="14" rx="7" fill="#E2E8F0"/>' +
             '<rect class="svg-meter-bar" data-anim-bar="phys" data-target-w="' + Math.round(2.32 * state.physSafety) + '" x="44" y="85" width="' + Math.round(2.32 * state.physSafety) + '" height="14" rx="7" fill="' + physColor + '"/>' +
           '</g>' +
           '<g filter="url(#softShadow)">' +
             '<rect x="310" y="54" width="260" height="58" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>' +
-            '<text x="324" y="75" font-size="11.5" font-weight="700" fill="#36404D">Sociaal leerklimaat: ' + state.socialClimate + '%</text>' +
+            '<text x="324" y="75" font-size="11" font-weight="700" fill="#36404D">Sociaal leerklimaat: ' + state.socialClimate + '%</text>' +
             '<rect x="324" y="85" width="232" height="14" rx="7" fill="#E2E8F0"/>' +
             '<rect class="svg-meter-bar" data-anim-bar="soc" data-target-w="' + Math.round(2.32 * state.socialClimate) + '" x="324" y="85" width="' + Math.round(2.32 * state.socialClimate) + '" height="14" rx="7" fill="' + socColor + '"/>' +
           '</g>' +
 
+          sightCone +
           sideCard('left', 30, c.left, state.leftDone) +
           sideCard('right', 314, c.right, state.rightDone) +
+          blindOverlay +
 
-          '<g filter="url(#softShadow)">' +
-            '<rect x="30" y="306" width="540" height="54" rx="8" fill="' + (state.careDone ? '#DCFCE7' : (state.phase === 'care' ? '#EFF6FF' : '#FFFFFF')) + '" stroke="' + (state.careDone ? '#16A34A' : (state.phase === 'care' ? '#2563EB' : '#64748B')) + '" stroke-width="2"/>' +
-            '<text x="300" y="329" text-anchor="middle" font-size="11" font-weight="700" fill="#36404D">Vervolg &amp; teamoverdracht (SLB’er Nadia &amp; docent Sander): ' + (state.careDone ? '✓ Afgerond' : (state.phase === 'care' ? '● Nu actief' : 'Na de twee signalen')) + '</text>' +
-            '<text x="300" y="347" text-anchor="middle" font-size="9.8" fill="#526071">Eerst prioriteren op urgentie, dan kort begrenzen en zorgsignalen vertrouwelijk delen (B1-K1-W5)</text>' +
-          '</g>' +
+          // Looppad met standplaatsen, instructeur-avatar & aanspreektoon-golven
+          posMarkers +
+          toneWaves +
+          G.svgAvatar(instX, instY - 12, '#36404D', '#F2C6A0', state.toneState === 'sharp' || state.posWrong ? 'sad' : 'happy', false, { hairStyle: 'side', hair: '#475569', role: 'staff' }) +
+          (state.phase !== 'pos' && state.toneState === 'neutral'
+            ? '<rect x="' + (instX - 54) + '" y="' + (instY + 24) + '" width="108" height="17" rx="4" fill="#EFF6FF" stroke="#2563EB"/><text x="' + instX + '" y="' + (instY + 36) + '" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1E3A8A">Jouw positie</text>'
+            : '') +
         '</svg>'
       );
     }
@@ -2177,7 +2298,7 @@ body.is-embedded .main-container {
     function renderHintBlock() {
       if (!state.showHint) return '';
       const c = curCase();
-      const txt = state.phase === 'prio' ? c.hints.prio : (state.phase === 'care' ? c.hints.care : c.hints.react);
+      const txt = state.phase === 'pos' ? c.hints.pos : (state.phase === 'prio' ? c.hints.prio : (state.phase === 'care' ? c.hints.care : c.hints.react));
       return '<div class="hint-box anim-pop" role="note">' + G.icon('bulb') + '<div><strong>Hint:</strong> ' + G.esc(txt) + '</div></div>';
     }
 
@@ -2186,17 +2307,36 @@ body.is-embedded .main-container {
       const termBox = G.renderTermPopover(state.activeTerm);
       const bannerBox = G.renderStepBanner(state.banner);
       const hintBox = renderHintBlock();
+      const hintBtn = '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>';
+
+      if (state.phase === 'pos') {
+        return (
+          bannerBox + termBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Stap 1 van 5 · Kies je plek &amp; zicht op de groep</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box">' +
+            '<p>Je staat nu achterin bij het magazijn: kijk naar de <strong>rode dode hoek</strong> over Werkbank 2 op de plattegrond.</p>' +
+            '<p><strong>Handeling:</strong> Kies op de werkvloer (links of hieronder) de standplaats waarmee je volledig overzicht houdt op beide banken.</p>' +
+          '</div>' +
+          '<div class="choice-list">' +
+            POSITIONS.map(function (p) {
+              const wrong = state.posWrong && state.posId === p.id;
+              return '<button type="button" class="choice-btn' + (wrong ? ' is-wrong anim-shake' : '') + '" data-pos-btn="' + p.id + '">' +
+                '<span class="choice-icon" aria-hidden="true">' + (wrong ? '✕' : '◎') + '</span>' +
+                '<span>' + G.esc(p.label) + '</span>' +
+              '</button>';
+            }).join('') +
+          '</div>' +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
+        );
+      }
 
       if (state.phase === 'prio') {
         return (
           bannerBox + termBox + hintBox +
-          '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap 1 van 4 · Prioriteer twee gelijktijdige signalen</h3>' +
-            '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>' +
-          '</div>' +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Stap 2 van 5 · Prioriteer twee gelijktijdige signalen</h3>' + hintBtn + '</div>' +
           '<div class="scenario-box">' +
-            '<p><strong>Links (' + G.esc(c.left.name) + '):</strong> ' + G.esc(c.left.situation) + '</p>' +
-            '<p><strong>Rechts (' + G.esc(c.right.name) + '):</strong> ' + G.esc(c.right.situation) + '</p>' +
+            '<p><strong>Links (' + G.esc(c.left.name) + '):</strong> ' + G.esc(c.left.short) + '.</p>' +
+            '<p><strong>Rechts (' + G.esc(c.right.name) + '):</strong> ' + G.esc(c.right.short) + '.</p>' +
             '<p><strong>Handeling:</strong> Welke situatie pak je <strong>als allereerste</strong> aan? Klik links of rechts op het praktijklokaal (of hieronder).</p>' +
           '</div>' +
           '<div class="hotspot-grid">' +
@@ -2210,26 +2350,24 @@ body.is-embedded .main-container {
       if (state.phase === 'first' || state.phase === 'second') {
         const sideKey = activeSide();
         const item = c[sideKey];
-        const stepNum = state.phase === 'first' ? 2 : 3;
+        const stepNum = state.phase === 'first' ? 3 : 4;
+        const heading = state.phase === 'first'
+          ? 'Stap 3 van 5 · Plek & aanspreektoon bij ' + item.name
+          : 'Stap 4 van 5 · Mislukte interventie herstellen (' + item.name + ')';
         return (
           bannerBox + termBox + hintBox +
-          '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap ' + stepNum + ' van 4 · Korte reactie bij ' + G.esc(item.name) + '</h3>' +
-            '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>' +
-          '</div>' +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">' + G.esc(heading) + '</h3>' + hintBtn + '</div>' +
           '<div class="scenario-box">' +
-            '<p><strong>Situatie:</strong> ' + G.esc(item.situation) + ' (Let op ' + G.termBtn('deescaleren', 'de-escaleren') + ' en ' + G.termBtn('basisbehoeften', 'basisbehoeften') + '.)</p>' +
-            '<p><strong>Opdracht:</strong> Kies de meest passende, korte pedagogische reactie.</p>' +
+            '<p><strong>Situatie:</strong> ' + G.esc(state.phase === 'second' ? item.failedIntro : item.situation) + ' (Let op ' + G.termBtn('deescaleren', 'de-escaleren') + ' en ' + G.termBtn('basisbehoeften', 'basisbehoeften') + '.)</p>' +
+            '<p><strong>Opdracht:</strong> Kies de plek en korte aanspreektoon die de veilige situatie herstelt.</p>' +
           '</div>' +
           '<div class="choice-list">' +
             item.options.map(function (o) {
               const bad = state.lastWrongOpt === o.id;
-              return (
-                '<button type="button" class="choice-btn' + (bad ? ' is-wrong anim-shake' : '') + '" data-react="' + o.id + '">' +
-                  '<span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : '→') + '</span>' +
-                  '<span>' + G.esc(o.text) + '</span>' +
-                '</button>'
-              );
+              return '<button type="button" class="choice-btn' + (bad ? ' is-wrong anim-shake' : '') + '" data-react="' + o.id + '">' +
+                '<span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : '→') + '</span>' +
+                '<span>' + G.esc(o.text) + '</span>' +
+              '</button>';
             }).join('') +
           '</div>' +
           (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
@@ -2240,22 +2378,15 @@ body.is-embedded .main-container {
         const care = c.careCase;
         return (
           bannerBox + termBox + hintBox +
-          '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap 4 van 4 · ' + G.esc(care.title) + '</h3>' +
-            '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>' +
-          '</div>' +
-          '<div class="scenario-box">' +
-            '<p>' + G.esc(care.situation) + ' (' + G.termBtn('slb', 'SLB-route') + ')</p>' +
-          '</div>' +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Stap 5 van 5 · ' + G.esc(care.title) + '</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box"><p>' + G.esc(care.situation) + ' (' + G.termBtn('slb', 'SLB-route') + ')</p></div>' +
           '<div class="choice-list">' +
             care.options.map(function (o) {
               const bad = state.lastWrongOpt === o.id;
-              return (
-                '<button type="button" class="choice-btn' + (bad ? ' is-wrong anim-shake' : '') + '" data-care="' + o.id + '">' +
-                  '<span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : '→') + '</span>' +
-                  '<span>' + G.esc(o.text) + '</span>' +
-                '</button>'
-              );
+              return '<button type="button" class="choice-btn' + (bad ? ' is-wrong anim-shake' : '') + '" data-care="' + o.id + '">' +
+                '<span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : '→') + '</span>' +
+                '<span>' + G.esc(o.text) + '</span>' +
+              '</button>';
             }).join('') +
           '</div>' +
           (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
@@ -2267,12 +2398,12 @@ body.is-embedded .main-container {
       return (
         '<div class="step-header">' +
           '<h3 class="step-title" tabindex="-1">Oefening 3 afgerond (' + G.esc(c.label) + ')</h3>' +
-          '<span class="badge badge-ok">✓ Juiste prioriteit &amp; herstel</span>' +
+          '<span class="badge badge-ok">✓ Overzicht, toon &amp; herstel</span>' +
         '</div>' +
         G.renderFeedback(
           'ok',
-          'Juist geprioriteerd, kort begrensd en veilig overgedragen (B1-K1-W5)',
-          'Je hebt het dringendste signaal als eerste aangepakt, daarna de tweede situatie rustig opgepakt en de vervolgstap privacy- en rolzuiver met SLB’er Nadia en docent Sander afgerond.',
+          'Zicht op de groep, prioriteit en herstel na mislukte interventie geslaagd (B1-K1-W5)',
+          'Je koos een standplaats zonder dode hoek, pakte het dringendste risico als eerste aan, herstelde de mislukte aanspreking op kalme toon en droeg het zorgsignaal vertrouwelijk over.',
           ''
         ) +
         '<p><strong>Aantal herstelde fouten:</strong> ' + state.errors + '</p>' +
@@ -2282,15 +2413,41 @@ body.is-embedded .main-container {
       );
     }
 
+    function handlePos(pid) {
+      if (state.phase !== 'pos') return;
+      const p = POSITIONS.find(function (x) { return x.id === pid; });
+      if (!p) return;
+      state.posId = pid;
+      if (p.ok) {
+        state.posWrong = false;
+        state.phase = 'prio';
+        state.physSafety = Math.min(100, state.physSafety + 12);
+        state.socialClimate = Math.min(100, state.socialClimate + 10);
+        state.feedback = null;
+        state.showHint = false;
+        state.banner = 'Volledig zicht op beide banken! Prioriteer nu de twee gelijktijdige signalen.';
+        G.Sound.play('ok');
+        render('.step-title');
+      } else {
+        state.errors += 1;
+        state.posWrong = true;
+        state.physSafety = Math.max(22, state.physSafety - 8);
+        G.Sound.play('err');
+        state.feedback = { type: 'err', title: 'Dode hoek in het praktijklokaal', body: p.msg, recovery: 'Verplaats naar het centrale zichtpunt in het looppad.' };
+        render('.feedback-box');
+      }
+    }
+
     function handlePriority(pickedSide) {
       if (state.phase !== 'prio') return;
       const c = curCase();
       if (pickedSide === c.urgentSide) {
         state.phase = 'first';
         state.lastWrongOpt = '';
+        state.toneState = 'neutral';
         state.feedback = null;
         state.showHint = false;
-        state.banner = 'Juiste prioriteit gekozen: pak nu eerst ' + c[pickedSide].name + ' aan.';
+        state.banner = 'Juiste prioriteit gekozen: stap naar ' + c[pickedSide].name + ' en kies je aanspreektoon.';
         G.Sound.play('ok');
         render('.step-title');
       } else {
@@ -2309,7 +2466,7 @@ body.is-embedded .main-container {
     }
 
     function render(focusSel) {
-      const pct = state.phase === 'prio' ? 10 : state.phase === 'first' ? 35 : state.phase === 'second' ? 62 : state.phase === 'care' ? 84 : 100;
+      const pct = state.phase === 'pos' ? 12 : state.phase === 'prio' ? 30 : state.phase === 'first' ? 52 : state.phase === 'second' ? 74 : state.phase === 'care' ? 90 : 100;
       root.innerHTML =
         '<div class="hud-bar">' +
           '<div class="hud-left">' +
@@ -2331,7 +2488,7 @@ body.is-embedded .main-container {
         '<div class="workspace-grid">' +
           '<div class="svg-stage-card">' +
             '<div class="svg-stage-header">' +
-              '<p class="svg-stage-title">Werkplek · Twee gelijktijdige signalen</p>' +
+              '<p class="svg-stage-title">Werkplek · Plek, zichtkegel &amp; aanspreektoon</p>' +
               '<span class="badge badge-info">' + G.esc(curCase().label) + '</span>' +
             '</div>' +
             '<div class="svg-frame">' + renderSvg() + '</div>' +
@@ -2339,9 +2496,7 @@ body.is-embedded .main-container {
           '<div class="action-panel">' + renderPanel() + '</div>' +
         '</div>';
 
-      root.querySelector('#btn-reset-ex').addEventListener('click', function () {
-        resetForCase(state.caseId);
-      });
+      root.querySelector('#btn-reset-ex').addEventListener('click', function () { resetForCase(state.caseId); });
       root.querySelectorAll('[data-switch-case]').forEach(function (b) {
         b.addEventListener('click', function () {
           const cid = b.getAttribute('data-switch-case');
@@ -2349,21 +2504,18 @@ body.is-embedded .main-container {
         });
       });
       const hintBtn = root.querySelector('#btn-hint');
-      if (hintBtn) {
-        hintBtn.addEventListener('click', function () {
-          state.showHint = !state.showHint;
-          render();
-        });
-      }
+      if (hintBtn) hintBtn.addEventListener('click', function () { state.showHint = !state.showHint; render(); });
       const otherBtn = root.querySelector('#btn-other-case');
-      if (otherBtn) {
-        otherBtn.addEventListener('click', function () {
-          resetForCase(state.caseId === 'A' ? 'B' : 'A');
-        });
-      }
+      if (otherBtn) otherBtn.addEventListener('click', function () { resetForCase(state.caseId === 'A' ? 'B' : 'A'); });
 
       G.bindTermHandlers(root, function (t) { state.activeTerm = t; render(); });
       G.bindSvgKeyHandlers(root);
+
+      root.querySelectorAll('[data-pos], [data-pos-btn]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          handlePos(el.getAttribute('data-pos') || el.getAttribute('data-pos-btn'));
+        });
+      });
 
       root.querySelectorAll('[data-prio-side], [data-prio-btn]').forEach(function (el) {
         el.addEventListener('click', function () {
@@ -2377,30 +2529,34 @@ body.is-embedded .main-container {
           const c = curCase();
           const sideKey = activeSide();
           const item = c[sideKey];
+          const chosen = item.options.find(function (o) { return o.id === optId; });
           state.banner = '';
           if (optId === 'ok') {
             if (sideKey === 'left') state.leftDone = true;
             else state.rightDone = true;
             state.lastWrongOpt = '';
+            state.toneState = 'calm';
             state.feedback = null;
             state.showHint = false;
             if (state.phase === 'first') {
               state.physSafety = 100;
-              state.socialClimate = Math.min(100, state.socialClimate + 22);
-              state.phase = 'second';
-              state.banner = 'Dringendste situatie veilig hersteld — pak nu direct de tweede situatie op.';
-            } else {
               state.socialClimate = Math.min(100, state.socialClimate + 20);
+              state.phase = 'second';
+              state.toneState = 'weak'; // tweede signaal toont zichtbaar effect van eerdere mislukte interventie!
+              state.banner = 'Dringendste situatie veilig hersteld! Herstel nu de mislukte eerdere interventie bij de andere bank.';
+            } else {
+              state.socialClimate = Math.min(100, state.socialClimate + 24);
               state.phase = 'care';
-              state.banner = 'Beide lokaalsignalen hersteld — rond nu het vervolgsignaal zorgvuldig af.';
+              state.banner = 'Mislukte interventie hersteld: toon en leerklimaat weer veilig. Rond nu het vervolgsignaal af.';
             }
             G.Sound.play('ok');
             render('.step-title');
           } else {
             state.errors += 1;
             state.lastWrongOpt = optId;
+            state.toneState = chosen && chosen.tone ? chosen.tone : 'sharp';
             if (state.phase === 'first') state.physSafety = Math.max(20, state.physSafety - 12);
-            else state.socialClimate = Math.max(20, state.socialClimate - 12);
+            state.socialClimate = Math.max(20, state.socialClimate - 12);
             G.Sound.play('err');
             const msg = item.errFeedback[optId];
             state.feedback = { type: 'err', title: msg.title, body: msg.body, recovery: msg.rec };
@@ -2418,6 +2574,7 @@ body.is-embedded .main-container {
             state.careDone = true;
             state.physSafety = 100;
             state.socialClimate = 100;
+            state.toneState = 'calm';
             state.phase = 'done';
             state.lastWrongOpt = '';
             state.feedback = null;
@@ -2449,7 +2606,7 @@ body.is-embedded .main-container {
     num: 3,
     filename: 'oefening-3-groepsveiligheid.html',
     title: 'Groepsveiligheid & pedagogisch handelen',
-    shortDesc: 'Prioriteer twee gelijktijdige signalen op urgentie, reageer kort en de-escalerend en draag zorgsignalen over (2 casussen).',
+    shortDesc: 'Kies je plek en zicht op de groep, prioriteer twee signalen en herstel een mislukte interventie met kalme aanspreektoon.',
     kd: 'B1-K1-W5',
     pages: 'p. 9–10',
     mount: mount

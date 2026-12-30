@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 4 · Observeren, ondersteunend beoordelen & SVS · MBO College Hilversum</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
 :root {
   --brand-primary: #E4002B;
@@ -51,7 +48,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Figtree', 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, sans-serif;
   color: var(--text-main);
   background-color: var(--bg-page);
   line-height: 1.5;
@@ -88,7 +85,7 @@ html, body {
   vertical-align: middle;
 }
 
-/* Doelgerichte animaties */
+/* Doelgerichte functionele animaties */
 @keyframes pulseBeacon {
   0% { opacity: 0.9; transform: scale(0.95); }
   50% { opacity: 0.35; transform: scale(1.12); }
@@ -133,6 +130,22 @@ html, body {
   100% { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes sightFade {
+  0% { opacity: 0.15; }
+  100% { opacity: 1; }
+}
+
+@keyframes waveRipple {
+  0% { opacity: 0.85; transform: scale(0.86); }
+  100% { opacity: 0.22; transform: scale(1.12); }
+}
+
+@keyframes benchWobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.5deg); }
+  75% { transform: rotate(2.5deg); }
+}
+
 .anim-pulse {
   transform-box: fill-box;
   transform-origin: center;
@@ -173,9 +186,26 @@ html, body {
   animation: goggleSnap 0.26s ease-out both;
 }
 
+.anim-sight {
+  animation: sightFade 0.28s ease-out both;
+}
+
+.anim-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: waveRipple 1.6s ease-out infinite alternate;
+}
+
+.anim-wobble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: benchWobble 1.1s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-pulse, .anim-spark, .anim-shake, .anim-pop,
-  .anim-shutter, .anim-cart-slide, .anim-pin, .anim-goggle {
+  .anim-shutter, .anim-cart-slide, .anim-pin, .anim-goggle,
+  .anim-sight, .anim-wave, .anim-wobble {
     animation: none !important;
   }
   .progress-fill, .svg-meter-bar, .btn, .choice-btn, .exercise-card {
@@ -1113,6 +1143,107 @@ html, body {
   max-width: 380px;
 }
 
+.obs-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  background: #FFFFFF;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.hint-box {
+  background: #F8FAFC;
+  border: 1.5px dashed #64748B;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tray-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tray-item {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+}
+
+.tray-item:hover:not(:disabled) {
+  border-color: var(--text-main);
+  background: #F8FAFC;
+}
+
+.tray-item.is-held {
+  border-color: #2563EB;
+  background: #EFF6FF;
+  color: #1E3A8A;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.tray-item.is-placed {
+  border-color: var(--sem-ok-border);
+  background: var(--sem-ok-bg);
+  color: var(--sem-ok-text);
+}
+
+.tray-item.is-wrong {
+  border-color: var(--sem-err-border);
+  background: var(--sem-err-bg);
+  color: var(--sem-err-text);
+}
+
+.case-pill-group {
+  display: inline-flex;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.case-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  min-height: 38px;
+  cursor: pointer;
+}
+
+.case-pill.is-active {
+  background: #36404D;
+  color: #FFFFFF;
+}
+
 .action-row {
   display: flex;
   flex-wrap: wrap;
@@ -1466,7 +1597,8 @@ body.is-embedded .main-container {
     check: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
     warn: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
     stop: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
-    back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+    back: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+    bulb: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>'
   };
 
   const Sound = {
@@ -1620,18 +1752,24 @@ body.is-embedded .main-container {
     return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
   }
 
-  // Geïllustreerde basis voor Praktijklokaal 1.14 (tegelvloer, muren, ramen, deur-markering)
+  // Geïllustreerde basis voor Praktijklokaal 1.14 (oefenwerkplaats-details: tegelvloer, houtnerf, gereedschapsrail, looplijn, ramen)
   function renderClassroomBaseDefs(titleText) {
     const heading = titleText || 'Praktijklokaal 1.14 · MBO College Hilversum (fictieve simulatie)';
     return (
       '<defs>' +
         '<pattern id="tileFloor" width="28" height="28" patternUnits="userSpaceOnUse">' +
           '<rect width="28" height="28" fill="#F8FAFC"/>' +
-          '<path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E2E8F0" stroke-width="1"/>' +
+          '<path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E2E8F0" stroke-width="0.9"/>' +
+          '<circle cx="14" cy="14" r="0.6" fill="#CBD5E1" opacity="0.5"/>' +
         '</pattern>' +
         '<linearGradient id="woodBench" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="#F6E6CE"/>' +
-          '<stop offset="100%" stop-color="#E7CCA5"/>' +
+          '<stop offset="0%" stop-color="#F5E4C8"/>' +
+          '<stop offset="55%" stop-color="#ECD1A7"/>' +
+          '<stop offset="100%" stop-color="#DFBA86"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="steelGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#E2E8F0"/>' +
+          '<stop offset="100%" stop-color="#94A3B8"/>' +
         '</linearGradient>' +
         '<linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">' +
           '<stop offset="0%" stop-color="#E2E8F0"/>' +
@@ -1642,14 +1780,19 @@ body.is-embedded .main-container {
         '</filter>' +
       '</defs>' +
       '<rect x="0" y="0" width="600" height="390" fill="#EDF2F7"/>' +
-      // Buitenmuur & tegelvloer
+      // Buitenmuur & werkplaatsvloer
       '<rect x="14" y="14" width="572" height="362" rx="12" fill="url(#tileFloor)" stroke="#475569" stroke-width="4"/>' +
-      // Bovenste muurstrip met ramen links/rechts
+      // Subtiele werkplaats-veiligheidsloopstrook (onderrand & linkerwand)
+      '<rect x="20" y="44" width="560" height="6" fill="#E2E8F0" opacity="0.7"/>' +
+      '<line x1="24" y1="274" x2="576" y2="274" stroke="#CBD5E1" stroke-dasharray="6 5" stroke-width="1.2" opacity="0.7"/>' +
+      // Bovenste muurstrip met titel en werkplaatsnummer
       '<rect x="16" y="16" width="568" height="28" rx="8" fill="#36404D"/>' +
-      '<text x="30" y="34" font-size="11.5" font-weight="700" fill="#FFFFFF">' + esc(heading) + '</text>' +
-      // Ramen op rechterwand (decoratief lokaaldetail)
-      '<rect x="582" y="88" width="6" height="62" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>' +
-      '<rect x="582" y="170" width="6" height="62" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>'
+      '<circle cx="570" cy="30" r="4" fill="#22C55E"/>' +
+      '<text x="30" y="34" font-size="11.2" font-weight="700" fill="#FFFFFF">' + esc(heading) + '</text>' +
+      // Ramen op rechterwand (daglichtwerkplaats)
+      '<rect x="582" y="78" width="6" height="64" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>' +
+      '<rect x="582" y="160" width="6" height="64" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>' +
+      '<rect x="582" y="242" width="6" height="54" rx="2" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>'
     );
   }
 
@@ -1841,293 +1984,412 @@ body.is-embedded .main-container {
 (function (G) {
   'use strict';
 
+  // H87 Oefening 4 · Observeren, ondersteunend beoordelen & voortgangsblad (B1-K1-W6 · p. 7, 10)
+  // 1) Observaties aan rubricregels koppelen (+ subjectief oordeel afwijzen)
+  // 2) Dubbel bewijs controleren op de SVG-rubricmatrix
+  // 3) Fout oordeel op het voortgangsblad opsporen, verbeteren + SVS-scherm afschermen (2 varianten: Casus A & B)
+  const CASES = {
+    A: {
+      id: 'A',
+      label: 'Casus A · Klas 2B (Samira & Noah)',
+      candidate: 'Samira',
+      obsItems: [
+        { key: 'o1', text: 'Samira zet vóór aanvang de veiligheidsbril op en bergt losse mouwen weg.', expected: 'r1' },
+        { key: 'o2', text: 'Noah lijkt vandaag ongeïnteresseerd en werkt nogal slordig aan zijn opdracht.', expected: 'reject' },
+        { key: 'o3', text: 'Samira voert stap 1 t/m 3 zelfstandig in de voorgeschreven volgorde uit.', expected: 'r2' },
+        { key: 'o4', text: 'Samira controleert de eindmaat met de schuifmaat en noteert 45,0 mm op de kaart.', expected: 'r3' }
+      ],
+      rubricProofs: [
+        { id: 'r1', code: 'R1', name: 'Veilig & PBM', p1: 'Les 2: bril + schone werkplek', p2: 'Les 4: bril + klem gecheckt', okDouble: true },
+        { id: 'r2', code: 'R2', name: 'Werkvolgorde', p1: 'Les 3: stap 1–3 zelfstandig', p2: 'Les 4: werkkaart volledig gevolgd', okDouble: true },
+        { id: 'r3', code: 'R3', name: 'Eindcontrole', p1: 'Les 4: 1x maat gecontroleerd', p2: 'Geen 2e observatie (alleen mening)', okDouble: false }
+      ],
+      weakRowId: 'r3',
+      dualOpts: [
+        { id: 'err_sign', text: 'Teken R3 nu alvast af als volledig beheerst omdat Samira vandaag een sterke en nette indruk maakte.' },
+        { id: 'ok', text: 'Markeer R3 als enkel bewijs en plan één kort tweede observatiemoment in de volgende les.' },
+        { id: 'err_peer', text: 'Gebruik de mondelinge reactie van een klasgenoot als tweede bewijsstuk op het blad.' }
+      ],
+      dualErr: {
+        err_sign: { title: 'Onvoldoende bewijskracht', body: 'Eén enkele momentopname en een persoonlijke indruk leveren geen betrouwbaar dubbel bewijs (B1-K1-W6, p. 10).', rec: 'Plan een tweede onafhankelijke observatie voordat het criterium volledig wordt afgetekend.' },
+        err_peer: { title: 'Geen geldig tweede bewijs', body: 'Een losse opmerking van een medestudent voldoet niet aan de afname- en beoordelingscriteria.', rec: 'Zorg voor een tweede feitelijke praktijksituatie of werkstukcontrole.' }
+      },
+      sheetCells: [
+        { id: 'c1', title: 'Samira · R1 Veilig & PBM', value: '2/2 feitelijke observaties ✓', faulty: false },
+        { id: 'c2', title: 'Samira · R2 Werkvolgorde', value: '2/2 feitelijke observaties ✓', faulty: false },
+        { id: 'c3', title: 'Samira · Eindoordeel', value: 'Geslaagd (8,0) · getekend instructeur', fixedValue: 'Observaties overgedragen aan docent Sander', faulty: true }
+      ],
+      faultCellId: 'c3',
+      fixPrompt: 'Je klikte op het foute oordeel: "Geslaagd (8,0) · getekend instructeur" terwijl R3 pas enkel bewijs heeft en de docent eindverantwoordelijk is. Scherm het SVS-scherm af en kies de juiste verbetering.',
+      fixOpts: [
+        { id: 'err_lower', text: 'Verander het eindcijfer zelf naar een 6,5 zodat het beter past bij het ontbrekende tweede bewijsstuk.' },
+        { id: 'err_share', text: 'Laat het 8,0-oordeel staan en mail een screenshot naar Samira ter bevestiging.' },
+        { id: 'ok', text: 'Verwijder het eindcijfer, noteer feitelijk enkel bewijs bij R3 en draag over aan Sander.' }
+      ],
+      fixErr: {
+        err_lower: { title: 'Rolfout: zelf examencijfer aangepast', body: 'Als instructeur ondersteun je bij beoordelen; de docent stelt het formele eindoordeel vast (KD p. 7, 10).', rec: 'Zet alleen feitelijke observaties en bewijsstatus op het blad en draag over aan docent Sander.' },
+        err_share: { title: 'Rol- en privacyfout', body: 'Een onbevoegd vastgesteld cijfer delen via e-mail schendt zowel rolverdeling als privacyregels (KD p. 6).', rec: 'Scherm het SVS af en draag feitelijke observaties over aan docent Sander.' }
+      },
+      hints: {
+        1: 'Let op objectief taalgebruik: één kaart bevat waardeoordelen ("ongeïnteresseerd", "slordig") en hoort bij Afwijzen.',
+        2: 'Kijk in de rubricmatrix op welke rij "Bewijs 2" nog oranje/onvoldoende staat (R3).',
+        3: 'Zoek de cel op het voortgangsblad waarin een instructeur een formeel cijfer/geslaagd tekent, en klik eerst op "SVS-scherm afschermen".'
+      }
+    },
+    B: {
+      id: 'B',
+      label: 'Casus B · Klas 1A (Noah & Bram)',
+      candidate: 'Noah',
+      obsItems: [
+        { key: 'o1', text: 'Noah voert stap 1 en 2 volgens werkkaart uit en legt het gereedschap terug.', expected: 'r2' },
+        { key: 'o2', text: 'Noah vergat bij de stationwissel zijn bril; zette deze na één signaal direct op.', expected: 'r1' },
+        { key: 'o3', text: 'Bram is een fijne student die zeker een voldoende verdient voor zijn inzet.', expected: 'reject' },
+        { key: 'o4', text: 'Noah meet na afloop de eindmaat na en vult de uitkomst in op het controleblad.', expected: 'r3' }
+      ],
+      rubricProofs: [
+        { id: 'r1', code: 'R1', name: 'Veilig & PBM', p1: 'Les 2: 1x bril op na herinnering', p2: 'Nog geen zelfstandig 2e bewijs', okDouble: false },
+        { id: 'r2', code: 'R2', name: 'Werkvolgorde', p1: 'Les 2: werkkaart gevolgd', p2: 'Les 3: stap 1–3 zelfstandig', okDouble: true },
+        { id: 'r3', code: 'R3', name: 'Eindcontrole', p1: 'Les 2: maatscheck uitgevoerd', p2: 'Les 3: eindcontrole kloppend', okDouble: true }
+      ],
+      weakRowId: 'r1',
+      dualOpts: [
+        { id: 'ok', text: 'Laat R1 open op enkel bewijs en observeer of Noah volgende les zelfstandig zijn bril opzet.' },
+        { id: 'err_sign', text: 'Zet R1 toch op volledig beheerst omdat Noah de bril direct opzette zodra je hem een seintje gaf.' },
+        { id: 'err_peer', text: 'Vraag Noah zelf op papier te verklaren dat hij voortaan zijn bril niet vergeet als 2e bewijs.' }
+      ],
+      dualErr: {
+        err_sign: { title: 'Zelfstandig gedrag nog niet aangetoond', body: 'Na een herinnering handelen telt niet als tweede onafhankelijke bewijs van zelfstandig veilig werken (KD p. 10).', rec: 'Plan een nieuw observatiemoment waarop Noah zelfstandig de PBM-routine laat zien.' },
+        err_peer: { title: 'Geen waarneembaar praktijkbewijs', body: 'Een belofte op papier vervangt geen feitelijke observatie in de praktijksituatie.', rec: 'Observeer het concrete gedrag opnieuw in de volgende les.' }
+      },
+      sheetCells: [
+        { id: 'c1', title: 'Noah · R1 Veilig & PBM', value: 'Beheerst ✓ · definitief afgetekend', fixedValue: 'Enkel bewijs · herobservatie gepland', faulty: true },
+        { id: 'c2', title: 'Noah · R2 Werkvolgorde', value: '2/2 feitelijke observaties ✓', faulty: false },
+        { id: 'c3', title: 'Noah · R3 Eindcontrole', value: '2/2 feitelijke observaties ✓', faulty: false }
+      ],
+      faultCellId: 'c1',
+      fixPrompt: 'Je klikte op het foute oordeel: "R1 Veilig & PBM: Beheerst ✓ · definitief afgetekend" terwijl Noah pas enkel bewijs (met herinnering) heeft. Scherm het SVS af en verbeter de registratie.',
+      fixOpts: [
+        { id: 'err_lower', text: 'Zet een rode onvoldoende met eindcijfer 4,5 achter R1 zodat Noah direct ziet dat dit niet genoeg was.' },
+        { id: 'ok', text: 'Wijzig R1 naar "enkel bewijs + herobservatie nodig" en draag bevindingen over aan Sander.' },
+        { id: 'err_share', text: 'Laat "Beheerst ✓" staan maar fluister in de gang tegen Noah dat hij beter moet opletten.' }
+      ],
+      fixErr: {
+        err_lower: { title: 'Rolfout: zelf cijfer opgelegd', body: 'De instructeur registreert objectieve voortgang en ondersteunt; de docent stelt het oordeel vast (KD p. 7).', rec: 'Corrigeer naar feitelijke bewijsstatus en draag over aan docent Sander.' },
+        err_share: { title: 'Onbetrouwbaar voortgangsblad', body: 'Een foutief afgetekend veiligheidscriterium vertekent het beeld voor de docent en examenbeoordeling.', rec: 'Herstel de registratie feitelijk in het afgeschermde SVS.' }
+      },
+      hints: {
+        1: 'Eén kaart bevat een mening/waardeoordeel ("fijne student", "verdient voldoende") — koppel die aan Afwijzen.',
+        2: 'Welke rubricrij heeft in Casus B nog geen zelfstandig tweede bewijsstuk (oranje gemarkeerd)?',
+        3: 'Klik de cel op het voortgangsblad die ten onrechte "Beheerst ✓" toont, vergrendel eerst het SVS-scherm en verbeter het oordeel.'
+      }
+    }
+  };
+
+  const TARGET_MAP_BTNS = [
+    { id: 'r1', label: 'R1 Veilig' },
+    { id: 'r2', label: 'R2 Volgorde' },
+    { id: 'r3', label: 'R3 Controle' },
+    { id: 'reject', label: 'Afwijzen (oordeel)' }
+  ];
+
   function mount(root, onComplete) {
     G.clearTimer();
     const state = {
-      step: 1, // 1: Gelijke afnamecondities, 2: Feit vs Oordeel sorteren, 3: Fictief SVS + privacy, 4: Overdracht docent, 5: Klaar
+      caseId: 'A',
+      step: 1, // 1: Rubric koppelen, 2: Dubbel bewijs controleren, 3: Fout oordeel op voortgangsblad verbeteren + SVS-slot, 4: Klaar
       errors: 0,
       banner: '',
       feedback: null,
       activeTerm: null,
-      samiraFixed: false,
-      noahFixed: false,
-      // Stap 2: 4 concrete zinnen sorteren als 'feit' of 'oordeel'
-      sortAnswers: { s1: '', s2: '', s3: '', s4: '' },
-      sortWrongKeys: [],
-      sortChecked: false,
-      // Stap 3: Fictief SVS (kaartkeuzes i.p.v. dropdowns)
-      svsSamira: '',
-      svsNoah: '',
-      svsWrongKeys: [],
+      showHint: false,
+      mapped: { o1: '', o2: '', o3: '', o4: '' },
+      mapWrongKeys: [],
+      pickedWeakRow: '',
+      weakRowWrong: '',
+      dualFixed: false,
+      pickedCell: '',
+      cellWrong: '',
       svsLocked: false,
-      // Stap 4: Overdracht
-      lastWrongHand: '',
-      handedOver: false
+      sheetFixed: false,
+      lastWrongOpt: ''
     };
 
-    const SORT_ITEMS = [
-      { key: 's1', text: 'Samira: "Zet vóór aanvang de veiligheidsbril op en controleert alle 3 punten op de werkkaart."', expected: 'feit' },
-      { key: 's2', text: 'Noah: "Werkt slordig en heeft thuis duidelijk niet goed geoefend."', expected: 'oordeel' },
-      { key: 's3', text: 'Noah: "Voert stap 1 en 2 zelfstandig uit; herstelt eindcontrole bij stap 3 na één gerichte vraag."', expected: 'feit' },
-      { key: 's4', text: 'Samira: "Komt erg gemotiveerd over en verdient zeker een voldoende op beroepshouding."', expected: 'oordeel' }
-    ];
+    function curCase() { return CASES[state.caseId]; }
+
+    function resetForCase(cid) {
+      state.caseId = cid;
+      state.step = 1;
+      state.errors = 0;
+      state.banner = '';
+      state.feedback = null;
+      state.showHint = false;
+      state.mapped = { o1: '', o2: '', o3: '', o4: '' };
+      state.mapWrongKeys = [];
+      state.pickedWeakRow = '';
+      state.weakRowWrong = '';
+      state.dualFixed = false;
+      state.pickedCell = '';
+      state.cellWrong = '';
+      state.svsLocked = false;
+      state.sheetFixed = false;
+      state.lastWrongOpt = '';
+      render('.step-title');
+    }
 
     function renderSvg() {
-      const samStroke = state.samiraFixed ? '#16A34A' : '#D97706';
-      const noaStroke = state.noahFixed ? '#16A34A' : '#D97706';
-      const svsStroke = state.svsLocked ? '#16A34A' : (state.step >= 3 ? '#D97706' : '#64748B');
+      const c = curCase();
+      // Rubricmatrix bovenin SVG
+      const rubricRowsSvg = c.rubricProofs.map(function (row, idx) {
+        const y = 84 + idx * 34;
+        const mappedOk = state.step >= 2;
+        const isWeak = !row.okDouble;
+        const isPicked = state.pickedWeakRow === row.id;
+        const isFixed = isWeak && state.dualFixed;
+        const rowStroke = isFixed ? '#16A34A' : (state.step === 2 && isPicked ? '#2563EB' : (mappedOk && isWeak ? '#D97706' : (mappedOk ? '#16A34A' : '#CBD5E1')));
+        const p2Fill = isFixed ? '#DCFCE7' : (mappedOk ? (isWeak ? '#FEF3C7' : '#DCFCE7') : '#F8FAFC');
+        const p2Txt = isFixed ? '2e moment gepland ✓' : (mappedOk ? (isWeak ? '⚠ 1/2 Enkel bewijs' : '✓ 2/2 Dubbel bewijs') : 'Koppel eerst in stap 1');
+
+        return (
+          '<g class="' + (state.step === 2 && !state.pickedWeakRow ? 'svg-interactive' : '') + '" data-rubric-row="' + row.id + '" role="button" tabindex="' + (state.step === 2 && !state.pickedWeakRow ? '0' : '-1') + '" aria-label="Rubricrij ' + row.code + ' ' + row.name + ' inspecteren">' +
+            '<rect x="38" y="' + y + '" width="524" height="28" rx="5" fill="#FFFFFF" stroke="' + rowStroke + '" stroke-width="' + (state.step === 2 && isWeak ? '2' : '1.2') + '"/>' +
+            '<rect x="44" y="' + (y + 5) + '" width="30" height="18" rx="4" fill="#36404D"/><text x="59" y="' + (y + 17) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">' + row.code + '</text>' +
+            '<text x="82" y="' + (y + 17) + '" font-size="9" font-weight="700" fill="#36404D">' + G.esc(row.name) + '</text>' +
+            '<rect x="178" y="' + (y + 4) + '" width="184" height="20" rx="4" fill="' + (mappedOk ? '#DCFCE7' : '#F1F5F9') + '"/>' +
+            '<text x="270" y="' + (y + 17) + '" text-anchor="middle" font-size="8" fill="' + (mappedOk ? '#14532D' : '#64748B') + '">' + (mappedOk ? '✓ ' + G.esc(row.p1) : 'Bewijs 1 wacht') + '</text>' +
+            '<rect x="370" y="' + (y + 4) + '" width="184" height="20" rx="4" fill="' + p2Fill + '"/>' +
+            '<text x="462" y="' + (y + 17) + '" text-anchor="middle" font-size="8" font-weight="700" fill="' + (isWeak && !isFixed && mappedOk ? '#78350F' : (mappedOk ? '#14532D' : '#64748B')) + '">' + p2Txt + '</text>' +
+            (state.step === 2 && !state.pickedWeakRow && isWeak ? '<circle cx="552" cy="' + (y + 14) + '" r="4.5" fill="#D97706" class="anim-pulse"/>' : '') +
+          '</g>'
+        );
+      }).join('');
+
+      // Voortgangsblad linksonder (klikbare cellen in stap 3!)
+      const sheetSvg = c.sheetCells.map(function (cell, idx) {
+        const y = 240 + idx * 36;
+        const isFault = cell.faulty && !state.sheetFixed;
+        const isFixed = cell.faulty && state.sheetFixed;
+        const isSelected = state.pickedCell === cell.id;
+        const stroke = isFixed ? '#16A34A' : (isSelected ? '#2563EB' : (state.step >= 3 && isFault ? '#D97706' : '#CBD5E1'));
+        const bg = isFixed ? '#DCFCE7' : (isSelected ? '#EFF6FF' : (state.step >= 3 && isFault ? '#FEF3C7' : '#F8FAFC'));
+        const val = isFixed ? cell.fixedValue : cell.value;
+
+        return (
+          '<g class="' + (state.step === 3 && !state.pickedCell ? 'svg-interactive' : '') + '" data-sheet-cell="' + cell.id + '" role="button" tabindex="' + (state.step === 3 && !state.pickedCell ? '0' : '-1') + '" aria-label="Voortgangscel ' + G.esc(cell.title) + ' controleren">' +
+            '<rect x="38" y="' + y + '" width="310" height="30" rx="5" fill="' + bg + '" stroke="' + stroke + '" stroke-width="' + (state.step === 3 && isFault ? '2' : '1.2') + '"/>' +
+            '<text x="48" y="' + (y + 12) + '" font-size="8.2" font-weight="700" fill="#36404D">' + G.esc(cell.title) + '</text>' +
+            '<text x="48" y="' + (y + 24) + '" font-size="8.2" font-weight="' + (isFault || isFixed ? '700' : '400') + '" fill="' + (isFixed ? '#14532D' : (isFault && state.step >= 3 ? '#78350F' : '#526071')) + '">' + G.esc(val) + '</text>' +
+            (state.step === 3 && !state.pickedCell && isFault ? '<circle cx="336" cy="' + (y + 15) + '" r="4.5" fill="#D97706" class="anim-pulse"/>' : '') +
+          '</g>'
+        );
+      }).join('');
 
       return (
-        '<svg viewBox="0 0 600 390" role="img" aria-label="Geïllustreerde praktijkbeoordeling met twee examenwerkbanken en fictief SVS">' +
-          G.renderClassroomBaseDefs('Praktijklokaal 1.14 · Praktijkbeoordeling & fictief SVS') +
+        '<svg viewBox="0 0 600 390" role="img" aria-label="Interactieve rubricmatrix voor dubbel bewijs, voortgangsblad en fictief SVS-privacyscherm">' +
+          G.renderClassroomBaseDefs('Beoordeling & SVS · ' + c.label) +
 
-          // Examenwerkbank A · Samira
-          '<g class="svg-interactive" data-fix="samira" role="button" tabindex="0" aria-label="Afnamecondities werkbank Samira herstellen" filter="url(#softShadow)">' +
-            '<rect x="30" y="56" width="256" height="132" rx="10" fill="#FFFFFF" stroke="' + samStroke + '" stroke-width="2.5"/>' +
-            '<rect x="42" y="96" width="232" height="54" rx="6" fill="url(#woodBench)" stroke="#B48A5A" stroke-width="1.2"/>' +
-            G.svgAvatar(76, 78, '#F472B6', '#DFA884', 'happy', true, { hairStyle: 'bun', hair: '#1E293B' }) +
-            '<text x="190" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Plek A · Samira</text>' +
-            '<rect x="54" y="106" width="64" height="34" rx="3" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>' +
-            '<text x="86" y="121" text-anchor="middle" font-size="8.5" font-weight="700" fill="#36404D">Werkkaart</text>' +
-            '<text x="86" y="133" text-anchor="middle" font-size="8" fill="#14532D">Aanwezig ✓</text>' +
-            (state.samiraFixed
-              ? '<rect x="134" y="106" width="126" height="34" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2" class="anim-pop"/><text x="197" y="127" text-anchor="middle" font-size="9" font-weight="700" fill="#14532D">✓ Hulpmiddel weggehaald</text>'
-              : '<rect x="134" y="106" width="126" height="34" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/><text x="197" y="121" text-anchor="middle" font-size="8.5" font-weight="800" fill="#78350F">Extra spiekkaart!</text><text x="197" y="133" text-anchor="middle" font-size="8" fill="#78350F">Klik om weg te nemen</text><circle cx="254" cy="112" r="5" fill="#D97706" class="anim-pulse"/>'
-            ) +
-            '<text x="158" y="174" text-anchor="middle" font-size="10" font-weight="700" fill="' + (state.samiraFixed ? '#14532D' : '#78350F') + '">' + (state.samiraFixed ? '✓ Condities gelijk volgens protocol' : '⚠ Afwijking op werkbank') + '</text>' +
-          '</g>' +
-
-          // Examenwerkbank B · Noah
-          '<g class="svg-interactive" data-fix="noah" role="button" tabindex="0" aria-label="Afnamecondities werkbank Noah herstellen" filter="url(#softShadow)">' +
-            '<rect x="314" y="56" width="256" height="132" rx="10" fill="#FFFFFF" stroke="' + noaStroke + '" stroke-width="2.5"/>' +
-            '<rect x="326" y="96" width="232" height="54" rx="6" fill="url(#woodBench)" stroke="#B48A5A" stroke-width="1.2"/>' +
-            G.svgAvatar(360, 78, '#60A5FA', '#E5B896', 'neutral', true, { hairStyle: 'short', hair: '#1E293B' }) +
-            '<text x="474" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Plek B · Noah</text>' +
-            (state.noahFixed
-              ? '<rect x="338" y="106" width="114" height="34" rx="3" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5" class="anim-pop"/><text x="395" y="121" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532D">Werkkaart</text><text x="395" y="133" text-anchor="middle" font-size="8" fill="#14532D">Neergelegd ✓</text>'
-              : '<rect x="338" y="106" width="114" height="34" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-dasharray="4 3" stroke-width="1.8"/><text x="395" y="121" text-anchor="middle" font-size="8.5" font-weight="800" fill="#78350F">Werkkaart mist!</text><text x="395" y="133" text-anchor="middle" font-size="8" fill="#78350F">Klik om klaar te leggen</text><circle cx="446" cy="112" r="5" fill="#D97706" class="anim-pulse"/>'
-            ) +
-            '<rect x="466" y="108" width="80" height="30" rx="4" fill="#EFF6FF" stroke="#94A3B8" stroke-width="1"/>' +
-            '<text x="506" y="127" text-anchor="middle" font-size="8.5" font-weight="700" fill="#36404D">PBM &amp; tools ✓</text>' +
-            '<text x="442" y="174" text-anchor="middle" font-size="10" font-weight="700" fill="' + (state.noahFixed ? '#14532D' : '#78350F') + '">' + (state.noahFixed ? '✓ Condities gelijk volgens protocol' : '⚠ Materiaal incompleet') + '</text>' +
-          '</g>' +
-
-          // Instructeursbureau met geïllustreerde SVS-laptop en dichtschuivend privacyscherm
+          // Bovenkader: Rubric- & bewijsmatrix
           '<g filter="url(#softShadow)">' +
-            '<rect x="30" y="210" width="286" height="148" rx="10" fill="#FFFFFF" stroke="' + svsStroke + '" stroke-width="2.5"/>' +
-            '<text x="173" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Fictief SVS-Hilversum (laptop)</text>' +
-            '<rect x="64" y="242" width="218" height="76" rx="6" fill="#0F172A" stroke="#334155" stroke-width="2"/>' +
-            '<path d="M 52 320 L 294 320 L 284 328 L 62 328 Z" fill="#CBD5E1" stroke="#64748B" stroke-width="1"/>' +
+            '<rect x="28" y="54" width="544" height="140" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>' +
+            '<text x="42" y="73" font-size="10.2" font-weight="700" fill="#36404D">Rubric- &amp; bewijsmatrix · ' + G.esc(c.candidate) + ' (B1-K1-W6)</text>' +
+            '<text x="558" y="73" text-anchor="end" font-size="8.4" fill="#526071">Norm: 2 onafhankelijke bewijzen</text>' +
+            rubricRowsSvg +
+          '</g>' +
+
+          // Linksonder: Voortgangsblad met corrigeerbare oordelen
+          '<g filter="url(#softShadow)">' +
+            '<rect x="28" y="208" width="330" height="154" rx="10" fill="#FFFFFF" stroke="' + (state.sheetFixed ? '#16A34A' : (state.step === 3 ? '#2563EB' : '#64748B')) + '" stroke-width="1.8"/>' +
+            '<text x="40" y="228" font-size="10" font-weight="700" fill="#36404D">Voortgangsblad (klik fout oordeel in stap 3)</text>' +
+            sheetSvg +
+          '</g>' +
+
+          // Rechtsonder: Fictief SVS-privacyscherm + docentoverdracht
+          '<g filter="url(#softShadow)">' +
+            '<rect x="372" y="208" width="200" height="154" rx="10" fill="#FFFFFF" stroke="' + (state.svsLocked ? '#16A34A' : (state.step === 3 ? '#D97706' : '#64748B')) + '" stroke-width="2"/>' +
+            '<text x="472" y="227" text-anchor="middle" font-size="9.8" font-weight="700" fill="#36404D">Fictief SVS-scherm</text>' +
+            '<rect x="390" y="236" width="164" height="66" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.8"/>' +
             (state.svsLocked
-              ? '<g class="anim-shutter">' +
-                  '<rect x="68" y="246" width="210" height="68" rx="4" fill="#14532D"/>' +
-                  '<rect x="163" y="266" width="20" height="15" rx="2" fill="#86EFAC"/>' +
-                  '<path d="M 167 266 V 261 A 6 6 0 0 1 179 261 V 266" fill="none" stroke="#86EFAC" stroke-width="2.2"/>' +
-                  '<text x="173" y="300" text-anchor="middle" font-size="10" font-weight="700" fill="#DCFCE7">SCHERM AFGESCHERMD ✓</text>' +
-                '</g>'
-              : '<rect x="74" y="252" width="198" height="12" rx="2" fill="#1E293B"/>' +
-                '<text x="80" y="261" font-size="8" font-weight="700" fill="#FDE68A">OPEN: Samira &amp; Noah — resultaten zichtbaar</text>' +
-                '<rect x="74" y="269" width="134" height="8" rx="2" fill="#475569"/>' +
-                '<rect x="74" y="282" width="170" height="8" rx="2" fill="#475569"/>' +
-                '<rect x="74" y="295" width="118" height="8" rx="2" fill="#D97706"/>'
+              ? '<g class="anim-shutter"><rect x="394" y="240" width="156" height="58" rx="4" fill="#14532D"/><text x="472" y="266" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DCFCE7">AFGESCHERMD ✓</text><text x="472" y="282" text-anchor="middle" font-size="7.8" fill="#86EFAC">Privacy geborgd (KD p. 6)</text></g>'
+              : '<text x="472" y="261" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FDE68A">SVS OPEN ZICHTBAAR</text><text x="472" y="277" text-anchor="middle" font-size="7.8" fill="#94A3B8">Vergrendel vóór overdracht</text>'
             ) +
-            '<text x="173" y="346" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + (state.svsLocked ? '#14532D' : '#78350F') + '">' + (state.svsLocked ? '✓ Privacy geborgd (KD p. 6, 10)' : '⚠ Scherm nog open voor omstanders') + '</text>' +
-          '</g>' +
-
-          // Overdrachtskaart eindverantwoordelijke docent (met staff kraag + pasje)
-          '<g filter="url(#softShadow)">' +
-            '<rect x="334" y="210" width="236" height="148" rx="10" fill="' + (state.handedOver ? '#DCFCE7' : '#FFFFFF') + '" stroke="' + (state.handedOver ? '#16A34A' : '#64748B') + '" stroke-width="2"/>' +
-            G.svgAvatar(372, 248, '#36404D', '#F2C6A0', state.handedOver ? 'happy' : 'neutral', false, { hairStyle: 'side', hair: '#475569', role: 'staff' }) +
-            '<text x="480" y="242" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36404D">Docent Sander Bakker</text>' +
-            '<text x="480" y="258" text-anchor="middle" font-size="9.5" fill="#526071">Eindverantwoordelijk (p. 7)</text>' +
-            '<rect x="350" y="286" width="204" height="36" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>' +
-            '<text x="452" y="302" text-anchor="middle" font-size="9" fill="#526071">Instructeur observeert &amp; registreert;</text>' +
-            '<text x="452" y="315" text-anchor="middle" font-size="9" fill="#526071">docent stelt definitief oordeel vast.</text>' +
-            '<text x="452" y="346" text-anchor="middle" font-size="10" font-weight="700" fill="' + (state.handedOver ? '#14532D' : '#526071') + '">' + (state.handedOver ? '✓ Bevindingen overgedragen' : 'Wacht op overdracht') + '</text>' +
+            G.svgAvatar(408, 326, '#36404D', '#F2C6A0', state.sheetFixed ? 'happy' : 'neutral', false, { hairStyle: 'side', hair: '#475569', role: 'staff' }) +
+            '<text x="494" y="325" text-anchor="middle" font-size="9" font-weight="700" fill="#36404D">Docent Sander</text>' +
+            '<text x="494" y="339" text-anchor="middle" font-size="8" fill="' + (state.sheetFixed ? '#14532D' : '#526071') + '">' + (state.sheetFixed ? '✓ Overgedragen' : 'Stelt oordeel vast') + '</text>' +
           '</g>' +
         '</svg>'
       );
     }
 
+    function renderHintBlock() {
+      const h = curCase().hints[state.step];
+      if (!state.showHint || !h) return '';
+      return '<div class="hint-box anim-pop" role="note">' + G.icon('bulb') + '<div><strong>Hint:</strong> ' + G.esc(h) + '</div></div>';
+    }
+
     function renderStepContent() {
+      const c = curCase();
       const termBox = G.renderTermPopover(state.activeTerm);
       const bannerBox = G.renderStepBanner(state.banner);
+      const hintBox = renderHintBlock();
+      const hintBtn = '<button type="button" class="btn btn-ghost btn-sm" id="btn-hint" aria-pressed="' + state.showHint + '">' + G.icon('bulb') + '<span>Hint</span></button>';
 
       if (state.step === 1) {
-        const bothFixed = state.samiraFixed && state.noahFixed;
         return (
-          bannerBox + termBox +
-          '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap 1 van 4 · Gelijke afnamecondities herstellen</h3>' +
-          '</div>' +
+          bannerBox + termBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Stap 1 van 3 · Observaties aan rubricregels koppelen</h3>' + hintBtn + '</div>' +
           '<div class="scenario-box">' +
-            '<p><strong>Situatie:</strong> Samira en Noah starten een praktijkbeoordeling. Klik de twee afwijkingen direct op de werkbanken aan (links) of via de knoppen hieronder zodat de ' + G.termBtn('afnamecondities', 'afnamecondities') + ' gelijk zijn.</p>' +
+            '<p>Koppel elke feitelijke observatie aan de juiste rubricregel (<strong>R1, R2 of R3</strong>). Wijs een subjectief waardeoordeel direct af (' + G.termBtn('observeren', 'objectief observeren') + ').</p>' +
           '</div>' +
-          '<div class="hotspot-grid">' +
-            '<button type="button" class="hotspot-chip' + (state.samiraFixed ? ' is-done' : ' is-alert') + '" data-fix="samira">' +
-              '<span>Plek A (Samira): extra spiekkaart wegnemen</span><span aria-hidden="true">' + (state.samiraFixed ? '✓' : '⚠') + '</span>' +
-            '</button>' +
-            '<button type="button" class="hotspot-chip' + (state.noahFixed ? ' is-done' : ' is-alert') + '" data-fix="noah">' +
-              '<span>Plek B (Noah): standaard werkkaart neerleggen</span><span aria-hidden="true">' + (state.noahFixed ? '✓' : '⚠') + '</span>' +
-            '</button>' +
-          '</div>' +
-          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
-          '<div class="action-row">' +
-            '<button type="button" class="btn ' + (bothFixed ? 'btn-primary' : 'btn-secondary') + '" id="btn-start-obs">Afnamecondities vrijgeven →</button>' +
-          '</div>'
-        );
-      }
-
-      if (state.step === 2) {
-        return (
-          bannerBox + termBox +
-          '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap 2 van 4 · Sorteer: Feitelijk gedrag of Waardeoordeel?</h3>' +
-          '</div>' +
-          '<div class="scenario-box">' +
-            '<p><strong>Opdracht:</strong> Beoordeel 4 notities van de werkvloer voor het observatie-instrument. Markeer per notitie of dit ' + G.termBtn('observeren', 'feitelijk gedrag') + ' is of een subjectief waardeoordeel dat je moet schrappen.</p>' +
-          '</div>' +
-          '<div style="display:grid;gap:10px;">' +
-            SORT_ITEMS.map(function (it) {
-              const ans = state.sortAnswers[it.key];
-              const isWrong = state.sortWrongKeys.indexOf(it.key) !== -1;
-              const isOk = state.sortChecked && !isWrong && ans === it.expected;
+          '<div class="sort-list">' +
+            c.obsItems.map(function (it) {
+              const curVal = state.mapped[it.key];
+              const wrong = state.mapWrongKeys.indexOf(it.key) !== -1;
               return (
-                '<div class="sort-card' + (isWrong ? ' is-wrong anim-shake' : (isOk ? ' is-ok' : '')) + '">' +
-                  '<div style="font-size:0.9rem;">' + G.esc(it.text) + '</div>' +
-                  '<div class="sort-toggle-row">' +
-                    '<button type="button" class="sort-pill' + (ans === 'feit' ? ' is-picked' : '') + '" data-sort="' + it.key + ':feit" aria-pressed="' + (ans === 'feit') + '">✓ Feitelijk gedrag</button>' +
-                    '<button type="button" class="sort-pill' + (ans === 'oordeel' ? ' is-picked' : '') + '" data-sort="' + it.key + ':oordeel" aria-pressed="' + (ans === 'oordeel') + '">✕ Waardeoordeel</button>' +
+                '<div class="sort-row' + (wrong ? ' is-wrong anim-shake' : (curVal ? ' is-picked' : '')) + '">' +
+                  '<p class="sort-quote">' + G.esc(it.text) + '</p>' +
+                  '<div class="sort-actions" style="flex-wrap:wrap;">' +
+                    TARGET_MAP_BTNS.map(function (tb) {
+                      return '<button type="button" class="btn btn-sm ' + (curVal === tb.id ? 'btn-toggle-active' : 'btn-secondary') + '" data-map="' + it.key + ':' + tb.id + '" aria-pressed="' + (curVal === tb.id) + '">' + tb.label + '</button>';
+                    }).join('') +
                   '</div>' +
                 '</div>'
               );
             }).join('') +
           '</div>' +
           (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
-          '<div class="action-row">' +
-            '<button type="button" class="btn btn-primary" id="btn-check-obs">Observatiefilter controleren</button>' +
-          '</div>'
+          '<div class="action-row"><button type="button" class="btn btn-primary" id="btn-check-map">Rubrickoppeling controleren →</button></div>'
+        );
+      }
+
+      if (state.step === 2) {
+        return (
+          bannerBox + termBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Stap 2 van 3 · Dubbel bewijs controleren</h3>' + hintBtn + '</div>' +
+          '<div class="scenario-box">' +
+            '<p>Controleer de <strong>rubricmatrix links</strong> (' + G.termBtn('afnamecondities', 'afnamecondities & bewijskracht') + '). Voor betrouwbaar ondersteunen zijn <strong>2 onafhankelijke bewijzen</strong> per regel nodig.</p>' +
+            '<p style="margin:4px 0 0;"><strong>Handeling:</strong> ' + (!state.pickedWeakRow ? 'Klik eerst de rubricrij met <strong>onvoldoende (enkel) bewijs</strong> aan.' : 'Kies nu de juiste vervolgactie voor deze rubricrij.') + '</p>' +
+          '</div>' +
+          (!state.pickedWeakRow
+            ? '<div class="hotspot-grid">' +
+                c.rubricProofs.map(function (r) {
+                  const wrong = state.weakRowWrong === r.id;
+                  return '<button type="button" class="hotspot-chip' + (wrong ? ' is-wrong anim-shake' : '') + '" data-rubric-btn="' + r.id + '"><span>' + r.code + ' · ' + G.esc(r.name) + '</span><span>' + (wrong ? '✕' : '?') + '</span></button>';
+                }).join('') +
+              '</div>'
+            : '<div class="choice-list">' +
+                c.dualOpts.map(function (o) {
+                  const bad = state.lastWrongOpt === o.id;
+                  return '<button type="button" class="choice-btn' + (bad ? ' is-wrong anim-shake' : '') + '" data-dual-opt="' + o.id + '"><span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : '→') + '</span><span>' + G.esc(o.text) + '</span></button>';
+                }).join('') +
+              '</div>'
+          ) +
+          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '')
         );
       }
 
       if (state.step === 3) {
-        const samOpts = [
-          { v: 'rol', t: 'Definitief diploma-examencijfer 8,5 direct zelfstandig vastleggen.' },
-          { v: 'ok', t: 'Alle 3 criteria waargenomen (feitelijk advies aan docent Sander).' }
-        ];
-        const noaOpts = [
-          { v: 'ok', t: 'Stap 1 & 2 zelfstandig; stap 3 eindcontrole na één gerichte vraag uitgevoerd.' },
-          { v: 'bad', t: 'Was erg slordig en waarschijnlijk weinig gemotiveerd.' }
-        ];
-
         return (
-          bannerBox + termBox +
-          '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap 3 van 4 · Fictief studentenvolgsysteem (SVS) &amp; privacy</h3>' +
-          '</div>' +
+          bannerBox + termBox + hintBox +
+          '<div class="step-header"><h3 class="step-title" tabindex="-1">Stap 3 van 3 · Fout oordeel op voortgangsblad verbeteren</h3>' + hintBtn + '</div>' +
           '<div class="scenario-box">' +
-            '<p><strong>Opdracht:</strong> Leg de observaties vast in het fictieve ' + G.termBtn('svs', 'SVS-Hilversum') + ' en scherm de laptop af voordat je van het bureau wegloopt.</p>' +
+            '<p>' + (!state.pickedCell
+              ? 'Op het <strong>voortgangsblad linksonder</strong> staat één onjuist of onbevoegd oordeel. Klik de foute cel aan op het blad (of kies hieronder).'
+              : G.esc(c.fixPrompt)) + '</p>' +
           '</div>' +
-          '<div class="svs-box">' +
-            '<div class="svs-topbar">' +
-              '<span>SVS-Hilversum [FICTIEF] · Klas MBO-2B</span>' +
-              '<span style="display:inline-flex;align-items:center;gap:6px;">' + (state.svsLocked ? G.icon('lock') + ' Afgeschermd' : G.icon('unlock') + ' Open scherm') + '</span>' +
-            '</div>' +
-            '<div class="svs-body">' +
-              '<div class="card-group" style="margin:0;">' +
-                '<p class="card-group-title">Samira (fictief) · Observatie-invoer</p>' +
-                '<div class="mini-choice-row">' +
-                  samOpts.map(function (o) {
-                    const sel = state.svsSamira === o.v;
-                    const bad = sel && state.svsWrongKeys.indexOf('samira') !== -1;
-                    return '<button type="button" class="mini-choice-btn' + (bad ? ' is-wrong anim-shake' : (sel ? ' is-selected' : '')) + '" data-svs-sam="' + o.v + '" aria-pressed="' + sel + '"><span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : (sel ? '✓' : '•')) + '</span><span>' + G.esc(o.t) + '</span></button>';
-                  }).join('') +
-                '</div>' +
-              '</div>' +
-              '<div class="card-group" style="margin:0;">' +
-                '<p class="card-group-title">Noah (fictief) · Observatie-invoer</p>' +
-                '<div class="mini-choice-row">' +
-                  noaOpts.map(function (o) {
-                    const sel = state.svsNoah === o.v;
-                    const bad = sel && state.svsWrongKeys.indexOf('noah') !== -1;
-                    return '<button type="button" class="mini-choice-btn' + (bad ? ' is-wrong anim-shake' : (sel ? ' is-selected' : '')) + '" data-svs-noa="' + o.v + '" aria-pressed="' + sel + '"><span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : (sel ? '✓' : '•')) + '</span><span>' + G.esc(o.t) + '</span></button>';
-                  }).join('') +
-                '</div>' +
-              '</div>' +
-              '<div class="svs-privacy-bar">' +
-                '<span><strong>Privacyborging:</strong> Laptop afschermen vóór weglopen</span>' +
-                '<button type="button" class="btn ' + (state.svsLocked ? 'btn-toggle-locked' : 'btn-secondary') + ' btn-sm" id="btn-lock-svs" aria-pressed="' + state.svsLocked + '">' +
-                  (state.svsLocked ? G.icon('lock') + '<span>Scherm afgeschermd ✓</span>' : G.icon('unlock') + '<span>Scherm afschermen</span>') +
+          (!state.pickedCell
+            ? '<div class="choice-list">' +
+                c.sheetCells.map(function (cell) {
+                  const wrong = state.cellWrong === cell.id;
+                  return '<button type="button" class="choice-btn' + (wrong ? ' is-wrong anim-shake' : '') + '" data-sheet-btn="' + cell.id + '"><span class="choice-icon" aria-hidden="true">' + (wrong ? '✕' : '?') + '</span><span><strong>' + G.esc(cell.title) + ':</strong> ' + G.esc(cell.value) + '</span></button>';
+                }).join('') +
+              '</div>'
+            : '<div class="action-row" style="margin-top:0;margin-bottom:10px;">' +
+                '<button type="button" class="btn ' + (state.svsLocked ? 'btn-toggle-locked' : 'btn-secondary') + '" id="btn-lock-svs" aria-pressed="' + state.svsLocked + '">' +
+                  (state.svsLocked ? G.icon('lock') + '<span>SVS-scherm afgeschermd ✓</span>' : G.icon('unlock') + '<span>SVS-scherm afschermen (verplicht)</span>') +
                 '</button>' +
               '</div>' +
-            '</div>' +
-          '</div>' +
+              '<div class="choice-list">' +
+                c.fixOpts.map(function (o) {
+                  const bad = state.lastWrongOpt === o.id;
+                  return '<button type="button" class="choice-btn' + (bad ? ' is-wrong anim-shake' : '') + '" data-fix-opt="' + o.id + '"><span class="choice-icon" aria-hidden="true">' + (bad ? '✕' : '→') + '</span><span>' + G.esc(o.text) + '</span></button>';
+                }).join('') +
+              '</div>'
+          ) +
           (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
-          '<div class="action-row">' +
-            '<button type="button" class="btn btn-primary" id="btn-save-svs">Registratie opslaan &amp; weglopen →</button>' +
-          '</div>' +
-          G.renderDocentNote('Dit is een fictief volgsysteem. Controleer hoe resultaatregistratie en privacybeveiliging in het echte SVS van MBO College Hilversum werken.')
+          G.renderDocentNote('Controleer lokale SVS-rechten en examenprocedures binnen MBO College Hilversum.')
         );
       }
 
-      if (state.step === 4) {
-        const handOpts = [
-          { id: 'rol', text: 'Zeg direct: "Ja, je bent officieel geslaagd met een 8,5" en teken het examenformulier zelf af zonder de docent.' },
-          { id: 'priv', text: 'Laat Samira even op jouw open SVS-scherm meekijken naar haar scores én die van Noah.' },
-          { id: 'ok', text: 'Leg vriendelijk uit dat je jouw feitelijke observaties secuur overdraagt aan docent Sander Bakker, die de eindbeoordeling vaststelt en terugkoppelt.' }
-        ];
-        return (
-          bannerBox + termBox +
-          '<div class="step-header">' +
-            '<h3 class="step-title" tabindex="-1">Stap 4 van 4 · Rolzuivere overdracht aan docent</h3>' +
-          '</div>' +
-          '<div class="scenario-box">' +
-            '<p><strong>Situatie:</strong> Samira vraagt direct na afloop: "Ben ik nu officieel geslaagd voor dit examenonderdeel?" Hoe handel je volgens jouw rol als instructeur mbo?</p>' +
-          '</div>' +
-          '<div class="choice-list">' +
-            handOpts.map(function (o) {
-              const isWrong = state.lastWrongHand === o.id;
-              return (
-                '<button type="button" class="choice-btn' + (isWrong ? ' is-wrong anim-shake' : '') + '" data-hand="' + o.id + '">' +
-                  '<span class="choice-icon" aria-hidden="true">' + (isWrong ? '✕' : '→') + '</span>' +
-                  '<span>' + G.esc(o.text) + '</span>' +
-                '</button>'
-              );
-            }).join('') +
-          '</div>' +
-          (state.feedback ? G.renderFeedback(state.feedback.type, state.feedback.title, state.feedback.body, state.feedback.recovery) : '') +
-          G.renderDocentNote('Controleer de rolverdeling tussen instructeur en docent/examinator in het geldende examenreglement van MBO College Hilversum.')
-        );
-      }
-
+      const other = state.caseId === 'A' ? 'B' : 'A';
       return (
         '<div class="step-header">' +
-          '<h3 class="step-title" tabindex="-1">Oefening 4 afgerond</h3>' +
-          '<span class="badge badge-ok">✓ Succescriterium behaald</span>' +
+          '<h3 class="step-title" tabindex="-1">Oefening 4 afgerond (' + G.esc(c.label) + ')</h3>' +
+          '<span class="badge badge-ok">✓ Rubric, dubbel bewijs &amp; SVS</span>' +
         '</div>' +
         G.renderFeedback(
           'ok',
-          'Objectief geobserveerd, SVS privacyveilig ingevuld en rolzuiver overgedragen (B1-K1-W6)',
-          'Je hebt gelijke afnamecondities geborgd, feiten gescheiden van waardeoordelen, gegevens afgeschermd vastgelegd in het fictieve SVS en secuur overgedragen aan docent Sander Bakker.',
+          'Objectief gekoppeld, dubbel bewijs gecontroleerd en voortgangsblad verbeterd (B1-K1-W6)',
+          'Je wees subjectieve waardeoordelen af, spoorde enkel bewijs op, verbeterde het foute oordeel op het voortgangsblad en schermde het SVS privacyzuiver af voor docent Sander.',
           ''
         ) +
         '<p><strong>Aantal herstelde fouten:</strong> ' + state.errors + '</p>' +
-        G.renderDocentNote('Stem de werkelijke beoordelingsformulieren, SVS-rechten en examenprocedures af met het onderwijsteam.')
+        '<div class="action-row"><button type="button" class="btn btn-primary" id="btn-other-case">Oefen andere beoordelingscasus (Casus ' + other + ') →</button></div>'
       );
     }
 
+    function handleRubricRowPick(rowId) {
+      if (state.step !== 2 || state.pickedWeakRow) return;
+      const c = curCase();
+      if (rowId === c.weakRowId) {
+        state.pickedWeakRow = rowId;
+        state.weakRowWrong = '';
+        state.feedback = null;
+        state.banner = 'Juist opgespoord: deze rubricrij heeft pas 1 geldig bewijsstuk. Kies nu de vervolgactie.';
+        G.Sound.play('ok');
+        render();
+      } else {
+        state.errors += 1;
+        state.weakRowWrong = rowId;
+        G.Sound.play('err');
+        state.feedback = { type: 'err', title: 'Deze rij heeft al dubbel bewijs (2/2)', body: 'Kijk naar de oranje gemarkeerde rij in de rubricmatrix waar het tweede onafhankelijke bewijsstuk nog ontbreekt.', recovery: 'Klik de rubricrij met "⚠ 1/2 Enkel bewijs".' };
+        render('.feedback-box');
+      }
+    }
+
+    function handleSheetCellPick(cellId) {
+      if (state.step !== 3 || state.pickedCell) return;
+      const c = curCase();
+      if (cellId === c.faultCellId) {
+        state.pickedCell = cellId;
+        state.cellWrong = '';
+        state.feedback = null;
+        state.banner = 'Fout oordeel gevonden! Scherm eerst het SVS af en kies de juiste correctie.';
+        G.Sound.play('ok');
+        render();
+      } else {
+        state.errors += 1;
+        state.cellWrong = cellId;
+        G.Sound.play('err');
+        state.feedback = { type: 'err', title: 'Deze voortgangscel klopt al', body: 'Hier staan twee feitelijke observaties zonder onbevoegd oordeel. Zoek de cel met een voorbarig of onbevoegd eindoordeel.', recovery: 'Klik de oranje gemarkeerde cel op het voortgangsblad.' };
+        render('.feedback-box');
+      }
+    }
+
     function render(focusSel) {
-      const pct = state.step === 1 ? 15 : state.step === 2 ? 40 : state.step === 3 ? 68 : state.step === 4 ? 88 : 100;
+      const pct = state.step === 1 ? 20 : state.step === 2 ? (state.pickedWeakRow ? 56 : 44) : state.step === 3 ? (state.pickedCell ? 84 : 72) : 100;
       root.innerHTML =
         '<div class="hud-bar">' +
           '<div class="hud-left">' +
             '<div class="hud-title-row">' +
-              '<h2 class="hud-title">4. Observeren, ondersteunend beoordelen &amp; SVS</h2>' +
+              '<h2 class="hud-title">4. Observeren, rubric &amp; voortgangsblad</h2>' +
               '<span class="badge badge-kd">B1-K1-W6 · p. 7, 10</span>' +
             '</div>' +
             '<div class="progress-track" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Voortgang oefening 4"><div class="progress-fill" data-anim-bar="pct" data-target-w="' + pct + '%" style="width:' + pct + '%"></div></div>' +
           '</div>' +
           '<div class="hud-stats">' +
+            '<div class="case-pill-group" role="group" aria-label="Beoordelingscasus kiezen">' +
+              '<button type="button" class="case-pill' + (state.caseId === 'A' ? ' is-active' : '') + '" data-switch-case="A" aria-pressed="' + (state.caseId === 'A') + '">Casus A</button>' +
+              '<button type="button" class="case-pill' + (state.caseId === 'B' ? ' is-active' : '') + '" data-switch-case="B" aria-pressed="' + (state.caseId === 'B') + '">Casus B</button>' +
+            '</div>' +
             '<span class="stat-chip' + (state.errors > 0 ? ' has-err' : '') + '" aria-live="polite">Fouten: ' + state.errors + '</span>' +
             '<button type="button" class="btn btn-secondary btn-sm" id="btn-reset-ex">' + G.icon('reset') + '<span>Opnieuw</span></button>' +
           '</div>' +
@@ -2135,224 +2397,153 @@ body.is-embedded .main-container {
         '<div class="workspace-grid">' +
           '<div class="svg-stage-card">' +
             '<div class="svg-stage-header">' +
-              '<p class="svg-stage-title">Werkplek · Beoordeling &amp; fictief SVS</p>' +
-              '<span class="badge badge-info">Samira &amp; Noah (fictief)</span>' +
+              '<p class="svg-stage-title">Rubricmatrix, voortgangsblad &amp; SVS</p>' +
+              '<span class="badge badge-info">' + G.esc(curCase().label) + '</span>' +
             '</div>' +
             '<div class="svg-frame">' + renderSvg() + '</div>' +
           '</div>' +
           '<div class="action-panel">' + renderStepContent() + '</div>' +
         '</div>';
 
-      root.querySelector('#btn-reset-ex').addEventListener('click', function () {
-        mount(root, onComplete);
+      root.querySelector('#btn-reset-ex').addEventListener('click', function () { resetForCase(state.caseId); });
+      root.querySelectorAll('[data-switch-case]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const cid = b.getAttribute('data-switch-case');
+          if (cid !== state.caseId) resetForCase(cid);
+        });
       });
+      const hintBtn = root.querySelector('#btn-hint');
+      if (hintBtn) hintBtn.addEventListener('click', function () { state.showHint = !state.showHint; render(); });
+      const otherBtn = root.querySelector('#btn-other-case');
+      if (otherBtn) otherBtn.addEventListener('click', function () { resetForCase(state.caseId === 'A' ? 'B' : 'A'); });
+
       G.bindTermHandlers(root, function (t) { state.activeTerm = t; render(); });
       G.bindSvgKeyHandlers(root);
 
-      root.querySelectorAll('[data-fix]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          if (state.step !== 1) return;
-          const who = el.getAttribute('data-fix');
-          if (who === 'samira') state.samiraFixed = true;
-          if (who === 'noah') state.noahFixed = true;
-          G.Sound.play('ok');
-          state.feedback = {
-            type: 'ok',
-            title: 'Afnameconditie hersteld',
-            body: who === 'samira'
-              ? 'De niet-toegestane spiekkaart is van Samira’s werkbank gehaald.'
-              : 'De standaard werkkaart ligt nu klaar op Noah’s werkbank.',
-            recovery: ''
-          };
-          render();
-        });
-      });
-
+      // Stap 1: observaties koppelen
       if (state.step === 1) {
-        root.querySelector('#btn-start-obs').addEventListener('click', function () {
-          if (!state.samiraFixed || !state.noahFixed) {
+        root.querySelectorAll('[data-map]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const parts = btn.getAttribute('data-map').split(':');
+            state.mapped[parts[0]] = parts[1];
+            state.mapWrongKeys = state.mapWrongKeys.filter(function (k) { return k !== parts[0]; });
+            state.feedback = null;
+            render();
+          });
+        });
+        root.querySelector('#btn-check-map').addEventListener('click', function () {
+          const c = curCase();
+          const missing = c.obsItems.filter(function (it) { return !state.mapped[it.key]; });
+          if (missing.length > 0) {
             state.errors += 1;
             G.Sound.play('err');
+            state.feedback = { type: 'warn', title: 'Koppeling nog onvolledig', body: 'Wijs alle 4 observatiekaarten toe aan R1, R2, R3 of Afwijzen.', recovery: 'Selecteer bij elke kaart een bestemming.' };
+            render('.feedback-box');
+            return;
+          }
+          const wrong = c.obsItems.filter(function (it) { return state.mapped[it.key] !== it.expected; });
+          if (wrong.length > 0) {
+            state.errors += 1;
+            state.mapWrongKeys = wrong.map(function (w) { return w.key; });
+            G.Sound.play('err');
+            const subjErr = wrong.some(function (w) { return w.expected === 'reject'; });
             state.feedback = {
               type: 'err',
-              title: 'Protocolfout: ongelijke afnamecondities',
-              body: 'Beide kandidaten moeten onder exact gelijke voorwaarden worden beoordeeld (B1-K1-W6, p. 10).',
-              recovery: 'Herstel eerst beide gemarkeerde afwijkingen op de werkbanken van Samira en Noah.'
+              title: subjErr ? 'Subjectief waardeoordeel gekoppeld aan rubric' : 'Observatie gekoppeld aan onjuiste rubricregel',
+              body: subjErr
+                ? 'Waardeoordelen of aannames horen niet thuis op een objectieve rubric (B1-K1-W6, p. 7, 10).'
+                : 'Kijk nauwkeurig welk gedrag (PBM/veiligheid, werkvolgorde of eindcontrole) feitelijk beschreven staat.',
+              recovery: 'Herstel de gemarkeerde kaart(en) en controleer opnieuw.'
             };
             render('.feedback-box');
             return;
           }
           state.step = 2;
+          state.mapWrongKeys = [];
+          state.showHint = false;
           state.feedback = null;
-          state.banner = 'Stap 1 afgerond: gelijke afnamecondities geborgd.';
+          state.banner = 'Alle feitelijke observaties aan de rubric gekoppeld! Controleer nu op dubbel bewijs.';
           G.Sound.play('ok');
           render('.step-title');
         });
       }
 
-      if (state.step === 2) {
-        root.querySelectorAll('[data-sort]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const parts = btn.getAttribute('data-sort').split(':');
-            state.sortAnswers[parts[0]] = parts[1];
-            state.sortWrongKeys = state.sortWrongKeys.filter(function (k) { return k !== parts[0]; });
-            state.banner = '';
+      // Stap 2: dubbel bewijs
+      root.querySelectorAll('[data-rubric-row], [data-rubric-btn]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          handleRubricRowPick(el.getAttribute('data-rubric-row') || el.getAttribute('data-rubric-btn'));
+        });
+      });
+      root.querySelectorAll('[data-dual-opt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-dual-opt');
+          const c = curCase();
+          if (id === 'ok') {
+            state.dualFixed = true;
+            state.step = 3;
+            state.lastWrongOpt = '';
+            state.showHint = false;
             state.feedback = null;
-            render();
-          });
-        });
-        root.querySelector('#btn-check-obs').addEventListener('click', function () {
-          const empty = SORT_ITEMS.some(function (it) { return !state.sortAnswers[it.key]; });
-          if (empty) {
+            state.banner = 'Dubbel-bewijscheck afgerond! Zoek nu het foute oordeel op het voortgangsblad linksonder.';
+            G.Sound.play('ok');
+            render('.step-title');
+          } else {
             state.errors += 1;
+            state.lastWrongOpt = id;
             G.Sound.play('err');
-            state.feedback = { type: 'warn', title: 'Nog niet alle 4 zinnen gesorteerd', body: 'Kies bij elke notitie Feitelijk gedrag of Waardeoordeel.', recovery: 'Vul alle 4 rijen in.' };
+            const msg = c.dualErr[id];
+            state.feedback = { type: 'err', title: msg.title, body: msg.body, recovery: msg.rec };
             render('.feedback-box');
-            return;
           }
-          state.sortChecked = true;
-          const wrong = SORT_ITEMS.filter(function (it) { return state.sortAnswers[it.key] !== it.expected; }).map(function (it) { return it.key; });
-          if (wrong.length > 0) {
-            state.errors += 1;
-            state.sortWrongKeys = wrong;
-            G.Sound.play('err');
-            state.feedback = {
-              type: 'err',
-              title: 'Subjectief waardeoordeel en feitelijk gedrag nog niet scherp gescheiden',
-              body: 'De groen gemarkeerde rijen kloppen al. Woorden als "slordig", "gemotiveerd" of "verdient een voldoende" zijn interpretaties en horen niet op een objectief observatieformulier (KD p. 7, 10).',
-              recovery: 'Corrigeer alleen de bordeauxrood gemarkeerde rij(en) en controleer opnieuw.'
-            };
-            render('.feedback-box');
-            return;
-          }
-          state.step = 3;
-          state.sortWrongKeys = [];
-          state.feedback = null;
-          state.banner = 'Stap 2 afgerond: alle 4 observaties scherp gefilterd op feitelijk gedrag.';
-          G.Sound.play('ok');
-          render('.step-title');
         });
-      }
+      });
 
-      if (state.step === 3) {
-        root.querySelectorAll('[data-svs-sam]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.svsSamira = btn.getAttribute('data-svs-sam');
-            state.svsWrongKeys = state.svsWrongKeys.filter(function (k) { return k !== 'samira'; });
-            state.banner = '';
-            state.feedback = null;
-            render();
-          });
+      // Stap 3: fout oordeel op voortgangsblad + SVS afschermen
+      root.querySelectorAll('[data-sheet-cell], [data-sheet-btn]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          handleSheetCellPick(el.getAttribute('data-sheet-cell') || el.getAttribute('data-sheet-btn'));
         });
-        root.querySelectorAll('[data-svs-noa]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            state.svsNoah = btn.getAttribute('data-svs-noa');
-            state.svsWrongKeys = state.svsWrongKeys.filter(function (k) { return k !== 'noah'; });
-            state.banner = '';
-            state.feedback = null;
-            render();
-          });
-        });
-        root.querySelector('#btn-lock-svs').addEventListener('click', function () {
+      });
+      const lockBtn = root.querySelector('#btn-lock-svs');
+      if (lockBtn) {
+        lockBtn.addEventListener('click', function () {
           state.svsLocked = !state.svsLocked;
           if (state.svsLocked) G.Sound.play('ok');
           state.feedback = null;
           render();
         });
-        root.querySelector('#btn-save-svs').addEventListener('click', function () {
-          if (!state.svsSamira || !state.svsNoah) {
-            state.errors += 1;
-            G.Sound.play('err');
-            state.feedback = { type: 'warn', title: 'SVS-invoer nog niet compleet', body: 'Kies eerst voor zowel Samira als Noah de juiste observatie-invoer.', recovery: 'Selecteer bij beide studenten een kaart.' };
-            render('.feedback-box');
-            return;
-          }
-          if (state.svsSamira === 'rol') {
-            state.errors += 1;
-            state.svsWrongKeys = ['samira'];
-            G.Sound.play('err');
-            state.feedback = {
-              type: 'err',
-              title: 'Rolfout: zelfstandig examencijfer vastgesteld',
-              body: 'De instructeur ondersteunt en registreert observaties; de eindverantwoordelijkheid voor examineren ligt bij de docent (KD p. 7, 10).',
-              recovery: 'Wijzig de keuze bij Samira naar feitelijke observatieregistratie met advies aan de docent.'
-            };
-            render('.feedback-box');
-            return;
-          }
-          if (state.svsNoah === 'bad') {
-            state.errors += 1;
-            state.svsWrongKeys = ['noah'];
-            G.Sound.play('err');
-            state.feedback = {
-              type: 'err',
-              title: 'Subjectieve notitie in het SVS',
-              body: 'Een waardeoordeel als "slordig en weinig gemotiveerd" hoort niet thuis in een studentenvolgsysteem.',
-              recovery: 'Kies bij Noah de concrete gedragsregistratie.'
-            };
-            render('.feedback-box');
-            return;
-          }
+      }
+      root.querySelectorAll('[data-fix-opt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-fix-opt');
+          const c = curCase();
           if (!state.svsLocked) {
             state.errors += 1;
+            state.lastWrongOpt = id;
             G.Sound.play('err');
-            state.feedback = {
-              type: 'err',
-              title: 'Privacyfout: SVS-scherm open laten staan',
-              body: 'Langslopende studenten kunnen vertrouwelijke beoordelingsgegevens op de laptop meelezen (KD p. 6, 10).',
-              recovery: 'Klik op "Scherm afschermen" (het groene privacyslot sluit op de laptop) en sla daarna opnieuw op.'
-            };
+            state.feedback = { type: 'err', title: 'Privacyfout: SVS-scherm staat nog open', body: 'Scherm altijd eerst het vertrouwelijke SVS-scherm af voordat je afrondt of wegloopt (KD p. 6, 10).', recovery: 'Klik op "SVS-scherm afschermen" en kies daarna de juiste correctie.' };
             render('.feedback-box');
             return;
           }
-          state.step = 4;
-          state.svsWrongKeys = [];
-          state.feedback = null;
-          state.banner = 'Stap 3 afgerond: fictief SVS zorgvuldig én afgeschermd vastgelegd.';
-          G.Sound.play('ok');
-          render('.step-title');
+          if (id === 'ok') {
+            state.sheetFixed = true;
+            state.step = 4;
+            state.lastWrongOpt = '';
+            state.showHint = false;
+            state.feedback = null;
+            G.Sound.play('finish');
+            if (onComplete) onComplete({ id: 'ex4', caseId: state.caseId, errors: state.errors });
+            render('.step-title');
+          } else {
+            state.errors += 1;
+            state.lastWrongOpt = id;
+            G.Sound.play('err');
+            const msg = c.fixErr[id];
+            state.feedback = { type: 'err', title: msg.title, body: msg.body, recovery: msg.rec };
+            render('.feedback-box');
+          }
         });
-      }
-
-      if (state.step === 4) {
-        root.querySelectorAll('[data-hand]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const v = btn.getAttribute('data-hand');
-            state.banner = '';
-            if (v === 'ok') {
-              state.handedOver = true;
-              state.step = 5;
-              state.lastWrongHand = '';
-              state.feedback = null;
-              G.Sound.play('finish');
-              if (onComplete) onComplete({ id: 'ex4', errors: state.errors });
-              render('.step-title');
-            } else if (v === 'rol') {
-              state.errors += 1;
-              state.lastWrongHand = v;
-              G.Sound.play('err');
-              state.feedback = {
-                type: 'err',
-                title: 'Rolfout: zelf formeel examenoordeel gegeven',
-                body: 'De docent/examinator is eindverantwoordelijk voor de definitieve beoordeling (KD p. 7, 10).',
-                recovery: 'Geef aan dat je jouw observaties overdraagt aan docent Sander Bakker voor het eindoordeel.'
-              };
-              render('.feedback-box');
-            } else {
-              state.errors += 1;
-              state.lastWrongHand = v;
-              G.Sound.play('err');
-              state.feedback = {
-                type: 'err',
-                title: 'Privacyfout: inzage in gegevens van een medestudent',
-                body: 'Samira mag nooit resultaten van Noah zien op jouw SVS-scherm (vertrouwelijkheid, KD p. 6, 10).',
-                recovery: 'Houd het scherm afgeschermd en draag bevindingen secuur over aan de docent.'
-              };
-              render('.feedback-box');
-            }
-          });
-        });
-      }
+      });
 
       G.animateBars(root, 'ex4');
       if (focusSel) G.focusAfterRender(root, focusSel);
@@ -2365,8 +2556,8 @@ body.is-embedded .main-container {
     id: 'ex4',
     num: 4,
     filename: 'oefening-4-observeren-beoordelen.html',
-    title: 'Observeren, ondersteunend beoordelen & SVS',
-    shortDesc: 'Bewaak gelijke afnamecondities, sorteer feiten vs. oordelen, beveilig het fictieve SVS en draag rolzuiver over.',
+    title: 'Observeren, rubric & voortgangsblad verbeteren',
+    shortDesc: 'Koppel observaties aan rubricregels, controleer dubbel bewijs en verbeter een fout oordeel op het voortgangsblad (SVS).',
     kd: 'B1-K1-W6',
     pages: 'p. 7, 10',
     mount: mount
