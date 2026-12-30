@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 2 · Montagecontrole & Gegeven meetrapport — MBO College Westpoort</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
 :root {
   --wp-text: #36404D;
@@ -54,7 +51,7 @@ html, body {
   padding: 0;
   background: var(--wp-bg);
   color: var(--wp-text);
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 15.5px;
   line-height: 1.48;
   -webkit-font-smoothing: antialiased;
@@ -119,6 +116,48 @@ a { color: var(--wp-primary); }
 .anim-emc { stroke-dasharray: 8 4; animation: wpEmcWave 0.7s linear infinite; }
 .anim-meter-ok { animation: wpMeterGlow 0.8s ease; }
 .anim-stamp { animation: wpStamp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes wpDustDrift {
+  0% { transform: translate(0px, 0px); opacity: 0.9; }
+  50% { transform: translate(-18px, 14px); opacity: 0.65; }
+  100% { transform: translate(-36px, 28px); opacity: 0.15; }
+}
+@keyframes wpMistDrop {
+  0% { transform: translate(0px, 0px); opacity: 0.95; }
+  100% { transform: translate(-10px, 26px); opacity: 0.2; }
+}
+@keyframes wpForkliftPatrol {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-28px); }
+}
+@keyframes wpTravelArc {
+  0% { opacity: 0.25; transform: translateY(-16px) scale(0.88); }
+  70% { opacity: 1; transform: translateY(2px) scale(1.04); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+@keyframes wpProbeScan {
+  0%, 100% { stroke-opacity: 1; stroke-width: 3; }
+  50% { stroke-opacity: 0.4; stroke-width: 5; }
+}
+@keyframes wpFlowDash {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.anim-dust { animation: wpDustDrift 2.6s linear infinite; }
+.anim-mist { animation: wpMistDrop 1.4s linear infinite; }
+.anim-forklift { animation: wpForkliftPatrol 3.2s ease-in-out infinite; }
+.anim-travel { animation: wpTravelArc 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-probe { animation: wpProbeScan 1.4s ease-in-out infinite; }
+.anim-flow { stroke-dasharray: 6 6; animation: wpFlowDash 1.1s linear infinite; }
+.mono { font-family: 'Consolas', 'SFMono-Regular', ui-monospace, Menlo, monospace; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-dust, .anim-mist, .anim-forklift, .anim-travel, .anim-probe, .anim-flow {
+    animation: none !important;
+  }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   .anim-shake, .anim-pop, .anim-pulse, .anim-emc, .anim-meter-ok, .anim-stamp {
@@ -318,7 +357,7 @@ a { color: var(--wp-primary); }
 /* Compact top strip combining profile & live counters */
 .status-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 8px 14px;
   background: var(--wp-surface);
   border: 1px solid var(--wp-border);
@@ -327,7 +366,8 @@ a { color: var(--wp-primary); }
   margin-bottom: 12px;
 }
 
-.status-item { display: flex; flex-direction: column; gap: 2px; }
+.status-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.status-bar .badge { white-space: normal; line-height: 1.25; }
 .status-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--wp-text-muted); }
 .status-value { font-size: 15px; font-weight: 800; color: var(--wp-text); }
 
@@ -455,6 +495,44 @@ a { color: var(--wp-primary); }
 .profile-btn small { display: block; font-weight: 500; color: var(--wp-text-muted); margin-top: 1px; font-size: 12px; }
 
 /* Two-column workplace layout */
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 12px 0;
+}
+.step-pill {
+  flex: 1 1 140px;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #EDF1F6;
+  color: var(--wp-text-muted);
+  border: 1.5px solid var(--wp-border);
+}
+.step-pill.active {
+  background: var(--fb-info-bg);
+  color: var(--fb-info-text);
+  border-color: var(--fb-info-border);
+}
+.step-pill.done {
+  background: var(--fb-ok-bg);
+  color: var(--fb-ok-text);
+  border-color: var(--fb-ok-border);
+}
+@media (max-width: 900px) {
+  .sim-grid { grid-template-columns: 1fr; }
+}
+
 .workplace-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
@@ -976,6 +1054,33 @@ function wpSafetyBadge(openCount, hasError, idAttr) {
   return '<span class="badge badge-warn"' + idStr + '>Nog ' + openCount + ' veiligheidschecks open</span>';
 }
 
+
+function wpFeedbackHtml(type, title, body, animClass) {
+  return renderFeedbackHtml(type, title, body, animClass);
+}
+function wpTermBtn(term) {
+  return '<button type="button" class="term-chip" data-term="' + escHtml(term) + '">Uitleg: ' + escHtml(term) + '</button>';
+}
+function wpTermExplainBox(term) {
+  if (!term || !WP_GLOSSARY[term]) return '';
+  return '<div class="term-explain anim-pop" role="region" aria-live="polite" style="margin-bottom:10px;"><strong>' + escHtml(term) + ':</strong> ' + escHtml(WP_GLOSSARY[term]) + '</div>';
+}
+function wpBindTerms(rootEl, cb) {
+  if (!rootEl) return;
+  rootEl.querySelectorAll('[data-term]').forEach(el => {
+    el.addEventListener('click', () => cb(el.getAttribute('data-term')));
+  });
+}
+function wpBindKeyClick(el, cb) {
+  if (!el) return;
+  el.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      cb();
+    }
+  });
+}
+
 function wpRestoreFocus(rootEl, selector) {
   if (!rootEl || !WP_LAST_INPUT_KB) return;
   try {
@@ -989,46 +1094,146 @@ function wpRestoreFocus(rootEl, selector) {
   
 function mountGame2(rootEl, initialProfile, onComplete) {
   let profile = WP_PROFILES[initialProfile] ? initialProfile : 'P1';
-  const CHECKS = [
+  let variantIdx = 0;
+
+  // Two complete workshop cabinets where the mounting image (left SVG) and measurement/registration sheet (right table)
+  // sit side-by-side. The sheet contains erroneous "Conform" / wrong entries that conflict with the physical setup or tester!
+  const VARIANTS = [
     {
-      num: 1, id: 'invoer',
-      label: 'Kabelinvoer links (buitenmantel)',
-      statusText: 'Inkomende kabel heeft een zichtbare scheur in de buitenmantel bij de wartel.',
-      isDefect: true,
-      fixLabel: 'Beschadigde kabel melden en vervangen vóór gebruik',
-      wrongNote: 'Een beschadigde isolatiemantel geeft direct kans op sluiting en aanrakingsgevaar. Herstel: meld de afwijking.'
+      id: 'A',
+      cabinet: 'OV-02',
+      subtitle: 'Oefenwerkplaats · Onderverdeler OV-02',
+      testerLabel: 'PE-meting rail',
+      testerValBefore: '1,8 Ω',
+      testerValAfter: '0,3 Ω',
+      testerLimit: '≤ 1,0 Ω',
+      releaseBlockedReason: 'Meetstaat- en montageafwijkingen op OV-02 hersteld en/of geregistreerd voor eindcontrole.',
+      items: [
+        {
+          num: 1, id: 'q2', label: 'Automaat Q2',
+          spec: 'B16 op DIN-rail',
+          sheetLogged: 'B16 · Conform',
+          sheetAfter: 'B16 · Bevestigd ✓',
+          hasMismatch: false,
+          visualStateBefore: 'B16 recht op DIN-rail',
+          visualStateAfter: 'B16 recht op DIN-rail',
+          opts: [
+            { ok: true, text: 'Beeld en registratie komen overeen: regel bevestigen (OK).', fb: 'Juist! Automaat Q2 is een B16 en staat netjes op de DIN-rail zoals geregistreerd.' },
+            { ok: false, text: 'Automaat Q2 verwijderen en op de meetstaat noteren dat de hele DIN-rail vervangen moet worden.', fb: 'Onnodige afkeur: vergelijk het beeld van Q2 links met de meetstaat — dit punt klopt.' },
+            { ok: false, text: 'Registratie wijzigen naar afwijking zonder het beeld te controleren.', fb: 'Kijk links op het montagebeeld: Q2 is duidelijk B16.' }
+          ]
+        },
+        {
+          num: 2, id: 'k1', label: 'Magneetschakelaar K1',
+          spec: 'Spoel 230 V',
+          sheetLogged: '230 V · Conform',
+          sheetAfter: 'Gewisseld 230 V ✓',
+          hasMismatch: true,
+          visualStateBefore: 'Spoel: 24 V',
+          visualStateAfter: 'Spoel: 230 V ✓',
+          opts: [
+            { ok: false, text: 'Registratie zo laten staan omdat de meetstaat al op “Conform” staat ingevuld.', fb: 'Fout! Het montagebeeld toont Spoel 24 V terwijl 230 V is geregistreerd. Een 24 V spoel brandt door op 230 V!' },
+            { ok: true, text: 'Afwijking aanwijzen: K1 wisselen naar 230 V en registratie bijwerken.', fb: 'Scherp! K1 is gewisseld naar 230 V en de registratiestaat komt nu overeen met het montagebeeld.' },
+            { ok: false, text: 'De 24 V spoel laten zitten en op de bon een voetnoot zetten om straks even kort te testen.', fb: 'Gevaarlijk: inschakelen op verkeerde spoelspanning beschadigt de component direct.' }
+          ]
+        },
+        {
+          num: 3, id: 'x1', label: 'Klemmenstrook X1 (N)',
+          spec: 'Blauwe nul-ader (N)',
+          sheetLogged: 'Blauw · Conform',
+          sheetAfter: 'Hersteld: Blauw ✓',
+          hasMismatch: true,
+          visualStateBefore: 'Bruin op klem N',
+          visualStateAfter: 'Blauw op klem N ✓',
+          opts: [
+            { ok: true, text: 'Afwijking aanwijzen: ader op N corrigeren naar blauw en staat aanpassen.', fb: 'Goed gezien! De bruine ader op klem N is hersteld naar blauw (N) en juist geregistreerd.' },
+            { ok: false, text: 'Beeld en registratie komen overeen: op klem N mag ook een bruine ader blijven zitten.', fb: 'Onjuist! Klem N hoort blauw te zijn volgens tekening; de registratie op de staat klopte niet met de kast.' },
+            { ok: false, text: 'Alleen een blauw labeltje naast de bruine draad plakken zonder de registratie of aansluiting te herstellen.', fb: 'Herstel de aansluiting volgens tekening zodat bij service geen verwisseling ontstaat.' }
+          ]
+        },
+        {
+          num: 4, id: 'pe', label: 'PE-aardrail & meting',
+          spec: 'Bout vast · ≤ 1,0 Ω',
+          sheetLogged: '0,4 Ω · Vrijgegeven',
+          sheetAfter: 'Afw. gemeld & 0,3 Ω ✓',
+          hasMismatch: true,
+          visualStateBefore: 'Bout los · 1,8 Ω',
+          visualStateAfter: 'Geborgd · 0,3 Ω ✓',
+          opts: [
+            { ok: false, text: 'Meetstaat overnemen: 0,4 Ω is prima dus de losse bout op het beeld hoeft pas bij onderhoud vast.', fb: 'Kritieke fout! Op het montagebeeld zit bout 3 los en toont de tester 1,8 Ω (> 1,0 Ω). De staat was foutief ingevuld!' },
+            { ok: false, text: 'De waarde 1,8 Ω op de tester negeren omdat de koperrail zelf niet beschadigd is.', fb: '1,8 Ω overschrijdt de fictieve projectgrens (≤ 1,0 Ω) door de losse klembout.' },
+            { ok: true, text: 'Foutieve registratie herstellen: PE-bout borgen, hermeten (0,3 Ω) en melden.', fb: 'Uitstekend! De losse PE-klem is geborgd, de tester zakt naar 0,3 Ω (≤ 1,0 Ω) en de foutieve registratie is hersteld.' }
+          ]
+        }
+      ]
     },
     {
-      num: 2, id: 'q2',
-      label: 'Automaat Q2 op DIN-rail',
-      statusText: 'Stevig geklikt op DIN-rail, schakelaar onbeschadigd, codering komt overeen met stuklijst.',
-      isDefect: false,
-      fixLabel: 'Goedkeuren (in orde volgens opsteltekening)',
-      wrongNote: 'Automaat Q2 voldoet visueel volledig aan de opsteltekening. Markeer dit punt als In orde (OK).'
-    },
-    {
-      num: 3, id: 'k1',
-      label: 'Magneetschakelaar K1 (typeplaatje)',
-      statusText: 'Typeplaatje op K1 vermeldt Spoel 24 V; de gegeven stuklijst vraagt Spoel 230 V.',
-      isDefect: true,
-      fixLabel: 'Onjuiste spoelspanning melden en wisselen naar stuklijst-type',
-      wrongNote: 'Een verkeerde spoelspanning beschadigt de component direct bij inschakelen. Herstel: meld de afwijking.'
-    },
-    {
-      num: 4, id: 'x1',
-      label: 'Klemmenstrook X1 (adercodering)',
-      statusText: 'Op klem N zit een bruine ader in plaats van de geplande blauwe nul-ader uit de tekening.',
-      isDefect: true,
-      fixLabel: 'Afwijkende aansluiting melden en corrigeren volgens tekening',
-      wrongNote: 'Verkeerde adercodering veroorzaakt gevaarlijke verwisselingen bij service. Herstel: meld de afwijking.'
-    },
-    {
-      num: 5, id: 'pe',
-      label: 'Aardrail PE (geelgroen)',
-      statusText: 'De bevestigingsschroef van de beschermingsleiding zit zichtbaar los op de koperrail.',
-      isDefect: true,
-      fixLabel: 'Losse PE-klem melden/vastzetten en opnieuw controleren',
-      wrongNote: 'Een losse PE-verbinding heft de aanrakingsveiligheid op. Herstel: meld en borg de klem.'
+      id: 'B',
+      cabinet: 'OV-07',
+      subtitle: 'Oefenwerkplaats · Onderverdeler OV-07 (gewijzigd)',
+      testerLabel: 'Isolatie G4',
+      testerValBefore: '0,9 MΩ',
+      testerValAfter: '0,9 MΩ (GEBLOKK.)',
+      testerLimit: '≥ 2,0 MΩ',
+      releaseBlockedReason: 'Isolatiemeting G4 (0,9 MΩ < 2,0 MΩ) blokkeert vrijgave op OV-07; gemeld bij leidinggevende.',
+      items: [
+        {
+          num: 1, id: 'invoer', label: 'Kabelinvoer links',
+          spec: 'Mantel onbeschadigd',
+          sheetLogged: 'Mantel heel · Conform',
+          sheetAfter: 'Vervangen & gemeld ✓',
+          hasMismatch: true,
+          visualStateBefore: 'Scheur bij wartel',
+          visualStateAfter: 'Mantel hersteld ✓',
+          opts: [
+            { ok: true, text: 'Afwijking aanwijzen: beschadigde mantel melden, vervangen en staat aanpassen.', fb: 'Scherp! De buitenmantel bij de wartel was gescheurd ondanks “Conform” op de staat.' },
+            { ok: false, text: 'Registratie bevestigen omdat de wartel strak genoeg aangedraaid zit om de scheur af te dekken.', fb: 'Een gescheurde buitenmantel geeft sluitings- en aanrakingsgevaar en mag nooit als Conform blijven staan.' },
+            { ok: false, text: 'De scheur alleen met isolatietape omwikkelen en de staat op Conform laten staan.', fb: 'Tape herstelt de mechanische bescherming bij de wartel niet.' }
+          ]
+        },
+        {
+          num: 2, id: 'q2', label: 'Automaat Q2',
+          spec: 'B16 volgens stuklijst',
+          sheetLogged: 'B16 · Conform',
+          sheetAfter: 'Gewisseld naar B16 ✓',
+          hasMismatch: true,
+          visualStateBefore: 'C16 gemonteerd',
+          visualStateAfter: 'B16 gemonteerd ✓',
+          opts: [
+            { ok: false, text: 'Beeld en registratie komen overeen: C16 is nieuwer dan B16 en dus altijd veilig.', fb: 'Fout! Een C-karakteristiek wijkt af van de stuklijst (B16) én van de registratie op de staat.' },
+            { ok: true, text: 'Afwijking aanwijzen: C16 wisselen naar B16 en meetstaat corrigeren.', fb: 'Juist! In verdeler OV-07 zat onterecht een C16; nu vervangen door B16 en juist geregistreerd.' },
+            { ok: false, text: 'C16 laten zitten en op de kastdeur met stift B16 schrijven zodat het weer klopt.', fb: 'Verkeerde labeling op een beveiligingstoestel is levensgevaarlijk.' }
+          ]
+        },
+        {
+          num: 3, id: 'x1', label: 'Klemmenstrook X1 (N)',
+          spec: 'Blauwe nul-ader (N)',
+          sheetLogged: 'Blauw · Conform',
+          sheetAfter: 'Blauw · Bevestigd ✓',
+          hasMismatch: false,
+          visualStateBefore: 'Blauw op klem N',
+          visualStateAfter: 'Blauw op klem N',
+          opts: [
+            { ok: true, text: 'Beeld en registratie komen overeen: blauwe nul-ader is in orde (OK).', fb: 'Correct! In OV-07 is klem N wél netjes blauw aangesloten zoals op de staat staat.' },
+            { ok: false, text: 'De blauwe ader loshalen omdat klem N in de vorige kast een afwijking had.', fb: 'Kijk naar het huidige montagebeeld van OV-07: klem N is hier wel degelijk blauw!' },
+            { ok: false, text: 'Registratie op afwijking zetten voor de zekerheid zonder controle.', fb: 'Beoordeel altijd het actuele beeld naast de actuele meetstaat.' }
+          ]
+        },
+        {
+          num: 4, id: 'iso', label: 'Isolatiemeting G4',
+          spec: 'Projectgrens ≥ 2,0 MΩ',
+          sheetLogged: '4,5 MΩ · Vrijgegeven',
+          sheetAfter: '0,9 MΩ · Afwijking!',
+          hasMismatch: true,
+          visualStateBefore: 'Tester: 0,9 MΩ',
+          visualStateAfter: 'Geblokkeerd (0,9 MΩ)',
+          opts: [
+            { ok: false, text: 'De waarde 4,5 MΩ op de papieren staat overnemen en groep 4 vrijgeven voor gebruik.', fb: 'Gevaarlijk! De actuele tester toont 0,9 MΩ (< 2,0 MΩ). De papieren registratie was onjuist!' },
+            { ok: false, text: 'Groep 4 vast onder spanning zetten om te kijken of de aardlekschakelaar direct uitschakelt.', fb: 'Nooit inschakelen bij een isolatiewaarde onder de projectgrens!' },
+            { ok: true, text: 'Foutieve registratie corrigeren naar 0,9 MΩ (afwijking) en vrijgave blokkeren.', fb: 'Uitstekend! De onjuiste vrijgave op de meetstaat is gecorrigeerd naar afwijking en groep 4 blijft geblokkeerd.' }
+          ]
+        }
+      ]
     }
   ];
 
@@ -1036,21 +1241,27 @@ function mountGame2(rootEl, initialProfile, onComplete) {
   let lastAnim = '';
   let nextFocus = null;
 
+  function curVar() { return VARIANTS[variantIdx]; }
+
   function initState() {
+    const v = curVar();
     state = {
       phase: 1,
       lotoDone: false,
       measuredZero: false,
       p1ConsultDone: false,
-      selectedPoint: 'invoer',
-      pendingFixPoint: null,
-      resolvedPoints: {},
-      reportDefectFlagged: false,
-      reportBlockedRelease: false,
+      selectedRow: 0,
+      resolvedRows: {}, // item.id -> true
+      finalDecisionOk: false,
+      showHint: false,
       errors: 0,
       done: false,
       activeTerm: null,
-      fb: { type: 'info', title: 'Start montagecontrole (B1-K1-W3 / W2)', body: 'Controleer onderverdeler OV-02 op de werkbank. Zorg eerst voor aantoonbare spanningsloosheid voordat je de kast opent.' }
+      fb: {
+        type: 'info',
+        title: 'Start montagecontrole (' + v.cabinet + ' · B1-K1-W3)',
+        body: 'Zorg eerst voor aantoonbare spanningsloosheid (LOTO + 0.0 V meten). Vergelijk daarna montagebeeld en meetstaat naast elkaar.'
+      }
     };
     lastAnim = '';
     nextFocus = null;
@@ -1058,147 +1269,153 @@ function mountGame2(rootEl, initialProfile, onComplete) {
   initState();
 
   function openSafetyCount() {
+    const v = curVar();
     let n = 0;
     if (!state.lotoDone) n++;
     if (!state.measuredZero) n++;
     if (profile === 'P1' && !state.p1ConsultDone) n++;
-    n += CHECKS.filter(c => c.isDefect && !state.resolvedPoints[c.id]).length;
-    if (!state.reportDefectFlagged) n++;
-    if (!state.reportBlockedRelease) n++;
+    n += v.items.filter(i => !state.resolvedRows[i.id]).length;
+    if (!state.finalDecisionOk) n++;
     return n;
   }
 
   function calcProgress() {
+    const v = curVar();
     const p1 = (state.lotoDone ? 1 : 0) + (state.measuredZero ? 1 : 0) + (profile === 'P1' ? (state.p1ConsultDone ? 1 : 0) : 0);
-    const p2 = Object.keys(state.resolvedPoints).length;
-    const p3 = (state.reportDefectFlagged ? 1 : 0) + (state.reportBlockedRelease ? 1 : 0);
-    const total = (profile === 'P1' ? 3 : 2) + 5 + 2;
+    const p2 = Object.keys(state.resolvedRows).length;
+    const p3 = state.finalDecisionOk ? 1 : 0;
+    const total = (profile === 'P1' ? 3 : 2) + v.items.length + 1;
     return { current: p1 + p2 + p3, total: total };
   }
 
   function mBadge(num, x, y, done, sel) {
     return `<g>
-      <circle cx="${x}" cy="${y}" r="11" fill="${done ? '#1E7E45' : (sel ? '#1D4ED8' : '#36404D')}" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="${x}" cy="${y}" r="11" fill="${done ? '#1E7E45' : (sel ? '#1D4ED8' : '#36404D')}" stroke="#FFFFFF" stroke-width="2" class="${sel && !done ? 'anim-probe' : ''}"/>
       <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">${done ? '✓' : num}</text>
     </g>`;
   }
 
   function renderSvg() {
-    const ok = id => !!state.resolvedPoints[id];
-    const sel = id => state.selectedPoint === id && state.phase === 2;
+    const v = curVar();
+    const ok = id => !!state.resolvedRows[id];
+    const rowIdxById = id => v.items.findIndex(x => x.id === id);
+    const isSel = id => state.phase === 2 && v.items[state.selectedRow] && v.items[state.selectedRow].id === id;
+    const isA = v.id === 'A';
+
+    const meterId = isA ? 'pe' : 'iso';
+    const meterDone = ok(meterId);
+    const meterVal = !state.measuredZero ? '230 V AC' : (meterDone ? v.testerValAfter : v.testerValBefore);
+    const meterColor = !state.measuredZero ? '#FDE047' : (meterDone ? (isA ? '#4ADE80' : '#FCA5A5') : '#F8FAFC');
+
     return `
       <div class="svg-stage">
-        <svg viewBox="0 0 560 322" role="img" aria-label="Openstaande onderverdeler OV-02 met vijf genummerde controlepunten, LOTO-slot en tweepolige spanningstester">
-          <rect x="0" y="0" width="560" height="322" fill="#EEF2F6"/>
-          <!-- Verdelerkast behuizing -->
-          <rect x="42" y="16" width="354" height="290" rx="8" fill="#CBD5E1" stroke="#334155" stroke-width="3"/>
-          <rect x="56" y="30" width="326" height="262" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
-          <rect x="56" y="30" width="326" height="26" rx="4" fill="#334155"/>
-          <text x="68" y="47" font-size="11.5" font-weight="800" fill="#FFFFFF">Onderverdeler OV-02 · Status: ${state.measuredZero ? '✓ 0.0 V (spanningsloos)' : 'NIET GEMETEN'}</text>
+        <svg viewBox="0 0 560 326" role="img" aria-label="Montagebeeld ${escHtml(v.cabinet)} met componenten, LOTO-slot en installatietester">
+          <rect x="0" y="0" width="560" height="326" fill="#ECEFF3"/>
+          <!-- Houten werkplaatsmontagebord -->
+          <rect x="16" y="10" width="388" height="306" rx="8" fill="#F5E6D3" stroke="#C8A986" stroke-width="2"/>
+          <!-- Verdelerbehuizing -->
+          <rect x="34" y="20" width="356" height="286" rx="7" fill="#CBD5E1" stroke="#334155" stroke-width="2.8"/>
+          <rect x="46" y="32" width="332" height="262" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="46" y="32" width="332" height="26" rx="3" fill="#334155"/>
+          <text x="58" y="49" font-size="11" font-weight="800" fill="#FFFFFF">${escHtml(v.cabinet)} · ${state.measuredZero ? '✓ 0.0 V (spanningsloos)' : 'SPANNING ONBEKEND'}</text>
 
-          <!-- DIN rails (metallic look) -->
-          <rect x="72" y="102" width="294" height="12" fill="#94A3B8"/>
-          <rect x="72" y="106" width="294" height="4" fill="#E2E8F0"/>
-          <rect x="72" y="196" width="294" height="12" fill="#94A3B8"/>
-          <rect x="72" y="200" width="294" height="4" fill="#E2E8F0"/>
+          <!-- DIN-rails -->
+          <rect x="64" y="104" width="298" height="12" fill="#94A3B8"/>
+          <rect x="64" y="108" width="298" height="4" fill="#E2E8F0"/>
+          <rect x="64" y="198" width="298" height="12" fill="#94A3B8"/>
+          <rect x="64" y="202" width="298" height="4" fill="#E2E8F0"/>
 
-          <!-- 1. Kabelinvoer links met scheur in mantel -->
-          <g class="svg-hotspot" data-pt="invoer" role="button" tabindex="0" aria-label="Punt 1: Kabelinvoer links">
-            <rect class="hs-ring" x="18" y="128" width="76" height="46" rx="5" fill="${ok('invoer') ? '#DCFCE7' : (sel('invoer') ? '#DBEAFE' : '#F8FAFC')}" stroke="${ok('invoer') ? '#1E7E45' : (sel('invoer') ? '#1D4ED8' : '#475569')}" stroke-width="2.5"/>
-            <line x1="18" y1="152" x2="94" y2="152" stroke="#334155" stroke-width="8"/>
-            <rect x="40" y="143" width="12" height="18" rx="2" fill="#64748B"/>
-            ${ok('invoer') ? '' : '<path d="M 62 148 L 67 156 L 72 148 L 77 155" fill="none" stroke="#F59E0B" stroke-width="2.5"/>'}
-            <text x="58" y="168" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">Invoer</text>
-            ${mBadge(1, 24, 132, ok('invoer'), sel('invoer'))}
+          <!-- Kabelinvoer links (actief als R1 in variant B, normaal in A) -->
+          <g class="${!isA ? 'svg-hotspot' : ''}" ${!isA ? 'data-g2-row="0" role="button" tabindex="0" aria-label="Punt 1: Kabelinvoer links"' : ''}>
+            <rect class="hs-ring" x="14" y="128" width="76" height="46" rx="5" fill="${!isA && ok('invoer') ? '#DCFCE7' : (isSel('invoer') ? '#DBEAFE' : '#F8FAFC')}" stroke="${!isA && ok('invoer') ? '#1E7E45' : (isSel('invoer') ? '#1D4ED8' : '#475569')}" stroke-width="2.2"/>
+            <line x1="14" y1="152" x2="90" y2="152" stroke="#334155" stroke-width="8"/>
+            <rect x="38" y="143" width="12" height="18" rx="2" fill="#64748B"/>
+            ${(!isA && !ok('invoer')) ? '<path d="M 58 147 L 63 156 L 68 147 L 74 156" fill="none" stroke="#EA580C" stroke-width="2.6"/>' : ''}
+            <text x="52" y="169" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1E293B">${!isA ? (ok('invoer') ? 'Mantel ✓' : 'Scheur!') : 'Invoer'}</text>
+            ${!isA ? mBadge(1, 20, 132, ok('invoer'), isSel('invoer')) : ''}
           </g>
 
-          <!-- 2. Automaat Q2 (realistische DIN-automaat) -->
-          <g class="svg-hotspot" data-pt="q2" role="button" tabindex="0" aria-label="Punt 2: Automaat Q2">
-            <rect class="hs-ring" x="114" y="72" width="78" height="72" rx="4" fill="${ok('q2') ? '#DCFCE7' : (sel('q2') ? '#DBEAFE' : '#F8FAFC')}" stroke="${ok('q2') ? '#1E7E45' : (sel('q2') ? '#1D4ED8' : '#475569')}" stroke-width="2.5"/>
-            <rect x="128" y="80" width="50" height="54" rx="2" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
-            <text x="153" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">Q2</text>
-            <rect x="140" y="102" width="26" height="12" rx="2" fill="#1E293B"/>
-            <circle cx="153" cy="124" r="3" fill="#64748B"/>
-            ${mBadge(2, 120, 76, ok('q2'), sel('q2'))}
+          <!-- Automaat Q2 (R1 in A, R2 in B) -->
+          <g class="svg-hotspot" data-g2-row="${rowIdxById('q2')}" role="button" tabindex="0" aria-label="Automaat Q2 inspecteren">
+            <rect class="hs-ring" x="106" y="72" width="84" height="74" rx="4" fill="${ok('q2') ? '#DCFCE7' : (isSel('q2') ? '#DBEAFE' : '#F8FAFC')}" stroke="${ok('q2') ? '#1E7E45' : (isSel('q2') ? '#1D4ED8' : '#475569')}" stroke-width="2.4"/>
+            <rect x="120" y="80" width="56" height="58" rx="2" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+            <text x="148" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">Q2</text>
+            <rect x="134" y="102" width="28" height="12" rx="2" fill="#1E293B"/>
+            <text x="148" y="129" text-anchor="middle" font-size="10.5" font-weight="800" fill="${(!isA && !ok('q2')) ? '#B91C1C' : '#1E293B'}">${isA ? 'B16' : (ok('q2') ? 'B16 ✓' : 'C16')}</text>
+            ${mBadge(isA ? 1 : 2, 112, 76, ok('q2'), isSel('q2'))}
           </g>
 
-          <!-- 3. Magneetschakelaar K1 -->
-          <g class="svg-hotspot" data-pt="k1" role="button" tabindex="0" aria-label="Punt 3: Magneetschakelaar K1">
-            <rect class="hs-ring" x="212" y="70" width="144" height="76" rx="4" fill="${ok('k1') ? '#DCFCE7' : (sel('k1') ? '#DBEAFE' : '#F8FAFC')}" stroke="${ok('k1') ? '#1E7E45' : (sel('k1') ? '#1D4ED8' : '#475569')}" stroke-width="2.5"/>
-            <text x="284" y="91" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">K1 · Schakelaar</text>
-            <rect x="228" y="99" width="112" height="20" rx="3" fill="#E2E8F0"/>
-            <text x="284" y="113" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">${ok('k1') ? 'Spoel: 230 V ✓' : 'Spoel: 24 V'}</text>
-            <text x="284" y="135" text-anchor="middle" font-size="10" fill="#475569">Stuklijst: 230 V</text>
-            ${mBadge(3, 218, 74, ok('k1'), sel('k1'))}
+          <!-- Magneetschakelaar K1 (R2 in A, normaal OK in B) -->
+          <g class="${isA ? 'svg-hotspot' : ''}" ${isA ? 'data-g2-row="1" role="button" tabindex="0" aria-label="Magneetschakelaar K1 inspecteren"' : ''}>
+            <rect class="hs-ring" x="208" y="70" width="150" height="76" rx="4" fill="${isA && ok('k1') ? '#DCFCE7' : (isSel('k1') ? '#DBEAFE' : '#F8FAFC')}" stroke="${isA && ok('k1') ? '#1E7E45' : (isSel('k1') ? '#1D4ED8' : '#475569')}" stroke-width="2.4"/>
+            <text x="283" y="91" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">K1 · Schakelaar</text>
+            <rect x="224" y="99" width="118" height="22" rx="3" fill="#E2E8F0"/>
+            <text x="283" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="${(isA && !ok('k1')) ? '#B91C1C' : '#1E293B'}">${isA ? (ok('k1') ? 'Spoel: 230 V ✓' : 'Spoel: 24 V') : 'Spoel: 230 V'}</text>
+            <text x="283" y="136" text-anchor="middle" font-size="9.5" fill="#475569">Stuklijst: 230 V</text>
+            ${isA ? mBadge(2, 214, 74, ok('k1'), isSel('k1')) : ''}
           </g>
 
-          <!-- 4. Klemmenstrook X1 -->
-          <g class="svg-hotspot" data-pt="x1" role="button" tabindex="0" aria-label="Punt 4: Klemmenstrook X1">
-            <rect class="hs-ring" x="114" y="168" width="148" height="62" rx="4" fill="${ok('x1') ? '#DCFCE7' : (sel('x1') ? '#DBEAFE' : '#F8FAFC')}" stroke="${ok('x1') ? '#1E7E45' : (sel('x1') ? '#1D4ED8' : '#475569')}" stroke-width="2.5"/>
-            <text x="188" y="186" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">Klemmenstrook X1</text>
-            <!-- Insulated wires into terminals -->
-            <rect x="132" y="193" width="26" height="16" rx="2" fill="#E2E8F0" stroke="#475569"/>
-            <line x1="145" y1="193" x2="145" y2="209" stroke="#7C4A1E" stroke-width="5"/>
-            <text x="145" y="223" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">L</text>
+          <!-- Klemmenstrook X1 (R3 in zowel A als B) -->
+          <g class="svg-hotspot" data-g2-row="2" role="button" tabindex="0" aria-label="Klemmenstrook X1 inspecteren">
+            <rect class="hs-ring" x="106" y="168" width="154" height="64" rx="4" fill="${ok('x1') ? '#DCFCE7' : (isSel('x1') ? '#DBEAFE' : '#F8FAFC')}" stroke="${ok('x1') ? '#1E7E45' : (isSel('x1') ? '#1D4ED8' : '#475569')}" stroke-width="2.4"/>
+            <text x="183" y="185" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1E293B">Klemmenstrook X1</text>
+            <rect x="126" y="192" width="26" height="17" rx="2" fill="#E2E8F0" stroke="#475569"/>
+            <line x1="139" y1="192" x2="139" y2="209" stroke="#7C4A1E" stroke-width="5.5"/>
+            <text x="139" y="223" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">L</text>
 
-            <rect x="175" y="193" width="26" height="16" rx="2" fill="#E2E8F0" stroke="#475569"/>
-            <line x1="188" y1="193" x2="188" y2="209" stroke="${ok('x1') ? '#1D6FD8' : '#7C4A1E'}" stroke-width="5"/>
-            <text x="188" y="223" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">N</text>
+            <rect x="170" y="192" width="26" height="17" rx="2" fill="#E2E8F0" stroke="#475569"/>
+            <line x1="183" y1="192" x2="183" y2="209" stroke="${(isA && !ok('x1')) ? '#7C4A1E' : '#1D6FD8'}" stroke-width="5.5"/>
+            <text x="183" y="223" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">N</text>
 
-            <rect x="218" y="193" width="26" height="16" rx="2" fill="#E2E8F0" stroke="#475569"/>
-            <line x1="231" y1="193" x2="231" y2="209" stroke="#15803D" stroke-width="5"/>
-            <line x1="231" y1="193" x2="231" y2="209" stroke="#FACC15" stroke-width="5" stroke-dasharray="4,4"/>
-            <text x="231" y="223" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">PE</text>
-            ${mBadge(4, 120, 172, ok('x1'), sel('x1'))}
+            <rect x="214" y="192" width="26" height="17" rx="2" fill="#E2E8F0" stroke="#475569"/>
+            <line x1="227" y1="192" x2="227" y2="209" stroke="#15803D" stroke-width="5.5"/>
+            <line x1="227" y1="192" x2="227" y2="209" stroke="#FACC15" stroke-width="5.5" stroke-dasharray="4,4"/>
+            <text x="227" y="223" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">PE</text>
+            ${mBadge(3, 112, 172, ok('x1'), isSel('x1'))}
           </g>
 
-          <!-- 5. Aardrail PE met zichtbare schroeven -->
-          <g class="svg-hotspot" data-pt="pe" role="button" tabindex="0" aria-label="Punt 5: Aardrail PE">
-            <rect class="hs-ring" x="114" y="242" width="242" height="38" rx="4" fill="${ok('pe') ? '#DCFCE7' : (sel('pe') ? '#DBEAFE' : '#F8FAFC')}" stroke="${ok('pe') ? '#1E7E45' : (sel('pe') ? '#1D4ED8' : '#475569')}" stroke-width="2.5"/>
-            <rect x="134" y="254" width="208" height="12" rx="2" fill="#B45309"/>
-            <circle cx="156" cy="260" r="4" fill="#FDE68A" stroke="#78350F"/>
-            <circle cx="204" cy="260" r="4" fill="#FDE68A" stroke="#78350F"/>
-            <circle cx="252" cy="${ok('pe') ? '260' : '251'}" r="4.5" fill="${ok('pe') ? '#FDE68A' : '#FCA5A5'}" stroke="${ok('pe') ? '#78350F' : '#B91C1C'}" stroke-width="1.5"/>
-            <circle cx="300" cy="260" r="4" fill="#FDE68A" stroke="#78350F"/>
-            <text x="236" y="276" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">${ok('pe') ? '✓ PE-rail geborgd' : 'PE-rail (klembout 3)'}</text>
-            ${mBadge(5, 120, 246, ok('pe'), sel('pe'))}
+          <!-- Aardrail PE / Groep 4 meetpunt (R4 in A = PE-rail, R4 in B = Isolatiemeting G4) -->
+          <g class="svg-hotspot" data-g2-row="3" role="button" tabindex="0" aria-label="Punt 4: ${escHtml(v.items[3].label)}">
+            <rect class="hs-ring" x="106" y="242" width="252" height="42" rx="4" fill="${ok(meterId) ? (isA ? '#DCFCE7' : '#FEF3C7') : (isSel(meterId) ? '#DBEAFE' : '#F8FAFC')}" stroke="${ok(meterId) ? (isA ? '#1E7E45' : '#B45309') : (isSel(meterId) ? '#1D4ED8' : '#475569')}" stroke-width="2.4"/>
+            <rect x="128" y="253" width="210" height="12" rx="2" fill="#B45309"/>
+            <circle cx="152" cy="259" r="4" fill="#FDE68A" stroke="#78350F"/>
+            <circle cx="200" cy="259" r="4" fill="#FDE68A" stroke="#78350F"/>
+            <circle cx="248" cy="${(isA && !ok('pe')) ? '249' : '259'}" r="4.5" fill="${(isA && !ok('pe')) ? '#FCA5A5' : '#FDE68A'}" stroke="${(isA && !ok('pe')) ? '#B91C1C' : '#78350F'}" stroke-width="1.5"/>
+            <circle cx="296" cy="259" r="4" fill="#FDE68A" stroke="#78350F"/>
+            <text x="232" y="279" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">
+              ${isA ? (ok('pe') ? '✓ PE-rail geborgd (0,3 Ω)' : 'PE-rail (bout 3 los!) · 1,8 Ω') : (ok('iso') ? 'Groep 4: 0,9 MΩ (geblokkeerd)' : 'Groep 4 · Meetsonde: 0,9 MΩ')}
+            </text>
+            ${mBadge(4, 112, 246, ok(meterId), isSel(meterId))}
           </g>
 
-          <!-- Rechter zijpaneel: LOTO-hangslot + Tweepolige spanningstester met meetpennen -->
-          <rect x="408" y="16" width="138" height="290" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
-          <text x="477" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">Veiligheid &amp; Meter</text>
+          <!-- Rechts: LOTO-slot & Digitale installatietester met live meetsnoer -->
+          <rect x="414" y="20" width="132" height="112" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.8"/>
+          <text x="480" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">LOTO-vergrendeling</text>
+          <path d="M 466 70 V 58 A 14 14 0 0 1 494 58 V 70" fill="none" stroke="${state.lotoDone ? '#1E7E45' : '#94A3B8'}" stroke-width="4.5"/>
+          <rect x="458" y="68" width="44" height="34" rx="5" fill="${state.lotoDone ? '#1E7E45' : '#CBD5E1'}" stroke="#1E293B" stroke-width="1.8"/>
+          <text x="480" y="89" text-anchor="middle" font-size="9.5" font-weight="800" fill="${state.lotoDone ? '#FFFFFF' : '#475569'}">${state.lotoDone ? 'LOCK' : 'OPEN'}</text>
+          <text x="480" y="120" text-anchor="middle" font-size="9.2" font-weight="800" fill="${state.lotoDone ? '#14532D' : '#64748B'}">${state.lotoDone ? '✓ Q0 vergrendeld' : 'Stap 1: LOTO'}</text>
 
-          <!-- LOTO padlock graphic -->
-          <rect x="420" y="50" width="114" height="76" rx="6" fill="${state.lotoDone ? '#DCFCE7' : '#F8FAFC'}" stroke="${state.lotoDone ? '#1E7E45' : '#94A3B8'}" stroke-width="2"/>
-          <path d="${state.lotoDone ? 'M 465 78 V 68 A 12 12 0 0 1 489 68 V 78' : 'M 465 78 V 65 A 12 12 0 0 1 489 65 V 70'}" fill="none" stroke="#334155" stroke-width="3.5"/>
-          <rect x="460" y="77" width="34" height="24" rx="4" fill="${state.lotoDone ? '#1E7E45' : '#B91C1C'}"/>
-          <text x="477" y="93" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">LOTO</text>
-          <text x="477" y="117" text-anchor="middle" font-size="10" font-weight="800" fill="${state.lotoDone ? '#14532D' : '#64748B'}">${state.lotoDone ? '✓ Vergrendeld' : 'Open'}</text>
-
-          <!-- Tweepolige spanningstester -->
-          <rect x="420" y="138" width="114" height="102" rx="6" fill="${state.measuredZero ? '#DCFCE7' : '#F8FAFC'}" stroke="${state.measuredZero ? '#1E7E45' : '#94A3B8'}" stroke-width="2"/>
-          <rect x="438" y="148" width="78" height="62" rx="6" fill="#334155"/>
-          <rect x="446" y="156" width="62" height="24" rx="3" fill="#0F172A" class="${state.measuredZero ? 'anim-meter-ok' : ''}"/>
-          <text x="477" y="172" text-anchor="middle" font-size="13" font-weight="800" fill="${state.measuredZero ? '#4ADE80' : '#FACC15'}">${state.measuredZero ? '0.0 V' : '-- V'}</text>
-          <line x1="455" y1="210" x2="455" y2="225" stroke="#1E293B" stroke-width="3"/>
-          <line x1="499" y1="210" x2="499" y2="225" stroke="#B91C1C" stroke-width="3"/>
-          <text x="477" y="234" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Tweepolige tester</text>
-
-          <!-- Rapport status -->
-          <rect x="420" y="250" width="114" height="46" rx="6" fill="${state.reportBlockedRelease ? '#DCFCE7' : '#F8FAFC'}" stroke="${state.reportBlockedRelease ? '#1E7E45' : '#94A3B8'}" stroke-width="1.5"/>
-          <text x="477" y="270" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">Meetrapport</text>
-          <text x="477" y="286" text-anchor="middle" font-size="10" font-weight="700" fill="${state.reportBlockedRelease ? '#14532D' : '#64748B'}">${state.reportBlockedRelease ? '✓ Afkeur gemeld' : 'Fase 3'}</text>
+          <!-- Digitale installatietester -->
+          <rect x="414" y="144" width="132" height="162" rx="9" fill="#1E293B" stroke="#0F172A" stroke-width="2.2"/>
+          <text x="480" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#CBD5E1">INSTALLATIETESTER</text>
+          <rect x="424" y="172" width="112" height="58" rx="4" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+          <text x="480" y="191" text-anchor="middle" font-size="8.8" font-weight="700" fill="#94A3B8">${state.measuredZero ? escHtml(v.testerLabel) : 'Spanning L-N'}</text>
+          <text x="480" y="216" text-anchor="middle" font-size="14" font-weight="800" class="mono" fill="${meterColor}">${escHtml(meterVal)}</text>
+          <text x="480" y="248" text-anchor="middle" font-size="9" font-weight="700" fill="#E2E8F0">${state.measuredZero ? 'Grens: ' + escHtml(v.testerLimit) : 'Meet eerst 0.0 V'}</text>
+          <!-- Meetsnoer naar punt 4 wanneer spanningloos -->
+          ${state.measuredZero ? '<path class="anim-flow" d="M 414 264 L 358 264" fill="none" stroke="#E4002B" stroke-width="3"/>' : ''}
+          <circle cx="448" cy="276" r="10" fill="#E4002B"/><circle cx="480" cy="276" r="10" fill="#1D6FD8"/><circle cx="512" cy="276" r="10" fill="#15803D"/>
         </svg>
-        <div class="tech-legend" aria-label="Vaktechnische kleurcodering">
-          <span><strong>Kleurcodes (los van huisstijl):</strong></span>
-          <span><i class="swatch" style="background:#7C4A1E"></i>Fase (L · bruin)</span>
-          <span><i class="swatch" style="background:#1D6FD8"></i>Nul (N · blauw)</span>
-          <span><i class="swatch" style="background:linear-gradient(135deg,#FACC15 50%,#15803D 50%)"></i>Aarde (PE · geelgroen)</span>
+        <div class="svg-caption">
+          <span><strong>Montagebeeld:</strong> ${escHtml(v.subtitle)}</span>
+          <span>Vergelijk het beeld links met de meetstaat rechts.</span>
         </div>
       </div>`;
   }
 
   function render() {
+    const v = curVar();
     const p = WP_PROFILES[profile];
     const prog = calcProgress();
     const pct = Math.round((prog.current / prog.total) * 100);
@@ -1207,186 +1424,194 @@ function mountGame2(rootEl, initialProfile, onComplete) {
     let phaseHtml = '';
     if (state.phase === 1) {
       phaseHtml = `
-        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 1: Veiligstellen &amp; spanningsloosheid aantonen</h3>
-        <p style="margin:0 0 8px 0;font-size:13.5px;color:var(--wp-text-muted);">
-          Voer de veiligheidsstappen in de juiste volgorde uit voordat je verdeler <code>OV-02</code> opent.
-        </p>
+        <h3 style="margin:0 0 4px 0;font-size:16px;">Fase 1: Spanningsloosheid aantonen (${escHtml(v.cabinet)})</h3>
         <div class="choice-list">
           <button type="button" class="choice-btn ${state.lotoDone ? 'correct' : ''}" id="g2-loto">
-            <span class="choice-left"><span class="num-pill">${state.lotoDone ? '✓' : '1'}</span><span>Voeding uitschakelen en vergrendelen met LOTO-slot</span></span>
-            <span class="badge ${state.lotoDone ? 'badge-ok' : 'badge-warn'}">${state.lotoDone ? 'Geborgd' : 'Uitvoeren'}</span>
+            <span class="choice-left"><span class="num-pill">${state.lotoDone ? '✓' : '1'}</span><span>Hoofdschakelaar Q0 uitschakelen en vergrendelen (LOTO-slot)</span></span>
+            <span class="badge ${state.lotoDone ? 'badge-ok' : 'badge-warn'}">${state.lotoDone ? 'Vergrendeld' : 'Stap 1'}</span>
           </button>
           <button type="button" class="choice-btn ${state.measuredZero ? 'correct' : ''}" id="g2-zero">
-            <span class="choice-left"><span class="num-pill">${state.measuredZero ? '✓' : '2'}</span><span>Spanningsloosheid meten met tweepolige spanningstester</span></span>
-            <span class="badge ${state.measuredZero ? 'badge-ok' : 'badge-warn'}">${state.measuredZero ? '0.0 V OK' : 'Uitvoeren'}</span>
+            <span class="choice-left"><span class="num-pill">${state.measuredZero ? '✓' : '2'}</span><span>Tweepolig spanningsloosheid meten (0.0 V aantonen)</span></span>
+            <span class="badge ${state.measuredZero ? 'badge-ok' : 'badge-warn'}">${state.measuredZero ? '0.0 V ✓' : 'Stap 2'}</span>
           </button>
           ${profile === 'P1' ? `
-          <button type="button" class="choice-btn ${state.p1ConsultDone ? 'correct' : ''}" id="g2-p1consult">
-            <span class="choice-left"><span class="num-pill">${state.p1ConsultDone ? '✓' : '3'}</span><span>P1 (niv. 2): Overleg en toezicht afstemmen met eerste monteur</span></span>
-            <span class="badge ${state.p1ConsultDone ? 'badge-ok' : 'badge-warn'}">${state.p1ConsultDone ? 'Overlegd' : 'Verplicht P1'}</span>
-          </button>` : ''}
+            <button type="button" class="choice-btn ${state.p1ConsultDone ? 'correct' : ''}" id="g2-p1-consult">
+              <span class="choice-left"><span class="num-pill">${state.p1ConsultDone ? '✓' : '3'}</span><span>Vrijgave controle afstemmen met eerste monteur (eis P1 niv. 2)</span></span>
+              <span class="badge ${state.p1ConsultDone ? 'badge-ok' : 'badge-warn'}">${state.p1ConsultDone ? 'Afgestemd' : 'Verplicht P1'}</span>
+            </button>` : ''}
         </div>
-        <div style="margin-top:8px;">
-          <button type="button" class="btn btn-primary" id="g2-to-p2">Naar Fase 2: Visuele inspectie OV-02 →</button>
-        </div>`;
+        <button type="button" class="btn btn-primary" id="g2-to-p2" style="margin-top:4px;">Naar Fase 2: Montagebeeld &amp; meetstaat vergelijken →</button>`;
     } else if (state.phase === 2) {
-      const cur = CHECKS.find(c => c.id === state.selectedPoint) || CHECKS[0];
-      const curDone = !!state.resolvedPoints[cur.id];
-      const pointList = CHECKS.map(c => `
-        <button type="button" class="btn btn-sm ${state.selectedPoint === c.id ? 'btn-slate' : 'btn-secondary'}" data-select-pt="${c.id}">
-          ${state.resolvedPoints[c.id] ? '✓ ' : c.num + '. '}${escHtml(c.id.toUpperCase())}
-        </button>`).join('');
+      const curItem = v.items[state.selectedRow] || v.items[0];
+      const itemDone = !!state.resolvedRows[curItem.id];
+      const hintBox = state.showHint
+        ? '<div class="term-explain anim-pop"><strong>Hint:</strong> Kijk naar de regel <strong>' + escHtml(curItem.label) + '</strong> in de tabel en vergelijk die letterlijk met hetzelfde onderdeel (nummer ' + curItem.num + ') in het montagebeeld links of op het scherm van de installatietester.</div>'
+        : '';
+
       phaseHtml = `
-        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 2: Visuele inspectie (${Object.keys(state.resolvedPoints).length}/5 gecontroleerd)</h3>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">${pointList}</div>
-        <div class="card" style="padding:12px;margin:0;background:#F8FAFC;">
-          <div style="font-size:12px;font-weight:700;color:var(--wp-text-muted);">Controlepunt ${cur.num} van 5</div>
-          <strong style="font-size:15.5px;">${escHtml(cur.label)}</strong>
-          <p style="margin:5px 0 10px 0;font-size:14px;">Waarneming: <em>${escHtml(cur.statusText)}</em></p>
-          ${curDone
-            ? '<div class="badge badge-ok">✓ Punt beoordeeld en afgehandeld</div>'
-            : (state.pendingFixPoint === cur.id
-              ? `<div style="margin-bottom:8px;font-size:13.5px;color:var(--fb-warn-text);"><strong>Afwijking bevestigd!</strong> Kies nu de herstelactie:</div>
-                 <div class="choice-list">
-                   <button type="button" class="choice-btn" id="g2-act-fix"><span class="choice-left"><span class="num-pill">✓</span><span>Herstellen: ${escHtml(cur.fixLabel)}</span></span></button>
-                 </div>`
-              : `<div class="choice-list">
-                   <button type="button" class="choice-btn" id="g2-judge-defect"><span class="choice-left"><span class="num-pill">A</span><span>Afwijking gevonden</span></span></button>
-                   <button type="button" class="choice-btn" id="g2-judge-ok"><span class="choice-left"><span class="num-pill">B</span><span>In orde (OK)</span></span></button>
-                 </div>`)}
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-          <button type="button" class="btn btn-secondary" id="g2-back-p1">← Terug</button>
-          <button type="button" class="btn btn-primary" id="g2-to-p3">Naar Fase 3: Gegeven meetrapport →</button>
-        </div>`;
-    } else {
-      phaseHtml = `
-        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 3: Gegeven voorbeeldrapport beoordelen</h3>
-        <p style="margin:0 0 6px 0;font-size:13.5px;color:var(--wp-text-muted);">
-          Beoordeel het <strong>gegeven fictieve meetrapport</strong> (werkeisen uit opdrachtmap; vakdocent toetst actuele NEN 1010-normen).
-        </p>
-        <table class="data-table" aria-label="Gegeven fictief meetrapport OV-02">
-          <thead><tr><th>Meting</th><th>Status (fictieve werkeis)</th></tr></thead>
+        <h3 style="margin:0 0 4px 0;font-size:15.5px;">Fase 2: Meet- &amp; registratiestaat naast montagebeeld (${Object.keys(state.resolvedRows).length}/${v.items.length})</h3>
+        <table class="data-table" aria-label="Meet- en registratiestaat ${escHtml(v.cabinet)}">
+          <thead>
+            <tr><th>#</th><th>Onderdeel</th><th>Opdracht / grens</th><th>Staat-registratie</th></tr>
+          </thead>
           <tbody>
-            <tr><td>Continuïteit beschermingsleiding (PE)</td><td><span class="badge badge-ok">✓ Voldoet</span></td></tr>
-            <tr><td>Isolatiemeting groep 1</td><td><span class="badge badge-ok">✓ Voldoet</span></td></tr>
-            <tr class="row-afkeur"><td><strong>Isolatiemeting groep 2</strong></td><td><span class="badge badge-err">✕ AFKEUR (onder werkeis)</span></td></tr>
+            ${v.items.map((it, idx) => {
+              const done = !!state.resolvedRows[it.id];
+              const sel = state.selectedRow === idx;
+              return `<tr class="report-row ${sel ? 'selected' : ''}" data-g2-row="${idx}" tabindex="0" role="button" style="cursor:pointer;${done ? 'background:#ECFDF5;' : ''}">
+                <td><strong>${done ? '✓' : it.num}</strong></td>
+                <td><strong>${escHtml(it.label)}</strong></td>
+                <td>${escHtml(it.spec)}</td>
+                <td><span class="badge ${done ? 'badge-ok' : ''}">${escHtml(done ? it.sheetAfter : it.sheetLogged)}</span></td>
+              </tr>`;
+            }).join('')}
           </tbody>
         </table>
-        <div class="choice-list" style="margin-top:8px;">
-          <button type="button" class="choice-btn ${state.reportDefectFlagged ? 'correct' : ''}" id="g2-flag-g2">
-            <span class="choice-left"><span class="num-pill">${state.reportDefectFlagged ? '✓' : '1'}</span><span>Afkeur op groep 2 melden bij eerste monteur / leidinggevende</span></span>
-          </button>
-          <button type="button" class="choice-btn ${state.reportBlockedRelease ? 'correct' : ''}" id="g2-block-release">
-            <span class="choice-left"><span class="num-pill">${state.reportBlockedRelease ? '✓' : '2'}</span><span>Inschakeling tegenhouden tot afkeur groep 2 is opgelost</span></span>
-          </button>
-          <button type="button" class="choice-btn" id="g2-wrong-release">
-            <span class="choice-left"><span class="num-pill">3</span><span>Verdeler toch direct vrijgeven voor inschakeling</span></span>
-          </button>
+
+        <div class="card" style="padding:11px;margin:2px 0;background:#F8FAFC;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong>Regel ${curItem.num}: ${escHtml(curItem.label)}</strong>
+            <span class="badge ${itemDone ? 'badge-ok' : 'badge-info'}">${itemDone ? '✓ Afgehandeld' : 'Vergelijk met beeld links'}</span>
+          </div>
+          <div style="font-size:13px;color:var(--wp-text-muted);margin:3px 0 7px 0;">
+            Beeld links: <strong>${escHtml(itemDone ? curItem.visualStateAfter : curItem.visualStateBefore)}</strong> · Staat vermeldt: <strong>${escHtml(itemDone ? curItem.sheetAfter : curItem.sheetLogged)}</strong>
+          </div>
+          <div class="choice-list">
+            ${curItem.opts.map((o, idx) => `<button type="button" class="choice-btn ${itemDone && o.ok ? 'correct' : ''}" data-g2-opt="${idx}">
+              <span class="choice-left"><span class="num-pill">${itemDone && o.ok ? '✓' : (idx + 1)}</span><span>${escHtml(o.text)}</span></span>
+            </button>`).join('')}
+          </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-          <button type="button" class="btn btn-secondary" id="g2-back-p2">← Terug</button>
-          <button type="button" class="btn btn-primary" id="g2-finish">Oefening 2 afronden ✓</button>
+        ${hintBox}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="g2-to-p3">Naar Fase 3: Eindbesluit vrijgave →</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="g2-hint-btn">Hint</button>
+        </div>`;
+    } else {
+      const decOpts = v.id === 'A'
+        ? [
+            { ok: false, text: 'Verdeler OV-02 direct zelfstandig onder spanning zetten zonder de gecorrigeerde meetstaat met de leidinggevende te delen.', fb: 'Fout: herstel en gecorrigeerde meetregistraties worden altijd eerst afgestemd en vastgelegd.' },
+            { ok: true, text: 'Gecorrigeerde meetstaat en herstel op OV-02 melden voor vrijgave-akkoord.', fb: 'Juist! Alle afwijkingen tussen montagebeeld en meetstaat zijn hersteld en aantoonbaar vastgelegd.' },
+            { ok: false, text: 'De oude foutieve meetstaat bewaren zodat de administratie niet hoeft te worden aangepast.', fb: 'Een onjuiste meetstaat mag nooit in het opleverdossier blijven zitten.' }
+          ]
+        : [
+            { ok: false, text: 'Groep 4 op OV-07 toch kort vrijgeven zodat de gebruiker alvast kan testen terwijl het rapport later wordt herzien.', fb: 'Kritieke veiligheidsfout! Isolatieweerstand 0,9 MΩ (< 2,0 MΩ) blokkeert inschakeling volledig.' },
+            { ok: true, text: 'Vrijgave groep 4 blokkeren en gecorrigeerde meetstaat melden bij leidinggevende.', fb: 'Uitstekend! Je vertrouwt niet op een foutief ingevulde meetstaat en blokkeert vrijgave.' },
+            { ok: false, text: 'Alleen Q2 en de kabelmantel melden, maar de isolatiemeting van 0,9 MΩ openlaten.', fb: 'Een open isolatie-afwijking blokkeert altijd de veilige overdracht.' }
+          ];
+      phaseHtml = `
+        <h3 style="margin:0 0 4px 0;font-size:16px;">Fase 3: Eindbesluit &amp; overdracht meetstaat (${escHtml(v.cabinet)})</h3>
+        <p style="margin:0 0 6px 0;font-size:13.5px;">Alle 4 regels tussen montagebeeld en meetstaat zijn vergeleken. Welk besluit past bij ${escHtml(v.cabinet)}?</p>
+        <div class="choice-list">
+          ${decOpts.map((o, idx) => `<button type="button" class="choice-btn ${state.finalDecisionOk && o.ok ? 'correct' : ''}" data-g2-fin="${idx}">
+            <span class="choice-left"><span class="num-pill">${state.finalDecisionOk && o.ok ? '✓' : (idx + 1)}</span><span>${escHtml(o.text)}</span></span>
+          </button>`).join('')}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <button type="button" class="btn btn-secondary" id="g2-back-p2">← Fase 2</button>
+          <button type="button" class="btn btn-primary" id="g2-finish">Oefening 2 afronden</button>
+          ${state.done ? '<button type="button" class="btn btn-secondary" id="g2-next-var">Oefen met andere verdeler →</button>' : ''}
         </div>`;
     }
 
     rootEl.innerHTML = `
-      <div class="profile-switcher" role="group" aria-label="Kies profiel voor oefening 2">
-        ${['P1','P2','P3'].map(pid => `
-          <button type="button" class="profile-btn ${profile === pid ? 'active' : ''}" data-g2-prof="${pid}">
-            ${WP_PROFILES[pid].short}
-            <small>Code ${WP_PROFILES[pid].code} · ${pid === 'P1' ? 'controle onder toezicht' : 'zelfstandige controle'}</small>
-          </button>`).join('')}
-      </div>
       <div class="status-bar">
         <div class="status-item">
+          <span class="status-label">Actief profiel</span>
+          <span class="status-value">${p.id} · ${p.level} (${p.code})</span>
+        </div>
+        <div class="status-item">
           <span class="status-label">Voortgang</span>
-          <span class="status-value">${prog.current} / ${prog.total} (${pct}%)</span>
+          <span class="status-value">${prog.current}/${prog.total} (${pct}%)</span>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         </div>
         <div class="status-item">
-          <span class="status-label">Fouten</span>
-          <span class="status-value" id="g2-errors">${state.errors}</span>
+          <span class="status-label">Verdeler</span>
+          <span class="status-value">${escHtml(v.cabinet)} (${variantIdx + 1}/${VARIANTS.length})</span>
         </div>
         <div class="status-item">
-          <span class="status-label">Open veiligheidspunten</span>
-          <span class="status-value">${wpSafetyBadge(openSafety, state.errors > 0, 'g2-open-safety')}</span>
-        </div>
-        <div class="status-item">
-          <span class="status-label">Actief profiel</span>
-          <span class="status-value">${p.id} · ${p.code}</span>
+          <span class="status-label">Veiligheid</span>
+          <div>${wpSafetyBadge(openSafety, state.errors > 0, 'g2-open-safety')}</div>
         </div>
       </div>
 
       <div class="card">
-        <div class="phase-row">
-          <div class="phase-pills">
-            <span class="phase-pill ${state.phase === 1 ? 'active' : 'done'}">1. Veiligstellen (LOTO + 0 V)</span>
-            <span class="phase-pill ${state.phase === 2 ? 'active' : (state.phase > 2 ? 'done' : '')}">2. Visuele inspectie OV-02</span>
-            <span class="phase-pill ${state.phase === 3 ? 'active' : (state.done ? 'done' : '')}">3. Gegeven meetrapport</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div class="badge-row" style="margin:0;">
+            <span class="badge badge-info">B1-K1-W3 / W2 (p. 10–11)</span>
+            <span class="badge">Fictieve projectgrenzen</span>
+            ${wpTermBtn('LOTO')} ${wpTermBtn('PE-leiding')} ${wpTermBtn('Isolatieweerstand')}
           </div>
-          <span class="badge">B1-K1-W3 / W2 · p. 10–11</span>
-        </div>
-        ${renderFeedbackHtml(state.fb.type, state.fb.title, state.fb.body, lastAnim)}
-        <div class="workplace-grid">
-          <div>
-            ${renderSvg()}
-            ${renderTermBar(['LOTO', 'PE-leiding', 'Spoelspanning', 'Isolatieweerstand'], state.activeTerm)}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="g2-switch-var">Andere verdeler (${variantIdx + 1}/${VARIANTS.length})</button>
+            <div style="display:flex;gap:4px;" role="group" aria-label="Profiel wisselen">
+              ${['P1','P2','P3'].map(pid => `<button type="button" class="btn btn-sm ${profile === pid ? 'btn-slate' : 'btn-ghost'}" data-g2-prof="${pid}">${pid}</button>`).join('')}
+            </div>
           </div>
-          <div class="control-panel">${phaseHtml}</div>
         </div>
-        <div class="sim-notice">
-          <strong>Veilige simulatie:</strong> Visuele montagecontrole en beoordeling van een <em>gegeven voorbeeldrapport met fictieve werkeisen</em>. Geen instructie voor echte schakelingen.
+        ${state.activeTerm ? wpTermExplainBox(state.activeTerm) : ''}
+
+        <div class="stepper" aria-label="Stappen in oefening 2">
+          <div class="step-pill ${state.phase === 1 ? 'active' : (state.phase > 1 ? 'done' : '')}">1. LOTO &amp; 0 V meten</div>
+          <div class="step-pill ${state.phase === 2 ? 'active' : (state.phase > 2 ? 'done' : '')}">2. Beeld ↔ Meetstaat</div>
+          <div class="step-pill ${state.phase === 3 ? 'active' : (state.done ? 'done' : '')}">3. Vrijgavebesluit</div>
+        </div>
+
+        <div class="sim-grid">
+          ${renderSvg()}
+          <div class="control-panel">
+            ${wpFeedbackHtml(state.fb.type, state.fb.title, state.fb.body, lastAnim)}
+            ${phaseHtml}
+          </div>
         </div>
       </div>`;
 
     bindEvents();
-    if (nextFocus) { wpRestoreFocus(rootEl, nextFocus); nextFocus = null; }
+    wpRestoreFocus(rootEl, nextFocus);
+    nextFocus = null;
   }
 
   function bindEvents() {
-    bindHotspotKeys(rootEl);
+    wpBindTerms(rootEl, term => { state.activeTerm = (state.activeTerm === term ? null : term); lastAnim = ''; render(); });
+
     rootEl.querySelectorAll('[data-g2-prof]').forEach(btn => {
-      btn.addEventListener('click', () => { profile = btn.getAttribute('data-g2-prof'); WPStore.setProfile(profile); lastAnim = ''; render(); });
-    });
-    rootEl.querySelectorAll('[data-pt], [data-select-pt]').forEach(el => {
-      el.addEventListener('click', () => {
-        const pt = el.getAttribute('data-pt') || el.getAttribute('data-select-pt');
-        if (state.phase === 1) {
-          state.errors++; lastAnim = 'anim-shake'; nextFocus = '[data-wp-feedback]'; WPSound.play('err');
-          state.fb = { type: 'err', title: 'Stop! Nog niet spanningsloos gecontroleerd', body: 'Breng eerst LOTO aan en meet 0.0 V voordat je componenten in OV-02 inspecteert.' };
-          render();
-          return;
-        }
-        state.selectedPoint = pt; lastAnim = ''; render();
+      btn.addEventListener('click', () => {
+        profile = btn.getAttribute('data-g2-prof');
+        WPStore.setProfile(profile);
+        WPSound.play('info');
+        render();
       });
     });
-    rootEl.querySelectorAll('[data-term]').forEach(el => {
-      el.addEventListener('click', () => { const t = el.getAttribute('data-term'); state.activeTerm = (state.activeTerm === t) ? null : t; lastAnim = ''; render(); });
-    });
+
+    const sw = rootEl.querySelector('#g2-switch-var');
+    if (sw) sw.addEventListener('click', () => { variantIdx = (variantIdx + 1) % VARIANTS.length; initState(); WPSound.play('info'); render(); });
+    const nv = rootEl.querySelector('#g2-next-var');
+    if (nv) nv.addEventListener('click', () => { variantIdx = (variantIdx + 1) % VARIANTS.length; initState(); WPSound.play('info'); render(); });
 
     const loto = rootEl.querySelector('#g2-loto');
     if (loto) loto.addEventListener('click', () => {
       state.lotoDone = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'LOTO-slot aangebracht', body: 'De voeding is vergrendeld zodat niemand onbedoeld inschakelt. Meet nu de spanningsloosheid.' };
+      state.fb = { type: 'ok', title: 'LOTO-slot geplaatst', body: 'Hoofdschakelaar Q0 is vergrendeld. Meet nu tweepolig op 0.0 V.' };
       render();
     });
+
     const zero = rootEl.querySelector('#g2-zero');
     if (zero) zero.addEventListener('click', () => {
       nextFocus = '[data-wp-feedback]';
       if (!state.lotoDone) {
         state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Verkeerde volgorde!', body: 'Zonder LOTO kan iemand opnieuw inschakelen. <strong>Herstel:</strong> Voer eerst stap 1 (LOTO) uit.' };
+        state.fb = { type: 'err', title: 'Eerst vergrendelen (LOTO)!', body: 'Zonder LOTO-slot kan iemand tijdens jouw controle onbedoeld weer inschakelen.' };
       } else {
         state.measuredZero = true; lastAnim = 'anim-pop'; WPSound.play('ok');
-        state.fb = { type: 'ok', title: 'Spanningsloosheid aangetoond (0.0 V)', body: 'De tweepolige tester toont 0.0 V. De kast is aantoonbaar spanningsloos.' };
+        state.fb = { type: 'ok', title: '0.0 V aangetoond', body: 'De installatie is aantoonbaar spanningsloos. Je kunt nu montagebeeld en meetstaat vergelijken.' };
       }
       render();
     });
-    const p1c = rootEl.querySelector('#g2-p1consult');
+
+    const p1c = rootEl.querySelector('#g2-p1-consult');
     if (p1c) p1c.addEventListener('click', () => {
       state.p1ConsultDone = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'Overleg met eerste monteur vastgelegd', body: 'Je voert de controle als P1-monteur veilig onder toezicht uit.' };
+      state.fb = { type: 'ok', title: 'Afgestemd met eerste monteur (P1)', body: 'Controle onder toezicht bevestigd.' };
       render();
     });
 
@@ -1395,90 +1620,89 @@ function mountGame2(rootEl, initialProfile, onComplete) {
       nextFocus = '[data-wp-feedback]';
       if (!state.lotoDone || !state.measuredZero || (profile === 'P1' && !state.p1ConsultDone)) {
         state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Veiligstellen nog niet compleet', body: '<strong>Gevolg:</strong> Risico op aanraking of onbevoegd handelen. <strong>Herstel:</strong> Rond alle stappen in Fase 1 af.' };
+        state.fb = { type: 'err', title: 'Kast openen geblokkeerd', body: 'Doorloop eerst LOTO, 0.0 V meten' + (profile === 'P1' ? ' en P1-afstemming' : '') + ' voordat je inspecteert.' };
       } else {
         state.phase = 2; lastAnim = 'anim-pop'; WPSound.play('ok');
-        state.fb = { type: 'info', title: 'Fase 2: Visuele inspectie OV-02', body: 'Selecteer elk van de 5 genummerde punten en beoordeel of er een afwijking is.' };
+        state.fb = { type: 'info', title: 'Fase 2: Montagebeeld ↔ Meetstaat vergelijken', body: 'Klik een regel in de meetstaat (of op het onderdeel links), wijs afwijkende registraties aan en herstel ze.' };
       }
       render();
     });
 
-    const judgeDef = rootEl.querySelector('#g2-judge-defect');
-    if (judgeDef) judgeDef.addEventListener('click', () => {
-      const cur = CHECKS.find(c => c.id === state.selectedPoint);
-      nextFocus = '[data-wp-feedback]';
-      if (cur.isDefect) {
-        state.pendingFixPoint = cur.id; lastAnim = 'anim-pop'; WPSound.play('ok');
-        state.fb = { type: 'info', title: 'Goed gezien! Afwijking bij punt ' + cur.num, body: 'Bevestig nu de herstelactie hieronder om dit punt veilig af te handelen.' };
-      } else {
-        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'warn', title: 'Geen afwijking bij punt ' + cur.num, body: cur.wrongNote };
-      }
-      render();
-    });
-    const actFix = rootEl.querySelector('#g2-act-fix');
-    if (actFix) actFix.addEventListener('click', () => {
-      const cur = CHECKS.find(c => c.id === state.selectedPoint);
-      nextFocus = '[data-wp-feedback]';
-      state.resolvedPoints[cur.id] = true;
-      state.pendingFixPoint = null;
-      lastAnim = 'anim-pop'; WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'Afwijking gemeld & hersteld (punt ' + cur.num + ')', body: cur.fixLabel + '.' };
-      const next = CHECKS.find(c => !state.resolvedPoints[c.id]);
-      if (next) state.selectedPoint = next.id;
-      render();
-    });
-    const judgeOk = rootEl.querySelector('#g2-judge-ok');
-    if (judgeOk) judgeOk.addEventListener('click', () => {
-      const cur = CHECKS.find(c => c.id === state.selectedPoint);
-      nextFocus = '[data-wp-feedback]';
-      if (!cur.isDefect) {
-        state.resolvedPoints[cur.id] = true; state.pendingFixPoint = null; lastAnim = 'anim-pop'; WPSound.play('ok');
-        state.fb = { type: 'ok', title: 'Punt ' + cur.num + ' goedgekeurd', body: 'Automaat Q2 voldoet aan de opsteltekening.' };
-        const next = CHECKS.find(c => !state.resolvedPoints[c.id]);
-        if (next) state.selectedPoint = next.id;
-      } else {
-        state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Afwijking gemist bij punt ' + cur.num, body: cur.wrongNote };
-      }
-      render();
+    rootEl.querySelectorAll('[data-g2-row]').forEach(el => {
+      const act = () => {
+        if (state.phase !== 2) return;
+        const idx = Number(el.getAttribute('data-g2-row'));
+        if (idx >= 0) {
+          state.selectedRow = idx;
+          state.showHint = false;
+          lastAnim = '';
+          WPSound.play('info');
+          render();
+        }
+      };
+      el.addEventListener('click', act);
+      wpBindKeyClick(el, act);
     });
 
-    const b1 = rootEl.querySelector('#g2-back-p1');
-    if (b1) b1.addEventListener('click', () => { state.phase = 1; lastAnim = ''; render(); });
+    rootEl.querySelectorAll('[data-g2-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = curVar();
+        const it = v.items[state.selectedRow];
+        const opt = it.opts[Number(btn.getAttribute('data-g2-opt'))];
+        nextFocus = '[data-wp-feedback]';
+        if (opt.ok) {
+          state.resolvedRows[it.id] = true;
+          lastAnim = 'anim-pop';
+          WPSound.play('ok');
+          state.fb = { type: 'ok', title: 'Regel ' + it.num + ' (' + it.label + ') bijgewerkt', body: opt.fb };
+          const nextIdx = v.items.findIndex(x => !state.resolvedRows[x.id]);
+          if (nextIdx >= 0) state.selectedRow = nextIdx;
+        } else {
+          state.errors++;
+          lastAnim = 'anim-shake';
+          WPSound.play('err');
+          state.fb = { type: 'err', title: 'Beoordeling klopt niet met beeld/meetstaat', body: opt.fb };
+        }
+        render();
+      });
+    });
+
+    const hBtn = rootEl.querySelector('#g2-hint-btn');
+    if (hBtn) hBtn.addEventListener('click', () => { state.showHint = !state.showHint; lastAnim = ''; render(); });
+
     const toP3 = rootEl.querySelector('#g2-to-p3');
     if (toP3) toP3.addEventListener('click', () => {
-      const rem = CHECKS.filter(c => !state.resolvedPoints[c.id]).length;
+      const v = curVar();
+      const rem = v.items.filter(i => !state.resolvedRows[i.id]).length;
       nextFocus = '[data-wp-feedback]';
       if (rem > 0) {
         state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Nog ' + rem + ' controlepunten open', body: 'Inspecteer en beoordeel eerst alle 5 punten in OV-02.' };
+        state.fb = { type: 'err', title: 'Nog ' + rem + ' regel(s) open', body: 'Vergelijk en beoordeel eerst alle 4 regels tussen montagebeeld en meetstaat.' };
       } else {
         state.phase = 3; lastAnim = 'anim-pop'; WPSound.play('ok');
-        state.fb = { type: 'info', title: 'Fase 3: Gegeven meetrapport toetsen', body: 'Meld de afkeur op groep 2 en voorkom onveilige vrijgave.' };
+        state.fb = { type: 'info', title: 'Fase 3: Eindbesluit vrijgave', body: 'Kies het passende vrijgavebesluit voor ' + v.cabinet + '.' };
       }
       render();
     });
-    const b2 = rootEl.querySelector('#g2-back-p2');
-    if (b2) b2.addEventListener('click', () => { state.phase = 2; lastAnim = ''; render(); });
 
-    const fg = rootEl.querySelector('#g2-flag-g2');
-    if (fg) fg.addEventListener('click', () => {
-      state.reportDefectFlagged = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'Afkeur groep 2 gemeld', body: 'De afwijking op het meetrapport is gemeld bij de eerste monteur/leidinggevende.' };
-      render();
-    });
-    const br = rootEl.querySelector('#g2-block-release');
-    if (br) br.addEventListener('click', () => {
-      state.reportBlockedRelease = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'Onveilige vrijgave geblokkeerd', body: 'Terecht: geen spanning op een verdeler met een openstaande afkeur.' };
-      render();
-    });
-    const wr = rootEl.querySelector('#g2-wrong-release');
-    if (wr) wr.addEventListener('click', () => {
-      state.errors++; lastAnim = 'anim-shake'; nextFocus = '[data-wp-feedback]'; WPSound.play('err');
-      state.fb = { type: 'err', title: 'Vrijgave bij afkeur geblokkeerd!', body: '<strong>Gevolg:</strong> Kans op aardlek, kortsluiting of brand. <strong>Herstel:</strong> Meld de afkeur en houd vrijgave tegen.' };
-      render();
+    const backP2 = rootEl.querySelector('#g2-back-p2');
+    if (backP2) backP2.addEventListener('click', () => { state.phase = 2; lastAnim = ''; render(); });
+
+    rootEl.querySelectorAll('[data-g2-fin]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = curVar();
+        const idx = Number(btn.getAttribute('data-g2-fin'));
+        const okIdx = 1;
+        nextFocus = '[data-wp-feedback]';
+        if (idx === okIdx) {
+          state.finalDecisionOk = true; lastAnim = 'anim-pop'; WPSound.play('ok');
+          state.fb = { type: 'ok', title: 'Juiste eindbeslissing vastgelegd', body: v.releaseBlockedReason };
+        } else {
+          state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
+          state.fb = { type: 'err', title: 'Onjuiste vrijgavekeuze', body: 'Een gecorrigeerde meetstaat of open meetafwijking vereist altijd melding en veilige blokkade/afstemming.' };
+        }
+        render();
+      });
     });
 
     const fin = rootEl.querySelector('#g2-finish');
@@ -1487,20 +1711,25 @@ function mountGame2(rootEl, initialProfile, onComplete) {
       nextFocus = '[data-wp-feedback]';
       if (open > 0) {
         state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Afronden geblokkeerd (' + open + ' open veiligheidsfouten)', body: 'Meld eerst de afkeur op groep 2 en blokkeer vrijgave voordat je afrondt.' };
+        state.fb = { type: 'err', title: 'Afronden geblokkeerd (' + open + ' open punten)', body: 'Bevestig eerst het juiste vrijgavebesluit.' };
       } else {
         state.done = true; lastAnim = 'anim-pop';
         const score = Math.max(60, 100 - state.errors * 10);
         WPStore.markDone(2, profile, score);
         WPSound.play('win');
-        state.fb = { type: 'ok', title: 'Oefening 2 voltooid! (' + score + '%)', body: 'Onderverdeler OV-02 is aantoonbaar spanningsloos gecontroleerd en veilig afgehandeld.' };
+        state.fb = { type: 'ok', title: 'Oefening 2 voltooid! (' + score + '%)', body: 'Montagebeeld en meetstaat van ' + curVar().cabinet + ' zijn volledig vergeleken en hersteld.' };
         if (onComplete) onComplete(score);
       }
       render();
     });
   }
 
-  window.WP_RESET_CURRENT = function() { initState(); WPSound.play('info'); render(); };
+  window.WP_RESET_CURRENT = function() {
+    variantIdx = (variantIdx + 1) % VARIANTS.length;
+    initState();
+    WPSound.play('info');
+    render();
+  };
   render();
 }
 

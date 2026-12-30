@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 1 · Werkvoorbereiding & Werkplekscan — MBO College Westpoort</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
 :root {
   --wp-text: #36404D;
@@ -54,7 +51,7 @@ html, body {
   padding: 0;
   background: var(--wp-bg);
   color: var(--wp-text);
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 15.5px;
   line-height: 1.48;
   -webkit-font-smoothing: antialiased;
@@ -119,6 +116,48 @@ a { color: var(--wp-primary); }
 .anim-emc { stroke-dasharray: 8 4; animation: wpEmcWave 0.7s linear infinite; }
 .anim-meter-ok { animation: wpMeterGlow 0.8s ease; }
 .anim-stamp { animation: wpStamp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes wpDustDrift {
+  0% { transform: translate(0px, 0px); opacity: 0.9; }
+  50% { transform: translate(-18px, 14px); opacity: 0.65; }
+  100% { transform: translate(-36px, 28px); opacity: 0.15; }
+}
+@keyframes wpMistDrop {
+  0% { transform: translate(0px, 0px); opacity: 0.95; }
+  100% { transform: translate(-10px, 26px); opacity: 0.2; }
+}
+@keyframes wpForkliftPatrol {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-28px); }
+}
+@keyframes wpTravelArc {
+  0% { opacity: 0.25; transform: translateY(-16px) scale(0.88); }
+  70% { opacity: 1; transform: translateY(2px) scale(1.04); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+@keyframes wpProbeScan {
+  0%, 100% { stroke-opacity: 1; stroke-width: 3; }
+  50% { stroke-opacity: 0.4; stroke-width: 5; }
+}
+@keyframes wpFlowDash {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.anim-dust { animation: wpDustDrift 2.6s linear infinite; }
+.anim-mist { animation: wpMistDrop 1.4s linear infinite; }
+.anim-forklift { animation: wpForkliftPatrol 3.2s ease-in-out infinite; }
+.anim-travel { animation: wpTravelArc 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-probe { animation: wpProbeScan 1.4s ease-in-out infinite; }
+.anim-flow { stroke-dasharray: 6 6; animation: wpFlowDash 1.1s linear infinite; }
+.mono { font-family: 'Consolas', 'SFMono-Regular', ui-monospace, Menlo, monospace; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-dust, .anim-mist, .anim-forklift, .anim-travel, .anim-probe, .anim-flow {
+    animation: none !important;
+  }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   .anim-shake, .anim-pop, .anim-pulse, .anim-emc, .anim-meter-ok, .anim-stamp {
@@ -318,7 +357,7 @@ a { color: var(--wp-primary); }
 /* Compact top strip combining profile & live counters */
 .status-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 8px 14px;
   background: var(--wp-surface);
   border: 1px solid var(--wp-border);
@@ -327,7 +366,8 @@ a { color: var(--wp-primary); }
   margin-bottom: 12px;
 }
 
-.status-item { display: flex; flex-direction: column; gap: 2px; }
+.status-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.status-bar .badge { white-space: normal; line-height: 1.25; }
 .status-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--wp-text-muted); }
 .status-value { font-size: 15px; font-weight: 800; color: var(--wp-text); }
 
@@ -455,6 +495,44 @@ a { color: var(--wp-primary); }
 .profile-btn small { display: block; font-weight: 500; color: var(--wp-text-muted); margin-top: 1px; font-size: 12px; }
 
 /* Two-column workplace layout */
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 12px 0;
+}
+.step-pill {
+  flex: 1 1 140px;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #EDF1F6;
+  color: var(--wp-text-muted);
+  border: 1.5px solid var(--wp-border);
+}
+.step-pill.active {
+  background: var(--fb-info-bg);
+  color: var(--fb-info-text);
+  border-color: var(--fb-info-border);
+}
+.step-pill.done {
+  background: var(--fb-ok-bg);
+  color: var(--fb-ok-text);
+  border-color: var(--fb-ok-border);
+}
+@media (max-width: 900px) {
+  .sim-grid { grid-template-columns: 1fr; }
+}
+
 .workplace-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
@@ -976,6 +1054,33 @@ function wpSafetyBadge(openCount, hasError, idAttr) {
   return '<span class="badge badge-warn"' + idStr + '>Nog ' + openCount + ' veiligheidschecks open</span>';
 }
 
+
+function wpFeedbackHtml(type, title, body, animClass) {
+  return renderFeedbackHtml(type, title, body, animClass);
+}
+function wpTermBtn(term) {
+  return '<button type="button" class="term-chip" data-term="' + escHtml(term) + '">Uitleg: ' + escHtml(term) + '</button>';
+}
+function wpTermExplainBox(term) {
+  if (!term || !WP_GLOSSARY[term]) return '';
+  return '<div class="term-explain anim-pop" role="region" aria-live="polite" style="margin-bottom:10px;"><strong>' + escHtml(term) + ':</strong> ' + escHtml(WP_GLOSSARY[term]) + '</div>';
+}
+function wpBindTerms(rootEl, cb) {
+  if (!rootEl) return;
+  rootEl.querySelectorAll('[data-term]').forEach(el => {
+    el.addEventListener('click', () => cb(el.getAttribute('data-term')));
+  });
+}
+function wpBindKeyClick(el, cb) {
+  if (!el) return;
+  el.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      cb();
+    }
+  });
+}
+
 function wpRestoreFocus(rootEl, selector) {
   if (!rootEl || !WP_LAST_INPUT_KB) return;
   try {
@@ -989,64 +1094,176 @@ function wpRestoreFocus(rootEl, selector) {
   
 function mountGame1(rootEl, initialProfile, onComplete) {
   let profile = WP_PROFILES[initialProfile] ? initialProfile : 'P1';
-  const HAZARDS = [
-    {
-      num: 1, id: 'order',
-      label: 'Werkopdrachtbord WO-204',
-      risk: true,
-      reportText: 'Onvolledige werkopdracht gemeld: groepsnummer op VK-04 ontbrak. Leidinggevende Kees vult dit aan (B1-K1-W1, p. 9).',
-    },
-    {
-      num: 2, id: 'water',
-      label: 'Vloer direct voor verdeler VK-04',
-      risk: true,
-      reportText: 'Natte vloer bij verdeler VK-04 gemeld en opgedroogd/afgezet tegen elektrocutie- en uitglijdgevaar.',
-    },
-    {
-      num: 3, id: 'bystander',
-      label: 'Looproute naast open werkzone',
-      risk: true,
-      reportText: 'Aanwezige collega uit de werkzone gewezen en afzetlint geplaatst (KD p. 9).',
-    },
-    {
-      num: 4, id: 'ladder',
-      label: 'Ladder bij kabelgoot (werken op hoogte)',
-      risk: true,
-      reportText: 'Ongezekerde ladder gemeld: specifieke instructie voor werken op hoogte gevraagd en opstelling geborgd (KD p. 9).',
-    },
-    {
-      num: 5, id: 'exit',
-      label: 'Nooduitgang rechts achterin',
-      risk: false,
-      safeNote: 'De nooduitgang is vrij van obstakels en duidelijk gemarkeerd. Dit punt is in orde — geen risico om te melden.'
-    }
-  ];
+  let scenarioIdx = 0;
 
-  const TOOLS = [
-    { id: 'vde', name: 'Geïsoleerde schroevendraaier- en tangenset (VDE)', short: 'VDE-set', need: true },
-    { id: 'pbm', name: 'Veiligheidsbril & veiligheidsschoenen (PBM)', short: 'PBM-set', need: true },
-    { id: 'tester', name: 'Tweepolige spanningstester + LOTO-slot', short: 'Tester + LOTO', need: true },
-    { id: 'map', name: 'Actuele opdrachtmap WO-204 met schema', short: 'Map WO-204', need: true },
-    { id: 'unins', name: 'Stalen combinatietang zonder isolatiemarkering', short: 'Ongeïsoleerd', need: false, err: 'Ongeïsoleerd gereedschap verhoogt het risico op aanraking en kortsluiting. Herstel: kies de VDE-geïsoleerde set.' },
-    { id: 'old', name: 'Conceptschets van vorig jaar zonder revisienummer', short: 'Oude schets', need: false, err: 'Een verouderde schets kan afwijken van de werkelijke installatie. Herstel: kies de actuele opdrachtmap WO-204.' }
+  const SCENARIOS = [
+    {
+      id: 'A',
+      orderCode: 'WO-204',
+      cabinet: 'VK-04',
+      location: 'Oefenwerkplaats Havenkade 12 · Verdeler VK-04',
+      taskBrief: 'Opdracht WO-204: eindgroep op verdeler VK-04 uitbreiden. Controleer de 5 zones op de tekening en beoordeel per zone het gevolg voor jouw werkvoorbereiding.',
+      leadOkMsg: 'Kees vult groep B3 aan op WO-204 en geeft akkoord op de veilige werkplek.',
+      waterZone: 2,
+      palletsAtExit: false,
+      orderMissingGroup: true,
+      cabinetLabelMissing: false,
+      bystanderInZone: true,
+      ladderUnsafe: true,
+      looseCordInZone4: false,
+      zones: [
+        {
+          num: 1, id: 'z1', name: 'Werkbank · Opdrachtmap WO-204', isRisk: true,
+          visualFact: 'Op opdrachtkaart WO-204 is het vak “Groepsnummer” leeg gelaten.',
+          opts: [
+            { ok: false, text: 'Direct starten en straks in de kast op gevoel aflezen welke automaat waarschijnlijk bij deze opdracht hoort.', fb: 'Risico op verkeerde groep uitschakelen. Herstel: beoordeel het werkvoorbereidingsgevolg opnieuw.' },
+            { ok: true, text: 'Onvolledige opdracht: groepsnummer eerst navragen bij Kees vóór start.', fb: 'Juist! Zonder groepsnummer op WO-204 mag je niet vrijschakelen (B1-K1-W1, p. 9).' },
+            { ok: false, text: 'Zone is in orde; geen aanpassing nodig in de werkvoorbereiding.', fb: 'Kijk op de kaart op de werkbank: het groepsnummer staat op [leeg].' }
+          ]
+        },
+        {
+          num: 2, id: 'z2', name: 'Vloer bij verdeler VK-04', isRisk: true,
+          visualFact: 'Uit een koppeling boven VK-04 druppelt water op de vloer direct voor de kast.',
+          opts: [
+            { ok: true, text: 'Elektrocutie- en uitglijdgevaar: lekkage melden, vloer drogen en afzetten.', fb: 'Juist! Vocht voor een verdeler is een direct veiligheidsrisico — vloer gedroogd en afgezet.' },
+            { ok: false, text: 'Met veiligheidsschoenen gewoon voor de verdeler werken en het water pas opdweilen na het aansluiten.', fb: 'Gevaarlijk: water geleidt stroom en vergroot uitglijdrisico direct voor de verdeler.' },
+            { ok: false, text: 'Zone is in orde; de vloer ligt buiten de kastdeur.', fb: 'Je staat tijdens het werk direct op deze natte vloer voor VK-04.' }
+          ]
+        },
+        {
+          num: 3, id: 'z3', name: 'Looppad midden naast werkzone', isRisk: true,
+          visualFact: 'Een collega loopt zonder afzetting rakelings langs het open werkgebied.',
+          opts: [
+            { ok: false, text: 'Zone is in orde; een collega met veiligheidsschoenen mag vrij langslopen.', fb: 'Ook collega’s buiten de klus horen buiten een open elektrotechnische werkzone.' },
+            { ok: false, text: 'Doorwerken zonder afzetlint en pas iets roepen zodra de kastdeur opengaat.', fb: 'Te laat! Werkzone vooraf afzetten voorkomt schrik- en aanrakingsgevaar.' },
+            { ok: true, text: 'Onbevoegde in werkzone: collega wegwijzen en afzetlint plaatsen.', fb: 'Goed! Afzetlint geplaatst en veilige looproute vrijgehouden (KD p. 9).' }
+          ]
+        },
+        {
+          num: 4, id: 'z4', name: 'Kabelgoot rechts · Schuine ladder', isRisk: true,
+          visualFact: 'De aluminium ladder staat schuin en ongezekerd tegen de hoge draadgoot.',
+          opts: [
+            { ok: true, text: 'Valgevaar op hoogte: opstelling borgen en werkinstructie vragen.', fb: 'Juist! Ongezekerde ladder geborgd en hoogte-instructie afgestemd (KD p. 9).' },
+            { ok: false, text: 'De ladder snel beklimmen zonder borging omdat het trekken van de draad maar vijf minuten duurt.', fb: 'Korte duur maakt werken op hoogte niet veilig. Herstel: borg eerst de opstelling.' },
+            { ok: false, text: 'Zone is in orde; een aluminium ladder is geschikt voor dit werk.', fb: 'Let op de schuine, ongezekerde voet én geleidend materiaal bij een draadgoot.' }
+          ]
+        },
+        {
+          num: 5, id: 'z5', name: 'Nooduitgang rechts achterin', isRisk: false,
+          visualFact: 'De groene nooduitgang is volledig vrij van obstakels en goed verlicht.',
+          opts: [
+            { ok: false, text: 'De nooduitgang tijdelijk met afzetlint blokkeren zodat niemand de hal in loopt.', fb: 'Een nooduitgang mag je nooit blokkeren of afsluiten!' },
+            { ok: true, text: 'Vluchtweg is vrij en zichtbaar: zone is in orde, geen risico.', fb: 'Correct beoordeeld! De nooduitgang blijft vrij en hoeft niet als risico gemeld te worden.' },
+            { ok: false, text: 'De gereedschapskar voor de deur zetten zodat materiaal dichtbij staat tijdens het monteren.', fb: 'Een geblokkeerde vluchtweg is verboden bij werkvoorbereiding.' }
+          ]
+        }
+      ],
+      tools: [
+        { id: 'vde', name: 'Geïsoleerde VDE-schroevendraaier- en tangenset', short: 'VDE-set', need: true },
+        { id: 'pbm', name: 'Veiligheidsbril & veiligheidsschoenen (PBM)', short: 'PBM-set', need: true },
+        { id: 'tester', name: 'Tweepolige spanningstester + LOTO-slot', short: 'Tester + LOTO', need: true },
+        { id: 'map', name: 'Actuele opdrachtmap WO-204 met schema', short: 'Map WO-204', need: true },
+        { id: 'unins', name: 'Stalen combinatietang zonder VDE-isolatie', short: 'Ongeïsoleerd', need: false, err: 'Ongeïsoleerd gereedschap vergroot de kans op kortsluiting en aanraking. Herstel: kies de VDE-set.' },
+        { id: 'wrongmap', name: 'Verouderde opdrachtmap WO-318 (andere hal)', short: 'Verkeerde map', need: false, err: 'WO-318 hoort bij een andere verdeler (VK-09). Herstel: kies de actuele map WO-204.' }
+      ]
+    },
+    {
+      id: 'B',
+      orderCode: 'WO-318',
+      cabinet: 'VK-09',
+      location: 'Oefenhal Zuid · Verdeler VK-09 (gewijzigd)',
+      taskBrief: 'Opdracht WO-318 (rev. B): voeding droogoven aansluiten op VK-09. Let op: aandachtspunten zijn verplaatst naar andere zones. Beoordeel elke zone opnieuw!',
+      leadOkMsg: 'Kees levert de actuele groepslijst voor VK-09 en stemt de vrijgemaakte werkzone en vluchtweg af.',
+      waterZone: 3,
+      palletsAtExit: true,
+      orderMissingGroup: false,
+      cabinetLabelMissing: true,
+      bystanderInZone: false,
+      ladderUnsafe: false,
+      looseCordInZone4: true,
+      zones: [
+        {
+          num: 1, id: 'z1', name: 'Werkbank · Opdrachtmap WO-318 rev. B', isRisk: false,
+          visualFact: 'Opdrachtmap WO-318 (rev. B) is volledig ingevuld: groep D2, schema en tekening zijn compleet.',
+          opts: [
+            { ok: true, text: 'Opdracht en revisie zijn compleet: zone is in orde, geen risico.', fb: 'Scherp gezien! In tegenstelling tot WO-204 is WO-318 rev. B hier volledig in orde.' },
+            { ok: false, text: 'Opdracht afkeuren omdat het groepsnummer volgens de vorige klus altijd ontbreekt.', fb: 'Kijk op de huidige tekening: groep D2 en revisie B staan wél op WO-318!' },
+            { ok: false, text: 'Oude schets WO-204 erbij pakken en zelf de groep aanpassen op het blad.', fb: 'Werk altijd uitsluitend met de actuele rev. B-tekening van deze opdracht.' }
+          ]
+        },
+        {
+          num: 2, id: 'z2', name: 'Verdeler VK-09 · Vloer & kastcodering', isRisk: true,
+          visualFact: 'De vloer is nu droog, maar de groepscodering op de deur van VK-09 is afgesleten en onleesbaar.',
+          opts: [
+            { ok: false, text: 'Zone is in orde; de vloer voor de verdeler is volledig droog en schoon.', fb: 'De vloer is droog, maar kijk naar de kastdeur van VK-09: de groepscodering is onleesbaar!' },
+            { ok: true, text: 'Kans op verkeerde groep: eerst schema/groepslijst bij Kees verifiëren.', fb: 'Uitstekend! Je vertrouwt niet op gokken bij ontbrekende codering op VK-09 (B1-K1-W1).' },
+            { ok: false, text: 'De automaten een voor een uitzetten totdat de droogoven uitvalt zodat je weet welke groep het is.', fb: 'Onbeheerst uitschakelen kan andere installaties stilleggen. Herstel: verifieer eerst het schema.' }
+          ]
+        },
+        {
+          num: 3, id: 'z3', name: 'Middenzone · Draadgoot met lekkage', isRisk: true,
+          visualFact: 'Het vochtaandachtspunt is verplaatst: boven de middelste kabelgoot druppelt condenswater op de lasdoos.',
+          opts: [
+            { ok: false, text: 'Zone is in orde; alleen water direct op de vloer voor een hoofdkast vormt een risico.', fb: 'Water op een kabelgoot en lasdoos geeft direct vocht- en sluitingsgevaar!' },
+            { ok: false, text: 'Lasdoos gewoon openmaken, kabel snel doortrekken en daarna met tape afdichten tegen druppels.', fb: 'Tape is geen veilige afdichting tegen lekkage. Herstel: meld lekkage en maak droog/veilig.' },
+            { ok: true, text: 'Vocht op kabelgoot/lasdoos: lekkage melden en zone droog/veilig maken.', fb: 'Juist! Verplaatst vochtrisico in Zone 3 herkend en direct in de werkvoorbereiding opgepakt.' }
+          ]
+        },
+        {
+          num: 4, id: 'z4', name: 'Rechter werkzone · Losse verlengkabel', isRisk: true,
+          visualFact: 'Dwars over het looppad ligt een ongezekerde verlengkabel met open haspel in de looproute.',
+          opts: [
+            { ok: true, text: 'Struikel- en beschadigingsgevaar: kabel veilig omleggen en afzetten.', fb: 'Goed! Werkzone opgeruimd en looppad veilig vrijgemaakt (KD p. 9).' },
+            { ok: false, text: 'Zone is in orde; de ladder staat hier niet meer dus de vloer kan zo blijven.', fb: 'Kijk op de vloer in Zone 4: de losse verlengkabel kruist direct het looppad!' },
+            { ok: false, text: 'Kabel laten liggen en collega’s mondeling vragen er vandaag even overheen te stappen.', fb: 'Mondeling waarschuwen neemt struikel- en kabelbeschadigingsgevaar niet weg.' }
+          ]
+        },
+        {
+          num: 5, id: 'z5', name: 'Nooduitgang rechts · Geblokkeerde deur', isRisk: true,
+          visualFact: 'Er staan materiaal-pallets pal voor de nooduitgang gestapeld!',
+          opts: [
+            { ok: false, text: 'Zone is in orde; de nooduitgang blijft altijd op dezelfde plek en hoeft geen controle.', fb: 'Kijk goed in Zone 5! Pallets blokkeren nu de vluchtweg.' },
+            { ok: false, text: 'Pallets laten staan tot het einde van de dag zodat je ze in één keer kunt opruimen.', fb: 'Een geblokkeerde nooduitgang moet direct vóór aanvang worden vrijgemaakt.' },
+            { ok: true, text: 'Vluchtweg geblokkeerd: pallets direct verplaatsen en melding maken.', fb: 'Scherp! In deze opdracht was Zone 5 wél een kritiek risico — vluchtweg is weer vrij.' }
+          ]
+        }
+      ],
+      tools: [
+        { id: 'vde', name: 'Geïsoleerde VDE-schroevendraaier- en tangenset', short: 'VDE-set', need: true },
+        { id: 'pbm', name: 'Veiligheidsbril & veiligheidsschoenen (PBM)', short: 'PBM-set', need: true },
+        { id: 'tester', name: 'Tweepolige spanningstester + LOTO-slot', short: 'Tester + LOTO', need: true },
+        { id: 'map', name: 'Actuele opdrachtmap WO-318 rev. B (VK-09)', short: 'Map WO-318', need: true },
+        { id: 'unins', name: 'Stalen combinatietang zonder VDE-isolatie', short: 'Ongeïsoleerd', need: false, err: 'Ongeïsoleerd gereedschap verhoogt het risico op aanraking en kortsluiting.' },
+        { id: 'wrongmap', name: 'Oude opdrachtmap WO-204 (verdeler VK-04)', short: 'Oude map WO-204', need: false, err: 'WO-204 hoort bij een andere verdeler! Kies actuele opdrachtmap WO-318 rev. B.' }
+      ]
+    }
   ];
 
   let state = null;
   let lastAnim = '';
   let nextFocus = null;
 
+  function curScen() { return SCENARIOS[scenarioIdx]; }
+
   function initState() {
+    const sc = curScen();
     state = {
       phase: 1,
-      resolvedHazards: {},
+      selectedZone: 1,
+      assessedZones: {}, // zoneId -> true
       selectedTools: {},
       wrongTools: {},
       reportedToLead: false,
       lmraDone: false,
+      showHint: false,
       errors: 0,
       done: false,
       activeTerm: null,
-      fb: { type: 'info', title: 'Start werkvoorbereiding (B1-K1-W1)', body: 'Inspecteer de 5 genummerde punten op Werkplaats Havenkade 12 (verdeler VK-04). Meld alleen de 4 echte risico’s of onvolledigheden.' }
+      fb: {
+        type: 'info',
+        title: 'Start werkvoorbereiding (' + sc.orderCode + ' · B1-K1-W1)',
+        body: sc.taskBrief
+      }
     };
     lastAnim = '';
     nextFocus = null;
@@ -1054,203 +1271,237 @@ function mountGame1(rootEl, initialProfile, onComplete) {
   initState();
 
   function openSafetyCount() {
-    const remainingHazards = HAZARDS.filter(h => h.risk && !state.resolvedHazards[h.id]).length;
+    const sc = curScen();
+    const remZones = sc.zones.filter(z => !state.assessedZones[z.id]).length;
     const missingLmra = (profile === 'P2' && !state.lmraDone) ? 1 : 0;
     const missingReport = !state.reportedToLead ? 1 : 0;
-    return remainingHazards + missingLmra + missingReport;
+    return remZones + missingLmra + missingReport;
   }
 
   function calcProgress() {
-    const hCount = Object.keys(state.resolvedHazards).length;
-    const tCount = TOOLS.filter(t => t.need && state.selectedTools[t.id]).length;
+    const sc = curScen();
+    const zCount = Object.keys(state.assessedZones).length;
+    const tCount = sc.tools.filter(t => t.need && state.selectedTools[t.id]).length;
     const step3 = (state.reportedToLead ? 1 : 0) + (profile === 'P2' ? (state.lmraDone ? 1 : 0) : 0);
-    const total = 4 + 4 + (profile === 'P2' ? 2 : 1);
-    return { current: hCount + tCount + step3, total: total };
+    const total = sc.zones.length + 4 + (profile === 'P2' ? 2 : 1);
+    return { current: zCount + tCount + step3, total: total };
   }
 
-  function markerBadge(num, x, y, done) {
+  function markerBadge(num, x, y, done, sel) {
+    const fill = done ? '#1E7E45' : (sel ? '#1D4ED8' : '#36404D');
     return `<g>
-      <circle cx="${x}" cy="${y}" r="12" fill="${done ? '#1E7E45' : '#36404D'}" stroke="#FFFFFF" stroke-width="2" class="${done ? '' : 'anim-pulse'}"/>
+      <circle cx="${x}" cy="${y}" r="12" fill="${fill}" stroke="#FFFFFF" stroke-width="2" class="${done ? '' : (sel ? 'anim-probe' : 'anim-pulse')}"/>
       <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">${done ? '✓' : num}</text>
     </g>`;
   }
 
   function renderSvg() {
+    const sc = curScen();
     if (state.phase === 2) {
-      // Dynamic SVG: Rolling workshop tool cart
       const has = id => !!state.selectedTools[id];
+      const needCount = sc.tools.filter(t => t.need && has(t.id)).length;
       return `
         <div class="svg-stage">
-          <svg viewBox="0 0 560 300" role="img" aria-label="Werkplaatskar met vier vakken voor materialen, gereedschap en PBM">
-            <rect x="0" y="0" width="560" height="300" fill="#EEF2F6"/>
+          <svg viewBox="0 0 560 300" role="img" aria-label="Werkplaatskar voor ${escHtml(sc.orderCode)} met vier vakken">
+            <rect x="0" y="0" width="560" height="232" fill="#EEF2F6"/>
             <rect x="0" y="232" width="560" height="68" fill="#CBD5E1"/>
-            <!-- Cart frame -->
-            <rect x="70" y="34" width="420" height="190" rx="10" fill="#334155" stroke="#1E293B" stroke-width="3"/>
+            <!-- Aart Jans oefenwerkplaats achtergrondpaneel -->
+            <rect x="18" y="12" width="524" height="16" rx="3" fill="#B45309" fill-opacity="0.22" stroke="#B45309" stroke-opacity="0.4"/>
+            <rect x="70" y="36" width="420" height="188" rx="10" fill="#334155" stroke="#1E293B" stroke-width="3"/>
             <rect x="84" y="48" width="392" height="24" rx="4" fill="#1E293B"/>
-            <text x="280" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#F8FAFC">WERKPLAATSKAR · OPDRACHT WO-204 (${TOOLS.filter(t => t.need && has(t.id)).length} / 4 GEREED)</text>
-            <!-- Cart handle & wheels -->
+            <text x="280" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#F8FAFC">WERKPLAATSKAR · ${escHtml(sc.orderCode)} (${escHtml(sc.cabinet)}) — ${needCount}/4 GEREED</text>
             <path d="M 490 56 L 520 56 L 520 112 L 490 112" fill="none" stroke="#475569" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="122" cy="242" r="18" fill="#1E293B"/><circle cx="122" cy="242" r="7" fill="#94A3B8"/>
             <circle cx="438" cy="242" r="18" fill="#1E293B"/><circle cx="438" cy="242" r="7" fill="#94A3B8"/>
 
-            <!-- Slot 1: VDE set -->
             <rect x="92" y="84" width="180" height="58" rx="6" fill="${has('vde') ? '#DCFCE7' : '#475569'}" stroke="${has('vde') ? '#1E7E45' : '#94A3B8'}" stroke-width="2" stroke-dasharray="${has('vde') ? 'none' : '5,4'}"/>
-            ${has('vde') ? `
-              <rect x="108" y="102" width="42" height="12" rx="3" fill="#EAB308" stroke="#B91C1C" stroke-width="2"/>
-              <line x1="150" y1="108" x2="182" y2="108" stroke="#475569" stroke-width="4"/>
-              <text x="192" y="108" font-size="11.5" font-weight="800" fill="#14532D">VDE-set</text>
-              <text x="192" y="124" font-size="10" fill="#14532D">✓ Geïsoleerd</text>
-            ` : `<text x="182" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Vak 1: Geïsoleerd gereedschap</text>`}
+            ${has('vde') ? `<rect x="108" y="102" width="42" height="12" rx="3" fill="#EAB308" stroke="#B91C1C" stroke-width="2"/><line x1="150" y1="108" x2="182" y2="108" stroke="#475569" stroke-width="4"/><text x="192" y="108" font-size="11.5" font-weight="800" fill="#14532D">VDE-set</text><text x="192" y="124" font-size="10" fill="#14532D">✓ Geïsoleerd</text>` : `<text x="182" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Vak 1: VDE-gereedschap</text>`}
 
-            <!-- Slot 2: PBM -->
             <rect x="288" y="84" width="180" height="58" rx="6" fill="${has('pbm') ? '#DCFCE7' : '#475569'}" stroke="${has('pbm') ? '#1E7E45' : '#94A3B8'}" stroke-width="2" stroke-dasharray="${has('pbm') ? 'none' : '5,4'}"/>
-            ${has('pbm') ? `
-              <rect x="304" y="100" width="24" height="16" rx="5" fill="#93C5FD" stroke="#1E3A8A" stroke-width="2"/>
-              <rect x="332" y="100" width="24" height="16" rx="5" fill="#93C5FD" stroke="#1E3A8A" stroke-width="2"/>
-              <line x1="328" y1="108" x2="332" y2="108" stroke="#1E3A8A" stroke-width="2"/>
-              <text x="368" y="108" font-size="11.5" font-weight="800" fill="#14532D">PBM-set</text>
-              <text x="368" y="124" font-size="10" fill="#14532D">✓ Bril + schoenen</text>
-            ` : `<text x="378" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Vak 2: PBM (bril &amp; schoenen)</text>`}
+            ${has('pbm') ? `<rect x="304" y="100" width="24" height="16" rx="5" fill="#93C5FD" stroke="#1E3A8A" stroke-width="2"/><rect x="332" y="100" width="24" height="16" rx="5" fill="#93C5FD" stroke="#1E3A8A" stroke-width="2"/><line x1="328" y1="108" x2="332" y2="108" stroke="#1E3A8A" stroke-width="2"/><text x="368" y="108" font-size="11.5" font-weight="800" fill="#14532D">PBM-set</text><text x="368" y="124" font-size="10" fill="#14532D">✓ Bril + schoenen</text>` : `<text x="378" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Vak 2: PBM (bril &amp; schoenen)</text>`}
 
-            <!-- Slot 3: Tester + LOTO -->
             <rect x="92" y="152" width="180" height="58" rx="6" fill="${has('tester') ? '#DCFCE7' : '#475569'}" stroke="${has('tester') ? '#1E7E45' : '#94A3B8'}" stroke-width="2" stroke-dasharray="${has('tester') ? 'none' : '5,4'}"/>
-            ${has('tester') ? `
-              <rect x="108" y="164" width="26" height="34" rx="4" fill="#1E293B"/>
-              <rect x="112" y="170" width="18" height="10" rx="2" fill="#4ADE80"/>
-              <rect x="142" y="174" width="22" height="18" rx="3" fill="#B91C1C"/>
-              <path d="M 147 174 V 168 A 6 6 0 0 1 159 168 V 174" fill="none" stroke="#475569" stroke-width="2.5"/>
-              <text x="176" y="178" font-size="11.5" font-weight="800" fill="#14532D">Tester + LOTO</text>
-              <text x="176" y="194" font-size="10" fill="#14532D">✓ Tweepolig + slot</text>
-            ` : `<text x="182" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Vak 3: Tester &amp; LOTO-slot</text>`}
+            ${has('tester') ? `<rect x="108" y="164" width="26" height="34" rx="4" fill="#1E293B"/><rect x="112" y="170" width="18" height="10" rx="2" fill="#4ADE80"/><rect x="142" y="174" width="22" height="18" rx="3" fill="#B91C1C"/><path d="M 147 174 V 168 A 6 6 0 0 1 159 168 V 174" fill="none" stroke="#475569" stroke-width="2.5"/><text x="176" y="178" font-size="11.5" font-weight="800" fill="#14532D">Tester + LOTO</text><text x="176" y="194" font-size="10" fill="#14532D">✓ Tweepolig + slot</text>` : `<text x="182" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Vak 3: Tester &amp; LOTO-slot</text>`}
 
-            <!-- Slot 4: Opdrachtmap -->
             <rect x="288" y="152" width="180" height="58" rx="6" fill="${has('map') ? '#DCFCE7' : '#475569'}" stroke="${has('map') ? '#1E7E45' : '#94A3B8'}" stroke-width="2" stroke-dasharray="${has('map') ? 'none' : '5,4'}"/>
-            ${has('map') ? `
-              <rect x="306" y="164" width="32" height="36" rx="3" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
-              <line x1="312" y1="174" x2="332" y2="174" stroke="#64748B" stroke-width="2"/>
-              <line x1="312" y1="182" x2="328" y2="182" stroke="#64748B" stroke-width="2"/>
-              <text x="348" y="178" font-size="11.5" font-weight="800" fill="#14532D">Map WO-204</text>
-              <text x="348" y="194" font-size="10" fill="#14532D">✓ Actueel schema</text>
-            ` : `<text x="378" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Vak 4: Actuele opdrachtmap</text>`}
+            ${has('map') ? `<rect x="306" y="164" width="32" height="36" rx="3" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/><line x1="312" y1="174" x2="332" y2="174" stroke="#64748B" stroke-width="2"/><line x1="312" y1="182" x2="328" y2="182" stroke="#64748B" stroke-width="2"/><text x="348" y="178" font-size="11.5" font-weight="800" fill="#14532D">Map ${escHtml(sc.orderCode)}</text><text x="348" y="194" font-size="10" fill="#14532D">✓ Actueel schema</text>` : `<text x="378" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2E8F0">Vak 4: Map ${escHtml(sc.orderCode)}</text>`}
           </svg>
           <div class="svg-caption">
-            <span><strong>Fase 2:</strong> Werkplaatskar vullen met juiste materialen &amp; PBM</span>
-            <span>Kies de 4 benodigde middelen rechts.</span>
+            <span><strong>Fase 2:</strong> Werkplaatskar vullen voor ${escHtml(sc.orderCode)} (${escHtml(sc.cabinet)})</span>
+            <span>Kies de 4 passende middelen rechts.</span>
           </div>
         </div>`;
     }
 
-    // Fase 1 & 3 SVG: Recognizable workshop Havenkade 12 (NO pre-labeled answer giveaways!)
-    const done = id => !!state.resolvedHazards[id];
+    const done = id => !!state.assessedZones[id];
+    const sel = num => state.selectedZone === num && state.phase === 1;
     const allSafe = openSafetyCount() === 0;
+
     return `
       <div class="svg-stage">
-        <svg viewBox="0 0 560 300" role="img" aria-label="Werkplaats Havenkade 12 met verdeler VK-04 en vijf genummerde inspectiepunten">
-          <!-- Back wall & tiled workshop floor -->
-          <rect x="0" y="0" width="560" height="196" fill="#E9EEF4"/>
-          <rect x="0" y="196" width="560" height="104" fill="#CBD5E1"/>
+        <svg viewBox="0 0 560 310" role="img" aria-label="Oefenwerkplaats ${escHtml(sc.location)} met vijf interactieve zones">
+          <!-- Aart Jans oefenwerkplaats wand & werkplaatspaneel -->
+          <rect x="0" y="0" width="560" height="196" fill="#ECEFF3"/>
+          <!-- Houten oefenwand-paneel achter verdeler -->
+          <rect x="116" y="42" width="234" height="154" rx="4" fill="#F5E6D3" stroke="#C8A986" stroke-width="2"/>
+          <line x1="234" y1="42" x2="234" y2="196" stroke="#DFC7A9" stroke-width="1.5"/>
+          <!-- Tegelvloer werkplaats -->
+          <rect x="0" y="196" width="560" height="114" fill="#CBD5E1"/>
           <line x1="0" y1="196" x2="560" y2="196" stroke="#94A3B8" stroke-width="2.5"/>
-          <!-- Overhead cable tray & water pipe -->
-          <rect x="0" y="24" width="560" height="14" fill="#94A3B8"/>
-          <rect x="0" y="28" width="560" height="4" fill="#64748B"/>
-          <path d="M 110 38 L 110 56 L 200 56" fill="none" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/>
+          <line x1="0" y1="242" x2="560" y2="242" stroke="#B6C3D2" stroke-width="1"/>
+          <!-- Bovenliggende stalen draadgoot met kleuraders -->
+          <rect x="0" y="18" width="560" height="18" fill="#94A3B8" stroke="#475569" stroke-width="1"/>
+          <line x1="0" y1="24" x2="560" y2="24" stroke="#7C4A1E" stroke-width="2"/>
+          <line x1="0" y1="28" x2="560" y2="28" stroke="#1D6FD8" stroke-width="2"/>
+          <line x1="0" y1="32" x2="560" y2="32" stroke="#15803D" stroke-width="2"/>
+          <!-- Waterleiding langs bovenrand -->
+          <path d="M 110 38 L 110 48 L 316 48" fill="none" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/>
 
-          <!-- Verdeler VK-04 (detailed industrial cabinet + real SVG lightning path) -->
-          <rect x="132" y="62" width="90" height="132" rx="5" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
-          <rect x="138" y="68" width="78" height="120" rx="3" fill="#64748B" stroke="#334155" stroke-width="1.5"/>
-          <rect x="148" y="76" width="58" height="24" rx="3" fill="#F8FAFC"/>
-          <text x="177" y="92" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E293B">VK-04</text>
-          <!-- Real SVG warning triangle + bolt path -->
-          <polygon points="177,112 160,142 194,142" fill="#FACC15" stroke="#1E293B" stroke-width="2"/>
-          <path d="M 178 119 L 172 130 L 177 130 L 174 139 L 183 128 L 178 128 Z" fill="#1E293B"/>
-          <!-- Cabinet handle & hinges -->
-          <rect x="206" y="122" width="5" height="22" rx="2" fill="#1E293B"/>
-          <rect x="135" y="84" width="4" height="12" fill="#1E293B"/>
-          <rect x="135" y="160" width="4" height="12" fill="#1E293B"/>
-
-          <!-- Punt 1: Werkopdrachtbord WO-204 (neutral until inspected) -->
-          <g class="svg-hotspot" data-hazard="order" role="button" tabindex="0" aria-label="Punt 1: Werkopdrachtbord WO-204 inspecteren">
-            <rect class="hs-ring" x="34" y="78" width="76" height="86" rx="5" fill="${done('order') ? '#DCFCE7' : '#FFFFFF'}" stroke="${done('order') ? '#1E7E45' : '#475569'}" stroke-width="2"/>
-            <rect x="54" y="72" width="36" height="10" rx="2" fill="#334155"/>
-            <text x="72" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">WO-204</text>
-            <line x1="44" y1="108" x2="100" y2="108" stroke="#94A3B8" stroke-width="2"/>
-            <line x1="44" y1="118" x2="96" y2="118" stroke="#94A3B8" stroke-width="2"/>
-            <text x="72" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${done('order') ? 'Groep: B3 ✓' : 'Groep: [leeg]'}</text>
-            <text x="72" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="${done('order') ? '#14532D' : '#64748B'}">${done('order') ? 'Gemeld' : 'Bekijk kaart'}</text>
-            ${markerBadge(1, 38, 80, done('order'))}
+          <!-- ZONE 1: Werkbank + Opdrachtmap -->
+          <g class="svg-hotspot" data-g1-zone="1" role="button" tabindex="0" aria-label="Zone 1: Werkbank met opdrachtmap ${escHtml(sc.orderCode)}">
+            <!-- Werkbank frame -->
+            <rect x="14" y="148" width="96" height="10" rx="2" fill="#B45309"/>
+            <rect x="20" y="158" width="8" height="44" fill="#475569"/>
+            <rect x="96" y="158" width="8" height="44" fill="#475569"/>
+            <rect class="hs-ring" x="24" y="64" width="82" height="84" rx="5" fill="${done('z1') ? '#DCFCE7' : (sel(1) ? '#DBEAFE' : '#FFFFFF')}" stroke="${done('z1') ? '#1E7E45' : (sel(1) ? '#1D4ED8' : '#475569')}" stroke-width="${sel(1) ? '2.8' : '2'}"/>
+            <rect x="46" y="58" width="38" height="10" rx="2" fill="#334155"/>
+            <text x="65" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#1E293B">${escHtml(sc.orderCode)}</text>
+            <line x1="34" y1="93" x2="96" y2="93" stroke="#94A3B8" stroke-width="1.8"/>
+            <text x="65" y="110" text-anchor="middle" font-size="9.5" font-weight="800" fill="${sc.orderMissingGroup && !done('z1') ? '#B91C1C' : '#14532D'}">${sc.orderMissingGroup ? (done('z1') ? 'Groep: B3 ✓' : 'Groep: [leeg]') : 'Groep: D2'}</text>
+            <text x="65" y="126" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">${sc.orderMissingGroup ? (done('z1') ? 'Aangevuld' : 'Rev. A') : 'Rev. B OK'}</text>
+            <text x="65" y="140" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748B">Werkbank</text>
+            ${markerBadge(1, 28, 66, done('z1'), sel(1))}
           </g>
 
-          <!-- Punt 2: Waterplas bij VK-04 (visual drops + puddle, neutral label) -->
-          <g class="svg-hotspot" data-hazard="water" role="button" tabindex="0" aria-label="Punt 2: Vloer voor verdeler VK-04 inspecteren">
-            ${done('water') ? `
-              <rect class="hs-ring" x="116" y="218" width="118" height="44" rx="10" fill="#DCFCE7" stroke="#1E7E45" stroke-width="2"/>
-              <text x="175" y="244" text-anchor="middle" font-size="11" font-weight="800" fill="#14532D">✓ Droog &amp; veilig</text>
+          <!-- ZONE 2: Verdeler VK-04 / VK-09 + vloer ervoor -->
+          <g class="svg-hotspot" data-g1-zone="2" role="button" tabindex="0" aria-label="Zone 2: Verdeler ${escHtml(sc.cabinet)} en vloer ervoor">
+            <rect class="hs-ring" x="122" y="54" width="104" height="210" rx="7" fill="${sel(2) ? 'rgba(219,234,254,0.35)' : 'transparent'}" stroke="${done('z2') ? '#1E7E45' : (sel(2) ? '#1D4ED8' : 'transparent')}" stroke-width="2.5" stroke-dasharray="${done('z2') ? 'none' : '5,3'}"/>
+            <!-- Verdelerkast met DIN-automaten zichtbaar -->
+            <rect x="130" y="60" width="88" height="132" rx="5" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
+            <rect x="137" y="67" width="74" height="118" rx="3" fill="#64748B" stroke="#334155" stroke-width="1.5"/>
+            <rect x="144" y="74" width="60" height="24" rx="3" fill="#F8FAFC"/>
+            <text x="174" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#1E293B">${escHtml(sc.cabinet)}</text>
+            <!-- Kijkvenster met DIN-automaten -->
+            <rect x="144" y="104" width="60" height="32" rx="3" fill="#E2E8F0" stroke="#334155" stroke-width="1.2"/>
+            <rect x="150" y="110" width="10" height="20" rx="1" fill="#334155"/>
+            <rect x="164" y="110" width="10" height="20" rx="1" fill="#334155"/>
+            <rect x="178" y="110" width="10" height="20" rx="1" fill="#334155"/>
+            <rect x="192" y="110" width="8" height="20" rx="1" fill="#E4002B"/>
+            <!-- Groepscodering-strip onder venster -->
+            <rect x="144" y="142" width="60" height="22" rx="3" fill="${sc.cabinetLabelMissing && !done('z2') ? '#FEF3C7' : '#DCFCE7'}" stroke="#334155" stroke-width="1"/>
+            <text x="174" y="156" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E293B">${sc.cabinetLabelMissing ? (done('z2') ? 'D1–D4 ✓' : 'Code: ???') : 'B1–B4'}</text>
+            <!-- Vloer direct voor verdeler -->
+            ${sc.waterZone === 2 ? (done('z2') ? `
+              <rect x="128" y="210" width="92" height="42" rx="8" fill="#DCFCE7" stroke="#1E7E45" stroke-width="2"/>
+              <text x="174" y="235" text-anchor="middle" font-size="10" font-weight="800" fill="#14532D">✓ Droog</text>
             ` : `
-              <circle cx="195" cy="70" r="3" fill="#3B82F6"/>
-              <circle cx="195" cy="198" r="2.5" fill="#3B82F6"/>
-              <path class="hs-ring" d="M 118 242 C 122 222, 162 216, 195 224 C 228 232, 236 250, 212 260 C 182 270, 114 260, 118 242 Z" fill="#60A5FA" fill-opacity="0.78" stroke="#2563EB" stroke-width="2"/>
-              <path d="M 144 236 Q 170 230 198 237" fill="none" stroke="#DBEAFE" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="192" cy="58" r="3" fill="#3B82F6" class="anim-mist"/>
+              <circle cx="192" cy="198" r="2.8" fill="#3B82F6" class="anim-mist"/>
+              <path d="M 128 234 C 132 214, 166 210, 194 218 C 218 226, 224 244, 202 252 C 176 260, 124 252, 128 234 Z" fill="#60A5FA" fill-opacity="0.82" stroke="#2563EB" stroke-width="2"/>
+              <text x="174" y="238" text-anchor="middle" font-size="9" font-weight="800" fill="#1E3A8A">Waterplas</text>
+            `) : `
+              <rect x="130" y="212" width="88" height="36" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+              <text x="174" y="234" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Vloer droog</text>
             `}
-            ${markerBadge(2, 124, 224, done('water'))}
+            ${markerBadge(2, 134, 62, done('z2'), sel(2))}
           </g>
 
-          <!-- Punt 3: Collega in loopzone (realistic hi-vis vest silhouette) -->
-          <g class="svg-hotspot" data-hazard="bystander" role="button" tabindex="0" aria-label="Punt 3: Looproute en aanwezige collega inspecteren">
-            <rect class="hs-ring" x="252" y="138" width="84" height="118" rx="8" fill="${done('bystander') ? '#DCFCE7' : 'rgba(255,255,255,0.5)'}" stroke="${done('bystander') ? '#1E7E45' : '#64748B'}" stroke-width="2" stroke-dasharray="${done('bystander') ? 'none' : '5,4'}"/>
-            ${done('bystander') ? `
-              <!-- Barrier posts + tape -->
-              <rect x="262" y="176" width="8" height="66" fill="#334155"/>
-              <rect x="318" y="176" width="8" height="66" fill="#334155"/>
-              <line x1="266" y1="190" x2="322" y2="190" stroke="#FACC15" stroke-width="6"/>
-              <line x1="266" y1="190" x2="322" y2="190" stroke="#1E293B" stroke-width="6" stroke-dasharray="8,8"/>
-              <text x="294" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532D">✓ Zone afgezet</text>
+          <!-- ZONE 3: Middenzone (Collega in looppad bij A, óf verplaatste lekkage bij kabelgoot/lasdoos bij B!) -->
+          <g class="svg-hotspot" data-g1-zone="3" role="button" tabindex="0" aria-label="Zone 3: Middenzone werkplaats">
+            <rect class="hs-ring" x="240" y="54" width="102" height="206" rx="8" fill="${done('z3') ? 'rgba(220,252,231,0.55)' : (sel(3) ? 'rgba(219,234,254,0.45)' : 'rgba(255,255,255,0.45)')}" stroke="${done('z3') ? '#1E7E45' : (sel(3) ? '#1D4ED8' : '#64748B')}" stroke-width="${sel(3) ? '2.8' : '2'}" stroke-dasharray="${done('z3') ? 'none' : '5,4'}"/>
+            <!-- Opbouwlasdoos op oefenwand -->
+            <rect x="272" y="76" width="38" height="32" rx="4" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+            <text x="291" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E293B">L-02</text>
+            ${sc.waterZone === 3 ? (done('z3') ? `
+              <rect x="250" y="122" width="82" height="36" rx="6" fill="#DCFCE7" stroke="#1E7E45" stroke-width="1.8"/>
+              <text x="291" y="144" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532D">✓ Lek gemeld</text>
             ` : `
-              <!-- Technician figure -->
-              <circle cx="294" cy="166" r="13" fill="#FDBA74" stroke="#36404D" stroke-width="1.8"/>
-              <path d="M 278 184 Q 294 178 310 184 L 314 218 L 274 218 Z" fill="#F59E0B" stroke="#36404D" stroke-width="1.8"/>
-              <line x1="277" y1="198" x2="311" y2="198" stroke="#FEF08A" stroke-width="3"/>
-              <line x1="276" y1="208" x2="312" y2="208" stroke="#FEF08A" stroke-width="3"/>
-              <rect x="281" y="218" width="10" height="28" rx="3" fill="#334155"/>
-              <rect x="297" y="218" width="10" height="28" rx="3" fill="#334155"/>
+              <circle cx="291" cy="56" r="3.2" fill="#2563EB" class="anim-mist"/>
+              <circle cx="284" cy="68" r="2.8" fill="#3B82F6" class="anim-mist"/>
+              <circle cx="298" cy="72" r="2.8" fill="#2563EB" class="anim-mist"/>
+              <path d="M 254 134 C 262 118, 316 118, 326 134 C 330 148, 250 148, 254 134 Z" fill="#60A5FA" fill-opacity="0.82" stroke="#2563EB" stroke-width="1.8"/>
+              <text x="291" y="138" text-anchor="middle" font-size="9" font-weight="800" fill="#1E3A8A">Lekkage goot</text>
+            `) : ''}
+            ${sc.bystanderInZone ? (done('z3') ? `
+              <rect x="254" y="176" width="8" height="68" fill="#334155"/>
+              <rect x="320" y="176" width="8" height="68" fill="#334155"/>
+              <line x1="258" y1="192" x2="324" y2="192" stroke="#FACC15" stroke-width="6"/>
+              <line x1="258" y1="192" x2="324" y2="192" stroke="#1E293B" stroke-width="6" stroke-dasharray="8,8"/>
+              <text x="291" y="166" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532D">✓ Zone afgezet</text>
+            ` : `
+              <circle cx="291" cy="166" r="13" fill="#FDBA74" stroke="#36404D" stroke-width="1.8"/>
+              <path d="M 275 184 Q 291 178 307 184 L 311 218 L 271 218 Z" fill="#F59E0B" stroke="#36404D" stroke-width="1.8"/>
+              <line x1="274" y1="198" x2="308" y2="198" stroke="#FEF08A" stroke-width="3"/>
+              <rect x="278" y="218" width="10" height="28" rx="3" fill="#334155"/>
+              <rect x="294" y="218" width="10" height="28" rx="3" fill="#334155"/>
+              <text x="291" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Collega in zone</text>
+            `) : `
+              <text x="291" y="220" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Looppad vrij</text>
             `}
-            ${markerBadge(3, 258, 144, done('bystander'))}
+            ${markerBadge(3, 248, 62, done('z3'), sel(3))}
           </g>
 
-          <!-- Punt 4: Schuine aluminium ladder -->
-          <g class="svg-hotspot" data-hazard="ladder" role="button" tabindex="0" aria-label="Punt 4: Ladder bij kabelgoot inspecteren">
-            <rect class="hs-ring" x="358" y="48" width="84" height="170" rx="8" fill="${done('ladder') ? '#DCFCE7' : 'rgba(255,255,255,0.45)'}" stroke="${done('ladder') ? '#1E7E45' : '#64748B'}" stroke-width="2" stroke-dasharray="${done('ladder') ? 'none' : '5,4'}"/>
-            <line x1="406" y1="56" x2="372" y2="206" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-            <line x1="432" y1="56" x2="398" y2="206" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-            <line x1="401" y1="80" x2="427" y2="80" stroke="#475569" stroke-width="3.5"/>
-            <line x1="395" y1="106" x2="421" y2="106" stroke="#475569" stroke-width="3.5"/>
-            <line x1="389" y1="132" x2="415" y2="132" stroke="#475569" stroke-width="3.5"/>
-            <line x1="383" y1="158" x2="409" y2="158" stroke="#475569" stroke-width="3.5"/>
-            <line x1="377" y1="184" x2="403" y2="184" stroke="#475569" stroke-width="3.5"/>
-            ${done('ladder') ? '<rect x="364" y="198" width="46" height="10" rx="3" fill="#1E7E45"/><text x="400" y="216" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532D">✓ Geborgd</text>' : ''}
-            ${markerBadge(4, 366, 56, done('ladder'))}
+          <!-- ZONE 4: Rechter werkzone (Ladder bij A, losse verlengkabel bij B) -->
+          <g class="svg-hotspot" data-g1-zone="4" role="button" tabindex="0" aria-label="Zone 4: Rechter werkzone bij draadgoot">
+            <rect class="hs-ring" x="354" y="54" width="92" height="206" rx="8" fill="${done('z4') ? 'rgba(220,252,231,0.55)' : (sel(4) ? 'rgba(219,234,254,0.45)' : 'rgba(255,255,255,0.45)')}" stroke="${done('z4') ? '#1E7E45' : (sel(4) ? '#1D4ED8' : '#64748B')}" stroke-width="${sel(4) ? '2.8' : '2'}" stroke-dasharray="${done('z4') ? 'none' : '5,4'}"/>
+            ${sc.ladderUnsafe ? `
+              <line x1="406" y1="62" x2="372" y2="216" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+              <line x1="432" y1="62" x2="398" y2="216" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+              <line x1="401" y1="88" x2="427" y2="88" stroke="#475569" stroke-width="3.5"/>
+              <line x1="395" y1="116" x2="421" y2="116" stroke="#475569" stroke-width="3.5"/>
+              <line x1="389" y1="144" x2="415" y2="144" stroke="#475569" stroke-width="3.5"/>
+              <line x1="383" y1="172" x2="409" y2="172" stroke="#475569" stroke-width="3.5"/>
+              <line x1="377" y1="198" x2="403" y2="198" stroke="#475569" stroke-width="3.5"/>
+              ${done('z4') ? '<rect x="364" y="210" width="52" height="10" rx="3" fill="#1E7E45"/><text x="400" y="238" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532D">✓ Geborgd</text>' : '<text x="400" y="238" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Schuine ladder</text>'}
+            ` : `
+              <!-- Opbouw WCD-oefenpaneel + losse verlengkabel over vloer -->
+              <rect x="374" y="102" width="52" height="44" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="1.8"/>
+              <circle cx="390" cy="124" r="7" fill="#E2E8F0" stroke="#334155"/>
+              <circle cx="410" cy="124" r="7" fill="#E2E8F0" stroke="#334155"/>
+              ${done('z4') ? `
+                <rect x="364" y="206" width="72" height="32" rx="6" fill="#DCFCE7" stroke="#1E7E45" stroke-width="1.8"/>
+                <text x="400" y="226" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14532D">✓ Omgelegd</text>
+              ` : `
+                <circle cx="378" cy="212" r="14" fill="#F97316" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="378" cy="212" r="5" fill="#1E293B"/>
+                <path d="M 388 218 Q 410 242, 438 214" fill="none" stroke="#EA580C" stroke-width="4" stroke-linecap="round"/>
+                <text x="400" y="248" text-anchor="middle" font-size="8.8" font-weight="800" fill="#9A3412">Verlengkabel</text>
+              `}
+            `}
+            ${markerBadge(4, 362, 62, done('z4'), sel(4))}
           </g>
 
-          <!-- Punt 5: Nooduitgang (real exit door with push bar, neutral marker 5) -->
-          <g class="svg-hotspot" data-hazard="exit" role="button" tabindex="0" aria-label="Punt 5: Nooduitgang inspecteren">
-            <rect class="hs-ring" x="466" y="76" width="72" height="120" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="2.5"/>
-            <rect x="476" y="50" width="52" height="20" rx="3" fill="#1E7E45"/>
-            <text x="502" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">UITGANG</text>
-            <rect x="476" y="88" width="52" height="40" rx="2" fill="#E2E8F0"/>
-            <rect x="474" y="138" width="56" height="7" rx="3" fill="#1E7E45"/>
-            ${markerBadge(5, 472, 82, false)}
+          <!-- ZONE 5: Nooduitgang (vrij bij A, geblokkeerd door pallets bij B!) -->
+          <g class="svg-hotspot" data-g1-zone="5" role="button" tabindex="0" aria-label="Zone 5: Nooduitgang rechts achterin">
+            <rect class="hs-ring" x="462" y="54" width="84" height="206" rx="6" fill="${done('z5') ? 'rgba(220,252,231,0.55)' : (sel(5) ? 'rgba(219,234,254,0.45)' : 'transparent')}" stroke="${done('z5') ? '#1E7E45' : (sel(5) ? '#1D4ED8' : 'transparent')}" stroke-width="2.5"/>
+            <rect x="470" y="76" width="68" height="120" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="2.2"/>
+            <rect x="478" y="54" width="52" height="18" rx="3" fill="#1E7E45"/>
+            <text x="504" y="66" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">UITGANG</text>
+            <rect x="480" y="88" width="48" height="36" rx="2" fill="#E2E8F0"/>
+            <rect x="478" y="136" width="52" height="7" rx="3" fill="#1E7E45"/>
+            ${sc.palletsAtExit && !done('z5') ? `
+              <!-- Gestapelde houten pallets voor deur -->
+              <rect x="466" y="168" width="76" height="18" rx="2" fill="#B45309" stroke="#78350F" stroke-width="1.5"/>
+              <rect x="466" y="190" width="76" height="18" rx="2" fill="#D97706" stroke="#78350F" stroke-width="1.5"/>
+              <rect x="466" y="212" width="76" height="18" rx="2" fill="#B45309" stroke="#78350F" stroke-width="1.5"/>
+              <text x="504" y="246" text-anchor="middle" font-size="8.8" font-weight="800" fill="#991B1B">Pallets ervoor!</text>
+            ` : `
+              <text x="504" y="220" text-anchor="middle" font-size="9" font-weight="700" fill="#14532D">${sc.palletsAtExit ? '✓ Vrijgemaakt' : 'Vluchtweg vrij'}</text>
+            `}
+            ${markerBadge(5, 470, 82, done('z5'), sel(5))}
           </g>
 
-          <!-- Status strip when phase 3 complete -->
-          ${allSafe ? '<rect x="85" y="268" width="390" height="24" rx="5" fill="#1E7E45" class="anim-pop"/><text x="280" y="284" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">✓ WERKPLEK VEILIG VOORBEREID EN AFGESTEMD MET KEES</text>' : ''}
+          ${allSafe ? '<rect x="75" y="274" width="410" height="26" rx="6" fill="#1E7E45" class="anim-pop"/><text x="280" y="291" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">✓ WERKPLEK &amp; OPDRACHT ' + escHtml(sc.orderCode) + ' VEILIG VOORBEREID</text>' : ''}
         </svg>
         <div class="svg-caption">
-          <span><strong>Werkplek:</strong> Werkplaats Havenkade 12 · Verdeler VK-04 (fictief)</span>
-          <span>Klik op markers 1–5 óf gebruik de knoppen rechts.</span>
+          <span><strong>Locatie:</strong> ${escHtml(sc.location)}</span>
+          <span>Klik op elke zone (1–5) om het gevolg te beoordelen.</span>
         </div>
       </div>`;
   }
 
   function render() {
+    const sc = curScen();
     const p = WP_PROFILES[profile];
     const prog = calcProgress();
     const pct = Math.round((prog.current / prog.total) * 100);
@@ -1258,250 +1509,301 @@ function mountGame1(rootEl, initialProfile, onComplete) {
 
     let phaseHtml = '';
     if (state.phase === 1) {
-      const hazardBtns = HAZARDS.map(h => {
-        const isDone = !!state.resolvedHazards[h.id];
-        return `<button type="button" class="choice-btn ${isDone ? 'correct' : ''}" data-hazard-btn="${h.id}">
-          <span class="choice-left"><span class="num-pill">${isDone ? '✓' : h.num}</span><span>${escHtml(h.label)}</span></span>
-          <span class="badge ${isDone ? 'badge-ok' : ''}">${isDone ? 'Gemeld' : 'Meld risico'}</span>
-        </button>`;
-      }).join('');
-      phaseHtml = `
-        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 1: Werkplekscan &amp; risico’s melden</h3>
-        <p style="margin:0 0 8px 0;font-size:13.5px;color:var(--wp-text-muted);">
-          Inspecteer punten <strong>1 t/m 5</strong> bij verdeler <strong>VK-04</strong>. Meld alleen de 4 echte risico’s of onvolledigheden; laat wat veilig is met rust.
-        </p>
-        <div class="choice-list">${hazardBtns}</div>
-        <div style="margin-top:8px;">
-          <button type="button" class="btn btn-primary" id="g1-to-p2">Naar Fase 2: Materiaalkar &amp; PBM →</button>
-        </div>`;
-    } else if (state.phase === 2) {
-      const toolBtns = TOOLS.map((t, idx) => {
-        const isSel = !!state.selectedTools[t.id];
-        const isWr = !!state.wrongTools[t.id];
-        return `<button type="button" class="choice-btn ${isSel ? 'correct' : (isWr ? 'wrong' : '')}" data-tool-btn="${t.id}">
-          <span class="choice-left"><span class="num-pill">${isSel ? '✓' : (isWr ? '✕' : idx + 1)}</span><span>${escHtml(t.name)}</span></span>
-          <span class="badge ${isSel ? 'badge-ok' : (isWr ? 'badge-err' : '')}">${isSel ? 'Op kar' : (isWr ? 'Afgewezen' : 'Kies')}</span>
-        </button>`;
-      }).join('');
-      phaseHtml = `
-        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 2: Materialen, gereedschap &amp; PBM kiezen</h3>
-        <p style="margin:0 0 8px 0;font-size:13.5px;color:var(--wp-text-muted);">
-          Selecteer de 4 juiste middelen voor opdracht <code>WO-204</code>. Ze verschijnen direct op de werkplaatskar.
-        </p>
-        <div class="choice-list">${toolBtns}</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-          <button type="button" class="btn btn-secondary" id="g1-back-p1">← Terug</button>
-          <button type="button" class="btn btn-primary" id="g1-to-p3">Naar Fase 3: Afstemmen →</button>
-        </div>`;
-    } else {
-      const p2Block = profile === 'P2' ? `
-        <div class="card" style="padding:12px;margin:6px 0;background:#F8FAFC;">
-          <strong>Verplicht voor P2 (Industrie · 25735, niv. 3 — KD p. 10): VCA-LMRA</strong>
-          <p style="margin:4px 0 8px 0;font-size:13.5px;">Voer een Laatste Minuut Risico Analyse uit en registreer deze in de VCA-werkmap.</p>
-          <button type="button" class="choice-btn ${state.lmraDone ? 'correct' : ''}" id="g1-lmra-btn">
-            <span class="choice-left"><span class="num-pill">${state.lmraDone ? '✓' : '2'}</span><span>VCA-LMRA uitvoeren en registreren</span></span>
-            <span class="badge ${state.lmraDone ? 'badge-ok' : 'badge-warn'}">${state.lmraDone ? 'Geregistreerd' : 'Verplicht P2'}</span>
-          </button>
-        </div>` : '';
+      const z = sc.zones.find(x => x.num === state.selectedZone) || sc.zones[0];
+      const zDone = !!state.assessedZones[z.id];
+      const hintBox = state.showHint
+        ? '<div class="term-explain anim-pop"><strong>Hint:</strong> Vergelijk wat je echt ziet in Zone ' + z.num + ' met de huidige opdracht (' + escHtml(sc.orderCode) + '). Een veilig punt hoef je niet te blokkeren; bij een afwijking kies je de concrete werkvoorbereidingsactie.</div>'
+        : '';
 
       phaseHtml = `
-        <h3 style="margin:0 0 4px 0;font-size:16.5px;">Fase 3: Plan van aanpak &amp; overleg bevestigen</h3>
-        <p style="margin:0 0 8px 0;font-size:13.5px;color:var(--wp-text-muted);">
-          ${profile === 'P1'
-            ? 'Als monteur (P1, niv. 2) bespreek je het werkplan en de gemelde risico’s eerst met eerste monteur/leidinggevende Kees.'
-            : 'Stem het werkplan, gemelde risico’s en ontbrekende opdrachtinfo af met leidinggevende Kees op locatie.'}
-        </p>
-        <button type="button" class="choice-btn ${state.reportedToLead ? 'correct' : ''}" id="g1-report-btn">
-          <span class="choice-left"><span class="num-pill">${state.reportedToLead ? '✓' : '1'}</span><span>Werkplan &amp; 4 risicomeldingen (WO-204) afstemmen met Kees</span></span>
-          <span class="badge ${state.reportedToLead ? 'badge-ok' : 'badge-warn'}">${state.reportedToLead ? 'Afgestemd' : 'Vereist'}</span>
-        </button>
-        ${p2Block}
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-          <button type="button" class="btn btn-secondary" id="g1-back-p2">← Terug</button>
-          <button type="button" class="btn btn-primary" id="g1-finish">Oefening 1 afronden ✓</button>
+        <h3 style="margin:0 0 4px 0;font-size:16px;">Fase 1: Zones inspecteren &amp; gevolgen beoordelen (${Object.keys(state.assessedZones).length}/${sc.zones.length})</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          ${sc.zones.map(item => {
+            const ok = !!state.assessedZones[item.id];
+            const active = state.selectedZone === item.num;
+            return `<button type="button" class="btn btn-sm ${ok ? 'btn-secondary' : (active ? 'btn-slate' : 'btn-secondary')}" data-g1-zone="${item.num}" style="${ok ? 'border-color:#1E7E45;color:#14532D;' : ''}">
+              ${ok ? '✓ ' : ''}Zone ${item.num}
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="card" style="padding:12px;margin:2px 0;background:#F8FAFC;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>Zone ${z.num}: ${escHtml(z.name)}</strong>
+            <span class="badge ${zDone ? 'badge-ok' : 'badge-info'}">${zDone ? '✓ Beoordeeld' : 'Beoordeel gevolg'}</span>
+          </div>
+          <p style="margin:5px 0 8px 0;font-size:13.5px;"><strong>Waarneming op tekening:</strong> ${escHtml(z.visualFact)}</p>
+          <div class="choice-list">
+            ${z.opts.map((o, idx) => `<button type="button" class="choice-btn ${zDone && o.ok ? 'correct' : ''}" data-g1-opt="${idx}">
+              <span class="choice-left"><span class="num-pill">${zDone && o.ok ? '✓' : (idx + 1)}</span><span>${escHtml(o.text)}</span></span>
+            </button>`).join('')}
+          </div>
+        </div>
+        ${hintBox}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+          <button type="button" class="btn btn-primary" id="g1-to-p2">Naar Fase 2: Werkplaatskar vullen →</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="g1-hint-btn">Hint</button>
+        </div>`;
+    } else if (state.phase === 2) {
+      phaseHtml = `
+        <h3 style="margin:0 0 4px 0;font-size:16px;">Fase 2: Werkplaatskar vullen voor ${escHtml(sc.orderCode)} (${sc.tools.filter(t => t.need && state.selectedTools[t.id]).length}/4)</h3>
+        <div class="choice-list">
+          ${sc.tools.map((t, idx) => {
+            const picked = !!state.selectedTools[t.id];
+            const wrong = !!state.wrongTools[t.id];
+            return `<button type="button" class="choice-btn ${picked ? 'correct' : (wrong ? 'wrong' : '')}" data-g1-tool="${t.id}">
+              <span class="choice-left"><span class="num-pill">${picked ? '✓' : (idx + 1)}</span><span>${escHtml(t.name)}</span></span>
+              <span class="badge ${picked ? 'badge-ok' : ''}">${picked ? 'Op kar' : 'Kies'}</span>
+            </button>`;
+          }).join('')}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <button type="button" class="btn btn-secondary" id="g1-back-p1">← Fase 1</button>
+          <button type="button" class="btn btn-primary" id="g1-to-p3">Naar Fase 3: Afstemmen &amp; vrijgave →</button>
+        </div>`;
+    } else {
+      phaseHtml = `
+        <h3 style="margin:0 0 4px 0;font-size:16px;">Fase 3: Afstemmen met leidinggevende Kees (${escHtml(sc.orderCode)})</h3>
+        <div class="choice-list">
+          <button type="button" class="choice-btn ${state.reportedToLead ? 'correct' : ''}" id="g1-report-btn">
+            <span class="choice-left"><span class="num-pill">${state.reportedToLead ? '✓' : '1'}</span><span>Bevindingen en opdracht ${escHtml(sc.orderCode)} afstemmen met leidinggevende Kees</span></span>
+            <span class="badge ${state.reportedToLead ? 'badge-ok' : 'badge-warn'}">${state.reportedToLead ? 'Afgestemd' : 'Verplicht'}</span>
+          </button>
+          ${profile === 'P2' ? `
+            <button type="button" class="choice-btn ${state.lmraDone ? 'correct' : ''}" id="g1-lmra-btn">
+              <span class="choice-left"><span class="num-pill">${state.lmraDone ? '✓' : '2'}</span><span>VCA-LMRA invullen en vastleggen (extra eis P2 Industrie)</span></span>
+              <span class="badge ${state.lmraDone ? 'badge-ok' : 'badge-warn'}">${state.lmraDone ? 'Geregistreerd' : 'Verplicht P2'}</span>
+            </button>` : ''}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <button type="button" class="btn btn-secondary" id="g1-back-p2">← Fase 2</button>
+          <button type="button" class="btn btn-primary" id="g1-finish">Oefening 1 afronden</button>
+          ${state.done ? '<button type="button" class="btn btn-secondary" id="g1-next-scen">Oefen met andere opdracht / verplaatste zones →</button>' : ''}
         </div>`;
     }
 
     rootEl.innerHTML = `
-      <div class="profile-switcher" role="group" aria-label="Kies profiel voor oefening 1">
-        ${['P1','P2','P3'].map(pid => `
-          <button type="button" class="profile-btn ${profile === pid ? 'active' : ''}" data-g1-prof="${pid}">
-            ${WP_PROFILES[pid].short}
-            <small>Code ${WP_PROFILES[pid].code} · ${pid === 'P2' ? 'incl. VCA-LMRA' : (pid === 'P1' ? 'onder toezicht' : 'gebouwde omgeving')}</small>
-          </button>`).join('')}
-      </div>
       <div class="status-bar">
         <div class="status-item">
+          <span class="status-label">Actief profiel</span>
+          <span class="status-value">${p.id} · ${p.level} (${p.code})</span>
+        </div>
+        <div class="status-item">
           <span class="status-label">Voortgang</span>
-          <span class="status-value">${prog.current} / ${prog.total} (${pct}%)</span>
+          <span class="status-value">${prog.current}/${prog.total} (${pct}%)</span>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         </div>
         <div class="status-item">
-          <span class="status-label">Fouten</span>
-          <span class="status-value" id="g1-errors">${state.errors}</span>
+          <span class="status-label">Opdracht</span>
+          <span class="status-value">${escHtml(sc.orderCode)} · ${escHtml(sc.cabinet)}</span>
         </div>
         <div class="status-item">
-          <span class="status-label">Open veiligheidspunten</span>
-          <span class="status-value">${wpSafetyBadge(openSafety, state.errors > 0, 'g1-open-safety')}</span>
-        </div>
-        <div class="status-item">
-          <span class="status-label">Actief profiel</span>
-          <span class="status-value">${p.id} · ${p.code}</span>
+          <span class="status-label">Veiligheid</span>
+          <div>${wpSafetyBadge(openSafety, state.errors > 0, 'g1-open-safety')}</div>
         </div>
       </div>
 
       <div class="card">
-        <div class="phase-row">
-          <div class="phase-pills">
-            <span class="phase-pill ${state.phase === 1 ? 'active' : 'done'}">1. Werkplekscan</span>
-            <span class="phase-pill ${state.phase === 2 ? 'active' : (state.phase > 2 ? 'done' : '')}">2. Materiaalkar &amp; PBM</span>
-            <span class="phase-pill ${state.phase === 3 ? 'active' : (state.done ? 'done' : '')}">3. Afstemmen${profile === 'P2' ? ' &amp; LMRA' : ''}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div class="badge-row" style="margin:0;">
+            <span class="badge badge-info">B1-K1-W1 (p. 9–10)</span>
+            <span class="badge">${escHtml(sc.orderCode)} (${scenarioIdx + 1}/${SCENARIOS.length})</span>
+            ${wpTermBtn('LMRA')} ${wpTermBtn('PBM')} ${wpTermBtn('LOTO')}
           </div>
-          <span class="badge">B1-K1-W1 · p. 9–10</span>
-        </div>
-        ${renderFeedbackHtml(state.fb.type, state.fb.title, state.fb.body, lastAnim)}
-        <div class="workplace-grid">
-          <div>
-            ${renderSvg()}
-            ${renderTermBar(['LMRA', 'PBM', 'LOTO'], state.activeTerm)}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="g1-switch-scen">Andere opdracht / zone (${scenarioIdx + 1}/${SCENARIOS.length})</button>
+            <div style="display:flex;gap:4px;" role="group" aria-label="Profiel wisselen">
+              ${['P1','P2','P3'].map(pid => `<button type="button" class="btn btn-sm ${profile === pid ? 'btn-slate' : 'btn-ghost'}" data-g1-prof="${pid}">${pid}</button>`).join('')}
+            </div>
           </div>
-          <div class="control-panel">${phaseHtml}</div>
         </div>
-        <div class="sim-notice">
-          <strong>Veilige simulatie:</strong> Fictieve werkopdracht <code>WO-204</code> bij <em>Westpoort Elektro B.V.</em> Geen instructie voor echte schakelingen; normen en bevoegdheden ter controle door de vakdocent.
+        ${state.activeTerm ? wpTermExplainBox(state.activeTerm) : ''}
+
+        <div class="stepper" aria-label="Stappen in oefening 1">
+          <div class="step-pill ${state.phase === 1 ? 'active' : (state.phase > 1 ? 'done' : '')}">1. Werkplek &amp; gevolgen</div>
+          <div class="step-pill ${state.phase === 2 ? 'active' : (state.phase > 2 ? 'done' : '')}">2. Werkplaatskar</div>
+          <div class="step-pill ${state.phase === 3 ? 'active' : (state.done ? 'done' : '')}">3. Overleg${profile === 'P2' ? ' &amp; LMRA' : ''}</div>
+        </div>
+
+        <div class="sim-grid">
+          ${renderSvg()}
+          <div class="control-panel">
+            ${wpFeedbackHtml(state.fb.type, state.fb.title, state.fb.body, lastAnim)}
+            ${phaseHtml}
+          </div>
         </div>
       </div>`;
 
     bindEvents();
-    if (nextFocus) { wpRestoreFocus(rootEl, nextFocus); nextFocus = null; }
-  }
-
-  function handleHazard(id) {
-    const h = HAZARDS.find(x => x.id === id);
-    if (!h) return;
-    if (!h.risk) {
-      state.errors++;
-      lastAnim = 'anim-shake';
-      nextFocus = '[data-wp-feedback]';
-      WPSound.play('err');
-      state.fb = { type: 'warn', title: 'Punt ' + h.num + ' is veilig (' + h.label + ')', body: h.safeNote + ' <strong>Herstel:</strong> Focus op de 4 echte gevaren/onvolledigheden.' };
-      render();
-      return;
-    }
-    if (!state.resolvedHazards[id]) {
-      state.resolvedHazards[id] = true;
-      lastAnim = 'anim-pop';
-      nextFocus = '[data-wp-feedback]';
-      WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'Risico ' + h.num + ' gemeld: ' + h.label, body: h.reportText };
-      render();
-    }
+    wpRestoreFocus(rootEl, nextFocus);
+    nextFocus = null;
   }
 
   function bindEvents() {
-    bindHotspotKeys(rootEl);
+    wpBindTerms(rootEl, term => { state.activeTerm = (state.activeTerm === term ? null : term); lastAnim = ''; render(); });
+
     rootEl.querySelectorAll('[data-g1-prof]').forEach(btn => {
       btn.addEventListener('click', () => {
         profile = btn.getAttribute('data-g1-prof');
         WPStore.setProfile(profile);
-        lastAnim = 'anim-pop';
-        state.fb = { type: 'info', title: 'Profiel gewijzigd naar ' + WP_PROFILES[profile].short, body: WP_PROFILES[profile].roleNote };
+        WPSound.play('info');
         render();
       });
     });
-    rootEl.querySelectorAll('[data-hazard], [data-hazard-btn]').forEach(el => {
-      el.addEventListener('click', () => handleHazard(el.getAttribute('data-hazard') || el.getAttribute('data-hazard-btn')));
+
+    const sw = rootEl.querySelector('#g1-switch-scen');
+    if (sw) sw.addEventListener('click', () => {
+      scenarioIdx = (scenarioIdx + 1) % SCENARIOS.length;
+      initState();
+      WPSound.play('info');
+      render();
     });
-    rootEl.querySelectorAll('[data-tool-btn]').forEach(el => {
-      el.addEventListener('click', () => {
-        const id = el.getAttribute('data-tool-btn');
-        const t = TOOLS.find(x => x.id === id);
-        if (!t) return;
+
+    const nxtSc = rootEl.querySelector('#g1-next-scen');
+    if (nxtSc) nxtSc.addEventListener('click', () => {
+      scenarioIdx = (scenarioIdx + 1) % SCENARIOS.length;
+      initState();
+      WPSound.play('info');
+      render();
+    });
+
+    rootEl.querySelectorAll('[data-g1-zone]').forEach(el => {
+      const act = () => {
+        if (state.phase !== 1) return;
+        state.selectedZone = Number(el.getAttribute('data-g1-zone'));
+        state.showHint = false;
+        lastAnim = '';
+        WPSound.play('info');
+        render();
+      };
+      el.addEventListener('click', act);
+      wpBindKeyClick(el, act);
+    });
+
+    rootEl.querySelectorAll('[data-g1-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sc = curScen();
+        const z = sc.zones.find(x => x.num === state.selectedZone);
+        const opt = z.opts[Number(btn.getAttribute('data-g1-opt'))];
         nextFocus = '[data-wp-feedback]';
-        if (t.need) {
-          state.selectedTools[id] = true; lastAnim = 'anim-pop'; WPSound.play('ok');
-          state.fb = { type: 'ok', title: 'Geplaatst op kar: ' + t.short, body: t.name + ' is geschikt voor opdracht WO-204.' };
+        if (opt.ok) {
+          state.assessedZones[z.id] = true;
+          lastAnim = 'anim-pop';
+          WPSound.play('ok');
+          state.fb = { type: 'ok', title: 'Zone ' + z.num + ' juist beoordeeld', body: opt.fb };
+          // Auto-select next unassessed zone
+          const nextZ = sc.zones.find(x => !state.assessedZones[x.id]);
+          if (nextZ) state.selectedZone = nextZ.num;
         } else {
-          state.wrongTools[id] = true; state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-          state.fb = { type: 'err', title: 'Ongeschikt middel: ' + t.name, body: t.err };
+          state.errors++;
+          lastAnim = 'anim-shake';
+          WPSound.play('err');
+          state.fb = { type: 'err', title: 'Gevolg in Zone ' + z.num + ' klopt niet', body: opt.fb };
         }
         render();
       });
     });
-    rootEl.querySelectorAll('[data-term]').forEach(el => {
-      el.addEventListener('click', () => {
-        const t = el.getAttribute('data-term');
-        state.activeTerm = (state.activeTerm === t) ? null : t;
-        lastAnim = '';
+
+    const hBtn = rootEl.querySelector('#g1-hint-btn');
+    if (hBtn) hBtn.addEventListener('click', () => { state.showHint = !state.showHint; lastAnim = ''; render(); });
+
+    rootEl.querySelectorAll('[data-g1-tool]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sc = curScen();
+        const t = sc.tools.find(x => x.id === btn.getAttribute('data-g1-tool'));
+        nextFocus = '[data-wp-feedback]';
+        if (t.need) {
+          state.selectedTools[t.id] = true;
+          lastAnim = 'anim-pop';
+          WPSound.play('ok');
+          state.fb = { type: 'ok', title: t.short + ' op werkplaatskar gezet', body: 'Passend middel voor ' + sc.orderCode + '.' };
+        } else {
+          state.wrongTools[t.id] = true;
+          state.errors++;
+          lastAnim = 'anim-shake';
+          WPSound.play('err');
+          state.fb = { type: 'err', title: 'Ongeschikt voor ' + sc.orderCode, body: t.err };
+        }
         render();
       });
     });
 
     const b2 = rootEl.querySelector('#g1-to-p2');
     if (b2) b2.addEventListener('click', () => {
-      const rem = HAZARDS.filter(h => h.risk && !state.resolvedHazards[h.id]).length;
+      const sc = curScen();
+      const rem = sc.zones.filter(z => !state.assessedZones[z.id]).length;
       nextFocus = '[data-wp-feedback]';
       if (rem > 0) {
         state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Werkplek nog niet veilig!', body: 'Er staan nog ' + rem + ' open risico’s. <strong>Gevolg:</strong> Je mag nog niet starten. <strong>Herstel:</strong> Inspecteer en meld alle 4 echte risicopunten.' };
+        state.fb = { type: 'err', title: 'Nog ' + rem + ' zone(s) niet beoordeeld', body: 'Beoordeel eerst op de tekening het gevolg van alle 5 zones voordat je de werkplaatskar vult.' };
       } else {
         state.phase = 2; lastAnim = 'anim-pop'; WPSound.play('ok');
-        state.fb = { type: 'info', title: 'Fase 2: Werkplaatskar vullen', body: 'Kies de 4 geschikte materialen en PBM voor opdracht WO-204.' };
+        state.fb = { type: 'info', title: 'Fase 2: Werkplaatskar vullen (' + sc.orderCode + ')', body: 'Kies de 4 juiste materialen, gereedschappen en actuele opdrachtmap.' };
       }
       render();
     });
+
     const b1 = rootEl.querySelector('#g1-back-p1');
     if (b1) b1.addEventListener('click', () => { state.phase = 1; lastAnim = ''; render(); });
 
     const b3 = rootEl.querySelector('#g1-to-p3');
     if (b3) b3.addEventListener('click', () => {
-      const missing = TOOLS.filter(t => t.need && !state.selectedTools[t.id]).length;
+      const sc = curScen();
+      const missing = sc.tools.filter(t => t.need && !state.selectedTools[t.id]).length;
       nextFocus = '[data-wp-feedback]';
       if (missing > 0) {
         state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Werkplaatskar niet compleet', body: 'Je mist nog ' + missing + ' verplichte middelen. <strong>Herstel:</strong> Kies alle 4 benodigde items.' };
+        state.fb = { type: 'err', title: 'Werkplaatskar niet compleet', body: 'Je mist nog ' + missing + ' verplichte middelen voor ' + sc.orderCode + '.' };
       } else {
         state.phase = 3; lastAnim = 'anim-pop'; WPSound.play('ok');
-        state.fb = { type: 'info', title: 'Fase 3: Afstemmen met leidinggevende Kees', body: 'Bevestig het overleg' + (profile === 'P2' ? ' en registreer de VCA-LMRA.' : '.') };
+        state.fb = { type: 'info', title: 'Fase 3: Afstemmen met Kees', body: 'Bevestig het overleg voor ' + sc.orderCode + (profile === 'P2' ? ' en leg de VCA-LMRA vast.' : '.') };
       }
       render();
     });
+
     const bb2 = rootEl.querySelector('#g1-back-p2');
     if (bb2) bb2.addEventListener('click', () => { state.phase = 2; lastAnim = ''; render(); });
 
     const rep = rootEl.querySelector('#g1-report-btn');
     if (rep) rep.addEventListener('click', () => {
+      const sc = curScen();
       state.reportedToLead = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'Afgestemd met leidinggevende Kees', body: 'Kees vult groep B3 aan op WO-204 en geeft akkoord op het veilige werkplan.' };
+      state.fb = { type: 'ok', title: 'Afgestemd met leidinggevende Kees', body: sc.leadOkMsg };
       render();
     });
+
     const lmra = rootEl.querySelector('#g1-lmra-btn');
     if (lmra) lmra.addEventListener('click', () => {
       state.lmraDone = true; lastAnim = 'anim-pop'; nextFocus = '[data-wp-feedback]'; WPSound.play('ok');
-      state.fb = { type: 'ok', title: 'VCA-LMRA geregistreerd (P2)', body: 'Risico’s en maatregelen zijn vastgelegd volgens de VCA-procedure.' };
+      state.fb = { type: 'ok', title: 'VCA-LMRA geregistreerd (P2)', body: 'Risico’s en beheersmaatregelen zijn vastgelegd vóór aanvang.' };
       render();
     });
 
     const fin = rootEl.querySelector('#g1-finish');
     if (fin) fin.addEventListener('click', () => {
+      const sc = curScen();
       const open = openSafetyCount();
       nextFocus = '[data-wp-feedback]';
       if (open > 0) {
         state.errors++; lastAnim = 'anim-shake'; WPSound.play('err');
-        state.fb = { type: 'err', title: 'Afronden geblokkeerd (' + open + ' open veiligheidsfouten)', body: 'Rond eerst alle verplichte overleg- en LMRA-stappen af voordat je de voorbereiding afsluit.' };
+        state.fb = { type: 'err', title: 'Afronden geblokkeerd (' + open + ' open veiligheidspunten)', body: 'Rond eerst alle overleg- en veiligheidsstappen af.' };
       } else {
         state.done = true; lastAnim = 'anim-pop';
         const score = Math.max(60, 100 - state.errors * 10);
         WPStore.markDone(1, profile, score);
         WPSound.play('win');
-        state.fb = { type: 'ok', title: 'Oefening 1 voltooid! (' + score + '%)', body: 'Werkplek VK-04 is veilig voorbereid, alle risico’s zijn gemeld en de werkplaatskar is compleet.' };
+        state.fb = { type: 'ok', title: 'Oefening 1 voltooid! (' + score + '%)', body: 'Alle zones van ' + sc.orderCode + ' zijn juist beoordeeld en de werkplaatskar is compleet. Probeer ook de andere opdracht/zone-indeling!' };
         if (onComplete) onComplete(score);
       }
       render();
     });
   }
 
-  window.WP_RESET_CURRENT = function() { initState(); WPSound.play('info'); render(); };
+  window.WP_RESET_CURRENT = function() {
+    scenarioIdx = (scenarioIdx + 1) % SCENARIOS.length;
+    initState();
+    WPSound.play('info');
+    render();
+  };
   render();
 }
 

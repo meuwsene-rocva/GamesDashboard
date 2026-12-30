@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oefening 6 · Afsluitende Praktijkopdracht & Oefencertificaat — MBO College Westpoort</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E">
-  
-  
-  
   <style>
 :root {
   --wp-text: #36404D;
@@ -54,7 +51,7 @@ html, body {
   padding: 0;
   background: var(--wp-bg);
   color: var(--wp-text);
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 15.5px;
   line-height: 1.48;
   -webkit-font-smoothing: antialiased;
@@ -119,6 +116,48 @@ a { color: var(--wp-primary); }
 .anim-emc { stroke-dasharray: 8 4; animation: wpEmcWave 0.7s linear infinite; }
 .anim-meter-ok { animation: wpMeterGlow 0.8s ease; }
 .anim-stamp { animation: wpStamp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes wpDustDrift {
+  0% { transform: translate(0px, 0px); opacity: 0.9; }
+  50% { transform: translate(-18px, 14px); opacity: 0.65; }
+  100% { transform: translate(-36px, 28px); opacity: 0.15; }
+}
+@keyframes wpMistDrop {
+  0% { transform: translate(0px, 0px); opacity: 0.95; }
+  100% { transform: translate(-10px, 26px); opacity: 0.2; }
+}
+@keyframes wpForkliftPatrol {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-28px); }
+}
+@keyframes wpTravelArc {
+  0% { opacity: 0.25; transform: translateY(-16px) scale(0.88); }
+  70% { opacity: 1; transform: translateY(2px) scale(1.04); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+@keyframes wpProbeScan {
+  0%, 100% { stroke-opacity: 1; stroke-width: 3; }
+  50% { stroke-opacity: 0.4; stroke-width: 5; }
+}
+@keyframes wpFlowDash {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.anim-dust { animation: wpDustDrift 2.6s linear infinite; }
+.anim-mist { animation: wpMistDrop 1.4s linear infinite; }
+.anim-forklift { animation: wpForkliftPatrol 3.2s ease-in-out infinite; }
+.anim-travel { animation: wpTravelArc 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-probe { animation: wpProbeScan 1.4s ease-in-out infinite; }
+.anim-flow { stroke-dasharray: 6 6; animation: wpFlowDash 1.1s linear infinite; }
+.mono { font-family: 'Consolas', 'SFMono-Regular', ui-monospace, Menlo, monospace; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-dust, .anim-mist, .anim-forklift, .anim-travel, .anim-probe, .anim-flow {
+    animation: none !important;
+  }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   .anim-shake, .anim-pop, .anim-pulse, .anim-emc, .anim-meter-ok, .anim-stamp {
@@ -318,7 +357,7 @@ a { color: var(--wp-primary); }
 /* Compact top strip combining profile & live counters */
 .status-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 8px 14px;
   background: var(--wp-surface);
   border: 1px solid var(--wp-border);
@@ -327,7 +366,8 @@ a { color: var(--wp-primary); }
   margin-bottom: 12px;
 }
 
-.status-item { display: flex; flex-direction: column; gap: 2px; }
+.status-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.status-bar .badge { white-space: normal; line-height: 1.25; }
 .status-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--wp-text-muted); }
 .status-value { font-size: 15px; font-weight: 800; color: var(--wp-text); }
 
@@ -455,6 +495,44 @@ a { color: var(--wp-primary); }
 .profile-btn small { display: block; font-weight: 500; color: var(--wp-text-muted); margin-top: 1px; font-size: 12px; }
 
 /* Two-column workplace layout */
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 12px 0;
+}
+.step-pill {
+  flex: 1 1 140px;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #EDF1F6;
+  color: var(--wp-text-muted);
+  border: 1.5px solid var(--wp-border);
+}
+.step-pill.active {
+  background: var(--fb-info-bg);
+  color: var(--fb-info-text);
+  border-color: var(--fb-info-border);
+}
+.step-pill.done {
+  background: var(--fb-ok-bg);
+  color: var(--fb-ok-text);
+  border-color: var(--fb-ok-border);
+}
+@media (max-width: 900px) {
+  .sim-grid { grid-template-columns: 1fr; }
+}
+
 .workplace-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
@@ -976,6 +1054,33 @@ function wpSafetyBadge(openCount, hasError, idAttr) {
   return '<span class="badge badge-warn"' + idStr + '>Nog ' + openCount + ' veiligheidschecks open</span>';
 }
 
+
+function wpFeedbackHtml(type, title, body, animClass) {
+  return renderFeedbackHtml(type, title, body, animClass);
+}
+function wpTermBtn(term) {
+  return '<button type="button" class="term-chip" data-term="' + escHtml(term) + '">Uitleg: ' + escHtml(term) + '</button>';
+}
+function wpTermExplainBox(term) {
+  if (!term || !WP_GLOSSARY[term]) return '';
+  return '<div class="term-explain anim-pop" role="region" aria-live="polite" style="margin-bottom:10px;"><strong>' + escHtml(term) + ':</strong> ' + escHtml(WP_GLOSSARY[term]) + '</div>';
+}
+function wpBindTerms(rootEl, cb) {
+  if (!rootEl) return;
+  rootEl.querySelectorAll('[data-term]').forEach(el => {
+    el.addEventListener('click', () => cb(el.getAttribute('data-term')));
+  });
+}
+function wpBindKeyClick(el, cb) {
+  if (!el) return;
+  el.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      cb();
+    }
+  });
+}
+
 function wpRestoreFocus(rootEl, selector) {
   if (!rootEl || !WP_LAST_INPUT_KB) return;
   try {
@@ -1326,6 +1431,7 @@ function mountGame6(rootEl, initialProfile, onComplete) {
       stepScores: {},
       stepDone: {},
       rowJudgments: {}, // { 0: 'pass'|'fail', 1: ..., 2: ... }
+      activeProbe: 0,
       reportVerified: false,
       showHint: false,
       errors: 0,
@@ -1354,75 +1460,101 @@ function mountGame6(rootEl, initialProfile, onComplete) {
     return Math.max(0, Math.min(100, total));
   }
 
+  function probeBadge(idx, x, y, r) {
+    const active = state.activeProbe === idx;
+    const chosen = state.rowJudgments[idx];
+    let fill = active ? '#1D4ED8' : '#36404D';
+    if (state.reportVerified) fill = r.pass ? '#1E7E45' : '#B45309';
+    else if (chosen) fill = '#1D4ED8';
+    return `<g class="svg-hotspot" data-g6-probe="${idx}" role="button" tabindex="0" aria-label="Inspecteer meetpunt M${idx + 1}: ${escHtml(r.name)}">
+      <circle class="hs-ring ${active ? 'anim-probe' : ''}" cx="${x}" cy="${y}" r="11.5" fill="${fill}" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="${x}" y="${y + 3.8}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${state.reportVerified ? (r.pass ? '✓' : '!') : 'M' + (idx + 1)}</text>
+    </g>`;
+  }
+
   function renderProfileScene(allOk) {
     const c = currentCase();
+    const s1Done = !!state.stepDone.s1;
+    const s2Done = !!state.stepDone.s2;
     const verdictLabel = !state.reportVerified
-      ? 'RAPPORT: NOG TOETSEN'
+      ? 'INSPECTIE: TOETS M1–M3'
       : (c.verdictPass ? 'OORDEEL: BINNEN GRENS' : 'OORDEEL: AFWIJKING');
     const verdictColor = !state.reportVerified ? '#334155' : (c.verdictPass ? '#1E7E45' : '#B45309');
 
+    const probeCoords = profile === 'P1'
+      ? [{ x: 188, y: 74 }, { x: 146, y: 74 }, { x: 84, y: 74 }]
+      : (profile === 'P2'
+        ? [{ x: 54, y: 86 }, { x: 104, y: 86 }, { x: 174, y: 70 }]
+        : [{ x: 64, y: 88 }, { x: 118, y: 88 }, { x: 176, y: 88 }]);
+    const ap = probeCoords[state.activeProbe] || probeCoords[0];
+
+    let setupBody = '';
     if (profile === 'P1') {
-      return `
-        <rect x="22" y="18" width="206" height="150" rx="8" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
-        <text x="125" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">Woningbouw · ${escHtml(c.caseCode)}</text>
-        <rect x="34" y="45" width="182" height="60" rx="4" fill="#FFFFFF" stroke="#64748B"/>
-        <rect x="44" y="53" width="22" height="30" rx="2" fill="#334155"/><text x="55" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">HS</text>
-        <rect x="74" y="53" width="20" height="30" rx="2" fill="#1D4ED8"/><text x="84" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">ALS</text>
-        <rect x="102" y="53" width="18" height="30" rx="2" fill="#475569"/><text x="111" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">G1</text>
-        <rect x="126" y="53" width="18" height="30" rx="2" fill="#475569"/><text x="135" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">G2</text>
-        <rect x="150" y="53" width="18" height="30" rx="2" fill="#475569"/><text x="159" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">G3</text>
-        <rect x="176" y="53" width="30" height="30" rx="3" fill="#FEF9C3" stroke="#A16207"/><text x="191" y="72" text-anchor="middle" font-size="8.5" font-weight="800" fill="#854D0E">PE</text>
-        <rect x="34" y="114" width="182" height="22" rx="4" fill="${verdictColor}"/>
-        <text x="125" y="129" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${verdictLabel}</text>
-        <rect x="34" y="140" width="182" height="20" rx="4" fill="${allOk ? '#1E7E45' : '#64748B'}"/>
-        <text x="125" y="154" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">${allOk ? (c.verdictPass ? '✓ VRIJGEGEVEN (TOEZICHT)' : '✓ VEILIG GEBLOKKEERD') : 'OVERDRACHT: OPEN'}</text>`;
+      setupBody = `
+        <rect x="18" y="16" width="214" height="162" rx="8" fill="#F5E6D3" stroke="#C8A986" stroke-width="2"/>
+        <rect x="26" y="22" width="198" height="18" rx="3" fill="#334155"/>
+        <text x="125" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">Woningbouw · ${escHtml(c.caseCode)} ${s2Done ? '· LOTO ✓' : ''}</text>
+        <rect x="30" y="46" width="190" height="62" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="1.8"/>
+        <rect x="36" y="68" width="178" height="6" fill="#CBD5E1"/>
+        <rect x="40" y="54" width="20" height="30" rx="2" fill="${s2Done ? '#1E7E45' : '#334155'}"/><text x="50" y="97" text-anchor="middle" font-size="8" font-weight="800" fill="#334155">HS</text>
+        <rect x="74" y="54" width="22" height="30" rx="2" fill="#1D4ED8"/><text x="85" y="97" text-anchor="middle" font-size="8" font-weight="800" fill="#334155">ALS</text>
+        <rect x="106" y="54" width="16" height="30" rx="2" fill="#475569"/><text x="114" y="97" text-anchor="middle" font-size="8" font-weight="800" fill="#334155">G1</text>
+        <rect x="126" y="54" width="16" height="30" rx="2" fill="#475569"/><text x="134" y="97" text-anchor="middle" font-size="8" font-weight="800" fill="#334155">G2</text>
+        <rect x="146" y="54" width="16" height="30" rx="2" fill="#475569"/><text x="154" y="97" text-anchor="middle" font-size="8" font-weight="800" fill="#334155">G3</text>
+        <rect x="172" y="54" width="38" height="30" rx="3" fill="#FEF9C3" stroke="#A16207"/><text x="191" y="97" text-anchor="middle" font-size="8" font-weight="800" fill="#854D0E">PE-rail</text>
+        <text x="125" y="121" text-anchor="middle" font-size="8.2" font-weight="700" fill="${s1Done ? '#14532D' : '#64748B'}">${s1Done ? '✓ Werkplek droog &amp; opdracht compleet' : 'Stap 1: Werkplek &amp; opdracht checken'}</text>`;
+    } else if (profile === 'P2') {
+      setupBody = `
+        <rect x="18" y="16" width="214" height="162" rx="8" fill="#334155" stroke="#0F172A" stroke-width="2"/>
+        <rect x="26" y="22" width="198" height="18" rx="3" fill="#0F172A"/>
+        <text x="125" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">Industrie · ${escHtml(c.caseCode)} ${s1Done ? '· LMRA ✓' : ''}</text>
+        <rect x="28" y="46" width="98" height="64" rx="4" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+        <rect x="36" y="52" width="82" height="22" rx="2" fill="#0F172A"/>
+        <text x="77" y="66" text-anchor="middle" font-size="8.8" font-weight="800" fill="#4ADE80">PLC + VFD</text>
+        <text x="54" y="106" text-anchor="middle" font-size="7.8" fill="#CBD5E1">PE</text>
+        <text x="104" y="106" text-anchor="middle" font-size="7.8" fill="#CBD5E1">EMC</text>
+        <line x1="126" y1="76" x2="148" y2="76" stroke="${s2Done ? '#4ADE80' : '#CBD5E1'}" stroke-width="4"/>
+        <circle cx="174" cy="76" r="27" fill="#475569" stroke="#CBD5E1" stroke-width="2.5"/>
+        <text x="174" y="95" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">MOTOR</text>
+        <text x="125" y="122" text-anchor="middle" font-size="8.2" font-weight="700" fill="${s2Done ? '#86EFAC' : '#CBD5E1'}">${s2Done ? '✓ EMC-route &amp; revisie vastgelegd' : 'Stap 1–2: LMRA &amp; EMC-scheiding'}</text>`;
+    } else {
+      setupBody = `
+        <rect x="18" y="16" width="214" height="162" rx="8" fill="#F5E6D3" stroke="#C8A986" stroke-width="2"/>
+        <rect x="26" y="22" width="198" height="18" rx="3" fill="#334155"/>
+        <text x="125" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">Gebouw · ${escHtml(c.caseCode)} ${s2Done ? '· Rev. ✓' : ''}</text>
+        <rect x="28" y="45" width="194" height="16" rx="2" fill="#CBD5E1" stroke="#64748B"/>
+        <line x1="34" y1="53" x2="216" y2="53" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="5,3"/>
+        <rect x="30" y="66" width="66" height="44" rx="4" fill="#334155"/>
+        <text x="63" y="106" text-anchor="middle" font-size="7.8" font-weight="800" fill="#E2E8F0">AARDING</text>
+        <rect x="100" y="66" width="44" height="44" rx="4" fill="#FEF9C3" stroke="#A16207"/>
+        <text x="122" y="106" text-anchor="middle" font-size="7.5" font-weight="800" fill="#854D0E">VEREFF.</text>
+        <rect x="148" y="66" width="74" height="44" rx="4" fill="#FFFFFF" stroke="#475569"/>
+        <text x="185" y="106" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1E293B">NOODVERL.</text>
+        <text x="125" y="122" text-anchor="middle" font-size="8.2" font-weight="700" fill="${s2Done ? '#14532D' : '#64748B'}">${s2Done ? '✓ Bereikbare lasdoos &amp; revisie' : 'Stap 1–2: Voorbereiding &amp; route'}</text>`;
     }
-    if (profile === 'P2') {
-      return `
-        <rect x="22" y="18" width="206" height="150" rx="8" fill="#334155" stroke="#0F172A" stroke-width="2"/>
-        <text x="125" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">Industrie · ${escHtml(c.caseCode)}</text>
-        <rect x="32" y="45" width="84" height="60" rx="4" fill="#1E293B" stroke="#94A3B8"/>
-        <rect x="40" y="53" width="68" height="22" rx="2" fill="#0F172A"/>
-        <text x="74" y="68" text-anchor="middle" font-size="9" font-weight="800" fill="#4ADE80">PLC + VFD</text>
-        <text x="74" y="94" text-anchor="middle" font-size="8.5" fill="#CBD5E1">EMC + IP</text>
-        <circle cx="174" cy="75" r="26" fill="#475569" stroke="#CBD5E1" stroke-width="2.5"/>
-        <text x="174" y="79" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">MOTOR</text>
-        <line x1="116" y1="75" x2="148" y2="75" stroke="#CBD5E1" stroke-width="4.5"/>
-        <rect x="32" y="114" width="186" height="22" rx="4" fill="${verdictColor}"/>
-        <text x="125" y="129" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${verdictLabel}</text>
-        <rect x="32" y="140" width="186" height="20" rx="4" fill="${allOk ? '#1E7E45' : '#1E293B'}"/>
-        <text x="125" y="154" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">${allOk ? (c.verdictPass ? '✓ IN BEDRIJF (OVERLEG)' : '✓ VEILIG GEBLOKKEERD') : 'OVERDRACHT: OPEN'}</text>`;
-    }
+
     return `
-      <rect x="22" y="18" width="206" height="150" rx="8" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
-      <text x="125" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">Gebouw · ${escHtml(c.caseCode)}</text>
-      <rect x="32" y="44" width="186" height="22" rx="3" fill="#CBD5E1" stroke="#94A3B8"/>
-      <rect x="44" y="50" width="34" height="5" rx="2" fill="#FFFFFF"/>
-      <rect x="114" y="50" width="34" height="5" rx="2" fill="#FFFFFF"/>
-      <line x1="36" y1="60" x2="214" y2="60" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="5,3"/>
-      <rect x="32" y="72" width="64" height="34" rx="4" fill="#334155"/>
-      <text x="64" y="93" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">VERDELER</text>
-      <polygon points="112,105 104,88 120,88" fill="#F97316"/>
-      <rect x="126" y="72" width="92" height="34" rx="4" fill="#FFFFFF" stroke="#64748B"/>
-      <text x="172" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#1E293B">TT/TN &amp; Nood</text>
-      <text x="172" y="100" text-anchor="middle" font-size="8.5" fill="#475569">Zie meetstaat →</text>
-      <rect x="32" y="114" width="186" height="22" rx="4" fill="${verdictColor}"/>
-      <text x="125" y="129" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${verdictLabel}</text>
-      <rect x="32" y="140" width="186" height="20" rx="4" fill="${allOk ? '#1E7E45' : '#64748B'}"/>
-      <text x="125" y="154" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">${allOk ? (c.verdictPass ? '✓ VEILIG OPGELEVERD' : '✓ VEILIG GEBLOKKEERD') : 'OVERDRACHT: OPEN'}</text>`;
+      ${setupBody}
+      <path class="anim-flow" d="M 246 154 L ${ap.x} ${ap.y}" fill="none" stroke="#E4002B" stroke-width="2.4" opacity="0.88"/>
+      ${c.reportRows.map((r, i) => probeBadge(i, probeCoords[i].x, probeCoords[i].y, r)).join('')}
+      <rect x="28" y="128" width="194" height="20" rx="4" fill="${verdictColor}"/>
+      <text x="125" y="141" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">${verdictLabel}</text>
+      <rect x="28" y="152" width="194" height="20" rx="4" fill="${allOk ? '#1E7E45' : '#475569'}"/>
+      <text x="125" y="165" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FFFFFF">${allOk ? (c.verdictPass ? '✓ VRIJGEGEVEN VOLGENS PROFIEL' : '✓ VEILIG GEBLOKKEERD') : 'OVERDRACHT: OPEN'}</text>`;
   }
 
   function renderSvg() {
     const c = currentCase();
     const steps = currentSteps();
     const allOk = openSafetyCount() === 0;
+    const activeRow = c.reportRows[state.activeProbe] || c.reportRows[0];
 
-    // Unlabeled measurement report in SVG: shows ONLY measured value & given fictional project limit!
     const reportRowsSvg = c.reportRows.map((r, idx) => {
-      const y = 52 + idx * 36;
+      const y = 44 + idx * 32;
+      const isAct = state.activeProbe === idx;
       const chosen = state.rowJudgments[idx];
-      let fill = '#F8FAFC';
-      let stroke = '#CBD5E1';
+      let fill = isAct ? '#EFF6FF' : '#F8FAFC';
+      let stroke = isAct ? '#1D4ED8' : '#CBD5E1';
       let badgeText = 'Te toetsen';
       let badgeFill = '#64748B';
       if (state.reportVerified) {
@@ -1433,16 +1565,16 @@ function mountGame6(rootEl, initialProfile, onComplete) {
       } else if (chosen) {
         fill = '#EFF6FF';
         stroke = '#1D4ED8';
-        badgeText = chosen === 'pass' ? 'Gekozen: OK' : 'Gekozen: Afw.';
+        badgeText = chosen === 'pass' ? 'Keuze: OK' : 'Keuze: Afw.';
         badgeFill = '#1D4ED8';
       }
       return `
-        <g>
-          <rect x="242" y="${y}" width="298" height="30" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>
-          <text x="250" y="${y + 13}" font-size="8.8" font-weight="800" fill="#1E293B">${idx + 1}. ${escHtml(r.name)}</text>
-          <text x="250" y="${y + 25}" font-size="8.5" fill="#475569">Grens: ${escHtml(r.limit)} · Gemeten: ${escHtml(r.measured)}</text>
-          <rect x="458" y="${y + 5}" width="76" height="20" rx="10" fill="${badgeFill}"/>
-          <text x="496" y="${y + 18}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">${badgeText}</text>
+        <g class="svg-hotspot" data-g6-probe="${idx}" role="button" tabindex="0" aria-label="Meetpunt M${idx + 1}: ${escHtml(r.name)}">
+          <rect class="hs-ring" x="242" y="${y}" width="300" height="28" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${isAct ? '2' : '1.3'}"/>
+          <text x="250" y="${y + 12}" font-size="8.6" font-weight="800" fill="#1E293B">M${idx + 1}. ${escHtml(r.name)}</text>
+          <text x="250" y="${y + 23}" font-size="8.2" fill="#475569">Grens: ${escHtml(r.limit)} · Gemeten: ${escHtml(r.measured)}</text>
+          <rect x="462" y="${y + 4}" width="74" height="20" rx="10" fill="${badgeFill}"/>
+          <text x="499" y="${y + 17}" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">${badgeText}</text>
         </g>`;
     }).join('');
 
@@ -1452,27 +1584,31 @@ function mountGame6(rootEl, initialProfile, onComplete) {
       const x = 18 + i * 106;
       return `
         <g>
-          <rect x="${x}" y="186" width="96" height="74" rx="8" fill="${done ? '#DCFCE7' : (act ? '#DBEAFE' : '#FFFFFF')}" stroke="${done ? '#1E7E45' : (act ? '#1D4ED8' : '#94A3B8')}" stroke-width="${act ? '3' : '1.8'}"/>
-          <text x="${x + 48}" y="206" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E293B">Stap ${i + 1}</text>
-          <text x="${x + 48}" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">${escHtml(s.tag)}</text>
-          <text x="${x + 48}" y="246" text-anchor="middle" font-size="10.5" font-weight="800" fill="${done ? '#14532D' : (act ? '#1E3A8A' : '#64748B')}">${done ? '✓ Gereed' : (act ? 'Actief' : 'Open')}</text>
+          <rect x="${x}" y="196" width="96" height="68" rx="8" fill="${done ? '#DCFCE7' : (act ? '#DBEAFE' : '#FFFFFF')}" stroke="${done ? '#1E7E45' : (act ? '#1D4ED8' : '#94A3B8')}" stroke-width="${act ? '3' : '1.8'}"/>
+          <text x="${x + 48}" y="215" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1E293B">Stap ${i + 1}</text>
+          <text x="${x + 48}" y="232" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${escHtml(s.tag)}</text>
+          <text x="${x + 48}" y="252" text-anchor="middle" font-size="10" font-weight="800" fill="${done ? '#14532D' : (act ? '#1E3A8A' : '#64748B')}">${done ? '✓ Gereed' : (act ? 'Actief' : 'Open')}</text>
         </g>`;
     }).join('');
 
     return `
       <div class="svg-stage">
-        <svg viewBox="0 0 560 274" role="img" aria-label="Overzicht eindcasus ${escHtml(c.title)} met meetwaarden, fictieve projectgrenzen en vijf stappen">
-          <rect x="0" y="0" width="560" height="274" fill="#EEF2F6"/>
-          <rect x="12" y="10" width="536" height="166" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+        <svg viewBox="0 0 560 278" role="img" aria-label="Werkbeeld ${escHtml(c.title)} gekoppeld aan digitale installatietester en meetstaat M1 tot M3">
+          <rect x="0" y="0" width="560" height="278" fill="#ECEFF3"/>
+          <rect x="10" y="8" width="540" height="180" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
           ${renderProfileScene(allOk)}
-          <text x="244" y="34" font-size="10.5" font-weight="800" fill="#1E293B">Meetstaat (fictieve projectgrenzen — zelf toetsen):</text>
-          <text x="244" y="46" font-size="8.5" fill="#64748B">Vergelijk elke gemeten waarde met de grens in Stap 3.</text>
+          <text x="244" y="27" font-size="10" font-weight="800" fill="#1E293B">Meetstaat (klik M1–M3 op werkbeeld of regel):</text>
+          <text x="244" y="38" font-size="8.2" fill="#64748B">Vergelijk elke gemeten waarde met de grens in Stap 3.</text>
           ${reportRowsSvg}
+          <rect x="242" y="142" width="300" height="36" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.8"/>
+          <circle cx="256" cy="160" r="5" fill="#E4002B"/>
+          <text x="268" y="156" font-size="8.5" font-weight="800" fill="#94A3B8">TESTER · PUNT M${state.activeProbe + 1}: ${escHtml(activeRow.name)}</text>
+          <text x="268" y="170" font-size="10.5" font-weight="800" class="mono" fill="#F8FAFC">Gemeten: ${escHtml(activeRow.measured)}   |   Grens: ${escHtml(activeRow.limit)}</text>
           ${nodes}
         </svg>
         <div class="svg-caption">
-          <span><strong>Locatie:</strong> ${escHtml(c.location)}</span>
-          <span>${escHtml(c.kdRef)}</span>
+          <span><strong>Werkbeeld:</strong> ${escHtml(c.location)}</span>
+          <span>Klik M1–M3 om meetsonde en eindrapport te koppelen.</span>
         </div>
       </div>`;
   }
@@ -1489,7 +1625,7 @@ function mountGame6(rootEl, initialProfile, onComplete) {
           ${renderFeedbackHtml('warn', 'Eindcasus afgerond — certificaat nog vergrendeld (' + score + '%)',
             'Je hebt alle stappen hersteld, maar je eindscore is <strong>' + score + '%</strong> (fouten: ' + state.errors + '). Voor het oefencertificaat is minimaal <strong>80%</strong> vereist. Probeer opnieuw of kies een andere casus.')}
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" id="g6-retry-btn">${WP_ICONS.reset}<span>Opnieuw proberen voor ≥ 80%</span></button>
+            <button type="button" class="btn btn-primary" id="g6-retry-btn">${WP_ICONS.reset}<span>Herkansen met ander aandachtspunt</span></button>
             <button type="button" class="btn btn-secondary" id="g6-next-case-res">Andere casus (${p.id}) →</button>
           </div>
         </div>`;
@@ -1502,7 +1638,7 @@ function mountGame6(rootEl, initialProfile, onComplete) {
             'Uitstekend: <strong>' + score + '%</strong> behaald met eigen meetbeoordeling en <strong>0 open veiligheidspunten</strong>. Vul je naam in en gebruik <em>Printen / Opslaan als PDF</em> voor Canvas.')}
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
             <button type="button" class="btn btn-primary" id="g6-print-btn">${WP_ICONS.print}<span>Printen / Opslaan als PDF</span></button>
-            <button type="button" class="btn btn-secondary" id="g6-retry-btn">${WP_ICONS.reset}<span>Opnieuw spelen</span></button>
+            <button type="button" class="btn btn-secondary" id="g6-retry-btn">${WP_ICONS.reset}<span>Herkansen (ander aandachtspunt)</span></button>
             <button type="button" class="btn btn-secondary" id="g6-next-case-res">Andere casus (${p.id}) →</button>
           </div>
         </div>
@@ -1543,6 +1679,11 @@ function mountGame6(rootEl, initialProfile, onComplete) {
             </div>
           </div>
 
+          <div style="margin-top:10px;padding:8px 10px;background:#F8FAFC;border:1px solid var(--wp-border);border-radius:8px;font-size:12px;">
+            <strong>Eigen inspectie-eindrapport (${escHtml(c.caseCode)}):</strong>
+            ${c.reportRows.map((r, i) => ` M${i + 1} ${escHtml(r.name)} (${escHtml(r.measured)} vs ${escHtml(r.limit)}: ${r.pass ? 'Voldoet' : 'Afwijking'})`).join(' · ')}
+            — Overdracht: <strong>${c.verdictPass ? 'Vrijgegeven binnen bevoegdheid' : 'Veilig geblokkeerd & gemeld'}</strong>.
+          </div>
           <p style="font-size:12px;color:var(--wp-text-muted);margin:12px 0 0 0;border-top:1px solid var(--wp-border);padding-top:10px;">
             Dit oefencertificaat bevestigt het succesvol doorlopen van de fictieve simulatie op het gekozen profiel bij MBO College Westpoort (ROC van Amsterdam). Gebruikte meetwaarden en projectgrenzen zijn fictief; geldende normen en bevoegdheden worden getoetst door de vakdocent.
           </p>
@@ -1712,9 +1853,21 @@ function mountGame6(rootEl, initialProfile, onComplete) {
       render();
     });
 
+    rootEl.querySelectorAll('[data-g6-probe]').forEach(el => {
+      const act = () => {
+        state.activeProbe = Number(el.getAttribute('data-g6-probe'));
+        lastAnim = '';
+        WPSound.play('info');
+        render();
+      };
+      el.addEventListener('click', act);
+      wpBindKeyClick(el, act);
+    });
+
     rootEl.querySelectorAll('[data-g6-judge]').forEach(btn => {
       btn.addEventListener('click', () => {
         const rIdx = Number(btn.getAttribute('data-g6-judge'));
+        state.activeProbe = rIdx;
         state.rowJudgments[rIdx] = btn.getAttribute('data-g6-val');
         lastAnim = '';
         render();
@@ -1845,14 +1998,14 @@ function mountGame6(rootEl, initialProfile, onComplete) {
     const prBtn = rootEl.querySelector('#g6-print-btn');
     if (prBtn) prBtn.addEventListener('click', () => window.print());
     const retryBtn = rootEl.querySelector('#g6-retry-btn');
-    if (retryBtn) retryBtn.addEventListener('click', () => { initState(); WPSound.play('info'); render(); });
+    if (retryBtn) retryBtn.addEventListener('click', () => { caseIdx = (caseIdx + 1) % CASES[profile].length; initState(); WPSound.play('info'); render(); });
 
     rootEl.querySelectorAll('[data-term]').forEach(el => {
       el.addEventListener('click', () => { const t = el.getAttribute('data-term'); state.activeTerm = (state.activeTerm === t) ? null : t; lastAnim = ''; render(); });
     });
   }
 
-  window.WP_RESET_CURRENT = function() { initState(); WPSound.play('info'); render(); };
+  window.WP_RESET_CURRENT = function() { caseIdx = (caseIdx + 1) % CASES[profile].length; initState(); WPSound.play('info'); render(); };
   render();
 }
 
