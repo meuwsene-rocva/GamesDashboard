@@ -2675,38 +2675,47 @@ window.GAMES_CATALOG = [
     level: "MBO 3–4",
     kdCode: "keuzedeel-robotica",
     kdLabel: "Keuzedeel Robotica — Behendigheidstraining",
-    kdMeta: "Module 1 Behendigheidstraining · Veilig opstarten & afsluiten Unitree Go2 en G1",
+    kdMeta: "Module 1 Behendigheidstraining · Veilig opstarten, afsluiten & stopprocedures Unitree Go2 en G1",
     image: "assets/images/robotica-go2.webp",
     imageAlt: "Illustratie van een viervoetige robothond op een veilige oefenmat met afstandsbediening, accu en groen veiligheidslicht",
     description:
-      "Interactieve 3D-veiligheidsoefeningen voor Unitree Go2 (v0.7: alle objecten in 3D met vernieuwde accuschacht) én nieuw: OG-02 Unitree G1 veilig opstarten en afsluiten in de gantry (v0.7).",
+      "Interactieve 3D-veiligheidsoefeningen voor Unitree Go2 (v0.8), OG-02 Unitree G1 in de gantry (v0.8) én nieuw: OG-03 Stoppen: welke stop en wie? (v0.2).",
     features: [
-      "🤖 Go2 v0.7 (3D) · Nieuwste",
-      "🦾 Nieuw · G1 Gantry v0.7",
-      "🔒 100% AVG-proof"
+      "🤖 Go2 v0.8 (3D) · Nieuwste",
+      "🦾 G1 Gantry v0.8",
+      "🛑 Nieuw · OG-03 Stops v0.2"
     ],
     teacherTip:
-      "Alleen de nieuwste studentversies (v0.7) van Go2 en G1 staan hier klaar — ideaal als voorbereiding in Canvas vóórdat studenten in de hal met de echte robots werken.",
-    keywords: "robotica westpoort unitree go2 g1 humanoid gantry robothond veilig opstarten afsluiten behendigheidstraining og-01 og-02 hal-game v0.7 3d",
+      "Alleen de nieuwste studentversies van Go2 (v0.8), G1 (v0.8) en OG-03 Stops (v0.2) staan hier klaar — ideaal als voorbereiding in Canvas vóórdat studenten in de hal met de echte robots werken.",
+    keywords: "robotica westpoort unitree go2 g1 humanoid gantry robothond veilig opstarten afsluiten stoppen noodstop behendigheidstraining og-01 og-02 og-03 hal-game v0.8 v0.2 3d",
     modules: [
       {
-        id: "og01-v07",
+        id: "og01-v08",
         isHub: true,
         isNew: true,
-        badge: "Nieuwste · v0.7",
-        label: "OG-01 Go2 Hal-Game v0.7 (Volledig 3D)",
-        playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.7/",
+        badge: "Nieuwste · v0.8",
+        label: "OG-01 Go2 Hal-Game v0.8 (Veilig opstarten & afsluiten)",
+        playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.8/",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.7/" title="Robotica Westpoort — Go2 veilig opstarten en afsluiten (v0.7)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/go2-opstarten/v0.8/" title="Robotica Westpoort — Go2 veilig opstarten en afsluiten (v0.8)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
       },
       {
-        id: "og02-g1-v07",
+        id: "og02-g1-v08",
         isNew: true,
-        badge: "Nieuw · v0.7",
-        label: "OG-02 G1 Gantry-Game v0.7 (Veilig opstarten & afsluiten)",
-        playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/g1-opstarten/v0.7/",
+        badge: "Nieuwste · v0.8",
+        label: "OG-02 G1 Gantry-Game v0.8 (Veilig opstarten & afsluiten)",
+        playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/g1-opstarten/v0.8/",
         embedCode:
-          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/g1-opstarten/v0.7/" title="Robotica Westpoort — OG-02 G1 veilig opstarten en afsluiten in de gantry (v0.7)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
+          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/g1-opstarten/v0.8/" title="Robotica Westpoort — OG-02 G1 veilig opstarten en afsluiten in de gantry (v0.8)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
+      },
+      {
+        id: "og03-stops-v02",
+        isNew: true,
+        badge: "Nieuw · v0.2",
+        label: "OG-03 Stoppen: welke stop en wie? (v0.2)",
+        playUrl: "https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/stops/v0.2/",
+        embedCode:
+          '<iframe src="https://meuwsene-rocva.github.io/robotica-westpoort-oefengames/stops/v0.2/" title="Robotica Westpoort — OG-03 Stoppen: welke stop en wie? (v0.2)" width="100%" height="780" style="border: 1px solid #dce2ea; border-radius: 12px; background: #ffffff;" loading="lazy"></iframe>'
       }
     ]
   },
